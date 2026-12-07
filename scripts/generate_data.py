@@ -18,11 +18,9 @@ import os
 import re
 from datetime import datetime, timedelta
 
-WORKSPACE = "/Users/rajesh/Documents/Projects/Company Visualizer"
+WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(WORKSPACE, "data")
 RAW_DIR = "/Users/rajesh/.gemini/antigravity/brain/19e417e8-4296-4db5-a420-639a61d8dd0e/scratch/raw_msx_mcd"
-
-os.makedirs(DATA_DIR, exist_ok=True)
 
 TICKERS = ["BKMB", "BKSB", "NBOB", "BKDB", "OQGN", "OQEP", "ABRJ", "PHPC"]
 
@@ -439,29 +437,113 @@ COMPANY_VERIFIED = {
             "assets": 324958000, "equity": 148353000, "debt": 124625000, "cash": 5956000, "nav": 0.193, "eps9m": 0.019, "dps": None,
         },
         "governance": {
-            "boardSourceLabel": "Abraj Energy Services Official Website — Board of Directors",
+            "boardSourceLabel": "Abraj Energy Services Corporate Website — Board of Directors",
             "boardSourceUrl": "https://abrajenergy.com/board",
             "boardDisclosedOnWebsite": True,
-            "managementSourceLabel": "Abraj Energy Services Official Website — Leadership Team",
+            "managementSourceLabel": "Abraj Energy Services Corporate Website — Leadership Team",
             "managementSourceUrl": "https://abrajenergy.com/leadership",
             "managementDisclosedOnWebsite": True,
             "board": [
-                {"name": "Tahir Al Amri", "role": "Chairman", "independence": "Independent Director"},
-                {"name": "Ali Al Lawati", "role": "Deputy Chairman", "independence": "Non-Executive / Non-Independent"},
-                {"name": "Mahmoud Al Hashmi", "role": "Board Member", "independence": "Non-Executive / Non-Independent"},
-                {"name": "Taghreed Al Lawati", "role": "Board Member", "independence": "Non-Executive / Non-Independent"},
-                {"name": "Azzan Al Abdullatif", "role": "Board Member", "independence": "Non-Executive / Non-Independent"},
-                {"name": "Sadhak Bindal", "role": "Board Member", "independence": "Independent Director"},
-                {"name": "Abdullah Al Mamari", "role": "Board Member", "independence": "Independent Director"},
+                {
+                    "name": "Tahir Al Amri",
+                    "role": "Chairman",
+                    "independence": "Independent Director",
+                    "profileUrl": "https://abrajenergy.com/board-members/tahir-al-amri",
+                    "bio": "20+ years in public finance and regulatory oversight; former Chief Executive of a major national regulatory authority and senior Ministry of Finance executive. Holds a BSc in Finance.",
+                },
+                {
+                    "name": "Ali Al Lawati",
+                    "role": "Deputy Chairman",
+                    "independence": "Non-Executive / Non-Independent",
+                    "profileUrl": "https://abrajenergy.com/board-members/ali-al-lawati",
+                    "bio": "20+ years of international energy leadership across Paris, London, and Houston; senior executive overseeing human capital & technology for a major integrated energy group. BSc Petroleum & Natural Gas Engineering.",
+                },
+                {
+                    "name": "Mahmoud Al Hashmi",
+                    "role": "Board Member",
+                    "independence": "Non-Executive / Non-Independent",
+                    "profileUrl": "https://abrajenergy.com/board-members/mahmoud-al-hashmi",
+                    "bio": "Nearly 30 years in upstream oil & gas; currently CEO of a publicly listed Omani E&P company. BSc Mechanical Engineering (SQU), MSc Petroleum Engineering (Heriot-Watt), MBA (Strathclyde).",
+                },
+                {
+                    "name": "Taghreed Al Lawati",
+                    "role": "Board Member",
+                    "independence": "Non-Executive / Non-Independent",
+                    "profileUrl": "https://abrajenergy.com/board-members/taghreed-al-lawati",
+                    "bio": "22+ years in internal audit, governance, and risk management; leads internal audit at a major national investment authority and former listed telecom Chief Audit Executive. MBA & BSc Accountancy and Finance.",
+                },
+                {
+                    "name": "Azzan Al Abdullatif",
+                    "role": "Board Member",
+                    "independence": "Non-Executive / Non-Independent",
+                    "profileUrl": "https://abrajenergy.com/board-members/azzan-al-abdullatif",
+                    "bio": "Chief Growth Officer at OQ (former Chief Portfolio Officer) with 20+ years in energy finance & M&A; led 5 OQ portfolio MSX IPOs (>US$5B listing value) and US$15B+ in transactions; Chairman of OQ RPI.",
+                },
+                {
+                    "name": "Sadhak Bindal",
+                    "role": "Board Member",
+                    "independence": "Independent Director",
+                    "profileUrl": "https://abrajenergy.com/board-members/sadhak-bindal",
+                    "bio": "Director in the MENA securities investment division of a global sovereign wealth fund with international portfolio management experience. PGDM (IIM), BTech, and CFA Charterholder.",
+                },
+                {
+                    "name": "Abdullah Al Mamari",
+                    "role": "Board Member",
+                    "independence": "Independent Director",
+                    "profileUrl": "https://abrajenergy.com/board-members/abdullah-al-mamari",
+                    "bio": "Strategic energy operations and organizational development leader experienced in turnarounds, cost optimization, and energy transition mandates. Advanced degrees in Engineering & Management.",
+                },
+                {
+                    "name": "Khalid Al Kindi",
+                    "role": "Board Secretary",
+                    "independence": "Corporate Governance & Board Administration",
+                    "profileUrl": "https://abrajenergy.com/board-members/kalid-al-kindi",
+                    "bio": "35+ years in corporate governance and board administration across Oman Airports, Oman Aviation Group, and the Civil Aviation Authority. BSc Accounting & Administrative/Financial Sciences.",
+                },
             ],
             "management": [
-                {"name": "Saif Al Hamhami", "title": "Chief Executive Officer"},
-                {"name": "Hubert Lafeuille", "title": "Chief Financial Officer"},
-                {"name": "Zahran Al Kindi", "title": "Chief Operating Officer"},
-                {"name": "Hilal Al Siyabi", "title": "Chief People Officer"},
-                {"name": "Salah Al Harthy", "title": "Chief Corporate Services Officer"},
-                {"name": "Hood Al Brashdi", "title": "Acting Director of Business Development"},
-                {"name": "Dr. Abdul Raouf Al Tobi", "title": "General Counsel"},
+                {
+                    "name": "Saif Al Hamhami",
+                    "title": "Chief Executive Officer",
+                    "profileUrl": "https://abrajenergy.com/leadership/saif-al-hamhami",
+                    "bio": "20+ years across the energy value chain in production operations, drilling performance, contracting strategy, and transformation, leading Abraj as Oman's integrated drilling and oilfield services champion.",
+                },
+                {
+                    "name": "Zahran Al Kindi",
+                    "title": "Chief Operating Officer",
+                    "profileUrl": "https://abrajenergy.com/leadership/zahran-al-kindi",
+                    "bio": "Co-founder of Abraj with 30+ years of drilling and oilfield operations experience, overseeing operational delivery and technical capability across drilling and integrated service lines.",
+                },
+                {
+                    "name": "Hubert Lafeuille",
+                    "title": "Chief Financial Officer",
+                    "profileUrl": "https://abrajenergy.com/leadership/hubert-lafeuille",
+                    "bio": "20+ years of international energy finance leadership spanning financial governance, capital structure optimization, performance management, and investor engagement.",
+                },
+                {
+                    "name": "Hilal Al Siyabi",
+                    "title": "Chief People Officer",
+                    "profileUrl": "https://abrajenergy.com/leadership/hilal-al-siyabi",
+                    "bio": "20+ years of HR leadership driving human capital strategy, organizational development, Omanisation, and culture transformation across Abraj.",
+                },
+                {
+                    "name": "Salah Al Harthy",
+                    "title": "Chief Corporate Services Officer",
+                    "profileUrl": "https://abrajenergy.com/leadership/salah-al-harthy",
+                    "bio": "26+ years of industry experience across technical operations, infrastructure development, and corporate support functions enabling service-line scalability.",
+                },
+                {
+                    "name": "Hood Al Brashdi",
+                    "title": "Acting Director of Business Development",
+                    "profileUrl": "https://abrajenergy.com/leadership/hood-al-brashdi",
+                    "bio": "12+ years in drilling and well services leading commercial strategy, market positioning, contract development, and growth initiatives.",
+                },
+                {
+                    "name": "Dr. Abdul Raouf Al Tobi",
+                    "title": "General Counsel, Board Secretary and Compliance Officer",
+                    "profileUrl": "https://abrajenergy.com/leadership/dr-abdul-raouf-al-tobi",
+                    "bio": "24+ years of legal and advisory experience overseeing legal strategy, corporate governance frameworks, commercial transactions, and enterprise compliance.",
+                },
             ],
         },
     },
@@ -628,6 +710,7 @@ def classify_disclosure(title):
 
 
 def main():
+    os.makedirs(DATA_DIR, exist_ok=True)
     msx_all = json.load(open(f"{RAW_DIR}/msx_all.json"))
     mcd_all = json.load(open(f"{RAW_DIR}/mcd_all.json"))
     manifest = json.load(open(f"{RAW_DIR}/filings_manifest.json"))

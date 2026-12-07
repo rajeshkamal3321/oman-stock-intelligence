@@ -1331,8 +1331,21 @@
       return String(str ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     }
 
+    function formatTimestampGst(ts) {
+      if (!ts) return "";
+      const s = String(ts).trim();
+      if (/GST$/i.test(s)) return s;
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})\s*UTC$/i);
+      if (m) {
+        const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) + 4, Number(m[5])));
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())} ${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())} GST`;
+      }
+      return s.replace(/\bUTC\b/gi, "GST");
+    }
+
     function getInitials(name) {
-      const cleaned = (name || "").replace(/\b(Sheikh|Eng\.|Dr\.|Mr\.|Ms\.|H\.E\.|Al Sayyid|Brigadier)\b/gi, "").trim();
+      const cleaned = (name || "").replace(/\b(Sheikh|Eng\.|Dr\.|Mr\.|Ms\.|H\.E\.|Al Sayyid|Sayyid|Brigadier)\b/gi, "").trim();
       const parts = cleaned.split(/\s+/).filter(Boolean);
       if (parts.length === 0) return "MS";
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
@@ -1688,11 +1701,12 @@
         corpPillEl.classList.add("hidden");
       }
 
+      const stampGst = formatTimestampGst(company.lastUpdated);
       document.getElementById("company-msx-link").href = company.msxUrl;
       document.getElementById("exchange-badge").textContent = company.dataSource || `msx.om (${company.ticker})`;
-      document.getElementById("last-updated-tag").textContent = company.lastUpdated;
+      document.getElementById("last-updated-tag").textContent = stampGst;
       const webHost = hasWeb ? ` • ${company.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}` : "";
-      document.getElementById("footer-status").textContent = `Sources: msx.om • mcd.om${webHost} • Snapshot: ${company.lastUpdated}`;
+      document.getElementById("footer-status").textContent = `Sources: msx.om • mcd.om${webHost} • Snapshot: ${stampGst}`;
 
       // Quick source pills
       document.getElementById("pill-src-msx").href = company.verificationUrls.msxProfile;
@@ -2517,23 +2531,30 @@
       document.getElementById("board-grid").innerHTML = boardList.length > 0 ? boardList.map(m => {
         const isChair = /chair/i.test(m.role) && !/deputy|vice/i.test(m.role);
         const isDeputy = /deputy|vice/i.test(m.role);
+        const isSec = /secretary/i.test(m.role);
         const roleStyle = isChair
           ? "bg-indigo-500/20 text-indigo-300 border-indigo-500/40"
           : isDeputy
             ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
-            : "bg-slate-800 text-slate-300 border-slate-700";
-        const avatarGrad = isChair ? "from-indigo-600 to-violet-700" : isDeputy ? "from-cyan-600 to-blue-700" : "from-slate-700 to-slate-800";
+            : isSec
+              ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/35"
+              : "bg-slate-800 text-slate-300 border-slate-700";
+        const avatarGrad = isChair ? "from-indigo-600 to-violet-700" : isDeputy ? "from-cyan-600 to-blue-700" : isSec ? "from-emerald-600 to-teal-800" : "from-slate-700 to-slate-800";
+        const nameHtml = m.profileUrl
+          ? `<a href="${escapeHtml(m.profileUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 transition inline-flex items-center gap-1">${escapeHtml(m.name)}<i data-lucide="arrow-up-right" class="w-3 h-3 opacity-70 shrink-0"></i></a>`
+          : escapeHtml(m.name);
         return `
           <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-4 glass-card-hover flex items-start gap-3.5">
             <div class="avatar-badge w-10 h-10 rounded-xl bg-gradient-to-br ${avatarGrad} flex items-center justify-center text-xs font-bold font-mono text-white shrink-0 border border-white/10">
               ${getInitials(m.name)}
             </div>
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold text-white leading-snug">${m.name}</div>
+              <div class="text-sm font-semibold text-white leading-snug">${nameHtml}</div>
               <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md border ${roleStyle}">${m.role}</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md border ${roleStyle}">${escapeHtml(m.role)}</span>
               </div>
-              <div class="text-[11px] text-slate-400 mt-1.5">${m.independence || "Board Member"}</div>
+              <div class="text-[11px] text-slate-400 mt-1.5">${escapeHtml(m.independence || "Board Member")}</div>
+              ${m.bio ? `<p class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-800/60 leading-relaxed">${escapeHtml(m.bio)}</p>` : ""}
             </div>
           </div>
         `;
@@ -2568,14 +2589,18 @@
       const mgmtList = gov.management || [];
       document.getElementById("management-grid").innerHTML = mgmtList.length > 0 ? mgmtList.map((m, idx) => {
         const isCeo = idx === 0 && /chief executive officer|managing director|^general manager$/i.test((m.title || "").trim());
+        const nameHtml = m.profileUrl
+          ? `<a href="${escapeHtml(m.profileUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 transition inline-flex items-center gap-1">${escapeHtml(m.name)}<i data-lucide="arrow-up-right" class="w-3 h-3 opacity-70 shrink-0"></i></a>`
+          : escapeHtml(m.name);
         return `
           <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-4 glass-card-hover flex items-start gap-3">
             <div class="avatar-badge w-9 h-9 rounded-lg bg-gradient-to-br ${isCeo ? 'from-emerald-600 to-teal-800' : 'from-indigo-600 to-slate-800'} flex items-center justify-center text-xs font-bold font-mono text-white shrink-0">
               ${getInitials(m.name)}
             </div>
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold text-white leading-snug">${m.name}</div>
-              <div class="text-xs text-slate-400 mt-0.5 leading-snug">${m.title}</div>
+              <div class="text-sm font-semibold text-white leading-snug">${nameHtml}</div>
+              <div class="text-xs text-indigo-300/90 font-medium mt-0.5 leading-snug">${escapeHtml(m.title)}</div>
+              ${m.bio ? `<p class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-800/60 leading-relaxed">${escapeHtml(m.bio)}</p>` : ""}
             </div>
           </div>
         `;
@@ -3655,9 +3680,10 @@
 
       doc.setFontSize(7.2);
       doc.setTextColor(199, 210, 254);
+      const snapPdfGst = formatTimestampGst(company.lastUpdated) || todayIso;
       const fxLine = cCode === "USD"
-        ? `Currency: USD (CBO Fixed Peg: 1 OMR = $2.6008)  |  Snapshot: ${company.lastUpdated || todayIso}`
-        : `Currency: OMR (Omani Rial)  |  Snapshot: ${company.lastUpdated || todayIso}`;
+        ? `Currency: USD (CBO Fixed Peg: 1 OMR = $2.6008)  |  Snapshot: ${snapPdfGst}`
+        : `Currency: OMR (Omani Rial)  |  Snapshot: ${snapPdfGst}`;
       doc.text(truncText(doc, fxLine, 124), 10, 22.8);
 
       // Header Right Price Block

@@ -62,7 +62,8 @@ ARABIC_HOLDER_ENGLISH = {
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from generate_data import COMPANY_VERIFIED as FLAGSHIP_VERIFIED
-except Exception:
+except Exception as _flag_err:
+    print(f"WARNING: Failed to import generate_data.COMPANY_VERIFIED: {_flag_err}", file=sys.stderr)
     FLAGSHIP_VERIFIED = {}
 
 # Load AI-grounded company overviews & business segment profiles (populated by enrich_overviews_ai.py)
@@ -2261,7 +2262,9 @@ def build_company_json(rec, bench_map, synced_stamp):
             display_name = f"{display_name} SAOG"
         sector_group = "Banking" if is_bank else ("Energy & Utilities" if is_energy else mcd_sector)
         sector_label = f"{mcd_sector} • {sub_sector}" if sub_sector and sub_sector.lower() != mcd_sector.lower() else mcd_sector
-        website = normalize_website(labels.get("WebsiteHyperLink") or labels.get("WebsiteHyperLink1"))
+        website = normalize_website((CORP_GOV_OVERRIDES.get(sym) or {}).get("website") or labels.get("WebsiteHyperLink") or labels.get("WebsiteHyperLink1"))
+        if website.startswith("http://www.omancables.com"):
+            website = "https://omancables.com/"
         if not website and ai_prof and ai_prof.get("websiteOverride"):
             website = normalize_website(ai_prof["websiteOverride"])
         hq = labels.get("HeadOfficeLabel") or labels.get("AddressLabel") or "Sultanate of Oman"
@@ -2387,8 +2390,13 @@ def build_company_json(rec, bench_map, synced_stamp):
             if not upgraded:
                 board_list.insert(0, {"name": ch_name, "role": "Chairman", "independence": ch_ind})
 
-        # Sort Chairman first, Deputy second
-        board_list.sort(key=lambda b: 0 if ("chair" in b["role"].lower() and "deputy" not in b["role"].lower() and "vice" not in b["role"].lower()) else (1 if ("deputy" in b["role"].lower() or "vice" in b["role"].lower()) else 2))
+        # Sort Chairman first, Deputy/Vice Chairman second (preserve curated website order when cg_ov["board"] is provided)
+        if not cg_ov.get("board"):
+            board_list.sort(
+                key=lambda b: 0
+                if ("chair" in b["role"].lower() and not any(k in b["role"].lower() for k in ("deputy", "vice", "committee")))
+                else (1 if ("deputy" in b["role"].lower() or "vice" in b["role"].lower()) else 2)
+            )
 
         mgmt_list = []
         if cg_ov.get("management"):
@@ -2396,11 +2404,13 @@ def build_company_json(rec, bench_map, synced_stamp):
             ceo_name = mgmt_list[0]["name"] if mgmt_list else (ceo_raw if ceo_raw and ceo_raw != "-" else "Not disclosed on msx.om")
         else:
             if ceo_raw and ceo_raw != "-":
-                # Handle "Name - Title" format common on MSX
+                # Handle "Name - Title" (or inverted "CEO - Name") format common on MSX
                 if " - " in ceo_raw:
-                    cn, ct = ceo_raw.split(" - ", 1)
-                    mgmt_list.append({"name": cn.strip(), "title": ct.strip()})
-                    ceo_name = cn.strip()
+                    cn, ct = [x.strip() for x in ceo_raw.split(" - ", 1)]
+                    if re.match(r"^(?:ceo|cfo|coo|chief\s+executive(?:\s+officer)?|general\s+manager|managing\s+director|acting\s+ceo|gm|president|executive\s+director)$", cn, re.I):
+                        cn, ct = ct, ("Chief Executive Officer" if cn.upper() == "CEO" else cn)
+                    mgmt_list.append({"name": cn, "title": ct})
+                    ceo_name = cn
                 else:
                     mgmt_list.append({"name": ceo_raw, "title": "Chief Executive Officer / President"})
                     ceo_name = ceo_raw
@@ -2939,7 +2949,8 @@ def build_company_json(rec, bench_map, synced_stamp):
 
 def main():
     t0 = time.time()
-    synced_stamp = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    gst_tz = datetime.timezone(datetime.timedelta(hours=4))
+    synced_stamp = datetime.datetime.now(gst_tz).strftime("%Y-%m-%d %H:%M GST")
     universe, mcd_saog, majors_by_isin, xsrf, mcd_cookies, msx_by_sym, fin_pref_by_sym, msx_bonds_by_sym = fetch_global_registries()
 
     print(f"3/4 Syncing all {len(universe)} MSX SAOG companies concurrently (6 threads)...")
