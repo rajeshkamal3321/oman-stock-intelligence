@@ -100,6 +100,12 @@
     html.light .text-slate-300 { color: #334155 !important; }
     html.light .text-slate-400 { color: #475569 !important; }
     html.light .text-slate-500 { color: #64748b !important; }
+    html.light .text-indigo-300,
+    html.light .text-indigo-300\/90 { color: #4338ca !important; }
+    html.light .text-cyan-300 { color: #0e7490 !important; }
+    html.light .text-emerald-300,
+    html.light .text-emerald-400 { color: #047857 !important; }
+    html.light .text-amber-300 { color: #b45309 !important; }
 
     html.light .bg-slate-950,
     html.light .bg-slate-950\/95,
@@ -2529,7 +2535,7 @@
       // Board of Directors Cards
       const boardList = gov.board || [];
       document.getElementById("board-grid").innerHTML = boardList.length > 0 ? boardList.map(m => {
-        const isChair = /chair/i.test(m.role) && !/deputy|vice/i.test(m.role);
+        const isChair = /chair/i.test(m.role) && !/deputy|vice|committee/i.test(m.role);
         const isDeputy = /deputy|vice/i.test(m.role);
         const isSec = /secretary/i.test(m.role);
         const roleStyle = isChair

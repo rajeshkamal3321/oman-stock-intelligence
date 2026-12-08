@@ -1012,9 +1012,15 @@ def classify_disclosure(title):
     return "Corporate", "Neutral"
 
 
+HIJACKED_WEBSITE_DOMAINS = {"gulfstone-oman.com", "gibraltarliteraryfestival.com"}
+
+
 def normalize_website(raw_url):
     u = (raw_url or "").strip()
-    if not u or u in ("-", "N/A", "http://", "https://"):
+    if not u or u in ("-", "N/A", "NIL", "http://", "https://"):
+        return ""
+    u_low = u.lower()
+    if any(bad in u_low for bad in HIJACKED_WEBSITE_DOMAINS):
         return ""
     if not u.startswith(("http://", "https://")):
         u = "https://" + u
@@ -2333,25 +2339,56 @@ def build_company_json(rec, bench_map, synced_stamp):
     # ==========================================================================
     # GOVERNANCE (FLAGSHIP CORPORATE SITES + AUTOMATED MSX REGISTRY FOR ALL)
     # ==========================================================================
+    def _clean_msx_person(val):
+        v = re.sub(r"\s+", " ", (val or "").strip())
+        if not v or v.upper() in ("-", "NIL", "N/A", "NA", "NONE", "NULL", "VACANT", "NOT APPLICABLE", "0"):
+            return ""
+        return v
+
+    def _split_name_and_suffix(raw_val, default_role):
+        v = _clean_msx_person(raw_val)
+        if not v:
+            return "", ""
+        if " - " in v:
+            left, right = [x.strip() for x in v.split(" - ", 1)]
+            role_pat = r"^(?:ceo|cfo|coo|chief\s+executive(?:\s+officer)?|chief\s+financial\s+officer|general\s+manager|managing\s+director|acting\s+ceo|gm|president|executive\s+director|company\s+secretary|board\s+secretary|secretary|legal\s+advisor|internal\s+auditor|investor\s+relations(?:\s+officer)?)$"
+            if re.match(role_pat, left, re.I):
+                norm_r = "Chief Executive Officer" if left.upper() == "CEO" else left
+                return right, (norm_r if default_role in norm_r else f"{norm_r} ({default_role})" if default_role and default_role != norm_r else norm_r)
+            if re.match(role_pat, right, re.I) or re.match(r"^(?:acting\s+)?(?:chief|ceo|cfo|coo|general\s+manager|managing\s+director)\b.*$", right, re.I):
+                norm_r = "Chief Executive Officer" if right.upper() == "CEO" else ("Chief Financial Officer" if right.upper() == "CFO" else right)
+                if default_role and default_role.lower() not in norm_r.lower():
+                    return left, f"{norm_r} & {default_role}"
+                return left, norm_r
+        return v, default_role
+
+    cg_ov = CORP_GOV_OVERRIDES.get(sym) or {}
     if flag:
         gov = dict(flag["governance"])
+        if cg_ov.get("board"):
+            gov["board"] = [dict(b) for b in cg_ov["board"]]
+        if cg_ov.get("management"):
+            gov["management"] = [dict(m) for m in cg_ov["management"]]
+        for k in ("boardSourceLabel", "boardSourceUrl", "boardDisclosedOnWebsite", "managementSourceLabel", "managementSourceUrl", "managementDisclosedOnWebsite"):
+            if k in cg_ov:
+                gov[k] = cg_ov[k]
         # Scrub "Official Website" wording cleanly
         gov["boardSourceLabel"] = gov["boardSourceLabel"].replace("Official Website", "Corporate Website").replace("MSX Official Profile", "msx.om Profile")
         gov["managementSourceLabel"] = gov["managementSourceLabel"].replace("Official Website", "Corporate Website")
-        ceo_name = gov["management"][0]["name"] if gov["management"] else labels.get("ChiefExecutivePresidentLabel", "Not disclosed")
+        ceo_name = gov["management"][0]["name"] if gov["management"] else (_clean_msx_person(labels.get("ChiefExecutivePresidentLabel")) or "Not disclosed")
     else:
-        chair_name = (labels.get("ChairmanLabel") or "").strip()
-        dep_name = (labels.get("DeputyLabel") or "").strip()
-        ceo_raw = (labels.get("ChiefExecutivePresidentLabel") or "").strip()
-        sec_name = (labels.get("SecretaryLabel") or "").strip()
-        ir_name = (labels.get("lblInvRelOff") or "").strip()
-        int_aud = (labels.get("InternalAuditorLabel") or "").strip()
-        leg_adv = (labels.get("LegalAdvisorLabel") or "").strip()
+        chair_name = _clean_msx_person(labels.get("ChairmanLabel"))
+        dep_name = _clean_msx_person(labels.get("DeputyLabel"))
+        ceo_raw = _clean_msx_person(labels.get("ChiefExecutivePresidentLabel"))
+        sec_name = _clean_msx_person(labels.get("SecretaryLabel"))
+        ir_name = _clean_msx_person(labels.get("lblInvRelOff"))
+        int_aud = _clean_msx_person(labels.get("InternalAuditorLabel"))
+        leg_adv = _clean_msx_person(labels.get("LegalAdvisorLabel"))
 
         board_list = []
         seen_b = set()
         for m in rec["bodRaw"]:
-            mname = re.sub(r"\s+", " ", (m.get("MemberNameEn") or "").strip())
+            mname = _clean_msx_person(m.get("MemberNameEn"))
             if not mname or mname.lower() in seen_b:
                 continue
             seen_b.add(mname.lower())
@@ -2361,26 +2398,24 @@ def build_company_json(rec, bench_map, synced_stamp):
             elif dep_name and (dep_name.lower() in mname.lower() or mname.lower() in dep_name.lower()):
                 role = "Deputy Chairman"
             ind_flag = str(m.get("Independent", "")) == "1"
-            rep = (m.get("RepresentingTextEn") or "").strip()
-            ind_str = "Independent Director" if ind_flag else ("Non-Executive / Non-Independent" + (f" ({rep})" if rep and rep != "-" else ""))
+            rep = _clean_msx_person(m.get("RepresentingTextEn"))
+            ind_str = "Independent Director" if ind_flag else ("Non-Executive / Non-Independent" + (f" ({rep})" if rep else ""))
             board_list.append({"name": mname, "role": role, "independence": ind_str})
 
         if not board_list and chair_name:
             board_list.append({"name": chair_name, "role": "Chairman", "independence": "Non-Executive Director"})
-        elif chair_name and chair_name != "-" and not any("chair" in b["role"].lower() and "deputy" not in b["role"].lower() and "vice" not in b["role"].lower() for b in board_list):
+        elif chair_name and not any("chair" in b["role"].lower() and not any(k in b["role"].lower() for k in ("deputy", "vice", "committee")) for b in board_list):
             board_list.insert(0, {"name": chair_name, "role": "Chairman", "independence": "Non-Executive Director"})
-        if dep_name and dep_name != "-" and not any(b["role"] == "Deputy Chairman" for b in board_list):
+        if dep_name and not any(b["role"] in ("Deputy Chairman", "Vice Chairman") for b in board_list):
             board_list.insert(1 if board_list else 0, {"name": dep_name, "role": "Deputy Chairman", "independence": "Non-Executive Director"})
 
         # Apply verified Corporate Website / Prospectus / MSX Corporate Governance Report overrides
-        cg_ov = CORP_GOV_OVERRIDES.get(sym) or {}
         if cg_ov.get("board"):
             board_list = [dict(b) for b in cg_ov["board"]]
-        elif cg_ov.get("chairman") and not any("chair" in b["role"].lower() and "deputy" not in b["role"].lower() and "vice" not in b["role"].lower() for b in board_list):
+        elif cg_ov.get("chairman") and not any("chair" in b["role"].lower() and not any(k in b["role"].lower() for k in ("deputy", "vice", "committee")) for b in board_list):
             ch_entry = cg_ov["chairman"]
             ch_name = ch_entry["name"] if isinstance(ch_entry, dict) else str(ch_entry)
             ch_ind = ch_entry.get("independence", "Non-Executive Director") if isinstance(ch_entry, dict) else "Non-Executive Director"
-            # Upgrade matching member or prepend
             upgraded = False
             for b in board_list:
                 if ch_name.lower() in b["name"].lower() or b["name"].lower() in ch_name.lower():
@@ -2401,35 +2436,41 @@ def build_company_json(rec, bench_map, synced_stamp):
         mgmt_list = []
         if cg_ov.get("management"):
             mgmt_list = [dict(m) for m in cg_ov["management"]]
-            ceo_name = mgmt_list[0]["name"] if mgmt_list else (ceo_raw if ceo_raw and ceo_raw != "-" else "Not disclosed on msx.om")
+            ceo_name = mgmt_list[0]["name"] if mgmt_list else (_split_name_and_suffix(ceo_raw, "")[0] or "Not disclosed on msx.om")
         else:
-            if ceo_raw and ceo_raw != "-":
-                # Handle "Name - Title" (or inverted "CEO - Name") format common on MSX
-                if " - " in ceo_raw:
-                    cn, ct = [x.strip() for x in ceo_raw.split(" - ", 1)]
-                    if re.match(r"^(?:ceo|cfo|coo|chief\s+executive(?:\s+officer)?|general\s+manager|managing\s+director|acting\s+ceo|gm|president|executive\s+director)$", cn, re.I):
-                        cn, ct = ct, ("Chief Executive Officer" if cn.upper() == "CEO" else cn)
+            if ceo_raw:
+                cn, ct = _split_name_and_suffix(ceo_raw, "Chief Executive Officer / President")
+                if cn:
                     mgmt_list.append({"name": cn, "title": ct})
                     ceo_name = cn
                 else:
-                    mgmt_list.append({"name": ceo_raw, "title": "Chief Executive Officer / President"})
-                    ceo_name = ceo_raw
+                    ceo_name = "Not disclosed on msx.om"
             else:
                 ceo_name = "Not disclosed on msx.om"
+            seen_m = {re.sub(r"^(?:mr\.?|mrs\.?|ms\.?|dr\.?|eng\.?)\s+", "", m["name"].lower()).strip() for m in mgmt_list}
             if cg_ov.get("executives"):
-                seen_m = {m["name"].lower() for m in mgmt_list}
                 for ex_item in cg_ov["executives"]:
-                    if ex_item.get("name") and ex_item["name"].lower() not in seen_m:
-                        mgmt_list.append({"name": ex_item["name"], "title": ex_item["title"]})
-                        seen_m.add(ex_item["name"].lower())
-            if sec_name and sec_name != "-":
-                mgmt_list.append({"name": sec_name, "title": "Board Secretary"})
-            if int_aud and int_aud != "-":
-                mgmt_list.append({"name": int_aud, "title": "Internal Auditor"})
-            if leg_adv and leg_adv != "-":
-                mgmt_list.append({"name": leg_adv, "title": "Legal Advisor"})
-            if ir_name and ir_name != "-":
-                mgmt_list.append({"name": ir_name, "title": "Investor Relations Officer"})
+                    ex_nm = _clean_msx_person(ex_item.get("name"))
+                    norm_ex = re.sub(r"^(?:mr\.?|mrs\.?|ms\.?|dr\.?|eng\.?)\s+", "", ex_nm.lower()).strip()
+                    if ex_nm and norm_ex not in seen_m:
+                        mgmt_list.append({"name": ex_nm, "title": ex_item["title"]})
+                        seen_m.add(norm_ex)
+            for raw_f, def_t in [
+                (sec_name, "Board Secretary"),
+                (int_aud, "Internal Auditor"),
+                (leg_adv, "Legal Advisor"),
+                (ir_name, "Investor Relations Officer"),
+            ]:
+                if not raw_f:
+                    continue
+                # Skip external audit/law firm names in executive management fallback
+                if re.search(r"\b(?:chartered\s+accountants?|grant\s+thornton|bdo|kpmg|pwc|deloitte|ernst|mgi|llp|llc|law\s+firm|advocates)\b", raw_f, re.I):
+                    continue
+                fn, ft = _split_name_and_suffix(raw_f, def_t)
+                norm_fn = re.sub(r"^(?:mr\.?|mrs\.?|ms\.?|dr\.?|eng\.?)\s+", "", fn.lower()).strip()
+                if fn and norm_fn not in seen_m:
+                    mgmt_list.append({"name": fn, "title": ft})
+                    seen_m.add(norm_fn)
 
         gov = {
             "boardSourceLabel": cg_ov.get("boardSourceLabel") or f"msx.om Corporate Registry ({sym})",
