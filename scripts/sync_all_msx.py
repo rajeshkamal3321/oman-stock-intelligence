@@ -564,10 +564,10 @@ BS_PATTERNS = {
         r"^Bank\s+borrowings,\s*current\b",
         r"^Bank\s+overdrafts?\b",
     ],
-    "borrowingsTotal": [r"^Borrowings\s+[\(\-\d]"],
+    "borrowingsTotal": [r"^Borrowings\s+[\(\-\d]", r"^Bank\s+loans?\b"],
     "leaseNC": [r"^Non-current\s+lease\s+liabilities\b", r"^Lease\s+liabilities,\s*non-current\b"],
     "leaseC": [r"^Current\s+lease\s+liabilities\b", r"^Lease\s+liabilities,\s*current\b"],
-    "leaseTotal": [r"^Lease\s+liabilities\s+[\(\-\d]"],
+    "leaseTotal": [r"^Lease\s+liabilities\s+[\(\-\d]", r"^Finance\s+lease\s+liabilities\b"],
     "nav": [r"^Net\s+assets\s+per\s+share\b"],
     "receivables": [
         r"^Trade\s+and\s+other\s+(?:current\s+)?receivables\b",

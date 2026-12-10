@@ -2552,6 +2552,46 @@
     ],
     "covenants": "Musharaka Agreement requires Current Ratio >= 1.20 and Gearing Ratio <= 2.00. Bank facilities contain leverage, gearing, current ratio, and DSCR covenants; at 31 Dec 2025 bank covenants could not be met and management obtained a waiver letter from the bank so term loans remain classified as non-current."
   },
+  "OMRF": {
+    "weightedAvgRate": 5.75,
+    "sourceNoteRef": "Note 8 (Bank borrowings - 9M 2026 Reviewed), Note 4 (Investment properties & Lease liabilities)",
+    "currencyBreakdown": [
+      {
+        "currency": "OMR",
+        "amountOmr": 38573166.0,
+        "note": "100% OMR-denominated: Shariah-compliant Musharakah bank borrowings RO 35,722,672 (Term Loan I RO 28,707,506 + Term Loan II RO 7,015,166) plus finance lease liabilities RO 2,850,494 at 30 Sep 2026."
+      }
+    ],
+    "loans": [
+      {
+        "facility": "Musharakah Finance Facility (Term Loan I)",
+        "bank": "Muzn Islamic Banking (NBO)",
+        "currency": "OMR",
+        "totalLimitOmr": null,
+        "outstandingOmr": 28707506.0,
+        "interestRate": "5.75% p.a. (2025: 6.00%)",
+        "tenor": "14 years (incl. 3-year principal moratorium)",
+        "maturityDate": null,
+        "renewalDate": null,
+        "terms": "Shariah-compliant Musharakah facility from Muzn Islamic Banking; principal repayments commence October 2026 after 3-year moratorium (FY2025: RO 28,821,542). Secured by 2x investment property mortgage coverage, rental escrow lien, and major tenant rent assignment."
+      },
+      {
+        "facility": "Musharakah Finance Facility (Term Loan II)",
+        "bank": "Muzn Islamic Banking (NBO)",
+        "currency": "OMR",
+        "totalLimitOmr": null,
+        "outstandingOmr": 7015166.0,
+        "interestRate": "5.75% p.a. (2025: 6.00%)",
+        "tenor": "14 years (incl. 3-year principal moratorium)",
+        "maturityDate": null,
+        "renewalDate": null,
+        "terms": "Additional Shariah-compliant Musharakah facility obtained in 2025 (incl. Rusayl Industrial Park I & II acquisitions); principal repayments commence December 2028 after 3-year moratorium (FY2025: RO 3,563,078)."
+      }
+    ],
+    "bonds": [],
+    "covenants": "Maintain minimum 2.0x collateral coverage ratio via mortgaged investment properties in favour of Muzn Islamic Banking, lien over rental escrow account, and assignment of rents receivable from major tenants.",
+    "sourceFilingUrl": "https://www.msx.om/MSMDOCS/FinancialReports/OMRF_2026_Q3%20%28Reviewed%29_e.zip"
+  },
   "OMVS": {
     "weightedAvgRate": null,
     "sourceNoteRef": "Note 23 (Bank Borrowings, p.50), Note 24 (Other Liabilities/Leases, p.50), Note 18A (Perpetual Sukuks, p.48), Note 18B (Perpetual Bonds, p.48), Note 41.3-41.5 (pp.64-66)",
@@ -3365,6 +3405,46 @@
     "bonds": [],
     "covenants": "Restrictive covenants over debt service, pattern of shareholding, payment of dividends, asset sales/transfers, amendment to significant agreements, and creation of additional security under charge. Company in compliance as at 31 Dec 2025.",
     "sourceFilingUrl": "https://www.msx.om/MSMDOCS/FinancialReports/PHPC_2025_Yearly%20%28Audited%29_e.zip"
+  },
+  "PRFD": {
+    "weightedAvgRate": null,
+    "sourceNoteRef": "Note 10 (Ijara credit facility - 9M 2026 & FY2025), Note 4 (Liquidity risk), Note 8 (Investment properties)",
+    "currencyBreakdown": [
+      {
+        "currency": "OMR",
+        "amountOmr": 59427924.0,
+        "note": "100% OMR-denominated Ijara credit facilities at 30 Sep 2026 (Gross RO 58,734,000 + RO 966,612 accrued profit - RO 243,588 unamortised transaction costs; FY2025 net carrying value RO 58,472,956: Current RO 2,254,436 / Non-current RO 56,218,520)."
+      }
+    ],
+    "loans": [
+      {
+        "facility": "Ijara Credit Facility I (2022)",
+        "bank": null,
+        "currency": "OMR",
+        "totalLimitOmr": 43800000.0,
+        "outstandingOmr": 43734000.0,
+        "interestRate": "CBO Weighted Average Rate + 1.05% p.a. (annual reset)",
+        "tenor": "15 years (65% bullet on final payment)",
+        "maturityDate": "2037-06",
+        "renewalDate": null,
+        "terms": "Entered 21 June 2022 for investment property CapEx; semi-annual profit payments with annual rate reset from first drawdown. Secured by pledged investment properties (Omantel HQ RO 55.00M, Lulu Hypermarket Salalah RO 28.71M, OQ SAOC Head Office RO 24.00M)."
+      },
+      {
+        "facility": "Ijara Credit Facility II (2025)",
+        "bank": null,
+        "currency": "OMR",
+        "totalLimitOmr": 15000000.0,
+        "outstandingOmr": 15000000.0,
+        "interestRate": "CBO Weighted Average Rate + 1.05% p.a. (variable)",
+        "tenor": "15 years (65% bullet on final payment)",
+        "maturityDate": "2040",
+        "renewalDate": null,
+        "terms": "Entered in 2025 to finance capital expenditure for acquisition of OQ SAOC Head Office from Omran Tourism Development Company; repayable over 15 years with 65% bullet payment at maturity. Combined net carrying balance RO 59,427,924 at 30 Sep 2026 (incl. RO 966,612 accrued profit less RO 243,588 unamortised costs)."
+      }
+    ],
+    "bonds": [],
+    "covenants": "Secured against pledged investment properties (Omantel HQ, Lulu Hypermarket Salalah, and OQ SAOC Head Office carrying RO 107.71M at 31 Dec 2025). Profit rate resets annually on drawdown anniversary.",
+    "sourceFilingUrl": "https://www.msx.om/MSMDOCS/FinancialReports/PRFD_2026_Q3%20%28Un-Audited%29_e.zip"
   },
   "RCCI": {
     "weightedAvgRate": null,
