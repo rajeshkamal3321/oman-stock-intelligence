@@ -530,9 +530,14 @@ def parse_xbrl_statement_text(text, patterns, is_interim_is=False):
 
 
 BS_PATTERNS = {
-    "shareCapital": [r"^Share\s+capital\b", r"^Issued\s+capital\b"],
+    "shareCapital": [r"^Share\s+capital\b", r"^Issued\s+capital\b", r"^Unit\s+capital\b"],
     "totalAssets": [r"^Total\s+assets\b"],
-    "totalEquity": [r"^Total\s+equity\b(?!.*(?:liabilit|attributable))", r"^Total\s+shareholders'?\s*equity\b(?!.*(?:liabilit|attributable))", r"^Net\s+equity\b(?!.*(?:liabilit|attributable))"],
+    "totalEquity": [
+        r"^Total\s+equity\b(?!.*(?:liabilit|attributable))",
+        r"^Total\s+shareholders'?\s*equity\b(?!.*(?:liabilit|attributable))",
+        r"^Net\s+equity\b(?!.*(?:liabilit|attributable))",
+        r"^Net\s+assets\s+attributable\s+to\s+unit\s*holders\b",
+    ],
     "attrEquity": [r"^Total\s+[Ee]quity\s+attributable\s+to(?!.*liabilit)"],
     "totalLiabilities": [r"^Total\s+liabilities\b(?!.*equity)", r"^Total\s+llabilities\b(?!.*equity)"],
     "loans": [r"^Loans\s+and\s+advances\b"],
@@ -575,18 +580,27 @@ BS_PATTERNS = {
         r"^Accounts\s+receivable\b",
         r"^Other\s+receivables\s+and\s+prepayments\b",
         r"^Insurance\s+(?:and\s+other\s+)?receivables\b",
+        r"^Receivables\b",
     ],
+    "termDeposits": [r"^Term\s+deposits\b"],
+    "investmentProperties": [r"^Investment\s+propert(?:y|ies)\b"],
     "inventories": [r"^Inventories\b", r"^Current\s+inventories\b"],
     "totalCurrentAssets": [r"^Total\s+current\s+assets\b(?!.*other\s+than)", r"^Total\s+current\s+assets\b"],
     "ppe": [r"^Property,\s*plant\s+and\s+equipment\b", r"^Property\s+and\s+equipment\b", r"^Fixtures,\s*furniture\s+and\s+equipment\b"],
     "rouAssets": [r"^Right[\s-]+of[\s-]+use\s+assets?\b"],
     "intangibles": [r"^Intangible\s+assets\b", r"^Goodwill\s+and\s+intangible\s+assets\b", r"^Intangible\s+assets\s*\(including\s+goodwill\)"],
     "totalNonCurrentAssets": [r"^Total\s+non-current\s+assets\b"],
-    "payables": [r"^Trade\s+and\s+other\s+(?:current\s+)?payables\b", r"^Trade\s+payables\b", r"^Accounts\s+payable\b", r"^Other\s+payables\b"],
+    "payables": [
+        r"^Trade\s+and\s+other\s+(?:current\s+)?payables\b",
+        r"^Trade\s+payables\b",
+        r"^Accounts?\s+[Pp]ay\s*ables?(?:\s+and\s+accrued\s+expenses)?\b",
+        r"^Accruals\s+and\s+other\s+[Pp]ay\s*ables?\b",
+        r"^Other\s+[Pp]ay\s*ables?\b",
+    ],
     "totalCurrentLiabilities": [r"^Total\s+current\s+liabilities\b(?!.*other\s+than)", r"^Total\s+current\s+liabilities\b"],
     "totalNonCurrentLiabilities": [r"^Total\s+non-current\s+liabilities\b"],
     "retainedEarnings": [r"^Retained\s+earnings\b", r"^Accumulated\s+(?:profits?(?:\s*/\s*losses?)?|losses?)\b"],
-    "reserves": [r"^Legal\s+reserve\b", r"^Other\s+reserves\b", r"^Statutory\s+reserve\b"],
+    "reserves": [r"^Legal\s+reserve\b", r"^Other\s+reserves\b", r"^Statutory\s+reserve\b", r"^Units\s+surplus\b"],
     "tier1Securities": [r"^Perpetual\s+(?:Tier\s*1|bonds)\b", r"^Subordinated\s+(?:debt|liabilities|sukuk)\b"],
     "dueFromBanks": [r"^Due\s+from\s+banks\b", r"^Placements?\s+with\s+banks\b", r"^Bank\s+deposits\b"],
     "investmentSecurities": [
@@ -606,13 +620,14 @@ IS_PATTERNS = {
     "costOfSales": [r"^Cost\s+of\s+sales\b", r"^Cost\s+of\s+revenues?\b", r"^Direct\s+costs?\b", r"^Cost\s+of\s+material(?:s)?\s+consumed\b"],
     "grossProfit": [r"^Gross\s+profit\b"],
     "otherOpInc": [r"^Other\s+operating\s*\(loss\)\s*/\s*income\b", r"^Other\s+(?:operating\s+)?income\b"],
+    "fairValueGain": [r"^Unrealised\s+gains?\s*\(losses\)\s+from\s+change\s+in\s+fair\s+value"],
     "sgaExpenses": [
         r"^General\s+and\s+administrative\s+expenses?\b",
         r"^Administrative\s+and\s+general\s+expenses?\b",
         r"^Selling(?:,\s*general)?\s+and\s+(?:administrative|distribution)\s+expenses?\b",
     ],
     "serviceExpenses": [r"^Service\s+expenses?\b"],
-    "otherOpEx": [r"^Other\s+operating\s+expenses?\b"],
+    "otherOpEx": [r"^Other\s+operating\s+expenses?\b", r"^Other\s+expenses\b", r"^Management\s+fees\b"],
     "opProfit": [r"^Profit\s*\(loss\)\s+from\s+operating\s+activities\b", r"^Operating\s+profit\b"],
     "opInc": [r"^Total\s+operating\s+income\b", r"^Total\s+income\b", r"^Net\s+insurance\s+and\s+investment\s+result\b"],
     "interestIncome": [r"^Interest\s+income\b"],
@@ -624,9 +639,9 @@ IS_PATTERNS = {
     "feeCommission": [r"^Net\s+fee\s+and\s+commission\s+income\b", r"^Commission\s+and\s+fee\s+income\b", r"^Fee\s+and\s+commission\s+income\b"],
     "investmentIncome": [r"^Net\s+investment\s+income\b", r"^Investment\s+income\b", r"^Total\s+investment\s+income\b", r"^Income\s+from\s+investments\s+in\s+securities\b"],
     "staffExpenses": [r"^Staff\s+(?:costs?|expenses?)\b", r"^Employee\s+(?:costs?|benefits?\s+expenses?)\b"],
-    "opEx": [r"^Total\s+operating\s+expenses\b", r"^Operating\s+expenses?\b"],
+    "opEx": [r"^Total\s+operating\s+expenses\b", r"^Total\s+expenses\b", r"^Operating\s+expenses?\b"],
     "da": [r"^Depreciation(?:,\s*depletion)?\s+and\s+amortis?ation"],
-    "financeIncome": [r"^Finance\s+income\b", r"^Total\s+finance\s+income\b"],
+    "financeIncome": [r"^Finance\s+income\b", r"^Total\s+finance\s+income\b", r"^Interest/Finance\s+income\b", r"^Interest\s+income\s+on\s+deposits\b"],
     "financeCosts": [r"^Finance\s+costs?\b", r"^Finance\s+charges?\b", r"^Total\s+finance\s+costs?\b"],
     "impairment": [
         r"^(?:Net\s+)?[Ii]mpairment\s+(?:losses?|charges?)\b",
@@ -664,6 +679,7 @@ IS_PATTERNS = {
         r"^Total\s+basic\s+earnings\s*\(loss\)\s+per\s+share\b",
         r"^Basic\s+earnings\s*\(loss\)\s+per\s+share\b",
         r"^Earnings\s+per\s+share\s*[-–]\s*basic",
+        r"^Profit\s*/\s*\(loss\)\s+per\s+unit\b",
     ],
     "epsCont": [r"^Basic\s+earnings\s*\(loss\)\s+per\s+share\s+from\s+continuing\s+operations\b"],
 }
@@ -681,7 +697,12 @@ CF_PATTERNS = {
     "taxPaid": [r"^Income\s+taxes?\s+paid\b", r"^Tax(?:es)?\s+paid\b"],
     "interestPaid": [r"^Interest\s+paid\b", r"^Finance\s+costs?\s+paid\b"],
     "ocf": [r"^Net\s+cash\s+flows?\s+from\s*\(used\s+in\)\s+operating\s+activities\b"],
-    "capex": [r"^Purchase\s+of\s+property,\s*(?:plant\s+and\s+)?equipment\b", r"^Additions?\s+to\s+property,\s*plant\s+and\s+equipment\b"],
+    "capex": [
+        r"^Purchase\s+of\s+property,\s*(?:plant\s+and\s+)?equipment\b",
+        r"^Additions?\s+to\s+property,\s*plant\s+and\s+equipment\b",
+        r"^Purchase\s+of\s+investment\s+propert(?:y|ies)\b",
+    ],
+    "fcCf": [r"^Adjustments?\s+for\s+finance\s+costs?\b"],
     "investing": [r"^Net\s+cash\s+flows?\s+from\s*\(used\s+in\)\s+investing\s+activities\b"],
     "da": [
         r"^Adjustments?\s+for\s+depreciation(?:[/\s]+and)?[/\s]+amortis?ation\b",
@@ -790,7 +811,21 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
             if l_nc_raw is None and l_c_raw is None and l_tot_raw is not None:
                 l_nc_raw = l_tot_raw
 
+            rev_v = scale(inc, "revenue", idx)
+            opex_v = scale(inc, "opEx", idx)
+            fin_inc_v = scale(inc, "financeIncome", idx)
+            fin_cost_is = scale(inc, "financeCosts", idx)
+            fin_cost_v = fin_cost_is if fin_cost_is is not None else scale(cf, "fcCf", idx)
+            net_p_v = scale(inc, "netProfit", idx)
+            pbt_v = scale(inc, "profitBeforeTax", idx)
+            tax_v = scale(inc, "taxExpense", idx)
+
             op_p = scale(inc, "opProfit", idx)
+            # Backfill EBIT/PBT for By-Nature REIT statements where finance costs sit inside Total expenses
+            if op_p is None and rev_v is not None and opex_v is not None and net_p_v is not None and abs((rev_v - opex_v) - net_p_v) < 50.0:
+                op_p = round((rev_v - (fin_inc_v or 0.0)) - (opex_v - abs(fin_cost_v or 0.0)), 2)
+                if pbt_v is None and tax_v is None:
+                    pbt_v = net_p_v
             da_v = abs(scale(cf, "da", idx) or scale(inc, "da", idx) or 0.0)
             ebitda = round(op_p + da_v, 2) if op_p is not None else None
             capex = scale(cf, "capex", idx)
@@ -817,10 +852,11 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
             net_debt_v = round(tot_debt - cash_v, 2) if cash_v is not None else None
 
             return {
-                "revenue": scale(inc, "revenue", idx),
+                "revenue": rev_v,
                 "costOfSales": scale(inc, "costOfSales", idx),
                 "grossProfit": scale(inc, "grossProfit", idx),
                 "otherOpInc": scale(inc, "otherOpInc", idx),
+                "fairValueGain": scale(inc, "fairValueGain", idx),
                 "sgaExpenses": sga_v,
                 "opInc": scale(inc, "opInc", idx),
                 "interestIncome": scale(inc, "interestIncome", idx),
@@ -835,15 +871,15 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
                 "opProfit": op_p,
                 "ebitda": ebitda,
                 "da": round(da_v, 2) if da_v > 0 else None,
-                "opEx": scale(inc, "opEx", idx),
-                "financeIncome": scale(inc, "financeIncome", idx),
-                "financeCosts": scale(inc, "financeCosts", idx),
+                "opEx": opex_v,
+                "financeIncome": fin_inc_v,
+                "financeCosts": fin_cost_v,
                 "impairment": scale(inc, "impairment", idx),
                 "insuranceServiceExp": scale(inc, "insuranceServiceExp", idx),
                 "insuranceServiceResult": scale(inc, "insuranceServiceResult", idx),
-                "profitBeforeTax": scale(inc, "profitBeforeTax", idx),
-                "taxExpense": scale(inc, "taxExpense", idx),
-                "netProfit": scale(inc, "netProfit", idx),
+                "profitBeforeTax": pbt_v,
+                "taxExpense": tax_v,
+                "netProfit": net_p_v,
                 "eps": eps_v,
                 "shareCapital": scale(bs, "shareCapital", idx),
                 "assets": scale(bs, "totalAssets", idx),
@@ -853,10 +889,12 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
                 "loans": round((loans_c or 0.0) + isl_fin, 2) if (loans_c is not None or scale(bs, "islamicFin", idx) is not None) else None,
                 "deposits": round((dep_c or 0.0) + isl_dep, 2) if (dep_c is not None or scale(bs, "islamicDep", idx) is not None) else None,
                 "cash": cash_v,
+                "termDeposits": scale(bs, "termDeposits", idx),
                 "receivables": scale(bs, "receivables", idx),
                 "inventories": scale(bs, "inventories", idx),
                 "totalCurrentAssets": scale(bs, "totalCurrentAssets", idx),
                 "ppe": scale(bs, "ppe", idx),
+                "investmentProperties": scale(bs, "investmentProperties", idx),
                 "rouAssets": scale(bs, "rouAssets", idx),
                 "intangibles": scale(bs, "intangibles", idx),
                 "totalNonCurrentAssets": scale(bs, "totalNonCurrentAssets", idx),
@@ -1558,6 +1596,7 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("costOfSales", "Cost of Sales", "currency", "normal"),
             ("grossProfit", "Gross Profit", "currency", "subtotal"),
             ("otherOpInc", "Other Operating Income", "currency", "normal"),
+            ("fairValueGain", "Fair Value Gain on Investment Properties", "currency", "normal"),
             ("sgaExpenses", "General & Administrative Expenses", "currency", "normal"),
             ("opEx", "Total Operating Expenses", "currency", "normal"),
             ("da", "Depreciation & Amortisation", "currency", "normal"),
@@ -1577,11 +1616,13 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
         bs_spec = [
             ("__section__", "sec_ca", "Current Assets"),
             ("cash", "Cash & Bank Balances", "currency", "normal"),
+            ("termDeposits", "Term Deposits", "currency", "normal"),
             ("receivables", "Trade & Other Receivables", "currency", "normal"),
             ("inventories", "Inventories", "currency", "normal"),
             ("totalCurrentAssets", "Total Current Assets", "currency", "subtotal"),
             ("__section__", "sec_nca", "Non-Current Assets"),
             ("ppe", "Property, Plant & Equipment", "currency", "normal"),
+            ("investmentProperties", "Investment Properties", "currency", "normal"),
             ("rouAssets", "Right-of-Use Assets", "currency", "normal"),
             ("intangibles", "Intangible Assets & Goodwill", "currency", "normal"),
             ("investmentSecurities", "Investments & Financial Assets", "currency", "normal"),
