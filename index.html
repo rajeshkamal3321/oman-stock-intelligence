@@ -263,24 +263,69 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Clickable Brand -> Home -->
+      <button id="home-brand-btn" type="button" class="flex items-center gap-3 min-w-0 text-left group cursor-pointer" title="Return to Oman Stock Intelligence Home">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0 group-hover:scale-105 transition">
+          <i data-lucide="bar-chart-big" class="w-4 h-4 text-white" style="color:#fff !important"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate group-hover:text-indigo-300 transition">Oman Stock Intelligence</h1>
+          <p class="text-[11px] text-slate-400 truncate hidden sm:block">Muscat Stock Exchange • <span id="all-stocks-count">113</span> Listed SAOGs</p>
+        </div>
+      </button>
 
-      <!-- Top Row: Brand (Left) + RK Monogram (True Top-Right Corner) -->
-      <div class="flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
-            <i data-lucide="bar-chart-big" class="w-5 h-5 text-white" style="color:#fff !important"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="text-lg font-bold tracking-tight text-white truncate">Oman Stock Intelligence</h1>
-            </div>
-            <p class="text-xs text-slate-400 truncate">Muscat Stock Exchange (OMR / USD) • Financial Statements, Ownership &amp; Governance</p>
+      <!-- Right: Clean Navigation, Search, Currency, Theme, Actions & RK Logo -->
+      <div class="flex items-center gap-2 flex-wrap justify-end">
+        <button id="nav-home-btn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 shrink-0" title="Back to Home">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Home</span>
+        </button>
+
+        <button id="open-screener-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-500/25 hover:text-white flex items-center gap-1.5 transition shrink-0" title="Open Full-Page MSX Stock Screener">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Screener</span>
+        </button>
+
+        <div id="header-search-wrap" class="hidden relative w-44 sm:w-64 md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="ticker-search"
+            type="text"
+            placeholder="Search MSX stocks..."
+            class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+          />
+          <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-1 glass-card rounded-lg shadow-2xl overflow-hidden z-50 border border-slate-700 max-h-80 overflow-y-auto">
           </div>
         </div>
 
-        <!-- RK Monogram pinned in the Top-Right Corner -->
-        <div class="flex items-center shrink-0">
+        <!-- Currency Switcher (OMR / USD @ CBO Fixed Peg 1 OMR = $2.6008) -->
+        <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-700/80 text-xs font-mono shrink-0" title="Switch Display Currency (CBO Fixed Peg: 1 OMR = 2.6008 USD)">
+          <button data-currency="OMR" class="currency-btn active px-2 py-1.5 rounded-md text-slate-300 hover:text-white transition font-semibold">OMR</button>
+          <button data-currency="USD" class="currency-btn px-2 py-1.5 rounded-md text-slate-300 hover:text-white transition font-semibold">USD</button>
+        </div>
+
+        <!-- Theme Switcher Button -->
+        <button id="theme-toggle-btn" title="Theme: Auto (Follows System Dark/Light Mode) — Click to cycle" class="p-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
+          <i data-lucide="monitor" id="theme-icon" class="w-4 h-4"></i>
+          <span id="theme-label" class="hidden xl:inline">Auto</span>
+        </button>
+
+        <button id="refresh-btn" title="Reload MSX Market Data" class="hidden p-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
+          <i data-lucide="refresh-cw" id="refresh-icon" class="w-4 h-4"></i>
+        </button>
+
+        <button id="share-btn" title="Share Link" class="hidden p-2 rounded-lg bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 hover:text-white hover:bg-indigo-600/40 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">Share</span>
+        </button>
+
+        <button id="export-btn" title="Download 1-Page PDF Summary" class="hidden p-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
+          <i data-lucide="file-down" id="export-icon" class="w-4 h-4"></i>
+          <span id="export-label" class="hidden lg:inline">PDF</span>
+        </button>
+
+        <div class="flex items-center shrink-0 ml-1">
           <img
             id="rk-header-logo"
             src="data:image/png;base64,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"
@@ -292,77 +337,188 @@
           />
         </div>
       </div>
-
-      <!-- Controls Row: Watchlist Pills + Search & Actions -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Quick Watchlist Pills + All MSX Directory Trigger -->
-        <div class="flex items-center gap-1.5 overflow-x-auto py-0.5 max-w-full">
-          <button id="all-stocks-btn" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-600/35 hover:text-white flex items-center gap-1.5 transition shrink-0" title="Browse all MSX listed SAOG companies">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-            <span>All MSX (<span id="all-stocks-count">115</span>)</span>
-          </button>
-          <button id="open-screener-btn" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-500/25 hover:text-white flex items-center gap-1.5 transition shrink-0" title="Screen all MSX SAOG stocks by valuation, yield, ROE, growth, and leverage">
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span>Screener</span>
-          </button>
-          <div class="flex items-center gap-1.5" id="company-pills">
-            <!-- Populated from ./data/index.json -->
-          </div>
-        </div>
-
-        <!-- Search & Actions -->
-        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <div class="relative flex-1 sm:w-64 md:w-72">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input
-              id="ticker-search"
-              type="text"
-              placeholder="Search all MSX stocks (e.g. BKMB, OTEL, OQGN)..."
-              class="w-full pl-9 pr-4 py-1.5 text-xs sm:text-sm bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
-            />
-            <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-1 glass-card rounded-lg shadow-2xl overflow-hidden z-50 border border-slate-700 max-h-80 overflow-y-auto">
-              <!-- Populated from ./data/index.json -->
-            </div>
-          </div>
-
-          <!-- Currency Switcher (OMR / USD @ CBO Fixed Peg 1 OMR = $2.6008) -->
-          <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-700/80 text-xs font-mono shrink-0" title="Switch Display Currency (CBO Fixed Peg: 1 OMR = 2.6008 USD)">
-            <button data-currency="OMR" class="currency-btn active px-2.5 py-1.5 rounded-md text-slate-300 hover:text-white transition font-semibold">OMR</button>
-            <button data-currency="USD" class="currency-btn px-2.5 py-1.5 rounded-md text-slate-300 hover:text-white transition font-semibold">USD</button>
-          </div>
-
-          <!-- Theme Switcher Button -->
-          <button id="theme-toggle-btn" title="Theme: Auto (Follows System Dark/Light Mode) — Click to cycle" class="p-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
-            <i data-lucide="monitor" id="theme-icon" class="w-4 h-4"></i>
-            <span id="theme-label" class="hidden xl:inline">Auto</span>
-          </button>
-
-          <button id="refresh-btn" title="Reload MSX Market Data" class="p-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
-            <i data-lucide="refresh-cw" id="refresh-icon" class="w-4 h-4"></i>
-            <span class="hidden md:inline">Reload</span>
-          </button>
-
-          <button id="share-btn" title="Open on Mobile / Share Link" class="p-2 rounded-lg bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 hover:text-white hover:bg-indigo-600/40 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
-            <i data-lucide="smartphone" class="w-4 h-4"></i>
-            <span class="hidden md:inline">Share</span>
-          </button>
-
-          <button id="export-btn" title="Download 1-Page PDF Summary" class="p-2 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 text-xs font-mono shrink-0">
-            <i data-lucide="file-down" id="export-icon" class="w-4 h-4"></i>
-            <span id="export-label" class="hidden md:inline">PDF</span>
-          </button>
-        </div>
-      </div>
     </div>
   </header>
 
   <!-- LOADING BANNER -->
   <div id="loading-bar" class="hidden bg-indigo-600/20 border-b border-indigo-500/30 text-indigo-300 text-xs py-1.5 px-6 text-center font-mono">
-    Loading verified MSX, MCD &amp; corporate governance dataset...
+    Loading MSX, MCD &amp; corporate governance dataset...
   </div>
 
   <!-- MAIN CONTENT CONTAINER -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- VIEW 1: GOOGLE-STYLE LANDING HOME VIEW -->
+    <section id="home-view" class="min-h-[70vh] flex flex-col items-center justify-center py-8 px-2">
+      <div class="w-full max-w-2xl mx-auto text-center space-y-6">
+        <div class="space-y-3">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-xl shadow-indigo-500/25">
+            <i data-lucide="bar-chart-big" class="w-8 h-8 text-white" style="color:#fff !important"></i>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Oman Stock Intelligence</h2>
+          <p class="text-sm text-slate-400">Muscat Stock Exchange (<span class="font-mono text-slate-300">MSX</span>) • Financial Statements, Debt, Shareholders &amp; Governance across <span id="home-saog-count" class="font-mono text-indigo-400 font-semibold">113</span> SAOGs</p>
+        </div>
+
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="home-search"
+            type="text"
+            placeholder="Search any MSX company by name, ticker, sector, or ISIN (e.g. BKMB, OQEP, PRFD)..."
+            class="w-full pl-12 pr-4 py-3.5 text-sm sm:text-base glass-card rounded-2xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40 shadow-xl transition"
+          />
+          <div id="home-search-dropdown" class="hidden absolute left-0 right-0 mt-2 glass-card rounded-2xl shadow-2xl overflow-hidden z-50 border border-slate-700 max-h-96 overflow-y-auto text-left">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button id="home-screener-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 flex items-center gap-2 transition" style="color:#fff !important">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>Open Stock Screener</span>
+          </button>
+          <button id="home-dir-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold glass-card hover:border-indigo-500/60 text-slate-200 flex items-center gap-2 transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-400"></i>
+            <span>Browse All <span id="home-dir-count">113</span> Companies</span>
+          </button>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-slate-800/70 text-left">
+          <div class="glass-card rounded-xl p-4 border border-amber-500/25 bg-amber-500/5 text-[11px] leading-relaxed text-slate-400">
+            <span class="font-semibold text-amber-300 font-mono uppercase tracking-wider">Data &amp; Authenticity Disclaimer:</span>
+            Oman Stock Intelligence is an independent analytics dashboard compiled from publicly available Muscat Stock Exchange (<span class="font-mono">msx.om</span>), Muscat Clearing &amp; Depository (<span class="font-mono">mcd.om</span>), and corporate filings via automated extraction. <strong class="text-slate-300 font-medium">No representation, warranty, or guarantee is made as to the authenticity, completeness, timeliness, or accuracy/correctness of any financial, ownership, debt, governance, or market data displayed.</strong> Automated extraction may contain parsing errors or omissions; all figures should be independently verified against original primary filings before making any financial or investment decision. Not financial advice and not affiliated with or endorsed by MSX or MCD.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FULL-PAGE MSX STOCK SCREENER -->
+    <section id="screener-view" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2 flex-wrap">
+              MSX Stock Screener
+              <span id="scr-count-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">—</span>
+            </h2>
+            <p class="text-xs text-slate-400">Screen all MSX SAOG companies by valuation, yield, profitability, leverage, and major shareholders • Click any column to sort or row to open</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="scr-reset-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset</span>
+          </button>
+          <button id="scr-export-csv" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 hover:text-white hover:bg-indigo-600/40 transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div id="scr-presets" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[11px] font-mono text-slate-400 mr-1">PRESETS:</span>
+          <button data-preset="all" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-indigo-600 text-white border border-indigo-500 transition">All SAOGs</button>
+          <button data-preset="dividend" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-emerald-500/50 transition">High Dividend (≥5%)</button>
+          <button data-preset="value" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Value (P/E ≤12 &amp; P/B ≤1.5)</button>
+          <button data-preset="roe" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Quality ROE (≥12%)</button>
+          <button data-preset="growth" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Profit Growth (≥15%)</button>
+          <button data-preset="lowdebt" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Low Leverage (Debt/EBITDA ≤2x)</button>
+          <button data-preset="bonds" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-amber-500/50 transition">Bond / Sukuk Issuers</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5 text-[11px]">
+          <div class="col-span-2">
+            <label class="block text-slate-400 font-mono mb-0.5">Company Search</label>
+            <input id="scr-search" type="text" placeholder="Ticker, name, ISIN..." class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-slate-400 font-mono mb-0.5">Major Shareholder (≥5%)</label>
+            <input id="scr-holder-search" type="text" placeholder="e.g. OIA, Royal Court, OQ, Diwan..." class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Sector</label>
+            <select id="scr-sector" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="All">All Sectors</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Market</label>
+            <select id="scr-market" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="All">All Markets</option>
+            </select>
+          </div>
+          <div>
+            <label id="scr-mcap-lbl" class="block text-slate-400 font-mono mb-0.5">Min MCap (M)</label>
+            <input id="scr-mcap-min" type="number" step="any" placeholder="e.g. 50" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Max P/E (x)</label>
+            <input id="scr-pe-max" type="number" step="any" placeholder="e.g. 15" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Max P/B (x)</label>
+            <input id="scr-pb-max" type="number" step="any" placeholder="e.g. 1.5" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Min Div %</label>
+            <input id="scr-div-min" type="number" step="any" placeholder="e.g. 5" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Min ROE %</label>
+            <input id="scr-roe-min" type="number" step="any" placeholder="e.g. 10" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Min NP YoY %</label>
+            <input id="scr-growth-min" type="number" step="any" placeholder="e.g. 10" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Max Debt/EBITDA</label>
+            <input id="scr-de-max" type="number" step="any" placeholder="e.g. 3" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Min Foreign %</label>
+            <input id="scr-foreign-min" type="number" step="any" placeholder="e.g. 10" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+        <div class="overflow-x-auto">
+          <table id="screener-table" class="w-full text-left border-collapse text-xs whitespace-nowrap">
+            <thead class="bg-slate-950/95 border-b border-slate-800 text-slate-400 select-none">
+              <tr>
+                <th data-sort="ticker" class="scr-th py-3 px-3 font-medium cursor-pointer hover:text-white sticky left-0 bg-slate-950/95 z-10">Ticker &amp; Company</th>
+                <th data-sort="sectorGroup" class="scr-th py-3 px-2.5 font-medium cursor-pointer hover:text-white">Sector</th>
+                <th id="scr-col-price" data-sort="price" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">Price</th>
+                <th data-sort="dayChangePct" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">1D %</th>
+                <th data-sort="perf1yPct" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">1Y %</th>
+                <th id="scr-col-mcap" data-sort="marketCapOmr" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">Market Cap</th>
+                <th data-sort="pe" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">P/E</th>
+                <th data-sort="pb" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">P/B</th>
+                <th data-sort="evToEbitda" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">EV/EBITDA</th>
+                <th data-sort="divYieldPct" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">Div %</th>
+                <th data-sort="roePct" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">ROE %</th>
+                <th data-sort="netMarginPct" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">Margin %</th>
+                <th data-sort="npGrowthPct" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">NP YoY %</th>
+                <th id="scr-col-debt" data-sort="totalDebtOmr" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">Total Debt</th>
+                <th data-sort="debtToEbitda" class="scr-th py-3 px-2.5 font-medium text-right cursor-pointer hover:text-white">Debt/EBITDA</th>
+                <th data-sort="majorTotalPct" class="scr-th py-3 px-2.5 font-medium cursor-pointer hover:text-white">Top Shareholder (≥5%)</th>
+                <th data-sort="foreignPct" class="scr-th py-3 px-3 font-medium text-right cursor-pointer hover:text-white">Foreign %</th>
+              </tr>
+            </thead>
+            <tbody id="scr-table-body" class="divide-y divide-slate-800/60">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COMPANY DASHBOARD VIEW -->
+    <div id="company-view" class="hidden space-y-6">
 
     <!-- COMPANY HERO HEADER -->
     <section class="glass-card rounded-2xl p-6 shadow-xl relative overflow-hidden">
@@ -1125,14 +1281,15 @@
       </section>
 
     </div>
+    </div><!-- /#company-view -->
 
   </main>
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-900 bg-slate-950 py-4 px-6 text-center text-xs text-slate-500">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>Oman Stock Intelligence — Independent analytics dashboard sourced from public msx.om, mcd.om &amp; corporate disclosures. Not affiliated with or endorsed by MSX or MCD.</span>
-      <span id="footer-status">Static Cloudflare Pages Build • Zero Aggregators</span>
+      <span>Oman Stock Intelligence — Informational only; no warranty as to data authenticity or accuracy. Independently verify against primary msx.om / mcd.om filings.</span>
+      <span id="footer-status">msx.om • mcd.om</span>
     </div>
   </footer>
 
@@ -1196,131 +1353,6 @@
     </div>
   </div>
 
-  <!-- STOCK SCREENER MODAL -->
-  <div id="screener-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="glass-card rounded-2xl w-full max-h-[88vh] flex flex-col border border-slate-700 shadow-2xl overflow-hidden" style="height: 90vh; max-height: 90vh; max-width: 1400px;">
-      <!-- Modal Header -->
-      <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/60">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              MSX Stock Screener
-              <span id="scr-count-badge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">—</span>
-            </h3>
-            <p class="text-xs text-slate-400">Screen all MSX SAOG companies by valuation, dividend yield, profitability, growth, and leverage • Click any column to sort or row to open</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="scr-reset-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>Reset</span>
-          </button>
-          <button id="scr-export-csv" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 hover:text-white hover:bg-indigo-600/40 transition flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Export CSV</span>
-          </button>
-          <button id="close-screener-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Strategy Presets + Multi-Criteria Filters -->
-      <div class="p-3.5 border-b border-slate-800/70 space-y-3 bg-slate-900/40">
-        <!-- Quick Presets -->
-        <div id="scr-presets" class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="text-[11px] font-mono text-slate-400 mr-1">PRESETS:</span>
-          <button data-preset="all" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-indigo-600 text-white border border-indigo-500 transition">All SAOGs</button>
-          <button data-preset="dividend" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-emerald-500/50 transition">High Dividend (≥5%)</button>
-          <button data-preset="value" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Value (P/E ≤12 &amp; P/B ≤1.5)</button>
-          <button data-preset="roe" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Quality ROE (≥12%)</button>
-          <button data-preset="growth" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Profit Growth (≥15%)</button>
-          <button data-preset="lowdebt" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Low Leverage (Debt/EBITDA ≤2x)</button>
-          <button data-preset="bonds" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-amber-500/50 transition">Bond / Sukuk Issuers</button>
-        </div>
-
-        <!-- Filter Inputs Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-[11px]">
-          <div class="col-span-2">
-            <label class="block text-slate-400 font-mono mb-0.5">Search</label>
-            <input id="scr-search" type="text" placeholder="Ticker, name, ISIN..." class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Sector</label>
-            <select id="scr-sector" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-200 focus:outline-none focus:border-indigo-500">
-              <option value="All">All Sectors</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Market</label>
-            <select id="scr-market" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-200 focus:outline-none focus:border-indigo-500">
-              <option value="All">All Markets</option>
-            </select>
-          </div>
-          <div>
-            <label id="scr-mcap-lbl" class="block text-slate-400 font-mono mb-0.5">Min MCap (M)</label>
-            <input id="scr-mcap-min" type="number" step="any" placeholder="e.g. 50" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Max P/E (x)</label>
-            <input id="scr-pe-max" type="number" step="any" placeholder="e.g. 15" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Max P/B (x)</label>
-            <input id="scr-pb-max" type="number" step="any" placeholder="e.g. 1.5" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Min Div %</label>
-            <input id="scr-div-min" type="number" step="any" placeholder="e.g. 5" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Min ROE %</label>
-            <input id="scr-roe-min" type="number" step="any" placeholder="e.g. 10" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Min NP YoY %</label>
-            <input id="scr-growth-min" type="number" step="any" placeholder="e.g. 10" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-slate-400 font-mono mb-0.5">Max Debt/EBITDA</label>
-            <input id="scr-de-max" type="number" step="any" placeholder="e.g. 3" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Screener Results Table -->
-      <div class="flex-1 overflow-auto" style="min-height: 0;">
-        <table id="screener-table" class="w-full text-left border-collapse text-xs whitespace-nowrap">
-          <thead class="sticky top-0 bg-slate-950/95 backdrop-blur border-b border-slate-800 text-slate-400 z-10 select-none">
-            <tr>
-              <th data-sort="ticker" class="scr-th py-2.5 px-3 font-medium cursor-pointer hover:text-white sticky left-0 bg-slate-950/95 z-20">Ticker &amp; Company</th>
-              <th data-sort="sectorGroup" class="scr-th py-2.5 px-2.5 font-medium cursor-pointer hover:text-white">Sector</th>
-              <th id="scr-col-price" data-sort="price" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Price</th>
-              <th data-sort="dayChangePct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">1D %</th>
-              <th data-sort="perf1yPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">1Y %</th>
-              <th id="scr-col-mcap" data-sort="marketCapOmr" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Market Cap</th>
-              <th data-sort="pe" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">P/E</th>
-              <th data-sort="pb" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">P/B</th>
-              <th data-sort="evToEbitda" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">EV/EBITDA</th>
-              <th data-sort="divYieldPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Div %</th>
-              <th data-sort="roePct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">ROE %</th>
-              <th data-sort="netMarginPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Margin %</th>
-              <th data-sort="npGrowthPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">NP YoY %</th>
-              <th id="scr-col-debt" data-sort="totalDebtOmr" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Total Debt</th>
-              <th data-sort="debtToEbitda" class="scr-th py-2.5 px-3 font-medium text-right cursor-pointer hover:text-white">Debt/EBITDA</th>
-            </tr>
-          </thead>
-          <tbody id="scr-table-body" class="divide-y divide-slate-800/60">
-            <!-- Populated by JS -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
   <!-- SHARE / MOBILE QR MODAL -->
   <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-slate-700 shadow-2xl relative">
@@ -1361,6 +1393,7 @@
     let currentRange = 999; // 21 (1M), 63 (3M), 126 (6M), 999 (1Y)
     let currentCategoryFilter = "all";
     let currentTab = "overview";
+    let currentAppView = "home"; // "home" | "screener" | "company"
     let currentFinSubTab = "income"; // "income" | "balance" | "cashflow" | "ratios"
     let themeMode = "system";
     let currentCurrency = "OMR"; // "OMR" | "USD"
@@ -1468,7 +1501,7 @@
       if (!document.getElementById("directory-modal").classList.contains("hidden")) {
         renderDirectoryTable();
       }
-      if (!document.getElementById("screener-modal")?.classList.contains("hidden")) {
+      if (!document.getElementById("screener-view")?.classList.contains("hidden")) {
         renderScreenerTable();
       }
       if (currentCompanyData) {
@@ -1623,11 +1656,19 @@
           watchlistData = data.companies;
           const cntEl = document.getElementById("all-stocks-count");
           if (cntEl) cntEl.textContent = watchlistData.length;
+          const hCntEl = document.getElementById("home-saog-count");
+          if (hCntEl) hCntEl.textContent = watchlistData.length;
+          const hdCntEl = document.getElementById("home-dir-count");
+          if (hdCntEl) hdCntEl.textContent = watchlistData.length;
           const badgeEl = document.getElementById("dir-total-badge");
           if (badgeEl) badgeEl.textContent = `${watchlistData.length} Active SAOGs`;
           renderWatchlistPills();
           renderDirectorySectorPills();
           renderDirectoryTable();
+          initScreenerOptions();
+          if (currentAppView === "screener") {
+            renderScreenerTable();
+          }
         }
       } catch (e) {
         console.error("Failed to load ./data/index.json:", e);
@@ -1636,6 +1677,7 @@
 
     function renderWatchlistPills() {
       const container = document.getElementById("company-pills");
+      if (!container) return;
       const flagships = watchlistData.filter(c => c.isFlagship);
       const pillList = flagships.length > 0 ? [...flagships] : watchlistData.slice(0, 8);
 
@@ -1803,6 +1845,7 @@
         }
         currentTicker = data.ticker;
         currentCompanyData = data;
+        switchAppView("company", false);
 
         // Update URL query for deep linking
         try { history.replaceState(null, "", `?ticker=${data.ticker}`); } catch (_) {}
@@ -3322,14 +3365,53 @@
       });
     });
 
-    // Pure Client-Side Search across All MSX SAOG Companies
+    // Pure Client-Side Search across All MSX SAOG Companies (shared by Header + Home Search)
     const searchInput = document.getElementById("ticker-search");
     const searchDropdown = document.getElementById("search-dropdown");
+    const homeSearchInput = document.getElementById("home-search");
+    const homeSearchDropdown = document.getElementById("home-search-dropdown");
 
-    function renderSearchResults(query) {
+    function switchAppView(view, updateUrl = true) {
+      currentAppView = view;
+      const homeEl = document.getElementById("home-view");
+      const scrEl = document.getElementById("screener-view");
+      const compEl = document.getElementById("company-view");
+      if (homeEl) homeEl.classList.toggle("hidden", view !== "home");
+      if (scrEl) scrEl.classList.toggle("hidden", view !== "screener");
+      if (compEl) compEl.classList.toggle("hidden", view !== "company");
+
+      document.getElementById("nav-home-btn")?.classList.toggle("hidden", view === "home");
+      document.getElementById("header-search-wrap")?.classList.toggle("hidden", view === "home");
+      document.getElementById("refresh-btn")?.classList.toggle("hidden", view !== "company");
+      document.getElementById("share-btn")?.classList.toggle("hidden", view === "home");
+      document.getElementById("export-btn")?.classList.toggle("hidden", view !== "company");
+
+      const scrBtn = document.getElementById("open-screener-btn");
+      if (scrBtn) {
+        scrBtn.classList.toggle("ring-2", view === "screener");
+        scrBtn.classList.toggle("ring-emerald-400/60", view === "screener");
+      }
+
+      if (updateUrl) {
+        try {
+          if (view === "home") history.replaceState(null, "", window.location.pathname);
+          else if (view === "screener") history.replaceState(null, "", "?view=screener");
+        } catch (_) {}
+      }
+
+      if (view === "screener") {
+        initScreenerOptions();
+        renderScreenerTable();
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      safeCreateIcons();
+    }
+
+    function renderSearchResults(query, targetDropdown = searchDropdown) {
+      if (!targetDropdown) return;
       const q = query.trim().toUpperCase();
       if (!q) {
-        searchDropdown.classList.add("hidden");
+        targetDropdown.classList.add("hidden");
         return;
       }
       const matches = watchlistData
@@ -3347,12 +3429,12 @@
           return Number(b.marketCapOmr || 0) - Number(a.marketCapOmr || 0);
         });
 
-      searchDropdown.textContent = "";
+      targetDropdown.textContent = "";
       if (matches.length === 0) {
         const emptyDiv = document.createElement("div");
         emptyDiv.className = "px-4 py-3 text-xs text-slate-400";
-        emptyDiv.textContent = `No MSX company matching "${q}". Click "All MSX" to browse all ${watchlistData.length} listed companies.`;
-        searchDropdown.appendChild(emptyDiv);
+        emptyDiv.textContent = `No MSX company matching "${q}".`;
+        targetDropdown.appendChild(emptyDiv);
       } else {
         const shown = matches.slice(0, 12);
         const extra = matches.length - shown.length;
@@ -3361,7 +3443,10 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "w-full text-left px-3.5 py-2.5 hover:bg-slate-800/90 flex items-center justify-between border-b border-slate-800/60 transition";
-          btn.addEventListener("click", () => selectCompany(c.ticker));
+          btn.addEventListener("click", () => {
+            targetDropdown.classList.add("hidden");
+            selectCompany(c.ticker);
+          });
 
           const left = document.createElement("div");
           left.className = "min-w-0 pr-2";
@@ -3394,19 +3479,14 @@
           const moreBtn = document.createElement("button");
           moreBtn.type = "button";
           moreBtn.className = "w-full text-center py-2 text-[11px] font-mono text-indigo-400 hover:bg-slate-800/80 transition";
-          moreBtn.textContent = `+${extra} more matches — open full MSX Directory →`;
+          moreBtn.textContent = `+${extra} more matches — browse all in Directory →`;
           moreBtn.addEventListener("click", () => openDirectoryWithQuery(q));
           frag.appendChild(moreBtn);
         }
-        searchDropdown.appendChild(frag);
+        targetDropdown.appendChild(frag);
       }
-      searchDropdown.classList.remove("hidden");
+      targetDropdown.classList.remove("hidden");
     }
-
-    document.getElementById("company-pills").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-ticker]");
-      if (btn) selectCompany(btn.getAttribute("data-ticker"));
-    });
 
     document.getElementById("dir-table-body").addEventListener("click", (e) => {
       const row = e.target.closest("tr[data-ticker]");
@@ -3414,7 +3494,8 @@
     });
 
     window.openDirectoryWithQuery = function(q) {
-      searchDropdown.classList.add("hidden");
+      searchDropdown?.classList.add("hidden");
+      homeSearchDropdown?.classList.add("hidden");
       const dirModal = document.getElementById("directory-modal");
       const dirSearch = document.getElementById("dir-search");
       if (dirSearch) dirSearch.value = q || "";
@@ -3427,7 +3508,9 @@
     };
 
     const dirModal = document.getElementById("directory-modal");
-    document.getElementById("all-stocks-btn").addEventListener("click", () => openDirectoryWithQuery(""));
+    document.getElementById("home-brand-btn")?.addEventListener("click", () => switchAppView("home"));
+    document.getElementById("nav-home-btn")?.addEventListener("click", () => switchAppView("home"));
+    document.getElementById("home-dir-btn")?.addEventListener("click", () => openDirectoryWithQuery(""));
     document.getElementById("close-directory-modal").addEventListener("click", () => dirModal.classList.add("hidden"));
     dirModal.addEventListener("click", (e) => { if (e.target === dirModal) dirModal.classList.add("hidden"); });
     document.getElementById("dir-search").addEventListener("input", () => renderDirectoryTable());
@@ -3435,13 +3518,14 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         dirModal.classList.add("hidden");
-        document.getElementById("screener-modal")?.classList.add("hidden");
         shareModal.classList.add("hidden");
+        searchDropdown?.classList.add("hidden");
+        homeSearchDropdown?.classList.add("hidden");
       }
     });
 
     // ============================================================================
-    // 8B. CLIENT-SIDE MSX STOCK SCREENER
+    // 8B. CLIENT-SIDE FULL-PAGE MSX STOCK SCREENER
     // ============================================================================
     let scrSortCol = "marketCapOmr";
     let scrSortDir = -1; // -1 desc, 1 asc
@@ -3471,6 +3555,7 @@
 
     function getScreenerFiltered() {
       const q = (document.getElementById("scr-search")?.value || "").trim().toUpperCase();
+      const hq = (document.getElementById("scr-holder-search")?.value || "").trim().toUpperCase();
       const sec = document.getElementById("scr-sector")?.value || "All";
       const mkt = document.getElementById("scr-market")?.value || "All";
       const numOrNull = (id) => {
@@ -3486,6 +3571,7 @@
       const roeMin = numOrNull("scr-roe-min");
       const growthMin = numOrNull("scr-growth-min");
       const deMax = numOrNull("scr-de-max");
+      const foreignMin = numOrNull("scr-foreign-min");
 
       return watchlistData.filter(c => {
         const sc = c.screener || {};
@@ -3494,12 +3580,18 @@
         if (mkt !== "All" && c.market !== mkt) return false;
         if (scrBondOnly && !sc.hasBonds) return false;
         if (q && !(c.ticker.includes(q) || (c.name || "").toUpperCase().includes(q) || (c.sector || "").toUpperCase().includes(q) || (c.isin || "").toUpperCase().includes(q))) return false;
+        if (hq) {
+          const holders = sc.topHolders || [];
+          const hit = holders.some(h => (h.name || "").toUpperCase().includes(hq));
+          if (!hit) return false;
+        }
         if (mcapMinOmr != null && Number(c.marketCapOmr || 0) < mcapMinOmr) return false;
         if (peMax != null && (sc.pe == null || sc.pe <= 0 || sc.pe > peMax)) return false;
         if (pbMax != null && (sc.pb == null || sc.pb <= 0 || sc.pb > pbMax)) return false;
         if (divMin != null && (sc.divYieldPct == null || sc.divYieldPct < divMin)) return false;
         if (roeMin != null && (sc.roePct == null || sc.roePct < roeMin)) return false;
         if (growthMin != null && (sc.npGrowthPct == null || sc.npGrowthPct < growthMin)) return false;
+        if (foreignMin != null && (sc.foreignPct == null || sc.foreignPct < foreignMin)) return false;
         if (deMax != null) {
           const isNetCash = sc.netDebtOmr != null && sc.netDebtOmr <= 0;
           if (!isNetCash && (sc.debtToEbitda == null || sc.debtToEbitda > deMax)) return false;
@@ -3540,7 +3632,7 @@
       if (badge) badge.textContent = `${list.length} / ${watchlistData.length} matched`;
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="15" class="py-10 text-center text-slate-400">No MSX SAOG companies match your screening criteria. Click Reset to clear filters.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="17" class="py-10 text-center text-slate-400">No MSX SAOG companies match your screening criteria. Click Reset to clear filters.</td></tr>`;
         return;
       }
 
@@ -3556,36 +3648,41 @@
         const d1 = Number(c.dayChangePct || 0);
         const safeT = escapeHtml(c.ticker);
         const safeN = escapeHtml(c.name);
+        const holders = sc.topHolders || [];
+        const holderTip = holders.map(h => `${h.name} (${h.pct.toFixed(1)}%)`).join(" • ");
+        const holderDisp = sc.topHolderLabel ? escapeHtml(sc.topHolderLabel) : `<span class="text-slate-500">None ≥5%</span>`;
         return `
           <tr data-ticker="${safeT}" class="scr-row cursor-pointer transition hover:bg-slate-800/60">
-            <td class="py-2 px-3 sticky left-0 bg-slate-950/90 backdrop-blur">
+            <td class="py-2.5 px-3 sticky left-0 bg-slate-950/90 backdrop-blur">
               <div class="flex items-center gap-2">
                 <span class="font-mono font-bold text-indigo-400 w-11 shrink-0">${safeT}</span>
                 <span class="text-slate-100 font-medium truncate max-w-[190px]" title="${safeN}">${safeN}</span>
                 ${sc.hasBonds ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="Bond / Sukuk Issuer">BOND</span>' : ''}
               </div>
             </td>
-            <td class="py-2 px-2.5 text-slate-400">${escapeHtml(c.sectorGroup || "—")}</td>
-            <td class="py-2 px-2.5 text-right font-mono text-white font-semibold">${fmtPrice(c.price)}</td>
-            <td class="py-2 px-2.5 text-right font-mono ${d1 >= 0 ? "text-emerald-400" : "text-rose-400"}">${d1 >= 0 ? "+" : ""}${d1.toFixed(2)}%</td>
-            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.perf1yPct, true)}</td>
-            <td class="py-2 px-2.5 text-right font-mono text-slate-200">${fmtLarge(c.marketCapOmr)}</td>
-            <td class="py-2 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pe)}</td>
-            <td class="py-2 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pb)}</td>
-            <td class="py-2 px-2.5 text-right font-mono text-slate-300">${fmtMultCell(sc.evToEbitda)}</td>
-            <td class="py-2 px-2.5 text-right font-mono text-emerald-400">${sc.divYieldPct != null && sc.divYieldPct > 0 ? sc.divYieldPct.toFixed(2) + "%" : "<span class='text-slate-500'>—</span>"}</td>
-            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.roePct, false)}</td>
-            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.netMarginPct, false)}</td>
-            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.npGrowthPct, true)}</td>
-            <td class="py-2 px-2.5 text-right font-mono text-slate-300">${sc.totalDebtOmr != null && sc.totalDebtOmr > 0 ? fmtLarge(sc.totalDebtOmr) : "<span class='text-slate-500'>—</span>"}</td>
-            <td class="py-2 px-3 text-right font-mono text-slate-300">${fmtMultCell(sc.debtToEbitda)}</td>
+            <td class="py-2.5 px-2.5 text-slate-400">${escapeHtml(c.sectorGroup || "—")}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-white font-semibold">${fmtPrice(c.price)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono ${d1 >= 0 ? "text-emerald-400" : "text-rose-400"}">${d1 >= 0 ? "+" : ""}${d1.toFixed(2)}%</td>
+            <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.perf1yPct, true)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtLarge(c.marketCapOmr)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pe)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pb)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-slate-300">${fmtMultCell(sc.evToEbitda)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-emerald-400">${sc.divYieldPct != null && sc.divYieldPct > 0 ? sc.divYieldPct.toFixed(2) + "%" : "<span class='text-slate-500'>—</span>"}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.roePct, false)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.netMarginPct, false)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.npGrowthPct, true)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-slate-300">${sc.totalDebtOmr != null && sc.totalDebtOmr > 0 ? fmtLarge(sc.totalDebtOmr) : "<span class='text-slate-500'>—</span>"}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-slate-300">${fmtMultCell(sc.debtToEbitda)}</td>
+            <td class="py-2.5 px-2.5 text-slate-300 max-w-[230px] truncate" title="${escapeHtml(holderTip)}">${holderDisp}</td>
+            <td class="py-2.5 px-3 text-right font-mono">${fmtPctCell(sc.foreignPct, false)}</td>
           </tr>
         `;
       }).join("");
     }
 
     function resetScreenerFilters() {
-      ["scr-search", "scr-mcap-min", "scr-pe-max", "scr-pb-max", "scr-div-min", "scr-roe-min", "scr-growth-min", "scr-de-max"].forEach(id => {
+      ["scr-search", "scr-holder-search", "scr-mcap-min", "scr-pe-max", "scr-pb-max", "scr-div-min", "scr-roe-min", "scr-growth-min", "scr-de-max", "scr-foreign-min"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
@@ -3643,13 +3740,14 @@
       const list = getScreenerFiltered();
       const cCode = currCode();
       const fx = fxRate();
-      const headers = ["Ticker", "Company", "Sector", "Market", `Price (${cCode})`, "1D %", "1Y %", `Market Cap (${cCode})`, "P/E", "P/B", "EV/EBITDA", "Div Yield %", "ROE %", "Net Margin %", "NP YoY %", `Total Debt (${cCode})`, "Debt/EBITDA"];
+      const headers = ["Ticker", "Company", "Sector", "Market", `Price (${cCode})`, "1D %", "1Y %", `Market Cap (${cCode})`, "P/E", "P/B", "EV/EBITDA", "Div Yield %", "ROE %", "Net Margin %", "NP YoY %", `Total Debt (${cCode})`, "Debt/EBITDA", "Top Shareholder", "All 5%+ Shareholders", "Foreign %"];
       const csvEsc = (v) => {
         const s = v == null ? "" : String(v);
         return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
       };
       const rows = list.map(c => {
         const sc = c.screener || {};
+        const allHolders = (sc.topHolders || []).map(h => `${h.name} (${h.pct.toFixed(1)}%)`).join("; ");
         return [
           c.ticker, c.name, c.sectorGroup || "", c.market || "",
           c.price != null ? (Number(c.price) * fx).toFixed(3) : "",
@@ -3659,7 +3757,10 @@
           sc.pe ?? "", sc.pb ?? "", sc.evToEbitda ?? "", sc.divYieldPct ?? "",
           sc.roePct ?? "", sc.netMarginPct ?? "", sc.npGrowthPct ?? "",
           sc.totalDebtOmr != null ? Math.round(Number(sc.totalDebtOmr) * fx) : "",
-          sc.debtToEbitda ?? ""
+          sc.debtToEbitda ?? "",
+          sc.topHolderLabel || "",
+          allHolders,
+          sc.foreignPct ?? ""
         ].map(csvEsc).join(",");
       });
       const blob = new Blob([[headers.map(csvEsc).join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -3670,23 +3771,15 @@
       URL.revokeObjectURL(a.href);
     }
 
-    const screenerModal = document.getElementById("screener-modal");
-    document.getElementById("open-screener-btn").addEventListener("click", () => {
-      initScreenerOptions();
-      renderScreenerTable();
-      screenerModal.classList.remove("hidden");
-      safeCreateIcons();
-      document.getElementById("scr-search")?.focus();
-    });
-    document.getElementById("close-screener-modal").addEventListener("click", () => screenerModal.classList.add("hidden"));
-    screenerModal.addEventListener("click", (e) => { if (e.target === screenerModal) screenerModal.classList.add("hidden"); });
-    document.getElementById("scr-reset-btn").addEventListener("click", resetScreenerFilters);
-    document.getElementById("scr-export-csv").addEventListener("click", exportScreenerCsv);
-    document.getElementById("scr-presets").addEventListener("click", (e) => {
+    document.getElementById("open-screener-btn")?.addEventListener("click", () => switchAppView("screener"));
+    document.getElementById("home-screener-btn")?.addEventListener("click", () => switchAppView("screener"));
+    document.getElementById("scr-reset-btn")?.addEventListener("click", resetScreenerFilters);
+    document.getElementById("scr-export-csv")?.addEventListener("click", exportScreenerCsv);
+    document.getElementById("scr-presets")?.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-preset]");
       if (btn) applyScreenerPreset(btn.getAttribute("data-preset"));
     });
-    ["scr-search", "scr-sector", "scr-market", "scr-mcap-min", "scr-pe-max", "scr-pb-max", "scr-div-min", "scr-roe-min", "scr-growth-min", "scr-de-max"].forEach(id => {
+    ["scr-search", "scr-holder-search", "scr-sector", "scr-market", "scr-mcap-min", "scr-pe-max", "scr-pb-max", "scr-div-min", "scr-roe-min", "scr-growth-min", "scr-de-max", "scr-foreign-min"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => renderScreenerTable());
     });
@@ -3698,30 +3791,47 @@
         renderScreenerTable();
       });
     });
-    document.getElementById("scr-table-body").addEventListener("click", (e) => {
+    document.getElementById("scr-table-body")?.addEventListener("click", (e) => {
       const row = e.target.closest("tr[data-ticker]");
-      if (row) {
-        screenerModal.classList.add("hidden");
-        selectCompany(row.getAttribute("data-ticker"));
-      }
+      if (row) selectCompany(row.getAttribute("data-ticker"));
     });
 
-    searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
-    searchInput.addEventListener("focus", (e) => {
-      if (e.target.value.trim()) renderSearchResults(e.target.value);
-    });
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && searchInput.value.trim()) {
-        const q = searchInput.value.trim().toUpperCase();
-        const found = watchlistData.find(c => c.ticker === q || c.name.toUpperCase().includes(q));
-        if (found) selectCompany(found.ticker);
-      }
-    });
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value, searchDropdown));
+      searchInput.addEventListener("focus", (e) => {
+        if (e.target.value.trim()) renderSearchResults(e.target.value, searchDropdown);
+      });
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && searchInput.value.trim()) {
+          const q = searchInput.value.trim().toUpperCase();
+          const found = watchlistData.find(c => c.ticker === q || c.name.toUpperCase().includes(q));
+          if (found) selectCompany(found.ticker);
+        }
+      });
+    }
+
+    if (homeSearchInput) {
+      homeSearchInput.addEventListener("input", (e) => renderSearchResults(e.target.value, homeSearchDropdown));
+      homeSearchInput.addEventListener("focus", (e) => {
+        if (e.target.value.trim()) renderSearchResults(e.target.value, homeSearchDropdown);
+      });
+      homeSearchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && homeSearchInput.value.trim()) {
+          const q = homeSearchInput.value.trim().toUpperCase();
+          const found = watchlistData.find(c => c.ticker === q || c.name.toUpperCase().includes(q));
+          if (found) selectCompany(found.ticker);
+        }
+      });
+    }
 
     document.addEventListener("click", (e) => {
-      if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+      if (searchInput && searchDropdown && !searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
         searchDropdown.classList.add("hidden");
       }
+      if (homeSearchInput && homeSearchDropdown && !homeSearchInput.contains(e.target) && !homeSearchDropdown.contains(e.target)) {
+        homeSearchDropdown.classList.add("hidden");
+      }
+    });
     });
 
     document.getElementById("refresh-btn").addEventListener("click", () => {
@@ -4722,9 +4832,16 @@
     }
 
     const params = new URLSearchParams(window.location.search);
-    const initialTicker = (params.get("ticker") || "BKMB").toUpperCase();
+    const initialTicker = (params.get("ticker") || "").trim().toUpperCase();
+    const initialView = (params.get("view") || "").trim().toLowerCase();
     loadWatchlist();
-    loadCompany(initialTicker);
+    if (initialTicker) {
+      loadCompany(initialTicker);
+    } else if (initialView === "screener") {
+      switchAppView("screener", false);
+    } else {
+      switchAppView("home", false);
+    }
   </script>
 </body>
 </html>

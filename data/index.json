@@ -54,6 +54,23 @@
         "hasBonds": true,
         "omaniPct": 94.89,
         "foreignPct": 1.29,
+        "majorTotalPct": 38.7,
+        "shareholderCount": 7629,
+        "topHolders": [
+          {
+            "name": "Royal Court Affairs",
+            "pct": 27.31
+          },
+          {
+            "name": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG",
+            "pct": 6.38
+          },
+          {
+            "name": "Oman International Holding SAOC (الشركة العمانية العالمية القابضة)",
+            "pct": 5.01
+          }
+        ],
+        "topHolderLabel": "Royal Court Affairs (27.3%)",
         "boardOnWeb": true
       }
     },
@@ -93,6 +110,31 @@
         "hasBonds": true,
         "omaniPct": 96.76,
         "foreignPct": 0.89,
+        "majorTotalPct": 49.77,
+        "shareholderCount": 8011,
+        "topHolders": [
+          {
+            "name": "Royal Court Affairs",
+            "pct": 19.41
+          },
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 13.06
+          },
+          {
+            "name": "THE SEVENTH MOON INVESTMENTS LLC",
+            "pct": 6.39
+          },
+          {
+            "name": "NEPTUNE NATIONAL INVESTMENTS LLC",
+            "pct": 5.53
+          },
+          {
+            "name": "WESTERN SEA INVESTMENTS LLC",
+            "pct": 5.38
+          }
+        ],
+        "topHolderLabel": "Royal Court Affairs (19.4%)",
         "boardOnWeb": true
       }
     },
@@ -132,6 +174,27 @@
         "hasBonds": true,
         "omaniPct": 62.83,
         "foreignPct": 0.2,
+        "majorTotalPct": 67.2,
+        "shareholderCount": 844,
+        "topHolders": [
+          {
+            "name": "THE COMMERCIAL BANK OF QATAR",
+            "pct": 34.9
+          },
+          {
+            "name": "Suhail Salim Abdullah Al Mukhaini Bahwan (سهيل سالم عبدالله المخيني بهوان)",
+            "pct": 14.75
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 10.0
+          },
+          {
+            "name": "AL ANWAR INVESTMENTS SAOG",
+            "pct": 7.55
+          }
+        ],
+        "topHolderLabel": "THE COMMERCIAL BANK OF QATAR (34.9%)",
         "boardOnWeb": true
       }
     },
@@ -171,6 +234,35 @@
         "hasBonds": true,
         "omaniPct": 98.1,
         "foreignPct": 0.08,
+        "majorTotalPct": 70.14,
+        "shareholderCount": 593,
+        "topHolders": [
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 23.29
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 10.0
+          },
+          {
+            "name": "Multitech Trading & Contracting (شركة ملتن للتجارة والمقاولات)",
+            "pct": 9.95
+          },
+          {
+            "name": "Eng. Abdul Hafidh Salim Rajab Al Aujaili (عبدالحافظ سالم رجب العجيلي)",
+            "pct": 8.27
+          },
+          {
+            "name": "Qais Omani Establishment (مؤسسة قيس العمانية)",
+            "pct": 7.23
+          },
+          {
+            "name": "Al Ratib Commercial Establishment (مؤسسة الراتب التجارية)",
+            "pct": 6.19
+          }
+        ],
+        "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (23.3%)",
         "boardOnWeb": true
       }
     },
@@ -210,6 +302,15 @@
         "hasBonds": false,
         "omaniPct": 82.32,
         "foreignPct": 6.19,
+        "majorTotalPct": 51.0,
+        "shareholderCount": 66674,
+        "topHolders": [
+          {
+            "name": "OQ SAOC",
+            "pct": 51.0
+          }
+        ],
+        "topHolderLabel": "OQ SAOC (51.0%)",
         "boardOnWeb": true
       }
     },
@@ -249,6 +350,15 @@
         "hasBonds": false,
         "omaniPct": 95.95,
         "foreignPct": 0.87,
+        "majorTotalPct": 75.0,
+        "shareholderCount": 50955,
+        "topHolders": [
+          {
+            "name": "OQ SAOC",
+            "pct": 75.0
+          }
+        ],
+        "topHolderLabel": "OQ SAOC (75.0%)",
         "boardOnWeb": true
       }
     },
@@ -288,6 +398,23 @@
         "hasBonds": false,
         "omaniPct": 88.75,
         "foreignPct": 0.62,
+        "majorTotalPct": 66.89,
+        "shareholderCount": 12197,
+        "topHolders": [
+          {
+            "name": "OQ SAOC",
+            "pct": 51.0
+          },
+          {
+            "name": "THE SAUDI OMANI INVESTMENT COMPANY",
+            "pct": 9.8
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 6.09
+          }
+        ],
+        "topHolderLabel": "OQ SAOC (51.0%)",
         "boardOnWeb": true
       }
     },
@@ -327,6 +454,27 @@
         "hasBonds": false,
         "omaniPct": 36.73,
         "foreignPct": 52.77,
+        "majorTotalPct": 71.83,
+        "shareholderCount": 6002,
+        "topHolders": [
+          {
+            "name": "AXIA POWER HOLDING B V",
+            "pct": 32.5
+          },
+          {
+            "name": "JERA POWER MANAGEMENT MID EAST B.V.",
+            "pct": 19.5
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.99
+          },
+          {
+            "name": "NEBRAS POWER Q.S.C",
+            "pct": 9.84
+          }
+        ],
+        "topHolderLabel": "AXIA POWER HOLDING B V (32.5%)",
         "boardOnWeb": true
       }
     },
@@ -366,6 +514,23 @@
         "hasBonds": false,
         "omaniPct": 54.25,
         "foreignPct": 38.61,
+        "majorTotalPct": 75.0,
+        "shareholderCount": 49215,
+        "topHolders": [
+          {
+            "name": "OQ SAOC",
+            "pct": 37.5
+          },
+          {
+            "name": "KRISHAK BHARATI COOPERATIVE LIMITED",
+            "pct": 18.75
+          },
+          {
+            "name": "INDIAN FARMERS FERTILISER COOPERATIVE LIMITED (IFFCO)",
+            "pct": 18.75
+          }
+        ],
+        "topHolderLabel": "OQ SAOC (37.5%)",
         "boardOnWeb": false
       }
     },
@@ -405,6 +570,15 @@
         "hasBonds": false,
         "omaniPct": 94.21,
         "foreignPct": 0.84,
+        "majorTotalPct": 73.56,
+        "shareholderCount": 14753,
+        "topHolders": [
+          {
+            "name": "ASYAD GROUP SAOC",
+            "pct": 73.56
+          }
+        ],
+        "topHolderLabel": "ASYAD GROUP SAOC (73.6%)",
         "boardOnWeb": false
       }
     },
@@ -444,6 +618,19 @@
         "hasBonds": true,
         "omaniPct": 96.76,
         "foreignPct": 1.38,
+        "majorTotalPct": 56.99,
+        "shareholderCount": 20597,
+        "topHolders": [
+          {
+            "name": "UNITED INTERNATIONAL TELECOMMUNICATION INVESTMENTS AND PROJECTS COMPANY LLC",
+            "pct": 51.0
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 5.99
+          }
+        ],
+        "topHolderLabel": "UNITED INTERNATIONAL TELECOMMUNICATION INVESTMENTS AND PROJECTS COMPANY LLC (51.0%)",
         "boardOnWeb": true
       }
     },
@@ -483,6 +670,19 @@
         "hasBonds": false,
         "omaniPct": 88.41,
         "foreignPct": 1.96,
+        "majorTotalPct": 56.23,
+        "shareholderCount": 16789,
+        "topHolders": [
+          {
+            "name": "OQ SAOC",
+            "pct": 51.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 5.23
+          }
+        ],
+        "topHolderLabel": "OQ SAOC (51.0%)",
         "boardOnWeb": true
       }
     },
@@ -522,6 +722,19 @@
         "hasBonds": true,
         "omaniPct": 46.2,
         "foreignPct": 50.17,
+        "majorTotalPct": 79.99,
+        "shareholderCount": 1311,
+        "topHolders": [
+          {
+            "name": "ARAB BANK",
+            "pct": 49.0
+          },
+          {
+            "name": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG",
+            "pct": 30.99
+          }
+        ],
+        "topHolderLabel": "ARAB BANK (49.0%)",
         "boardOnWeb": true
       }
     },
@@ -561,6 +774,31 @@
         "hasBonds": true,
         "omaniPct": 97.09,
         "foreignPct": 0.1,
+        "majorTotalPct": 55.73,
+        "shareholderCount": 2341,
+        "topHolders": [
+          {
+            "name": "Royal Court Affairs",
+            "pct": 17.05
+          },
+          {
+            "name": "Al Hosn Investment Company SAOC (شركه الحصن للاستثمار ش م ع م)",
+            "pct": 11.78
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.95
+          },
+          {
+            "name": "AFLAG FIRST INVESTMENT SPC",
+            "pct": 9.92
+          },
+          {
+            "name": "ALHOSN BUSINESS DEVELOPMENT LLC",
+            "pct": 7.03
+          }
+        ],
+        "topHolderLabel": "Royal Court Affairs (17.1%)",
         "boardOnWeb": false
       }
     },
@@ -600,6 +838,19 @@
         "hasBonds": true,
         "omaniPct": 87.15,
         "foreignPct": 0.49,
+        "majorTotalPct": 31.3,
+        "shareholderCount": 2098,
+        "topHolders": [
+          {
+            "name": "AL HILAL INVESTMENT CO LLC",
+            "pct": 19.37
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 11.93
+          }
+        ],
+        "topHolderLabel": "AL HILAL INVESTMENT CO LLC (19.4%)",
         "boardOnWeb": false
       }
     },
@@ -639,6 +890,19 @@
         "hasBonds": true,
         "omaniPct": 97.61,
         "foreignPct": 0.59,
+        "majorTotalPct": 44.75,
+        "shareholderCount": 11765,
+        "topHolders": [
+          {
+            "name": "AFLAG FINANCIAL INVESTMENT HOLDING SAOC",
+            "pct": 35.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.75
+          }
+        ],
+        "topHolderLabel": "AFLAG FINANCIAL INVESTMENT HOLDING SAOC (35.0%)",
         "boardOnWeb": false
       }
     },
@@ -678,6 +942,23 @@
         "hasBonds": false,
         "omaniPct": 46.87,
         "foreignPct": 51.25,
+        "majorTotalPct": 74.68,
+        "shareholderCount": 687,
+        "topHolders": [
+          {
+            "name": "DRAKA HOLDING B.V.",
+            "pct": 51.17
+          },
+          {
+            "name": "MOHAMED MUSTAFA MUKHTAR AL LAWATI",
+            "pct": 17.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 6.51
+          }
+        ],
+        "topHolderLabel": "DRAKA HOLDING B.V. (51.2%)",
         "boardOnWeb": true
       }
     },
@@ -717,6 +998,23 @@
         "hasBonds": false,
         "omaniPct": 57.77,
         "foreignPct": 41.05,
+        "majorTotalPct": 62.63,
+        "shareholderCount": 1786,
+        "topHolders": [
+          {
+            "name": "SEMBCORP OMAN FIRST INVESTMENT HOLDING CO LTD",
+            "pct": 40.0
+          },
+          {
+            "name": "Enmaa Power & Water LLC (انماء للكهرباء والمياه ش م م)",
+            "pct": 13.14
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.49
+          }
+        ],
+        "topHolderLabel": "SEMBCORP OMAN FIRST INVESTMENT HOLDING CO LTD (40.0%)",
         "boardOnWeb": true
       }
     },
@@ -756,6 +1054,19 @@
         "hasBonds": false,
         "omaniPct": 34.77,
         "foreignPct": 64.89,
+        "majorTotalPct": 74.46,
+        "shareholderCount": 3121,
+        "topHolders": [
+          {
+            "name": "ABRA HOLDINGS LTD",
+            "pct": 64.66
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.8
+          }
+        ],
+        "topHolderLabel": "ABRA HOLDINGS LTD (64.7%)",
         "boardOnWeb": true
       }
     },
@@ -795,6 +1106,23 @@
         "hasBonds": false,
         "omaniPct": 39.99,
         "foreignPct": 1.28,
+        "majorTotalPct": 71.11,
+        "shareholderCount": 3556,
+        "topHolders": [
+          {
+            "name": "Siyoula International Investments Company (شركه سيوله للاستثمارات الدوليه)",
+            "pct": 55.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 8.98
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 7.13
+          }
+        ],
+        "topHolderLabel": "Siyoula International Investments Company (شركه سيوله للاستثمارات الدوليه) (55.0%)",
         "boardOnWeb": true
       }
     },
@@ -834,6 +1162,27 @@
         "hasBonds": false,
         "omaniPct": 95.09,
         "foreignPct": 2.29,
+        "majorTotalPct": 56.91,
+        "shareholderCount": 18021,
+        "topHolders": [
+          {
+            "name": "SABCO LLC (سابكـــو  ش.م.م)",
+            "pct": 21.07
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 15.34
+          },
+          {
+            "name": "AL ANWAR INVESTMENTS SAOG",
+            "pct": 12.5
+          },
+          {
+            "name": "Al Hosn Investment Company SAOC (شركه الحصن للاستثمار ش م ع م)",
+            "pct": 8.0
+          }
+        ],
+        "topHolderLabel": "SABCO LLC (سابكـــو  ش.م.م) (21.1%)",
         "boardOnWeb": true
       }
     },
@@ -873,6 +1222,31 @@
         "hasBonds": false,
         "omaniPct": 54.09,
         "foreignPct": 15.58,
+        "majorTotalPct": 68.45,
+        "shareholderCount": 2747,
+        "topHolders": [
+          {
+            "name": "KAHRABEL FZE",
+            "pct": 29.9
+          },
+          {
+            "name": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م)",
+            "pct": 14.3
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.95
+          },
+          {
+            "name": "SOJITZ GLOBAL INVESTMENT B.V.",
+            "pct": 7.15
+          },
+          {
+            "name": "SEP INTERNATIONAL NETHERLANDS B V",
+            "pct": 7.15
+          }
+        ],
+        "topHolderLabel": "KAHRABEL FZE (29.9%)",
         "boardOnWeb": true
       }
     },
@@ -912,6 +1286,31 @@
         "hasBonds": false,
         "omaniPct": 54.56,
         "foreignPct": 15.14,
+        "majorTotalPct": 68.36,
+        "shareholderCount": 2615,
+        "topHolders": [
+          {
+            "name": "KAHRABEL FZE",
+            "pct": 29.9
+          },
+          {
+            "name": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م)",
+            "pct": 14.3
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.86
+          },
+          {
+            "name": "SEP INTERNATIONAL NETHERLANDS B V",
+            "pct": 7.15
+          },
+          {
+            "name": "SOJITZ GLOBAL INVESTMENT B.V.",
+            "pct": 7.15
+          }
+        ],
+        "topHolderLabel": "KAHRABEL FZE (29.9%)",
         "boardOnWeb": true
       }
     },
@@ -951,6 +1350,19 @@
         "hasBonds": true,
         "omaniPct": 99.58,
         "foreignPct": 0.38,
+        "majorTotalPct": 64.03,
+        "shareholderCount": 284,
+        "topHolders": [
+          {
+            "name": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG",
+            "pct": 34.6
+          },
+          {
+            "name": "AL HILAL INVESTMENT CO LLC",
+            "pct": 29.43
+          }
+        ],
+        "topHolderLabel": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG (34.6%)",
         "boardOnWeb": true
       }
     },
@@ -990,6 +1402,19 @@
         "hasBonds": false,
         "omaniPct": 64.18,
         "foreignPct": 0.43,
+        "majorTotalPct": 44.91,
+        "shareholderCount": 124,
+        "topHolders": [
+          {
+            "name": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع)",
+            "pct": 37.68
+          },
+          {
+            "name": "Al Saud Limited / Ubhar Capital (شركه السعود المحدوده / اوبار للاستثمارات الماليه)",
+            "pct": 7.23
+          }
+        ],
+        "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (37.7%)",
         "boardOnWeb": true
       }
     },
@@ -1029,6 +1454,27 @@
         "hasBonds": true,
         "omaniPct": 65.12,
         "foreignPct": 0.15,
+        "majorTotalPct": 79.09,
+        "shareholderCount": 123,
+        "topHolders": [
+          {
+            "name": "JABREEN INVESTMENT VENTURES SAOC",
+            "pct": 51.98
+          },
+          {
+            "name": "RIYAD BANK",
+            "pct": 14.35
+          },
+          {
+            "name": "ARSAN ARABIA TRADING CO",
+            "pct": 6.38
+          },
+          {
+            "name": "ABDULLAH & SAID MOHAMMAD M O BINZAGR COMPANY LIMITED",
+            "pct": 6.38
+          }
+        ],
+        "topHolderLabel": "JABREEN INVESTMENT VENTURES SAOC (52.0%)",
         "boardOnWeb": false
       }
     },
@@ -1068,6 +1514,27 @@
         "hasBonds": true,
         "omaniPct": 96.58,
         "foreignPct": 0.58,
+        "majorTotalPct": 53.5,
+        "shareholderCount": 2742,
+        "topHolders": [
+          {
+            "name": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م)",
+            "pct": 19.78
+          },
+          {
+            "name": "Eng. Abdul Hafidh Salim Rajab Al Aujaili (عبدالحافظ سالم رجب العجيلي)",
+            "pct": 16.12
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.99
+          },
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 7.61
+          }
+        ],
+        "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (19.8%)",
         "boardOnWeb": false
       }
     },
@@ -1107,6 +1574,27 @@
         "hasBonds": false,
         "omaniPct": 96.2,
         "foreignPct": 0.36,
+        "majorTotalPct": 72.92,
+        "shareholderCount": 750,
+        "topHolders": [
+          {
+            "name": "Amal Suhail Salim Al Mukhaini (امل سهيل سالم المخينى)",
+            "pct": 51.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 8.31
+          },
+          {
+            "name": "Oman Investment Authority (Account 2) (جهاز الاستثمار العماني/2)",
+            "pct": 8.31
+          },
+          {
+            "name": "AL ARAIMI GROUP HOLDING LLC",
+            "pct": 5.3
+          }
+        ],
+        "topHolderLabel": "Amal Suhail Salim Al Mukhaini (امل سهيل سالم المخينى) (51.0%)",
         "boardOnWeb": true
       }
     },
@@ -1146,6 +1634,15 @@
         "hasBonds": false,
         "omaniPct": 96.98,
         "foreignPct": 0.86,
+        "majorTotalPct": 75.68,
+        "shareholderCount": 1505,
+        "topHolders": [
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 75.68
+          }
+        ],
+        "topHolderLabel": "SOCIAL PROTECTION FUND (75.7%)",
         "boardOnWeb": false
       }
     },
@@ -1185,6 +1682,27 @@
         "hasBonds": false,
         "omaniPct": 99.71,
         "foreignPct": 0.27,
+        "majorTotalPct": 66.31,
+        "shareholderCount": 1279,
+        "topHolders": [
+          {
+            "name": "OMAN TELECOMMUNICATIONS COMPANY SAOG",
+            "pct": 24.07
+          },
+          {
+            "name": "MARS DEVELOPMENT & INVESTMENT LLC",
+            "pct": 15.59
+          },
+          {
+            "name": "OMAN BRUNEI INVESTMENT COMPANY SAOC",
+            "pct": 14.09
+          },
+          {
+            "name": "Oman Investment Authority (Account 2) (جهاز الاستثمار العماني/2)",
+            "pct": 12.56
+          }
+        ],
+        "topHolderLabel": "OMAN TELECOMMUNICATIONS COMPANY SAOG (24.1%)",
         "boardOnWeb": false
       }
     },
@@ -1224,6 +1742,23 @@
         "hasBonds": true,
         "omaniPct": 97.07,
         "foreignPct": 0.67,
+        "majorTotalPct": 61.69,
+        "shareholderCount": 1594,
+        "topHolders": [
+          {
+            "name": "OMAN FOOD INVESTMENT CO LLC",
+            "pct": 31.06
+          },
+          {
+            "name": "Al Hosn Investment Company SAOC (شركه الحصن للاستثمار ش م ع م)",
+            "pct": 20.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 10.63
+          }
+        ],
+        "topHolderLabel": "OMAN FOOD INVESTMENT CO LLC (31.1%)",
         "boardOnWeb": true
       }
     },
@@ -1263,6 +1798,23 @@
         "hasBonds": false,
         "omaniPct": 50.22,
         "foreignPct": 0.62,
+        "majorTotalPct": 55.94,
+        "shareholderCount": 1448,
+        "topHolders": [
+          {
+            "name": "ABS LUBRICANTS",
+            "pct": 40.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.95
+          },
+          {
+            "name": "Mohammed Hamad Mohammed Al Harthy (محمد حمد محمد الحارثى)",
+            "pct": 5.99
+          }
+        ],
+        "topHolderLabel": "ABS LUBRICANTS (40.0%)",
         "boardOnWeb": true
       }
     },
@@ -1302,6 +1854,23 @@
         "hasBonds": false,
         "omaniPct": 99.33,
         "foreignPct": 0.05,
+        "majorTotalPct": 62.52,
+        "shareholderCount": 971,
+        "topHolders": [
+          {
+            "name": "OQ SAOC",
+            "pct": 46.32
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.79
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 6.41
+          }
+        ],
+        "topHolderLabel": "OQ SAOC (46.3%)",
         "boardOnWeb": true
       }
     },
@@ -1341,6 +1910,31 @@
         "hasBonds": false,
         "omaniPct": 45.78,
         "foreignPct": 0.18,
+        "majorTotalPct": 86.07,
+        "shareholderCount": 469,
+        "topHolders": [
+          {
+            "name": "Zulal Investment (زلال للاستثمار)",
+            "pct": 33.25
+          },
+          {
+            "name": "GULF INVESTMENT CORPORATION",
+            "pct": 20.01
+          },
+          {
+            "name": "Al Hosn Investment Company SAOC (شركه الحصن للاستثمار ش م ع م)",
+            "pct": 13.24
+          },
+          {
+            "name": "SALIM INTERNATIONAL INVESTMENT HOLDING LLC",
+            "pct": 10.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.57
+          }
+        ],
+        "topHolderLabel": "Zulal Investment (زلال للاستثمار) (33.2%)",
         "boardOnWeb": true
       }
     },
@@ -1380,6 +1974,19 @@
         "hasBonds": false,
         "omaniPct": 65.11,
         "foreignPct": 3.71,
+        "majorTotalPct": 25.21,
+        "shareholderCount": 871,
+        "topHolders": [
+          {
+            "name": "Hassan Ihsan Naseeb Al Naseeb (حسن احسان نصيب ال نصيب)",
+            "pct": 20.0
+          },
+          {
+            "name": "OMAN NATIONAL INVESTMENTS DEVELOPMENT COMPANY SAOC",
+            "pct": 5.21
+          }
+        ],
+        "topHolderLabel": "Hassan Ihsan Naseeb Al Naseeb (حسن احسان نصيب ال نصيب) (20.0%)",
         "boardOnWeb": false
       }
     },
@@ -1419,6 +2026,35 @@
         "hasBonds": false,
         "omaniPct": 53.47,
         "foreignPct": 46.34,
+        "majorTotalPct": 67.71,
+        "shareholderCount": 5452,
+        "topHolders": [
+          {
+            "name": "B V DORDTSCHE PETROLEUM MAATSCHAPPIJ",
+            "pct": 19.68
+          },
+          {
+            "name": "SHELL OVERSEAS INVESTMENTS B V",
+            "pct": 15.79
+          },
+          {
+            "name": "SHELL PETROLEUM N V",
+            "pct": 10.63
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.68
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 6.88
+          },
+          {
+            "name": "National Bank of Oman (SAOG)",
+            "pct": 5.05
+          }
+        ],
+        "topHolderLabel": "B V DORDTSCHE PETROLEUM MAATSCHAPPIJ (19.7%)",
         "boardOnWeb": false
       }
     },
@@ -1458,6 +2094,31 @@
         "hasBonds": false,
         "omaniPct": 50.79,
         "foreignPct": 49.03,
+        "majorTotalPct": 81.38,
+        "shareholderCount": 1251,
+        "topHolders": [
+          {
+            "name": "APM TERMINALS B V",
+            "pct": 30.13
+          },
+          {
+            "name": "ASYAD PORTS AND FREE ZONES LLC",
+            "pct": 20.08
+          },
+          {
+            "name": "HSBC Bank PLC - IB MAIN ACCOUNT",
+            "pct": 15.27
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.9
+          },
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 6.0
+          }
+        ],
+        "topHolderLabel": "APM TERMINALS B V (30.1%)",
         "boardOnWeb": true
       }
     },
@@ -1497,6 +2158,35 @@
         "hasBonds": false,
         "omaniPct": 89.47,
         "foreignPct": 2.83,
+        "majorTotalPct": 57.08,
+        "shareholderCount": 3767,
+        "topHolders": [
+          {
+            "name": "Tawoos LLC (شركه الطاؤوس ش م م)",
+            "pct": 15.83
+          },
+          {
+            "name": "Samir Jimmy Fancy (سمير جيمى فانسى)",
+            "pct": 10.04
+          },
+          {
+            "name": "Tawoos Industrial Services Company (شركه الطاؤوس للخدمات الصناعيه)",
+            "pct": 9.54
+          },
+          {
+            "name": "Al Dawriya Services LLC (الدوريه للخدمات ش م م)",
+            "pct": 8.51
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 6.9
+          },
+          {
+            "name": "TRUCKOMAN GROUP LLC",
+            "pct": 6.26
+          }
+        ],
+        "topHolderLabel": "Tawoos LLC (شركه الطاؤوس ش م م) (15.8%)",
         "boardOnWeb": false
       }
     },
@@ -1536,6 +2226,15 @@
         "hasBonds": false,
         "omaniPct": 89.26,
         "foreignPct": 2.93,
+        "majorTotalPct": 12.04,
+        "shareholderCount": 1581,
+        "topHolders": [
+          {
+            "name": "MASOUD HUMAID MALIK AL HARTHY",
+            "pct": 12.04
+          }
+        ],
+        "topHolderLabel": "MASOUD HUMAID MALIK AL HARTHY (12.0%)",
         "boardOnWeb": true
       }
     },
@@ -1575,6 +2274,35 @@
         "hasBonds": false,
         "omaniPct": 69.83,
         "foreignPct": 7.06,
+        "majorTotalPct": 65.08,
+        "shareholderCount": 1744,
+        "topHolders": [
+          {
+            "name": "Abu Dhabi Fund for Development (صندوق ابوظبى للتنميه)",
+            "pct": 15.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 14.97
+          },
+          {
+            "name": "DOLPHIN INTERNATIONAL LLC",
+            "pct": 12.02
+          },
+          {
+            "name": "SINDBAD INTERNATIONAL TRADING LLC",
+            "pct": 6.9
+          },
+          {
+            "name": "Islamic Development Bank (البنك الاسلامى للتنميه)",
+            "pct": 5.85
+          },
+          {
+            "name": "FINCORP INVESTMENTS LLC",
+            "pct": 5.34
+          }
+        ],
+        "topHolderLabel": "Abu Dhabi Fund for Development (صندوق ابوظبى للتنميه) (15.0%)",
         "boardOnWeb": false
       }
     },
@@ -1614,6 +2342,35 @@
         "hasBonds": true,
         "omaniPct": 95.51,
         "foreignPct": 2.07,
+        "majorTotalPct": 62.67,
+        "shareholderCount": 458,
+        "topHolders": [
+          {
+            "name": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م)",
+            "pct": 18.11
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 10.1
+          },
+          {
+            "name": "HINA BIPIN DHARAMSEY",
+            "pct": 9.91
+          },
+          {
+            "name": "AL TAMMAN INVESTMENT LLC",
+            "pct": 9.13
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND/GCC/VISION1",
+            "pct": 7.98
+          },
+          {
+            "name": "Al Sirain Establishment LLC (مؤسسة السرين  ش.م.م)",
+            "pct": 7.44
+          }
+        ],
+        "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (18.1%)",
         "boardOnWeb": true
       }
     },
@@ -1653,6 +2410,27 @@
         "hasBonds": false,
         "omaniPct": 99.18,
         "foreignPct": 0.01,
+        "majorTotalPct": 78.09,
+        "shareholderCount": 768,
+        "topHolders": [
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 34.45
+          },
+          {
+            "name": "Dhofar Insurance Company SAOG (شركة ظفار للتأمين ش.م.ع.ع)",
+            "pct": 27.23
+          },
+          {
+            "name": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م)",
+            "pct": 8.67
+          },
+          {
+            "name": "Qais Omani Establishment (مؤسسة قيس العمانية)",
+            "pct": 7.74
+          }
+        ],
+        "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (34.5%)",
         "boardOnWeb": true
       }
     },
@@ -1692,6 +2470,27 @@
         "hasBonds": false,
         "omaniPct": 26.55,
         "foreignPct": 0.39,
+        "majorTotalPct": 45.53,
+        "shareholderCount": 418,
+        "topHolders": [
+          {
+            "name": "Mohammed & Obaid Al Mulla LLC (محمد و عبيد الملا ش ذ م م)",
+            "pct": 20.1
+          },
+          {
+            "name": "Dubai Refreshment Company (شركه دبى للمرطبات)",
+            "pct": 14.22
+          },
+          {
+            "name": "Ahmed Mohammed Omair Al Hinai (احمد محمد عمير الهنائى)",
+            "pct": 5.97
+          },
+          {
+            "name": "Hamoud Ahmed Mohammed Al Hinai (حمود احمد محمد الهنائى)",
+            "pct": 5.24
+          }
+        ],
+        "topHolderLabel": "Mohammed & Obaid Al Mulla LLC (محمد و عبيد الملا ش ذ م م) (20.1%)",
         "boardOnWeb": true
       }
     },
@@ -1731,6 +2530,31 @@
         "hasBonds": false,
         "omaniPct": 75.0,
         "foreignPct": 25.0,
+        "majorTotalPct": 86.8,
+        "shareholderCount": 12,
+        "topHolders": [
+          {
+            "name": "AL WAHAJ INVESTMENT COMPANY LLC",
+            "pct": 20.97
+          },
+          {
+            "name": "AL SIRAJ HOLDINGS SAOC",
+            "pct": 20.83
+          },
+          {
+            "name": "Emaar United for Investment & Projects LLC (اعمار المتحده للاستثمار والمشاريع ش م م)",
+            "pct": 20.0
+          },
+          {
+            "name": "PARAMBATHEKANDI MOHAMED ALI",
+            "pct": 16.67
+          },
+          {
+            "name": "PMA INTERNATIONAL LTD.",
+            "pct": 8.33
+          }
+        ],
+        "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (21.0%)",
         "boardOnWeb": true
       }
     },
@@ -1770,6 +2594,35 @@
         "hasBonds": false,
         "omaniPct": 79.05,
         "foreignPct": 0.86,
+        "majorTotalPct": 68.33,
+        "shareholderCount": 2339,
+        "topHolders": [
+          {
+            "name": "ME (O) SOLARIS INVESTMENTS HOLDING LTD",
+            "pct": 20.01
+          },
+          {
+            "name": "AL RAWAS INVESTMENT LLC",
+            "pct": 13.06
+          },
+          {
+            "name": "Oman Investment Authority (Account 2) (جهاز الاستثمار العماني/2)",
+            "pct": 11.7
+          },
+          {
+            "name": "DHOFAR FOODS AND INVESTMENT SAOG",
+            "pct": 9.5
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 7.86
+          },
+          {
+            "name": "AL RAWAS HOLDING SAOC",
+            "pct": 6.2
+          }
+        ],
+        "topHolderLabel": "ME (O) SOLARIS INVESTMENTS HOLDING LTD (20.0%)",
         "boardOnWeb": true
       }
     },
@@ -1809,6 +2662,27 @@
         "hasBonds": false,
         "omaniPct": 92.81,
         "foreignPct": 0.32,
+        "majorTotalPct": 74.75,
+        "shareholderCount": 330,
+        "topHolders": [
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 50.28
+          },
+          {
+            "name": "ABDUL ALIM MUSTAHIL NASEEB RAKHIYOOT",
+            "pct": 12.95
+          },
+          {
+            "name": "TRUST INTERNATIONAL INSURANCE AND REINSURANCE CO.B.S.C.(CLOSED) TRUST RE",
+            "pct": 6.31
+          },
+          {
+            "name": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م)",
+            "pct": 5.21
+          }
+        ],
+        "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (50.3%)",
         "boardOnWeb": true
       }
     },
@@ -1848,6 +2722,23 @@
         "hasBonds": false,
         "omaniPct": 36.81,
         "foreignPct": 0.36,
+        "majorTotalPct": 71.6,
+        "shareholderCount": 535,
+        "topHolders": [
+          {
+            "name": "MUBADALA POWER HOLDING COMPANY LIMITED",
+            "pct": 30.87
+          },
+          {
+            "name": "KAHRABEL FZE",
+            "pct": 30.87
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.86
+          }
+        ],
+        "topHolderLabel": "MUBADALA POWER HOLDING COMPANY LIMITED (30.9%)",
         "boardOnWeb": true
       }
     },
@@ -1887,6 +2778,27 @@
         "hasBonds": false,
         "omaniPct": 92.28,
         "foreignPct": 1.69,
+        "majorTotalPct": 51.94,
+        "shareholderCount": 1534,
+        "topHolders": [
+          {
+            "name": "Al Jazeira Services Company SAOG (شركه الجزيره للخدمات ش م ع ع)",
+            "pct": 28.63
+          },
+          {
+            "name": "Oman Investment Authority (Account 3) (جهاز الاستثمار العماني/3)",
+            "pct": 9.36
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 8.52
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 5.43
+          }
+        ],
+        "topHolderLabel": "Al Jazeira Services Company SAOG (شركه الجزيره للخدمات ش م ع ع) (28.6%)",
         "boardOnWeb": false
       }
     },
@@ -1926,6 +2838,35 @@
         "hasBonds": false,
         "omaniPct": 71.4,
         "foreignPct": 22.64,
+        "majorTotalPct": 46.52,
+        "shareholderCount": 3554,
+        "topHolders": [
+          {
+            "name": "AL WAHAJ INVESTMENT COMPANY LLC",
+            "pct": 9.74
+          },
+          {
+            "name": "Emaar United for Investment & Projects LLC (اعمار المتحده للاستثمار والمشاريع ش م م)",
+            "pct": 8.64
+          },
+          {
+            "name": "AL SIRAJ HOLDINGS SAOC",
+            "pct": 7.77
+          },
+          {
+            "name": "RASIYA MOHAMED ALI",
+            "pct": 7.39
+          },
+          {
+            "name": "PARAMBATHEKANDI MOHAMED ALI",
+            "pct": 7.2
+          },
+          {
+            "name": "MOHIUDDIN MOHAMAD ALI",
+            "pct": 5.78
+          }
+        ],
+        "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (9.7%)",
         "boardOnWeb": true
       }
     },
@@ -1965,6 +2906,27 @@
         "hasBonds": true,
         "omaniPct": 84.54,
         "foreignPct": 1.51,
+        "majorTotalPct": 69.71,
+        "shareholderCount": 1033,
+        "topHolders": [
+          {
+            "name": "OMAN HOTELS & TOURISM COMPANY SAOC",
+            "pct": 31.78
+          },
+          {
+            "name": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع)",
+            "pct": 25.0
+          },
+          {
+            "name": "Al Saud Limited / Ubhar Capital (شركه السعود المحدوده / اوبار للاستثمارات الماليه)",
+            "pct": 7.55
+          },
+          {
+            "name": "ABDULLAH SALIM RASHID AL KHAYARI",
+            "pct": 5.38
+          }
+        ],
+        "topHolderLabel": "OMAN HOTELS & TOURISM COMPANY SAOC (31.8%)",
         "boardOnWeb": false
       }
     },
@@ -2004,6 +2966,31 @@
         "hasBonds": false,
         "omaniPct": 94.62,
         "foreignPct": 3.98,
+        "majorTotalPct": 44.93,
+        "shareholderCount": 663,
+        "topHolders": [
+          {
+            "name": "UNITED SECURITIES COMPANY /TRUST OMANI",
+            "pct": 17.98
+          },
+          {
+            "name": "Ahmed Salim Ali Marei Al Shanfari (احمد سالم على مرعى الشنفرى)",
+            "pct": 10.8
+          },
+          {
+            "name": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م)",
+            "pct": 5.54
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 5.32
+          },
+          {
+            "name": "Oman Investment Authority (Account 3) (جهاز الاستثمار العماني/3)",
+            "pct": 5.29
+          }
+        ],
+        "topHolderLabel": "UNITED SECURITIES COMPANY /TRUST OMANI (18.0%)",
         "boardOnWeb": true
       }
     },
@@ -2043,6 +3030,35 @@
         "hasBonds": true,
         "omaniPct": 63.26,
         "foreignPct": 13.01,
+        "majorTotalPct": 85.13,
+        "shareholderCount": 709,
+        "topHolders": [
+          {
+            "name": "INVESTMENT AUTHORITY LLC",
+            "pct": 30.89
+          },
+          {
+            "name": "THE ARAB INVESTMENT COMPANY",
+            "pct": 18.79
+          },
+          {
+            "name": "Iran Foreign Investment Company (IFIC) (الشركة الايرانيه للاستثمار الخارجي)",
+            "pct": 12.49
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.24
+          },
+          {
+            "name": "Ahmed Salim Ali Marei Al Shanfari (احمد سالم على مرعى الشنفرى)",
+            "pct": 7.49
+          },
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 6.23
+          }
+        ],
+        "topHolderLabel": "INVESTMENT AUTHORITY LLC (30.9%)",
         "boardOnWeb": true
       }
     },
@@ -2082,6 +3098,27 @@
         "hasBonds": false,
         "omaniPct": 33.03,
         "foreignPct": 0.0,
+        "majorTotalPct": 83.95,
+        "shareholderCount": 26,
+        "topHolders": [
+          {
+            "name": "TRUST INTERNATIONAL INSURANCE AND REINSURANCE CO.B.S.C.(CLOSED) TRUST RE",
+            "pct": 44.67
+          },
+          {
+            "name": "QATAR GENERAL INSURANCE AND REINSURANCE",
+            "pct": 22.3
+          },
+          {
+            "name": "ZAWAWI TRADING CO LLC",
+            "pct": 8.62
+          },
+          {
+            "name": "OMAR ZAWAWI ESTABLISHMENT LLC",
+            "pct": 8.36
+          }
+        ],
+        "topHolderLabel": "TRUST INTERNATIONAL INSURANCE AND REINSURANCE CO.B.S.C.(CLOSED) TRUST RE (44.7%)",
         "boardOnWeb": true
       }
     },
@@ -2121,6 +3158,19 @@
         "hasBonds": false,
         "omaniPct": 39.76,
         "foreignPct": 0.32,
+        "majorTotalPct": 94.04,
+        "shareholderCount": 127,
+        "topHolders": [
+          {
+            "name": "QATAR INSURANCE COMPANY",
+            "pct": 58.93
+          },
+          {
+            "name": "Al Hosn Investment Company SAOC (شركه الحصن للاستثمار ش م ع م)",
+            "pct": 35.11
+          }
+        ],
+        "topHolderLabel": "QATAR INSURANCE COMPANY (58.9%)",
         "boardOnWeb": true
       }
     },
@@ -2160,6 +3210,23 @@
         "hasBonds": false,
         "omaniPct": 97.2,
         "foreignPct": 2.13,
+        "majorTotalPct": 76.64,
+        "shareholderCount": 780,
+        "topHolders": [
+          {
+            "name": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م)",
+            "pct": 41.32
+          },
+          {
+            "name": "Al Hosn Investment Company SAOC (شركه الحصن للاستثمار ش م ع م)",
+            "pct": 24.9
+          },
+          {
+            "name": "Ajitsinh Gokaldas Khimji (اجيتسيه جوكلداس كيمجى)",
+            "pct": 10.42
+          }
+        ],
+        "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (41.3%)",
         "boardOnWeb": true
       }
     },
@@ -2199,6 +3266,19 @@
         "hasBonds": false,
         "omaniPct": 98.19,
         "foreignPct": 0.79,
+        "majorTotalPct": 67.95,
+        "shareholderCount": 1279,
+        "topHolders": [
+          {
+            "name": "ACWA POWER BARKA PROJECT LLC",
+            "pct": 58.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.95
+          }
+        ],
+        "topHolderLabel": "ACWA POWER BARKA PROJECT LLC (58.0%)",
         "boardOnWeb": true
       }
     },
@@ -2238,6 +3318,35 @@
         "hasBonds": false,
         "omaniPct": 91.96,
         "foreignPct": 8.01,
+        "majorTotalPct": 89.16,
+        "shareholderCount": 93,
+        "topHolders": [
+          {
+            "name": "Mona Noor Brian Ritchie (منى نور براين رتشى)",
+            "pct": 27.31
+          },
+          {
+            "name": "Maryam International LLC (مريم العالميه ش م م)",
+            "pct": 17.91
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 10.15
+          },
+          {
+            "name": "MUNA NOOR INTERNATIONAL LLC",
+            "pct": 8.11
+          },
+          {
+            "name": "QUILLO LIGHT LIMITED",
+            "pct": 7.91
+          },
+          {
+            "name": "SALIM INTERNATIONAL INVESTMENT HOLDING LLC",
+            "pct": 6.31
+          }
+        ],
+        "topHolderLabel": "Mona Noor Brian Ritchie (منى نور براين رتشى) (27.3%)",
         "boardOnWeb": false
       }
     },
@@ -2277,6 +3386,27 @@
         "hasBonds": false,
         "omaniPct": 80.62,
         "foreignPct": 19.31,
+        "majorTotalPct": 74.55,
+        "shareholderCount": 420,
+        "topHolders": [
+          {
+            "name": "Oman Oil Facilities Development Company LLC",
+            "pct": 42.0
+          },
+          {
+            "name": "LX INTERNATIONAL CORP",
+            "pct": 18.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.06
+          },
+          {
+            "name": "AL JEEL AL SAEID FOR BUSINESS LLC",
+            "pct": 5.49
+          }
+        ],
+        "topHolderLabel": "Oman Oil Facilities Development Company LLC (42.0%)",
         "boardOnWeb": true
       }
     },
@@ -2316,6 +3446,35 @@
         "hasBonds": false,
         "omaniPct": 80.77,
         "foreignPct": 19.23,
+        "majorTotalPct": 81.43,
+        "shareholderCount": 31,
+        "topHolders": [
+          {
+            "name": "Catering & Supplies Company (شركة التموين والتجهيزات)",
+            "pct": 20.0
+          },
+          {
+            "name": "Alawi Enterprises (مشاريع علوى)",
+            "pct": 20.0
+          },
+          {
+            "name": "CHATRON COMMERCIAL CORPORATION",
+            "pct": 16.85
+          },
+          {
+            "name": "Azzan Qais Abdul Munem Al Zawawi (عزان قيس عبدالمنعم الزواوى)",
+            "pct": 12.63
+          },
+          {
+            "name": "Oman Catering Company LLC (شركة عمان للتموين ش.م.م)",
+            "pct": 6.81
+          },
+          {
+            "name": "Lubna Qais Abdul Munem Al Zawawi (لبنى قيس عبدالمنعم الزواوى)",
+            "pct": 5.14
+          }
+        ],
+        "topHolderLabel": "Catering & Supplies Company (شركة التموين والتجهيزات) (20.0%)",
         "boardOnWeb": true
       }
     },
@@ -2355,6 +3514,35 @@
         "hasBonds": false,
         "omaniPct": 99.23,
         "foreignPct": 0.53,
+        "majorTotalPct": 61.07,
+        "shareholderCount": 460,
+        "topHolders": [
+          {
+            "name": "ZAWAWI TRADING CO LLC",
+            "pct": 15.0
+          },
+          {
+            "name": "AL SHARQIYA INVESTMENT HOLDING CO SAOG",
+            "pct": 11.46
+          },
+          {
+            "name": "Heirs of Saud Ali Abdullah Al Khalili (ورثة سعود على عبدالله الخليلي)",
+            "pct": 10.64
+          },
+          {
+            "name": "Al Taher Enterprises LLC (مشاريع الطاهر ش.م.م)",
+            "pct": 10.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 7.22
+          },
+          {
+            "name": "Mohammed Hamad Mohammed Al Harthy (محمد حمد محمد الحارثى)",
+            "pct": 6.75
+          }
+        ],
+        "topHolderLabel": "ZAWAWI TRADING CO LLC (15.0%)",
         "boardOnWeb": false
       }
     },
@@ -2394,6 +3582,31 @@
         "hasBonds": false,
         "omaniPct": 97.53,
         "foreignPct": 0.38,
+        "majorTotalPct": 64.73,
+        "shareholderCount": 562,
+        "topHolders": [
+          {
+            "name": "FINCORP INVESTMENTS LLC",
+            "pct": 18.26
+          },
+          {
+            "name": "ZAWAWI TRADING CO LLC",
+            "pct": 17.45
+          },
+          {
+            "name": "Ahmed Salim Ali Marei Al Shanfari (احمد سالم على مرعى الشنفرى)",
+            "pct": 10.76
+          },
+          {
+            "name": "AL YOUSEF GROUP LLC",
+            "pct": 9.26
+          },
+          {
+            "name": "Houriya Company (شركه حوريه)",
+            "pct": 9.0
+          }
+        ],
+        "topHolderLabel": "FINCORP INVESTMENTS LLC (18.3%)",
         "boardOnWeb": true
       }
     },
@@ -2433,6 +3646,23 @@
         "hasBonds": false,
         "omaniPct": 60.94,
         "foreignPct": 0.0,
+        "majorTotalPct": 99.93,
+        "shareholderCount": 18,
+        "topHolders": [
+          {
+            "name": "THARWAT INVEST MUSCAT LLC",
+            "pct": 60.87
+          },
+          {
+            "name": "Daico Investment LLC (شركه دايكو للاستثمار ذ م م)",
+            "pct": 21.14
+          },
+          {
+            "name": "SOOR DOODSTUFF CO. LLC",
+            "pct": 17.92
+          }
+        ],
+        "topHolderLabel": "THARWAT INVEST MUSCAT LLC (60.9%)",
         "boardOnWeb": true
       }
     },
@@ -2472,6 +3702,35 @@
         "hasBonds": false,
         "omaniPct": 97.97,
         "foreignPct": 0.81,
+        "majorTotalPct": 69.01,
+        "shareholderCount": 2239,
+        "topHolders": [
+          {
+            "name": "MINERALS DEVELOPMENT OMAN SAOC",
+            "pct": 15.43
+          },
+          {
+            "name": "Mohammed Al Barwani LLC (شركه محمد البروانى  ش.م.م)",
+            "pct": 13.68
+          },
+          {
+            "name": "Mohammed Mousa Abdullah Al Yousef (محمد موسى عبدالله اليوسف)",
+            "pct": 12.73
+          },
+          {
+            "name": "AL YOUSEF GROUP LLC",
+            "pct": 12.17
+          },
+          {
+            "name": "OMAN MINING COMPANY LLC",
+            "pct": 10.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 5.0
+          }
+        ],
+        "topHolderLabel": "MINERALS DEVELOPMENT OMAN SAOC (15.4%)",
         "boardOnWeb": false
       }
     },
@@ -2511,6 +3770,23 @@
         "hasBonds": false,
         "omaniPct": 84.95,
         "foreignPct": 2.91,
+        "majorTotalPct": 36.9,
+        "shareholderCount": 2425,
+        "topHolders": [
+          {
+            "name": "Mohammed Al Barwani LLC (شركه محمد البروانى  ش.م.م)",
+            "pct": 25.86
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 6.04
+          },
+          {
+            "name": "BANK NIZWA SAOG",
+            "pct": 5.0
+          }
+        ],
+        "topHolderLabel": "Mohammed Al Barwani LLC (شركه محمد البروانى  ش.م.م) (25.9%)",
         "boardOnWeb": true
       }
     },
@@ -2550,6 +3826,23 @@
         "hasBonds": false,
         "omaniPct": 34.87,
         "foreignPct": 65.02,
+        "majorTotalPct": 79.02,
+        "shareholderCount": 191,
+        "topHolders": [
+          {
+            "name": "NATIONAL POWER AL KAMIL INVESTMENTS LTD",
+            "pct": 48.74
+          },
+          {
+            "name": "AL KAMIL INVESTMENTS LIMITED",
+            "pct": 16.25
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 14.03
+          }
+        ],
+        "topHolderLabel": "NATIONAL POWER AL KAMIL INVESTMENTS LTD (48.7%)",
         "boardOnWeb": false
       }
     },
@@ -2589,6 +3882,23 @@
         "hasBonds": false,
         "omaniPct": 61.97,
         "foreignPct": 37.43,
+        "majorTotalPct": 80.4,
+        "shareholderCount": 554,
+        "topHolders": [
+          {
+            "name": "VEOLIA MIDDLE EAST",
+            "pct": 35.75
+          },
+          {
+            "name": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م)",
+            "pct": 29.25
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 15.4
+          }
+        ],
+        "topHolderLabel": "VEOLIA MIDDLE EAST (35.8%)",
         "boardOnWeb": true
       }
     },
@@ -2628,6 +3938,27 @@
         "hasBonds": true,
         "omaniPct": 91.93,
         "foreignPct": 0.07,
+        "majorTotalPct": 78.4,
+        "shareholderCount": 796,
+        "topHolders": [
+          {
+            "name": "JABREEN INVESTMENT VENTURES SAOC",
+            "pct": 56.12
+          },
+          {
+            "name": "AL KHONJI INVEST LLC",
+            "pct": 10.51
+          },
+          {
+            "name": "T'azur Takaful Insurance Company (تازر للتامين التكافلى)",
+            "pct": 6.0
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 5.77
+          }
+        ],
+        "topHolderLabel": "JABREEN INVESTMENT VENTURES SAOC (56.1%)",
         "boardOnWeb": false
       }
     },
@@ -2667,6 +3998,27 @@
         "hasBonds": false,
         "omaniPct": 44.72,
         "foreignPct": 1.24,
+        "majorTotalPct": 77.4,
+        "shareholderCount": 921,
+        "topHolders": [
+          {
+            "name": "MAP Power Holding Company Limited (ماب باور هولدينج كومبانى ليمتد)",
+            "pct": 27.0
+          },
+          {
+            "name": "MITSUI AND CO MIDDLE EAST AND AFRICA PROJECTS INVESTMENT AND DEVELOPMENT LIMITED",
+            "pct": 27.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 17.4
+          },
+          {
+            "name": "Dhofar International Energy Services",
+            "pct": 6.0
+          }
+        ],
+        "topHolderLabel": "MAP Power Holding Company Limited (ماب باور هولدينج كومبانى ليمتد) (27.0%)",
         "boardOnWeb": true
       }
     },
@@ -2706,6 +4058,31 @@
         "hasBonds": false,
         "omaniPct": 87.46,
         "foreignPct": 11.94,
+        "majorTotalPct": 39.05,
+        "shareholderCount": 699,
+        "topHolders": [
+          {
+            "name": "AL SHARQIYA INVESTMENT HOLDING CO SAOG",
+            "pct": 11.1
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.85
+          },
+          {
+            "name": "Mohammed Abdulrasool Ali Al Jamali (محمد عبدالرسول على الجمالى)",
+            "pct": 7.79
+          },
+          {
+            "name": "Al Khuwair Gas Industries Ltd. (شركه الخوير لصناعات الغاز المحدوده)",
+            "pct": 5.27
+          },
+          {
+            "name": "ABDULLA SULEIMAN HAMED AL HARTHY",
+            "pct": 5.04
+          }
+        ],
+        "topHolderLabel": "AL SHARQIYA INVESTMENT HOLDING CO SAOG (11.1%)",
         "boardOnWeb": true
       }
     },
@@ -2745,6 +4122,19 @@
         "hasBonds": false,
         "omaniPct": 93.53,
         "foreignPct": 1.26,
+        "majorTotalPct": 86.96,
+        "shareholderCount": 322,
+        "topHolders": [
+          {
+            "name": "Human Investment LLC",
+            "pct": 76.43
+          },
+          {
+            "name": "OMAN CHAMBER OF COMMERCE AND INDUSTRY",
+            "pct": 10.53
+          }
+        ],
+        "topHolderLabel": "Human Investment LLC (76.4%)",
         "boardOnWeb": false
       }
     },
@@ -2784,6 +4174,23 @@
         "hasBonds": false,
         "omaniPct": 33.55,
         "foreignPct": 65.82,
+        "majorTotalPct": 80.94,
+        "shareholderCount": 2145,
+        "topHolders": [
+          {
+            "name": "SUMMIT WATER MIDDLE EAST COMPANY",
+            "pct": 32.5
+          },
+          {
+            "name": "MALAKOFF OMAN DESALINATION COMPANY LIMITED",
+            "pct": 32.5
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 15.94
+          }
+        ],
+        "topHolderLabel": "SUMMIT WATER MIDDLE EAST COMPANY (32.5%)",
         "boardOnWeb": true
       }
     },
@@ -2823,6 +4230,31 @@
         "hasBonds": false,
         "omaniPct": 97.94,
         "foreignPct": 1.35,
+        "majorTotalPct": 61.73,
+        "shareholderCount": 3184,
+        "topHolders": [
+          {
+            "name": "AL ANWAR INVESTMENTS SAOG",
+            "pct": 18.74
+          },
+          {
+            "name": "MASOUD HUMAID MALIK AL HARTHY",
+            "pct": 17.47
+          },
+          {
+            "name": "Oman Investment Authority (Account 2) (جهاز الاستثمار العماني/2)",
+            "pct": 11.76
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 8.65
+          },
+          {
+            "name": "OMAN INVESTMENT AUTHORITY",
+            "pct": 5.11
+          }
+        ],
+        "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (18.7%)",
         "boardOnWeb": false
       }
     },
@@ -2862,6 +4294,27 @@
         "hasBonds": false,
         "omaniPct": 44.02,
         "foreignPct": 5.83,
+        "majorTotalPct": 93.0,
+        "shareholderCount": 44,
+        "topHolders": [
+          {
+            "name": "ARABIA GROUP HOLDING LIMITED",
+            "pct": 50.1
+          },
+          {
+            "name": "LAWRENCE INVESTMENT L.L.C",
+            "pct": 19.47
+          },
+          {
+            "name": "AL ANWAR INVESTMENTS SAOG",
+            "pct": 17.62
+          },
+          {
+            "name": "GEORGES ANTOIOS  CHIDIAC",
+            "pct": 5.81
+          }
+        ],
+        "topHolderLabel": "ARABIA GROUP HOLDING LIMITED (50.1%)",
         "boardOnWeb": true
       }
     },
@@ -2901,6 +4354,27 @@
         "hasBonds": false,
         "omaniPct": 84.59,
         "foreignPct": 0.39,
+        "majorTotalPct": 47.81,
+        "shareholderCount": 14873,
+        "topHolders": [
+          {
+            "name": "MASOUD HUMAID MALIK AL HARTHY",
+            "pct": 24.99
+          },
+          {
+            "name": "MOHAMED CAPITAL",
+            "pct": 11.68
+          },
+          {
+            "name": "Saif Salim Saif Al Harthy (سيف سالم سيف الحارثى)",
+            "pct": 5.82
+          },
+          {
+            "name": "Transfer Account / Abu Dhabi Securities Exchange (ADX) (حساب التحويل/سوق ابوظبى للاوراق الماليه -)",
+            "pct": 5.32
+          }
+        ],
+        "topHolderLabel": "MASOUD HUMAID MALIK AL HARTHY (25.0%)",
         "boardOnWeb": false
       }
     },
@@ -2940,6 +4414,27 @@
         "hasBonds": false,
         "omaniPct": 41.1,
         "foreignPct": 40.75,
+        "majorTotalPct": 60.0,
+        "shareholderCount": 446,
+        "topHolders": [
+          {
+            "name": "I-ENVIRONMENT INVESTMENTS MIDDLE EAST LIMITED",
+            "pct": 21.6
+          },
+          {
+            "name": "VIGIE GROUPE",
+            "pct": 16.2
+          },
+          {
+            "name": "KAHRABEL FZE",
+            "pct": 16.2
+          },
+          {
+            "name": "W.J. Towell & Co. LLC (دبليو جى تاول ش .م.م)",
+            "pct": 6.0
+          }
+        ],
+        "topHolderLabel": "I-ENVIRONMENT INVESTMENTS MIDDLE EAST LIMITED (21.6%)",
         "boardOnWeb": false
       }
     },
@@ -2979,6 +4474,31 @@
         "hasBonds": false,
         "omaniPct": 100.0,
         "foreignPct": 0.0,
+        "majorTotalPct": 92.23,
+        "shareholderCount": 98,
+        "topHolders": [
+          {
+            "name": "SINDBAD INTERNATIONAL TRADING LLC",
+            "pct": 21.92
+          },
+          {
+            "name": "ALALAWI REALESTATE LLC",
+            "pct": 21.88
+          },
+          {
+            "name": "DOLPHIN INTERNATIONAL LLC",
+            "pct": 20.23
+          },
+          {
+            "name": "Yusuf Alawi Abdullah Al Ibrahim (يوسف علوى عبدالله ال ابراهيم)",
+            "pct": 19.85
+          },
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 8.35
+          }
+        ],
+        "topHolderLabel": "SINDBAD INTERNATIONAL TRADING LLC (21.9%)",
         "boardOnWeb": false
       }
     },
@@ -3018,6 +4538,23 @@
         "hasBonds": false,
         "omaniPct": 96.5,
         "foreignPct": 0.0,
+        "majorTotalPct": 91.0,
+        "shareholderCount": 175,
+        "topHolders": [
+          {
+            "name": "GOLDEN SANDS AND CO LLC",
+            "pct": 61.93
+          },
+          {
+            "name": "Salim & Partners (سالم وشركاه)",
+            "pct": 19.43
+          },
+          {
+            "name": "Oman International Holding SAOC (الشركة العمانية العالمية القابضة)",
+            "pct": 9.64
+          }
+        ],
+        "topHolderLabel": "GOLDEN SANDS AND CO LLC (61.9%)",
         "boardOnWeb": false
       }
     },
@@ -3057,6 +4594,31 @@
         "hasBonds": false,
         "omaniPct": 99.4,
         "foreignPct": 0.11,
+        "majorTotalPct": 56.93,
+        "shareholderCount": 494,
+        "topHolders": [
+          {
+            "name": "AL ANWAR INVESTMENTS SAOG",
+            "pct": 22.01
+          },
+          {
+            "name": "Bank Muscat Asset Management / Omani Custody (بنك مسقط-ادارة الاصول/عهدة عماني)",
+            "pct": 11.07
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.5
+          },
+          {
+            "name": "OMAN INTERNATIONAL PETROLEUM AND ENERGY SERVICES CO LLC",
+            "pct": 9.19
+          },
+          {
+            "name": "IKTHIAR TRADING &CONT LLC",
+            "pct": 5.16
+          }
+        ],
+        "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (22.0%)",
         "boardOnWeb": false
       }
     },
@@ -3096,6 +4658,19 @@
         "hasBonds": false,
         "omaniPct": 99.74,
         "foreignPct": 0.26,
+        "majorTotalPct": 86.78,
+        "shareholderCount": 607,
+        "topHolders": [
+          {
+            "name": "LUBAN DEVELOPMENT AND INVESTMENT LLC",
+            "pct": 74.95
+          },
+          {
+            "name": "Mohsin Nasser Said Al Siyabi (محسن ناصر سعيد السيابى)",
+            "pct": 11.83
+          }
+        ],
+        "topHolderLabel": "LUBAN DEVELOPMENT AND INVESTMENT LLC (75.0%)",
         "boardOnWeb": false
       }
     },
@@ -3135,6 +4710,35 @@
         "hasBonds": false,
         "omaniPct": 78.28,
         "foreignPct": 1.77,
+        "majorTotalPct": 52.57,
+        "shareholderCount": 1184,
+        "topHolders": [
+          {
+            "name": "Daico Investment LLC (شركه دايكو للاستثمار ذ م م)",
+            "pct": 13.16
+          },
+          {
+            "name": "THARWAT INVEST MUSCAT LLC",
+            "pct": 9.71
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 9.06
+          },
+          {
+            "name": "Abdulbaqi Habib Adam Al Hamdani (عبدالباقى حبيب ادم الحمدانى)",
+            "pct": 7.59
+          },
+          {
+            "name": "AL SHARQIYA INVESTMENT HOLDING CO SAOG",
+            "pct": 7.29
+          },
+          {
+            "name": "Issa Mohammed Abdulkhader Ali Hussain Ibrahim (عيسى محمد عبدالخضر على حسين ابراهيم)",
+            "pct": 5.76
+          }
+        ],
+        "topHolderLabel": "Daico Investment LLC (شركه دايكو للاستثمار ذ م م) (13.2%)",
         "boardOnWeb": true
       }
     },
@@ -3174,6 +4778,35 @@
         "hasBonds": false,
         "omaniPct": 99.84,
         "foreignPct": 0.14,
+        "majorTotalPct": 82.17,
+        "shareholderCount": 269,
+        "topHolders": [
+          {
+            "name": "AL ANWAR INVESTMENTS SAOG",
+            "pct": 24.88
+          },
+          {
+            "name": "BHACKER SULEMAN JAFFR CO",
+            "pct": 13.74
+          },
+          {
+            "name": "Waleed Omar Abdul Munem Al Zawawi (وليد عمر عبدالمنعم الزواوى)",
+            "pct": 10.06
+          },
+          {
+            "name": "MOHAMMED ABDUL HUSSAIN BAQER AL LAWATI",
+            "pct": 10.04
+          },
+          {
+            "name": "Heirs of Redha Baqir Sulaiman Al Lawati (ورثه رضا باقر سليمان اللواتي)",
+            "pct": 8.1
+          },
+          {
+            "name": "Reem Omar Abdul Munem Al Zawawi (ريم عمر عبدالمنعم الزواويه)",
+            "pct": 5.17
+          }
+        ],
+        "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (24.9%)",
         "boardOnWeb": false
       }
     },
@@ -3213,6 +4846,19 @@
         "hasBonds": false,
         "omaniPct": 99.99,
         "foreignPct": 0.0,
+        "majorTotalPct": 79.8,
+        "shareholderCount": 82,
+        "topHolders": [
+          {
+            "name": "Mohammed Al Barwani Investment LLC (محمد البروانى للاستثمار ش.م.م)",
+            "pct": 63.68
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 16.12
+          }
+        ],
+        "topHolderLabel": "Mohammed Al Barwani Investment LLC (محمد البروانى للاستثمار ش.م.م) (63.7%)",
         "boardOnWeb": false
       }
     },
@@ -3252,6 +4898,31 @@
         "hasBonds": false,
         "omaniPct": 96.06,
         "foreignPct": 3.58,
+        "majorTotalPct": 45.56,
+        "shareholderCount": 1006,
+        "topHolders": [
+          {
+            "name": "AL WAHAJ INVESTMENT COMPANY LLC",
+            "pct": 15.81
+          },
+          {
+            "name": "AL SIRAJ HOLDINGS SAOC",
+            "pct": 11.29
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 6.39
+          },
+          {
+            "name": "Mohammed Abdullah Issa Al Harthy (محمد عبدالله عيسى الحارثى)",
+            "pct": 6.11
+          },
+          {
+            "name": "SALIM INTERNATIONAL INVESTMENT HOLDING LLC",
+            "pct": 5.96
+          }
+        ],
+        "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (15.8%)",
         "boardOnWeb": true
       }
     },
@@ -3291,6 +4962,35 @@
         "hasBonds": false,
         "omaniPct": 90.17,
         "foreignPct": 0.24,
+        "majorTotalPct": 85.6,
+        "shareholderCount": 137,
+        "topHolders": [
+          {
+            "name": "Ali Kamal Mohammed Dawood (على كمال محمد داود)",
+            "pct": 39.48
+          },
+          {
+            "name": "Ahmed Mohsin Ali Al Lawatia (احمد محسن على اللواتيا)",
+            "pct": 17.62
+          },
+          {
+            "name": "Al Saud Limited / Ubhar Capital (شركه السعود المحدوده / اوبار للاستثمارات الماليه)",
+            "pct": 8.37
+          },
+          {
+            "name": "ALIA SAMI KAMAL MOHAMED DAUD",
+            "pct": 7.34
+          },
+          {
+            "name": "OMAR SAMI KAMAL MOHAMED DAUD",
+            "pct": 7.34
+          },
+          {
+            "name": "Mohammed Dawood (محمد داود)",
+            "pct": 5.45
+          }
+        ],
+        "topHolderLabel": "Ali Kamal Mohammed Dawood (على كمال محمد داود) (39.5%)",
         "boardOnWeb": false
       }
     },
@@ -3330,6 +5030,35 @@
         "hasBonds": false,
         "omaniPct": 83.07,
         "foreignPct": 0.01,
+        "majorTotalPct": 67.29,
+        "shareholderCount": 224,
+        "topHolders": [
+          {
+            "name": "Al Saud Limited / Ubhar Capital (شركه السعود المحدوده / اوبار للاستثمارات الماليه)",
+            "pct": 14.18
+          },
+          {
+            "name": "Bin Omair Investment LLC (بن عمير للاستثمار ش م م)",
+            "pct": 12.56
+          },
+          {
+            "name": "AL BARAKA INVESTMENT CO LLC",
+            "pct": 11.41
+          },
+          {
+            "name": "SALALAH MILLS CO SAOG",
+            "pct": 11.37
+          },
+          {
+            "name": "AL WAHAJ INVESTMENT COMPANY LLC",
+            "pct": 11.09
+          },
+          {
+            "name": "AL RAWAS HOLDING SAOC",
+            "pct": 6.68
+          }
+        ],
+        "topHolderLabel": "Al Saud Limited / Ubhar Capital (شركه السعود المحدوده / اوبار للاستثمارات الماليه) (14.2%)",
         "boardOnWeb": true
       }
     },
@@ -3369,6 +5098,31 @@
         "hasBonds": true,
         "omaniPct": 72.92,
         "foreignPct": 0.55,
+        "majorTotalPct": 46.8,
+        "shareholderCount": 407,
+        "topHolders": [
+          {
+            "name": "Waleed Omar Abdul Munem Al Zawawi (وليد عمر عبدالمنعم الزواوى)",
+            "pct": 19.98
+          },
+          {
+            "name": "Reem Omar Abdul Munem Al Zawawi (ريم عمر عبدالمنعم الزواويه)",
+            "pct": 7.98
+          },
+          {
+            "name": "Areej Omar Abdul Munem Al Zawawi (اريج عمر عبدالمنعم الزواوى)",
+            "pct": 7.59
+          },
+          {
+            "name": "ZAWAWI TRADING CO LLC",
+            "pct": 5.92
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 5.33
+          }
+        ],
+        "topHolderLabel": "Waleed Omar Abdul Munem Al Zawawi (وليد عمر عبدالمنعم الزواوى) (20.0%)",
         "boardOnWeb": true
       }
     },
@@ -3408,6 +5162,23 @@
         "hasBonds": false,
         "omaniPct": 41.35,
         "foreignPct": 58.6,
+        "majorTotalPct": 89.46,
+        "shareholderCount": 88,
+        "topHolders": [
+          {
+            "name": "AMFIS HOLDINGS LIMITED",
+            "pct": 55.24
+          },
+          {
+            "name": "AL ANWAR INVESTMENTS SAOG",
+            "pct": 28.92
+          },
+          {
+            "name": "Mohammed Al Zubair Ali (محمد الزبير على)",
+            "pct": 5.3
+          }
+        ],
+        "topHolderLabel": "AMFIS HOLDINGS LIMITED (55.2%)",
         "boardOnWeb": false
       }
     },
@@ -3447,6 +5218,27 @@
         "hasBonds": false,
         "omaniPct": 88.31,
         "foreignPct": 10.65,
+        "majorTotalPct": 94.59,
+        "shareholderCount": 1432,
+        "topHolders": [
+          {
+            "name": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG",
+            "pct": 51.2
+          },
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 21.86
+          },
+          {
+            "name": "AL KHONJI INVEST LLC",
+            "pct": 11.54
+          },
+          {
+            "name": "Samih Onsi Naguib Sawiris (سميح انسى نجيب ساويرس)",
+            "pct": 9.99
+          }
+        ],
+        "topHolderLabel": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG (51.2%)",
         "boardOnWeb": true
       }
     },
@@ -3486,6 +5278,15 @@
         "hasBonds": false,
         "omaniPct": 0.0,
         "foreignPct": 100.0,
+        "majorTotalPct": 100.0,
+        "shareholderCount": 1,
+        "topHolders": [
+          {
+            "name": "SHELL OVERSEAS INVESTMENTS B V",
+            "pct": 100.0
+          }
+        ],
+        "topHolderLabel": "SHELL OVERSEAS INVESTMENTS B V (100.0%)",
         "boardOnWeb": false
       }
     },
@@ -3525,6 +5326,27 @@
         "hasBonds": false,
         "omaniPct": 42.75,
         "foreignPct": 21.05,
+        "majorTotalPct": 66.33,
+        "shareholderCount": 7405,
+        "topHolders": [
+          {
+            "name": "KAHRABEL FZE",
+            "pct": 35.0
+          },
+          {
+            "name": "MENA SOHAR 1 SPV LTD",
+            "pct": 20.0
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 5.73
+          },
+          {
+            "name": "QALHAT LIQUEFIED NATURAL GAS SAOC",
+            "pct": 5.6
+          }
+        ],
+        "topHolderLabel": "KAHRABEL FZE (35.0%)",
         "boardOnWeb": true
       }
     },
@@ -3564,6 +5386,23 @@
         "hasBonds": false,
         "omaniPct": 98.48,
         "foreignPct": 0.32,
+        "majorTotalPct": 83.66,
+        "shareholderCount": 423,
+        "topHolders": [
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 48.15
+          },
+          {
+            "name": "Omar Ahmed Said Al Ghuraibi (عمر احمد سعيد الغريبى)",
+            "pct": 22.75
+          },
+          {
+            "name": "MOHSIN AHMED ALAWI AL HADAD",
+            "pct": 12.76
+          }
+        ],
+        "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (48.1%)",
         "boardOnWeb": true
       }
     },
@@ -3603,6 +5442,35 @@
         "hasBonds": false,
         "omaniPct": 75.9,
         "foreignPct": 23.98,
+        "majorTotalPct": 76.92,
+        "shareholderCount": 438,
+        "topHolders": [
+          {
+            "name": "Qais Omani Establishment (مؤسسة قيس العمانية)",
+            "pct": 18.96
+          },
+          {
+            "name": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م)",
+            "pct": 17.55
+          },
+          {
+            "name": "AL BARIJ INTENATIONAL LLC",
+            "pct": 12.45
+          },
+          {
+            "name": "MASTERBAKER MARKETING LTD -",
+            "pct": 11.86
+          },
+          {
+            "name": "TAIZOON FAKHRUDDIN KHORAKIWALA",
+            "pct": 8.56
+          },
+          {
+            "name": "AL TAMMAN INVESTMENT LLC",
+            "pct": 7.54
+          }
+        ],
+        "topHolderLabel": "Qais Omani Establishment (مؤسسة قيس العمانية) (19.0%)",
         "boardOnWeb": true
       }
     },
@@ -3642,6 +5510,35 @@
         "hasBonds": false,
         "omaniPct": 15.56,
         "foreignPct": 27.05,
+        "majorTotalPct": 74.49,
+        "shareholderCount": 605,
+        "topHolders": [
+          {
+            "name": "KHALID  ABDULLA  MOHAMMED SAEED  ALJABERI",
+            "pct": 24.9
+          },
+          {
+            "name": "MALKAWI INTERNATIONAL TRADING LTD",
+            "pct": 24.13
+          },
+          {
+            "name": "Mohammed Sulaiman Ahmed Said Al Hoqani (محمد سليمان احمد سعيد الحوقانى)",
+            "pct": 8.79
+          },
+          {
+            "name": "Said Sulaiman Ahmed Al Hoqani (سعيد سليمان احمد الحوقانى)",
+            "pct": 6.44
+          },
+          {
+            "name": "Tariq Sulaiman Ahmed Al Hoqani (طارق سليمان احمد الحوقانى)",
+            "pct": 5.23
+          },
+          {
+            "name": "Al Awal National (الاول الوطنية)",
+            "pct": 5.0
+          }
+        ],
+        "topHolderLabel": "KHALID  ABDULLA  MOHAMMED SAEED  ALJABERI (24.9%)",
         "boardOnWeb": true
       }
     },
@@ -3681,6 +5578,19 @@
         "hasBonds": false,
         "omaniPct": 42.51,
         "foreignPct": 0.05,
+        "majorTotalPct": 78.11,
+        "shareholderCount": 790,
+        "topHolders": [
+          {
+            "name": "AL WAHAJ AL AZRAQ FOR MANUFACTURING",
+            "pct": 57.09
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 21.02
+          }
+        ],
+        "topHolderLabel": "AL WAHAJ AL AZRAQ FOR MANUFACTURING (57.1%)",
         "boardOnWeb": true
       }
     },
@@ -3720,6 +5630,19 @@
         "hasBonds": false,
         "omaniPct": 67.0,
         "foreignPct": 32.57,
+        "majorTotalPct": 47.83,
+        "shareholderCount": 14801,
+        "topHolders": [
+          {
+            "name": "AQUA HOLDING COMPANY",
+            "pct": 31.35
+          },
+          {
+            "name": "FISHERIES DEVELOPMENT OMAN LLC",
+            "pct": 16.48
+          }
+        ],
+        "topHolderLabel": "AQUA HOLDING COMPANY (31.4%)",
         "boardOnWeb": false
       }
     },
@@ -3759,6 +5682,31 @@
         "hasBonds": false,
         "omaniPct": 71.0,
         "foreignPct": 14.0,
+        "majorTotalPct": 84.67,
+        "shareholderCount": 10,
+        "topHolders": [
+          {
+            "name": "Al Shahbaa Investment LLC (شركه الشهباء للاستثمار ش م م)",
+            "pct": 39.67
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 20.0
+          },
+          {
+            "name": "CAPITAL EFINANCIAL GROUP LIMITED",
+            "pct": 10.0
+          },
+          {
+            "name": "PROVIDENT INVESTMENT HOLDING CO. W.L.L",
+            "pct": 10.0
+          },
+          {
+            "name": "SULTAN AHMAD AL HABTOOR",
+            "pct": 5.0
+          }
+        ],
+        "topHolderLabel": "Al Shahbaa Investment LLC (شركه الشهباء للاستثمار ش م م) (39.7%)",
         "boardOnWeb": false
       }
     },
@@ -3798,6 +5746,35 @@
         "hasBonds": false,
         "omaniPct": 99.11,
         "foreignPct": 0.0,
+        "majorTotalPct": 73.34,
+        "shareholderCount": 197,
+        "topHolders": [
+          {
+            "name": "Dhofar International Development & Investment Co (SAOG)",
+            "pct": 25.44
+          },
+          {
+            "name": "Economic Establishment for Trading & Contracting (المؤسسة الاقتصادية للتجارة والمقاولات)",
+            "pct": 14.21
+          },
+          {
+            "name": "DHOFAR FOODS AND INVESTMENT SAOG",
+            "pct": 10.45
+          },
+          {
+            "name": "Oman International Investment Company SAOC (الشركه الدوليه العمانيه للاستثمار ش م ع م)",
+            "pct": 10.19
+          },
+          {
+            "name": "Heirs of Hamad Hamoud Hamad Al Ghafri (ورثه حمد حمود حمد الغافرى)",
+            "pct": 7.29
+          },
+          {
+            "name": "Financial Services Co",
+            "pct": 5.76
+          }
+        ],
+        "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (25.4%)",
         "boardOnWeb": false
       }
     },
@@ -3837,6 +5814,27 @@
         "hasBonds": false,
         "omaniPct": 52.12,
         "foreignPct": 1.01,
+        "majorTotalPct": 38.26,
+        "shareholderCount": 1921,
+        "topHolders": [
+          {
+            "name": "MOHAMMED ALI AL NAKI",
+            "pct": 10.15
+          },
+          {
+            "name": "Mohammed Al Barwani LLC (شركه محمد البروانى  ش.م.م)",
+            "pct": 9.81
+          },
+          {
+            "name": "Emirates NBD PJSC (بنك الامارات دبى الوطنى ش م ع -)",
+            "pct": 9.37
+          },
+          {
+            "name": "Al Madina Real Estate Company (شركه المدينه العقاريه)",
+            "pct": 8.93
+          }
+        ],
+        "topHolderLabel": "MOHAMMED ALI AL NAKI (10.2%)",
         "boardOnWeb": false
       }
     },
@@ -3876,6 +5874,27 @@
         "hasBonds": false,
         "omaniPct": 77.96,
         "foreignPct": 1.4,
+        "majorTotalPct": 52.01,
+        "shareholderCount": 900,
+        "topHolders": [
+          {
+            "name": "Yassin Abdulaziz Ahmed Al Anizi (ياسين عبدالعزيز احمد العنيزى)",
+            "pct": 17.17
+          },
+          {
+            "name": "JAMAL SAID RAGJAB AL OJAILI",
+            "pct": 17.15
+          },
+          {
+            "name": "UNITED SECURITIES COMPANY /TRUST OMANI",
+            "pct": 9.83
+          },
+          {
+            "name": "Khalid Hilal Nasser Al Maawali (خالد هلال ناصر المعولى)",
+            "pct": 7.86
+          }
+        ],
+        "topHolderLabel": "Yassin Abdulaziz Ahmed Al Anizi (ياسين عبدالعزيز احمد العنيزى) (17.2%)",
         "boardOnWeb": false
       }
     },
@@ -3915,6 +5934,19 @@
         "hasBonds": false,
         "omaniPct": 81.35,
         "foreignPct": 0.18,
+        "majorTotalPct": 98.04,
+        "shareholderCount": 329,
+        "topHolders": [
+          {
+            "name": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG",
+            "pct": 80.84
+          },
+          {
+            "name": "ARAB AUTHORITY FOR AGRICULTURAL INVESTMENT & DEVELOPMENT",
+            "pct": 17.2
+          }
+        ],
+        "topHolderLabel": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG (80.8%)",
         "boardOnWeb": true
       }
     },
@@ -3954,6 +5986,23 @@
         "hasBonds": false,
         "omaniPct": 95.04,
         "foreignPct": 2.43,
+        "majorTotalPct": 16.68,
+        "shareholderCount": 690,
+        "topHolders": [
+          {
+            "name": "Musallam Ali Ahmed Al Maashani (مسلم على احمد المعشنى)",
+            "pct": 5.99
+          },
+          {
+            "name": "Abdulaziz Saud Salim Al Rashdi (عبدالعزيز سعود سالم الراشدى)",
+            "pct": 5.69
+          },
+          {
+            "name": "Said Abdullah Said Al Fahdi (سعيد عبدالله سعيد الفهدى)",
+            "pct": 5.0
+          }
+        ],
+        "topHolderLabel": "Musallam Ali Ahmed Al Maashani (مسلم على احمد المعشنى) (6.0%)",
         "boardOnWeb": false
       }
     },
@@ -3993,6 +6042,31 @@
         "hasBonds": true,
         "omaniPct": 99.96,
         "foreignPct": 0.03,
+        "majorTotalPct": 83.11,
+        "shareholderCount": 178,
+        "topHolders": [
+          {
+            "name": "Heirs of Sayyid Hamad Hamoud Hamad Al Busaidi (ورثه السيد حمد حمود حمد البوسعيدى)",
+            "pct": 40.69
+          },
+          {
+            "name": "SABCO LLC (سابكـــو  ش.م.م)",
+            "pct": 15.92
+          },
+          {
+            "name": "Heirs of Sayyid Sami Hamad Hamoud (ورثه السيد سامى حمد حمود)",
+            "pct": 15.19
+          },
+          {
+            "name": "Qais Omani Establishment (مؤسسة قيس العمانية)",
+            "pct": 6.31
+          },
+          {
+            "name": "Saleh Mohammed Talib Al Zakwani (صالح محمد طالب الزكوانى)",
+            "pct": 5.0
+          }
+        ],
+        "topHolderLabel": "Heirs of Sayyid Hamad Hamoud Hamad Al Busaidi (ورثه السيد حمد حمود حمد البوسعيدى) (40.7%)",
         "boardOnWeb": false
       }
     },
@@ -4032,6 +6106,15 @@
         "hasBonds": false,
         "omaniPct": 100.0,
         "foreignPct": 0.0,
+        "majorTotalPct": 100.0,
+        "shareholderCount": 1,
+        "topHolders": [
+          {
+            "name": "OQ SAOC",
+            "pct": 100.0
+          }
+        ],
+        "topHolderLabel": "OQ SAOC (100.0%)",
         "boardOnWeb": true
       }
     },
@@ -4071,6 +6154,31 @@
         "hasBonds": false,
         "omaniPct": 95.62,
         "foreignPct": 1.84,
+        "majorTotalPct": 58.5,
+        "shareholderCount": 586,
+        "topHolders": [
+          {
+            "name": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع)",
+            "pct": 20.59
+          },
+          {
+            "name": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG",
+            "pct": 13.29
+          },
+          {
+            "name": "Ibrahim Abdullah Rashid Al Ismaili (ابراهيم عبدالله راشد الاسماعيلى)",
+            "pct": 11.67
+          },
+          {
+            "name": "Mohammed Abdulhussain Abdullah Al Lawati (محمد عبدالحسين عبدالله اللواتى)",
+            "pct": 7.26
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 5.69
+          }
+        ],
+        "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (20.6%)",
         "boardOnWeb": true
       }
     },
@@ -4110,6 +6218,31 @@
         "hasBonds": false,
         "omaniPct": 97.69,
         "foreignPct": 1.17,
+        "majorTotalPct": 57.28,
+        "shareholderCount": 731,
+        "topHolders": [
+          {
+            "name": "Maqbool Ali Salman Al Lawati (مقبول على سلمان اللواتى)",
+            "pct": 25.08
+          },
+          {
+            "name": "JAWAHIR KHAMIS GHULOOM",
+            "pct": 12.47
+          },
+          {
+            "name": "Jaafar Ali Salman (جعفر على سلمان)",
+            "pct": 7.51
+          },
+          {
+            "name": "Heirs of Munira Mahdi Ali (ورثه منيره مهدى على رحمه الله)",
+            "pct": 6.65
+          },
+          {
+            "name": "Sultan Nasser Ahmed Al Ismaili (سلطان ناصر احمد الاسماعيلى)",
+            "pct": 5.57
+          }
+        ],
+        "topHolderLabel": "Maqbool Ali Salman Al Lawati (مقبول على سلمان اللواتى) (25.1%)",
         "boardOnWeb": false
       }
     },
@@ -4149,6 +6282,35 @@
         "hasBonds": false,
         "omaniPct": 82.14,
         "foreignPct": 10.66,
+        "majorTotalPct": 57.97,
+        "shareholderCount": 206,
+        "topHolders": [
+          {
+            "name": "Mohammed Habib Salman Al Lawati (محمد حبيب سلمان اللواتى)",
+            "pct": 14.63
+          },
+          {
+            "name": "Heirs of Hassan Abdullah Habib Al Lawati (ورثة حسن عبدالله حبيب اللواتي)",
+            "pct": 13.34
+          },
+          {
+            "name": "Fillmot Special Machine Engineering GmbH (فيلموت سبيشال ماشين انباوجى ام بى اتش)",
+            "pct": 10.0
+          },
+          {
+            "name": "Al Bustan Car Service Station (محطه البستان لخدمه السيارات)",
+            "pct": 5.0
+          },
+          {
+            "name": "Heirs of Ahmed Ibrahim Ahmed Al Karani (ورثه احمد ابراهيم احمد الكرانى -)",
+            "pct": 5.0
+          },
+          {
+            "name": "Hassan Ihsan Naseeb Al Naseeb (حسن احسان نصيب ال نصيب)",
+            "pct": 5.0
+          }
+        ],
+        "topHolderLabel": "Mohammed Habib Salman Al Lawati (محمد حبيب سلمان اللواتى) (14.6%)",
         "boardOnWeb": false
       }
     },
@@ -4188,6 +6350,35 @@
         "hasBonds": false,
         "omaniPct": 89.7,
         "foreignPct": 0.14,
+        "majorTotalPct": 66.86,
+        "shareholderCount": 467,
+        "topHolders": [
+          {
+            "name": "MOHAMMED ABDUL HUSSAIN BAQER AL LAWATI",
+            "pct": 11.0
+          },
+          {
+            "name": "Al Mikyal Trading, Import & Export LLC (شركة المكيال للتجارة والأستيراد والتصدير ش م م)",
+            "pct": 10.0
+          },
+          {
+            "name": "REDHA BAQIR SULAIMAN AL LAWATI",
+            "pct": 10.0
+          },
+          {
+            "name": "SICO BSC (c) (سيكو ش .م.ب (م))",
+            "pct": 9.86
+          },
+          {
+            "name": "Mohammed Al Zubair Ali (محمد الزبير على)",
+            "pct": 9.14
+          },
+          {
+            "name": "MUSCAT COMMERCIAL AGENCIES LLC",
+            "pct": 8.43
+          }
+        ],
+        "topHolderLabel": "MOHAMMED ABDUL HUSSAIN BAQER AL LAWATI (11.0%)",
         "boardOnWeb": false
       }
     },
@@ -4227,6 +6418,23 @@
         "hasBonds": false,
         "omaniPct": 99.91,
         "foreignPct": 0.0,
+        "majorTotalPct": 99.16,
+        "shareholderCount": 44,
+        "topHolders": [
+          {
+            "name": "Abdulrahman Nasser Humaid Al Naimi (عبدالرحمن ناصر حميد النعيمى)",
+            "pct": 49.6
+          },
+          {
+            "name": "Rashid Nasser Humaid Al Naimi (راشد ناصر حميد النعيمى)",
+            "pct": 40.06
+          },
+          {
+            "name": "Abdullah Nasser Humaid Abdullah Al Naimi (عبدالله ناصر حميد عبدالله النعيمى)",
+            "pct": 9.5
+          }
+        ],
+        "topHolderLabel": "Abdulrahman Nasser Humaid Al Naimi (عبدالرحمن ناصر حميد النعيمى) (49.6%)",
         "boardOnWeb": false
       }
     },
@@ -4266,6 +6474,19 @@
         "hasBonds": false,
         "omaniPct": 14.22,
         "foreignPct": 0.32,
+        "majorTotalPct": 92.51,
+        "shareholderCount": 423,
+        "topHolders": [
+          {
+            "name": "Ali Hamil Khadim Ghaith Al Ghaith Al Qubaisi (على هامل خادم غيث ال غيث القبيسى)",
+            "pct": 84.24
+          },
+          {
+            "name": "W.J. Towell & Co. LLC (دبليو جى تاول ش .م.م)",
+            "pct": 8.27
+          }
+        ],
+        "topHolderLabel": "Ali Hamil Khadim Ghaith Al Ghaith Al Qubaisi (على هامل خادم غيث ال غيث القبيسى) (84.2%)",
         "boardOnWeb": false
       }
     },
@@ -4305,6 +6526,27 @@
         "hasBonds": false,
         "omaniPct": 91.91,
         "foreignPct": 0.94,
+        "majorTotalPct": 44.62,
+        "shareholderCount": 837,
+        "topHolders": [
+          {
+            "name": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG",
+            "pct": 14.46
+          },
+          {
+            "name": "Mohammed Rashid Abdullah Fannah Al Araimi (محمد راشد عبدالله فنه العريمى)",
+            "pct": 13.35
+          },
+          {
+            "name": "AL BARAKA INVESTMENT CO LLC",
+            "pct": 10.92
+          },
+          {
+            "name": "MUSCAT MUNICIPALITY",
+            "pct": 5.89
+          }
+        ],
+        "topHolderLabel": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG (14.5%)",
         "boardOnWeb": false
       }
     },
@@ -4344,6 +6586,19 @@
         "hasBonds": false,
         "omaniPct": 8.74,
         "foreignPct": 28.75,
+        "majorTotalPct": 45.0,
+        "shareholderCount": 69,
+        "topHolders": [
+          {
+            "name": "Arab Mining Company (الشركة العربية للتعدين)",
+            "pct": 25.0
+          },
+          {
+            "name": "GULF INVESTMENT CORPORATION",
+            "pct": 20.0
+          }
+        ],
+        "topHolderLabel": "Arab Mining Company (الشركة العربية للتعدين) (25.0%)",
         "boardOnWeb": false
       }
     },
@@ -4383,6 +6638,15 @@
         "hasBonds": false,
         "omaniPct": 94.25,
         "foreignPct": 0.45,
+        "majorTotalPct": 84.93,
+        "shareholderCount": 611,
+        "topHolders": [
+          {
+            "name": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع)",
+            "pct": 84.93
+          }
+        ],
+        "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (84.9%)",
         "boardOnWeb": false
       }
     },
@@ -4422,6 +6686,27 @@
         "hasBonds": false,
         "omaniPct": 96.08,
         "foreignPct": 3.69,
+        "majorTotalPct": 67.03,
+        "shareholderCount": 125,
+        "topHolders": [
+          {
+            "name": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م)",
+            "pct": 40.46
+          },
+          {
+            "name": "SOCIAL PROTECTION FUND",
+            "pct": 15.11
+          },
+          {
+            "name": "Rajan Joseph Paul (راجن جوسف بول)",
+            "pct": 6.0
+          },
+          {
+            "name": "Suhail Salim Abdullah Al Mukhaini Bahwan (سهيل سالم عبدالله المخيني بهوان)",
+            "pct": 5.46
+          }
+        ],
+        "topHolderLabel": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م) (40.5%)",
         "boardOnWeb": false
       }
     }

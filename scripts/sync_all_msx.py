@@ -3092,9 +3092,17 @@ def build_screener_metrics(comp):
     np_g = _pick_val(_row_vals("keyStats", "npGrowth"), ("FY2025", "Q26_CUR", "FY2024"))
     d_to_eq = _pick_val(_row_vals("keyStats", "debtToEquity"), ("Q26_CUR", "FY2025", "FY2024"))
 
-    own_bd = (comp.get("ownership") or {}).get("breakdown") or []
+    own = comp.get("ownership") or {}
+    own_bd = own.get("breakdown") or []
     omani_pct = next((b.get("pct") for b in own_bd if "Omani" in str(b.get("label"))), None)
     foreign_pct = next((b.get("pct") for b in own_bd if "Foreign" in str(b.get("label"))), None)
+    maj_raw = own.get("majorInvestors") or []
+    top_holders = [
+        {"name": str(h.get("name") or "").strip(), "pct": round(float(h.get("stakePct")), 2)}
+        for h in maj_raw[:6]
+        if h.get("name") and h.get("stakePct") is not None
+    ]
+    top_holder_label = f"{top_holders[0]['name']} ({top_holders[0]['pct']:.1f}%)" if top_holders else None
 
     return {
         "pe": pe,
@@ -3117,6 +3125,10 @@ def build_screener_metrics(comp):
         "hasBonds": len(dp.get("bonds") or []) > 0,
         "omaniPct": omani_pct,
         "foreignPct": foreign_pct,
+        "majorTotalPct": own.get("majorTotalPct"),
+        "shareholderCount": own.get("shareholderCount"),
+        "topHolders": top_holders,
+        "topHolderLabel": top_holder_label,
         "boardOnWeb": bool((comp.get("governance") or {}).get("boardDisclosedOnWebsite")),
     }
 
