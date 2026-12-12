@@ -3466,7 +3466,7 @@
         const v = document.getElementById(id)?.value;
         return (v !== "" && v != null && isFinite(Number(v))) ? Number(v) : null;
       };
-      const fx = currRate();
+      const fx = fxRate();
       const mcapMinDisp = numOrNull("scr-mcap-min");
       const mcapMinOmr = mcapMinDisp != null ? (mcapMinDisp * 1e6) / fx : null;
       const peMax = numOrNull("scr-pe-max");
@@ -3631,7 +3631,7 @@
     function exportScreenerCsv() {
       const list = getScreenerFiltered();
       const cCode = currCode();
-      const fx = currRate();
+      const fx = fxRate();
       const headers = ["Ticker", "Company", "Sector", "Market", `Price (${cCode})`, "1D %", "1Y %", `Market Cap (${cCode})`, "P/E", "P/B", "EV/EBITDA", "Div Yield %", "ROE %", "Net Margin %", "NP YoY %", `Total Debt (${cCode})`, "Debt/EBITDA"];
       const csvEsc = (v) => {
         const s = v == null ? "" : String(v);
