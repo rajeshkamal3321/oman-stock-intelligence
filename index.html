@@ -257,6 +257,43 @@
     html.light .rk-logo-adaptive {
       filter: opacity(0.90);
     }
+
+    .disclaimer-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: help;
+    }
+    .disclaimer-popover {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      width: min(92vw, 680px);
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 11px;
+      line-height: 1.55;
+      z-index: 60;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    }
+    html.dark .disclaimer-popover {
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #cbd5e1;
+    }
+    html.light .disclaimer-popover {
+      background: #ffffff;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      color: #334155;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+    .disclaimer-trigger:hover .disclaimer-popover,
+    .disclaimer-trigger:focus-within .disclaimer-popover {
+      display: block;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -381,13 +418,6 @@
             <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-400"></i>
             <span>Browse All <span id="home-dir-count">113</span> Companies</span>
           </button>
-        </div>
-
-        <div class="mt-10 pt-6 border-t border-slate-800/70 text-left">
-          <div class="glass-card rounded-xl p-4 border border-amber-500/25 bg-amber-500/5 text-[11px] leading-relaxed text-slate-400">
-            <span class="font-semibold text-amber-300 font-mono uppercase tracking-wider">Data &amp; Authenticity Disclaimer:</span>
-            Oman Stock Intelligence is an independent analytics dashboard compiled from publicly available Muscat Stock Exchange (<span class="font-mono">msx.om</span>), Muscat Clearing &amp; Depository (<span class="font-mono">mcd.om</span>), and corporate filings via automated extraction. <strong class="text-slate-300 font-medium">No representation, warranty, or guarantee is made as to the authenticity, completeness, timeliness, or accuracy/correctness of any financial, ownership, debt, governance, or market data displayed.</strong> Automated extraction may contain parsing errors or omissions; all figures should be independently verified against original primary filings before making any financial or investment decision. Not financial advice and not affiliated with or endorsed by MSX or MCD.
-          </div>
         </div>
       </div>
     </section>
@@ -1289,7 +1319,13 @@
   <!-- FOOTER -->
   <footer class="border-t border-slate-900 bg-slate-950 py-4 px-6 text-center text-xs text-slate-500">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>Oman Stock Intelligence — Informational only; no warranty as to data authenticity or accuracy. Independently verify against primary msx.om / mcd.om filings.</span>
+      <div class="disclaimer-trigger" tabindex="0">
+        <span class="underline decoration-dotted underline-offset-4 hover:text-slate-300 transition-colors">Oman Stock Intelligence — Informational only; no warranty as to data authenticity or accuracy. Independently verify against primary msx.om / mcd.om filings.</span>
+        <div id="footer-disclaimer-popover" class="disclaimer-popover" role="tooltip">
+          <span class="font-semibold text-amber-400 font-mono uppercase tracking-wider">Data &amp; Authenticity Disclaimer:</span>
+          Oman Stock Intelligence is an independent analytics dashboard compiled from publicly available Muscat Stock Exchange (<span class="font-mono">msx.om</span>), Muscat Clearing &amp; Depository (<span class="font-mono">mcd.om</span>), and corporate filings via automated extraction. <strong class="font-medium">No representation, warranty, or guarantee is made as to the authenticity, completeness, timeliness, or accuracy/correctness of any financial, ownership, debt, governance, or market data displayed.</strong> Automated extraction may contain parsing errors or omissions; all figures should be independently verified against original primary filings before making any financial or investment decision. Not financial advice and not affiliated with or endorsed by MSX or MCD.
+        </div>
+      </div>
       <span id="footer-status">msx.om • mcd.om</span>
     </div>
   </footer>
