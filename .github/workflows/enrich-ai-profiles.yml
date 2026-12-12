@@ -1,13 +1,13 @@
-name: Enrich AI Company Overviews & Segments (Gemini)
+name: Quarterly AI, Debt & Governance Enrichment (Gemini)
 
 on:
   schedule:
-    # Quarterly on the 2nd of Jan, Apr, Jul, Oct at 06:00 UTC (after annual/quarterly report season)
+    # Quarterly on the 2nd of Jan, Apr, Jul, Oct at 06:00 UTC (10:00 Oman GST, after annual/quarterly report season)
     - cron: "0 6 2 1,4,7,10 *"
   workflow_dispatch:
     inputs:
       tickers:
-        description: "Optional comma-separated tickers (e.g. OTEL,OQBI). Leave blank for all missing."
+        description: "Optional comma-separated tickers (e.g. OTEL,OQBI). Leave blank for quarterly refresh."
         required: false
         default: ""
       model:
@@ -22,7 +22,7 @@ permissions:
 jobs:
   enrich-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,7 +38,12 @@ jobs:
           node-version: "20"
 
       - name: Install AI & PDF dependencies
-        run: pip install -r requirements-ai.txt
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-ai.txt
+
+      - name: Pre-sync latest MSX filings & XBRL statements
+        run: python3 scripts/sync_all_msx.py
 
       - name: Enrich company overviews & business segments via Gemini API
         env:
@@ -50,15 +55,35 @@ jobs:
             python3 scripts/enrich_overviews_ai.py --only-missing --model "${{ inputs.model || 'gemini-4-hydrogen' }}"
           fi
 
-      - name: Commit updated data/ai_profiles.json back to repo
+      - name: Refresh debt note schedules for new/missing filings via Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.tickers }}" ]; then
+            python3 scripts/extract_debt_notes.py --dump-excerpts --run-gemini --tickers "${{ inputs.tickers }}" --gemini-model "${{ inputs.model || 'gemini-4-hydrogen' }}"
+          else
+            python3 scripts/extract_debt_notes.py --dump-excerpts --run-gemini --only-stale --gemini-model "${{ inputs.model || 'gemini-4-hydrogen' }}"
+          fi
+
+      - name: Refresh corporate governance (Board & Management) via Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.tickers }}" ]; then
+            python3 scripts/refresh_governance_ai.py --tickers "${{ inputs.tickers }}" --model "${{ inputs.model || 'gemini-4-hydrogen' }}"
+          else
+            python3 scripts/refresh_governance_ai.py --only-corporate --model "${{ inputs.model || 'gemini-4-hydrogen' }}"
+          fi
+
+      - name: Commit updated enrichment JSONs back to repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ai_profiles.json
-          git diff --staged --quiet || git commit -m "chore: refresh AI-grounded MSX company overviews & segments"
+          git add data/ai_profiles.json data/debt_profiles.json data/corporate_governance_overrides.json
+          git diff --staged --quiet || git commit -m "chore: quarterly refresh of AI overviews, debt notes, and governance"
           git push
 
-      - name: Refresh all 115 company JSONs & build dist/
+      - name: Refresh all 113 company JSONs & build dist/
         run: |
           python3 scripts/sync_all_msx.py
           npm run build

@@ -92,7 +92,8 @@ def find_indebted_targets():
         }
         if not periods:
             continue
-        ref_p = "FY2025" if "FY2025" in periods else periods[-1]
+        fy_periods = [p for p in periods if p.startswith("FY")]
+        ref_p = fy_periods[-1] if fy_periods else periods[-1]
         bs_snap = {k: (bs.get(k) or {}).get(ref_p) for k in DEBT_KEYS}
         bs_debt = bs_snap.get("debt") or 0.0
         bs_ds = bs_snap.get("debtSecurities") or 0.0
@@ -100,9 +101,9 @@ def find_indebted_targets():
         tot = bs_debt + bs_ds + bs_t1
         if any((bs_snap.get(k) or 0.0) > 0 for k in DEBT_KEYS) or tot > 0:
             filings = d.get("filings") or []
-            ann25 = next((f for f in filings if f.get("filingType") == "FY2025-Annual"), None)
-            if not ann25:
-                ann25 = next((f for f in filings if "Annual" in (f.get("filingType") or "")), None)
+            ann_filings = [f for f in filings if "Annual" in (f.get("filingType") or "")]
+            ann_filings.sort(key=lambda f: f.get("filingType") or "", reverse=True)
+            ann25 = ann_filings[0] if ann_filings else None
             targets.append({
                 "ticker": sym,
                 "name": d.get("name") or sym,
@@ -238,12 +239,12 @@ def stage_dump(targets):
     print(f"Done dumping excerpts: {ok_n}/{len(targets)} OK -> {EXCERPT_DIR}/_manifest.json")
 
 
-def ask_gemma_debt(sym, excerpt_txt):
-    prompt = f"""Extract the complete audited Borrowings, Loans, Bonds/Sukuk, Currency Breakdown, Maturity Profile, Effective Interest Rate, and Covenants from these {sym} FY2025 Financial Statement Notes.
+def build_debt_prompt(sym, excerpt_txt):
+    return f"""Extract the complete audited Borrowings, Loans, Bonds/Sukuk, Currency Breakdown, Maturity Profile, Effective Interest Rate, and Covenants from these {sym} Financial Statement Notes.
 
 CRITICAL RULES:
 1. Check units in the note header ("RO '000", "Thousands", "OMR millions", or exact "OMR" / "RO"). Set "unitMultiplier" to 1000 if amounts in the borrowing tables are in RO '000, 1000000 if in OMR millions, or 1 if exact OMR. Extract table numbers AS PRINTED in the PDF (do NOT pre-multiply them when setting unitMultiplier != 1).
-2. Extract ONLY latest year-end carrying values (usually 2025; fallback 2024 if latest shown is 2024) — do NOT mix prior year comparatives or Parent-only totals when Consolidated exists.
+2. Extract ONLY latest year-end/period carrying values — do NOT mix prior year comparatives or Parent-only totals when Consolidated exists.
 3. NEVER invent bank names, renewal dates, or ISINs! If a field (e.g. bank name, renewal date, limit, maturity, ISIN) is not printed in the excerpt, set it to null.
 4. For "currencyBreakdown", list carrying amounts of borrowings/debt in OMR equivalent by currency (e.g. "OMR", "USD", "KWD", "SAR", "EUR", "AED"). Note: if the text explicitly states borrowings are only in OMR / no foreign currency exposure, output 1 row for "OMR" equal to total borrowings.
 5. For "loans", list each term loan, revolving facility, working capital loan, overdraft, export credit, Islamic Murabaha/Ijara/Wakala financing facility separately if disclosed (or grouped as described in the note).
@@ -287,6 +288,26 @@ Return strict JSON matching this structure:
 EXCERPT:
 {excerpt_txt[:26000]}
 """
+
+
+DEBT_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "unitMultiplier": {"type": "number"},
+        "weightedAvgRate": {"type": ["string", "null"]},
+        "sourceNoteRef": {"type": ["string", "null"]},
+        "currencyBreakdown": {"type": "array"},
+        "loans": {"type": "array"},
+        "bonds": {"type": "array"},
+        "covenants": {"type": "array"},
+        "maturityProfile": {"type": "object"},
+    },
+    "required": ["unitMultiplier", "currencyBreakdown", "loans", "bonds"],
+}
+
+
+def ask_gemma_debt(sym, excerpt_txt):
+    prompt = build_debt_prompt(sym, excerpt_txt)
     payload = {
         "model": MODEL,
         "temperature": 0.0,
@@ -295,20 +316,7 @@ EXCERPT:
             "type": "json_schema",
             "json_schema": {
                 "name": "debt_note_extract",
-                "schema": {
-                    "type": "object",
-                    "properties": {
-                        "unitMultiplier": {"type": "number"},
-                        "weightedAvgRate": {"type": ["string", "null"]},
-                        "sourceNoteRef": {"type": ["string", "null"]},
-                        "currencyBreakdown": {"type": "array"},
-                        "loans": {"type": "array"},
-                        "bonds": {"type": "array"},
-                        "covenants": {"type": "array"},
-                        "maturityProfile": {"type": "object"},
-                    },
-                    "required": ["unitMultiplier", "currencyBreakdown", "loans", "bonds"],
-                },
+                "schema": DEBT_JSON_SCHEMA,
             },
         },
         "messages": [
@@ -332,6 +340,33 @@ EXCERPT:
     with urllib.request.urlopen(req, timeout=180) as resp:
         res = json.loads(resp.read().decode("utf-8"))
     txt = (res["choices"][0]["message"].get("content") or "").strip()
+    txt = re.sub(r"^```(?:json)?\s*", "", txt)
+    txt = re.sub(r"\s*```$", "", txt)
+    m = re.search(r"\{.*\}", txt, re.S)
+    return json.loads(m.group(0))
+
+
+def ask_gemini_debt(sym, excerpt_txt, model="gemini-4-hydrogen"):
+    from google import genai
+
+    client = genai.Client()
+    prompt = (
+        "You are an Omani IFRS debt & treasury analyst extracting structured loan, bond, "
+        "and currency risk schedules from MSX audited footnotes. Be exact, never invent "
+        "undisclosed bank names or dates, and output JSON only.\n\n"
+        + build_debt_prompt(sym, excerpt_txt)
+    )
+    interaction = client.interactions.create(
+        model=model,
+        input=prompt,
+        response_format={
+            "type": "text",
+            "mime_type": "application/json",
+            "schema": DEBT_JSON_SCHEMA,
+        },
+        store=False,
+    )
+    txt = (interaction.output_text or "").strip()
     txt = re.sub(r"^```(?:json)?\s*", "", txt)
     txt = re.sub(r"\s*```$", "", txt)
     m = re.search(r"\{.*\}", txt, re.S)
@@ -456,20 +491,35 @@ def normalize_extracted(raw, target):
     }
 
 
-def stage_gemma(max_n=0, tickers_filter=None):
+def stage_extract(mode="gemma", max_n=0, tickers_filter=None, gemini_model="gemini-4-hydrogen", only_stale=False):
     mpath = os.path.join(EXCERPT_DIR, "_manifest.json")
     manifest = json.load(open(mpath, encoding="utf-8"))
     targets = manifest["targets"]
     if tickers_filter:
         tset = {x.strip().upper() for x in tickers_filter.split(",") if x.strip()}
         targets = [t for t in targets if t["ticker"] in tset]
+
+    profiles = json.load(open(OUT_PATH, encoding="utf-8")) if os.path.exists(OUT_PATH) else {}
+    if only_stale:
+        stale_targets = []
+        for t in targets:
+            existing = profiles.get(t["ticker"])
+            if not existing or (t.get("filingUrl") and existing.get("sourceFilingUrl") != t.get("filingUrl")):
+                stale_targets.append(t)
+        print(f"--only-stale: {len(stale_targets)}/{len(targets)} companies have new or missing debt profiles.")
+        targets = stale_targets
+
     if max_n and max_n > 0:
         targets = targets[:max_n]
 
-    profiles = json.load(open(OUT_PATH, encoding="utf-8")) if os.path.exists(OUT_PATH) else {}
+    if not targets:
+        print("No debt profiles need extraction.")
+        return
+
     recon = []
     t0 = time.time()
-    print(f"Running local Gemma ({MODEL}) extraction across {len(targets)} companies...")
+    engine_label = f"Gemini ({gemini_model})" if mode == "gemini" else f"local Gemma ({MODEL})"
+    print(f"Running {engine_label} extraction across {len(targets)} companies...")
 
     for idx_i, targ in enumerate(targets, 1):
         sym = targ["ticker"]
@@ -479,7 +529,7 @@ def stage_gemma(max_n=0, tickers_filter=None):
             continue
         etxt = open(epath, encoding="utf-8").read()
         try:
-            raw = ask_gemma_debt(sym, etxt)
+            raw = ask_gemini_debt(sym, etxt, model=gemini_model) if mode == "gemini" else ask_gemma_debt(sym, etxt)
             norm = normalize_extracted(raw, targ)
             profiles[sym] = norm
             ccy_sum = sum(x["amountOmr"] for x in norm["currencyBreakdown"])
@@ -523,6 +573,9 @@ def main():
     ap = argparse.ArgumentParser(description="Extract MSX 6_Notes debt disclosures")
     ap.add_argument("--dump-excerpts", action="store_true")
     ap.add_argument("--run-gemma", action="store_true")
+    ap.add_argument("--run-gemini", action="store_true")
+    ap.add_argument("--gemini-model", default="gemini-4-hydrogen")
+    ap.add_argument("--only-stale", action="store_true")
     ap.add_argument("--max", type=int, default=0)
     ap.add_argument("--tickers", default="")
     args = ap.parse_args()
@@ -531,15 +584,28 @@ def main():
     if args.tickers and args.dump_excerpts:
         tset = {x.strip().upper() for x in args.tickers.split(",") if x.strip()}
         targets = [t for t in targets if t["ticker"] in tset]
-    if args.max and args.dump_excerpts and not args.run_gemma:
+    if args.only_stale and args.dump_excerpts and os.path.exists(OUT_PATH):
+        existing_profiles = json.load(open(OUT_PATH, encoding="utf-8"))
+        targets = [
+            t for t in targets
+            if not existing_profiles.get(t["ticker"])
+            or (t.get("filingUrl") and existing_profiles[t["ticker"]].get("sourceFilingUrl") != t.get("filingUrl"))
+        ]
+    if args.max and args.dump_excerpts and not (args.run_gemma or args.run_gemini):
         targets = targets[: args.max]
 
     if args.dump_excerpts:
-        stage_dump(targets)
+        if targets:
+            stage_dump(targets)
+        else:
+            print("No stale or missing debt excerpts to dump.")
+            return
     if args.run_gemma:
-        stage_gemma(max_n=args.max, tickers_filter=args.tickers)
-    if not args.dump_excerpts and not args.run_gemma:
-        print(f"Found {len(targets)} indebted companies. Pass --dump-excerpts and/or --run-gemma.")
+        stage_extract(mode="gemma", max_n=args.max, tickers_filter=args.tickers, only_stale=args.only_stale)
+    if args.run_gemini:
+        stage_extract(mode="gemini", max_n=args.max, tickers_filter=args.tickers, gemini_model=args.gemini_model, only_stale=args.only_stale)
+    if not args.dump_excerpts and not args.run_gemma and not args.run_gemini:
+        print(f"Found {len(targets)} indebted companies. Pass --dump-excerpts and/or --run-gemma / --run-gemini.")
 
 
 if __name__ == "__main__":
