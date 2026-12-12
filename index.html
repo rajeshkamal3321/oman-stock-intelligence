@@ -1326,7 +1326,14 @@
           Oman Stock Intelligence is an independent analytics dashboard compiled from publicly available Muscat Stock Exchange (<span class="font-mono">msx.om</span>), Muscat Clearing &amp; Depository (<span class="font-mono">mcd.om</span>), and corporate filings via automated extraction. <strong class="font-medium">No representation, warranty, or guarantee is made as to the authenticity, completeness, timeliness, or accuracy/correctness of any financial, ownership, debt, governance, or market data displayed.</strong> Automated extraction may contain parsing errors or omissions; all figures should be independently verified against original primary filings before making any financial or investment decision. Not financial advice and not affiliated with or endorsed by MSX or MCD.
         </div>
       </div>
-      <span id="footer-status">msx.om • mcd.om</span>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
+        <span id="footer-status">msx.om • mcd.om</span>
+        <span id="visitor-counter" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/80 border border-slate-800 text-[11px] font-mono text-slate-400" title="Total visits">
+          <i data-lucide="eye" class="w-3 h-3 text-indigo-400"></i>
+          <span id="visitor-count-val">—</span>
+          <span>visits</span>
+        </span>
+      </div>
     </div>
   </footer>
 
@@ -4867,10 +4874,29 @@
       applyTheme("system");
     }
 
+    async function initVisitorCounter() {
+      const valEl = document.getElementById("visitor-count-val");
+      if (!valEl) return;
+      let counted = false;
+      try { counted = sessionStorage.getItem("osi_visit_counted") === "1"; } catch (_) {}
+      try {
+        const res = await fetch(`/api/visits?hit=${counted ? 0 : 1}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.count === "number" && Number.isFinite(data.count)) {
+          valEl.textContent = data.count.toLocaleString("en-US");
+          if (!counted) {
+            try { sessionStorage.setItem("osi_visit_counted", "1"); } catch (_) {}
+          }
+        }
+      } catch (_) {}
+    }
+
     const params = new URLSearchParams(window.location.search);
     const initialTicker = (params.get("ticker") || "").trim().toUpperCase();
     const initialView = (params.get("view") || "").trim().toLowerCase();
     loadWatchlist();
+    initVisitorCounter();
     if (initialTicker) {
       loadCompany(initialTicker);
     } else if (initialView === "screener") {
