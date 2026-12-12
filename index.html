@@ -290,6 +290,10 @@
             <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
             <span>All MSX (<span id="all-stocks-count">115</span>)</span>
           </button>
+          <button id="open-screener-btn" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-500/25 hover:text-white flex items-center gap-1.5 transition shrink-0" title="Screen all MSX SAOG stocks by valuation, yield, ROE, growth, and leverage">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>Screener</span>
+          </button>
           <div class="flex items-center gap-1.5" id="company-pills">
             <!-- Populated from ./data/index.json -->
           </div>
@@ -1181,6 +1185,131 @@
     </div>
   </div>
 
+  <!-- STOCK SCREENER MODAL -->
+  <div id="screener-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="glass-card rounded-2xl max-w-7xl w-full h-[90vh] flex flex-col border border-slate-700 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/60">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              MSX Stock Screener
+              <span id="scr-count-badge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">—</span>
+            </h3>
+            <p class="text-xs text-slate-400">Screen all MSX SAOG companies by valuation, dividend yield, profitability, growth, and leverage • Click any column to sort or row to open</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="scr-reset-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset</span>
+          </button>
+          <button id="scr-export-csv" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 hover:text-white hover:bg-indigo-600/40 transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export CSV</span>
+          </button>
+          <button id="close-screener-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Strategy Presets + Multi-Criteria Filters -->
+      <div class="p-3.5 border-b border-slate-800/70 space-y-3 bg-slate-900/40">
+        <!-- Quick Presets -->
+        <div id="scr-presets" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[11px] font-mono text-slate-400 mr-1">PRESETS:</span>
+          <button data-preset="all" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-indigo-600 text-white border border-indigo-500 transition">All SAOGs</button>
+          <button data-preset="dividend" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-emerald-500/50 transition">High Dividend (≥5%)</button>
+          <button data-preset="value" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Value (P/E ≤12 &amp; P/B ≤1.5)</button>
+          <button data-preset="roe" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Quality ROE (≥12%)</button>
+          <button data-preset="growth" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Profit Growth (≥15%)</button>
+          <button data-preset="lowdebt" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-indigo-500/50 transition">Low Leverage (Debt/EBITDA ≤2x)</button>
+          <button data-preset="bonds" class="scr-preset-btn px-2.5 py-1 rounded-lg font-mono bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-amber-500/50 transition">Bond / Sukuk Issuers</button>
+        </div>
+
+        <!-- Filter Inputs Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 xl:grid-cols-11 gap-2 text-[11px]">
+          <div class="col-span-2 sm:col-span-2 md:col-span-2">
+            <label class="block text-slate-400 font-mono mb-0.5">Search</label>
+            <input id="scr-search" type="text" placeholder="Ticker, name, ISIN..." class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Sector</label>
+            <select id="scr-sector" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="All">All Sectors</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Market</label>
+            <select id="scr-market" class="w-full px-2 py-1.5 bg-slate-900 border border-slate-700/80 rounded-lg text-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="All">All Markets</option>
+            </select>
+          </div>
+          <div>
+            <label id="scr-mcap-lbl" class="block text-slate-400 font-mono mb-0.5">Min MCap (M)</label>
+            <input id="scr-mcap-min" type="number" step="any" placeholder="e.g. 50" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Max P/E (x)</label>
+            <input id="scr-pe-max" type="number" step="any" placeholder="e.g. 15" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Max P/B (x)</label>
+            <input id="scr-pb-max" type="number" step="any" placeholder="e.g. 1.5" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Min Div %</label>
+            <input id="scr-div-min" type="number" step="any" placeholder="e.g. 5" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Min ROE %</label>
+            <input id="scr-roe-min" type="number" step="any" placeholder="e.g. 10" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Min NP YoY %</label>
+            <input id="scr-growth-min" type="number" step="any" placeholder="e.g. 10" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-mono mb-0.5">Max Debt/EBITDA</label>
+            <input id="scr-de-max" type="number" step="any" placeholder="e.g. 3" class="w-full px-2 py-1.5 font-mono bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Screener Results Table -->
+      <div class="flex-1 overflow-auto">
+        <table id="screener-table" class="w-full text-left border-collapse text-xs whitespace-nowrap">
+          <thead class="sticky top-0 bg-slate-950/95 backdrop-blur border-b border-slate-800 text-slate-400 z-10 select-none">
+            <tr>
+              <th data-sort="ticker" class="scr-th py-2.5 px-3 font-medium cursor-pointer hover:text-white sticky left-0 bg-slate-950/95 z-20">Ticker &amp; Company</th>
+              <th data-sort="sectorGroup" class="scr-th py-2.5 px-2.5 font-medium cursor-pointer hover:text-white">Sector</th>
+              <th id="scr-col-price" data-sort="price" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Price</th>
+              <th data-sort="dayChangePct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">1D %</th>
+              <th data-sort="perf1yPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">1Y %</th>
+              <th id="scr-col-mcap" data-sort="marketCapOmr" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Market Cap</th>
+              <th data-sort="pe" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">P/E</th>
+              <th data-sort="pb" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">P/B</th>
+              <th data-sort="evToEbitda" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">EV/EBITDA</th>
+              <th data-sort="divYieldPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Div %</th>
+              <th data-sort="roePct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">ROE %</th>
+              <th data-sort="netMarginPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Margin %</th>
+              <th data-sort="npGrowthPct" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">NP YoY %</th>
+              <th id="scr-col-debt" data-sort="totalDebtOmr" class="scr-th py-2.5 px-2.5 font-medium text-right cursor-pointer hover:text-white">Total Debt</th>
+              <th data-sort="debtToEbitda" class="scr-th py-2.5 px-3 font-medium text-right cursor-pointer hover:text-white">Debt/EBITDA</th>
+            </tr>
+          </thead>
+          <tbody id="scr-table-body" class="divide-y divide-slate-800/60">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- SHARE / MOBILE QR MODAL -->
   <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-slate-700 shadow-2xl relative">
@@ -1327,6 +1456,9 @@
       renderWatchlistPills();
       if (!document.getElementById("directory-modal").classList.contains("hidden")) {
         renderDirectoryTable();
+      }
+      if (!document.getElementById("screener-modal")?.classList.contains("hidden")) {
+        renderScreenerTable();
       }
       if (currentCompanyData) {
         renderDashboard(currentCompanyData);
@@ -3292,7 +3424,274 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         dirModal.classList.add("hidden");
+        document.getElementById("screener-modal")?.classList.add("hidden");
         shareModal.classList.add("hidden");
+      }
+    });
+
+    // ============================================================================
+    // 8B. CLIENT-SIDE MSX STOCK SCREENER
+    // ============================================================================
+    let scrSortCol = "marketCapOmr";
+    let scrSortDir = -1; // -1 desc, 1 asc
+    let scrBondOnly = false;
+    let scrPreset = "all";
+
+    function initScreenerOptions() {
+      const secSel = document.getElementById("scr-sector");
+      const mktSel = document.getElementById("scr-market");
+      if (!secSel || !mktSel || !watchlistData.length) return;
+      const prevSec = secSel.value;
+      const prevMkt = mktSel.value;
+      const secs = Array.from(new Set(watchlistData.map(c => c.sectorGroup).filter(Boolean))).sort();
+      const mkts = Array.from(new Set(watchlistData.map(c => c.market).filter(Boolean))).sort();
+      secSel.innerHTML = `<option value="All">All Sectors</option><option value="Flagship 8">Flagship 8</option>` + secs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      mktSel.innerHTML = `<option value="All">All Markets</option>` + mkts.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+      if ([...secSel.options].some(o => o.value === prevSec)) secSel.value = prevSec;
+      if ([...mktSel.options].some(o => o.value === prevMkt)) mktSel.value = prevMkt;
+    }
+
+    function scrGetMetric(c, col) {
+      if (col === "ticker" || col === "sectorGroup") return c[col] || "";
+      if (col === "price" || col === "dayChangePct" || col === "marketCapOmr") return c[col] != null ? Number(c[col]) : null;
+      const sc = c.screener || {};
+      return sc[col] != null ? Number(sc[col]) : null;
+    }
+
+    function getScreenerFiltered() {
+      const q = (document.getElementById("scr-search")?.value || "").trim().toUpperCase();
+      const sec = document.getElementById("scr-sector")?.value || "All";
+      const mkt = document.getElementById("scr-market")?.value || "All";
+      const numOrNull = (id) => {
+        const v = document.getElementById(id)?.value;
+        return (v !== "" && v != null && isFinite(Number(v))) ? Number(v) : null;
+      };
+      const fx = currRate();
+      const mcapMinDisp = numOrNull("scr-mcap-min");
+      const mcapMinOmr = mcapMinDisp != null ? (mcapMinDisp * 1e6) / fx : null;
+      const peMax = numOrNull("scr-pe-max");
+      const pbMax = numOrNull("scr-pb-max");
+      const divMin = numOrNull("scr-div-min");
+      const roeMin = numOrNull("scr-roe-min");
+      const growthMin = numOrNull("scr-growth-min");
+      const deMax = numOrNull("scr-de-max");
+
+      return watchlistData.filter(c => {
+        const sc = c.screener || {};
+        if (sec === "Flagship 8" && !c.isFlagship) return false;
+        else if (sec !== "All" && sec !== "Flagship 8" && c.sectorGroup !== sec) return false;
+        if (mkt !== "All" && c.market !== mkt) return false;
+        if (scrBondOnly && !sc.hasBonds) return false;
+        if (q && !(c.ticker.includes(q) || (c.name || "").toUpperCase().includes(q) || (c.sector || "").toUpperCase().includes(q) || (c.isin || "").toUpperCase().includes(q))) return false;
+        if (mcapMinOmr != null && Number(c.marketCapOmr || 0) < mcapMinOmr) return false;
+        if (peMax != null && (sc.pe == null || sc.pe <= 0 || sc.pe > peMax)) return false;
+        if (pbMax != null && (sc.pb == null || sc.pb <= 0 || sc.pb > pbMax)) return false;
+        if (divMin != null && (sc.divYieldPct == null || sc.divYieldPct < divMin)) return false;
+        if (roeMin != null && (sc.roePct == null || sc.roePct < roeMin)) return false;
+        if (growthMin != null && (sc.npGrowthPct == null || sc.npGrowthPct < growthMin)) return false;
+        if (deMax != null) {
+          const isNetCash = sc.netDebtOmr != null && sc.netDebtOmr <= 0;
+          if (!isNetCash && (sc.debtToEbitda == null || sc.debtToEbitda > deMax)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const va = scrGetMetric(a, scrSortCol);
+        const vb = scrGetMetric(b, scrSortCol);
+        if (va == null && vb == null) return 0;
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        if (typeof va === "string") return va.localeCompare(vb) * scrSortDir;
+        return (va - vb) * scrSortDir;
+      });
+    }
+
+    function renderScreenerTable() {
+      const tbody = document.getElementById("scr-table-body");
+      if (!tbody) return;
+      const cCode = currCode();
+      const mcapLbl = document.getElementById("scr-mcap-lbl");
+      if (mcapLbl) mcapLbl.textContent = `Min MCap (${cCode} M)`;
+      const cPrice = document.getElementById("scr-col-price");
+      const cMcap = document.getElementById("scr-col-mcap");
+      const cDebt = document.getElementById("scr-col-debt");
+      if (cPrice) cPrice.textContent = `Price (${cCode})`;
+      if (cMcap) cMcap.textContent = `Market Cap (${cCode})`;
+      if (cDebt) cDebt.textContent = `Total Debt (${cCode})`;
+
+      document.querySelectorAll(".scr-th").forEach(th => {
+        const col = th.getAttribute("data-sort");
+        const base = th.textContent.replace(/\s*[▲▼]$/, "");
+        th.textContent = col === scrSortCol ? `${base} ${scrSortDir === 1 ? "▲" : "▼"}` : base;
+      });
+
+      const list = getScreenerFiltered();
+      const badge = document.getElementById("scr-count-badge");
+      if (badge) badge.textContent = `${list.length} / ${watchlistData.length} matched`;
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="15" class="py-10 text-center text-slate-400">No MSX SAOG companies match your screening criteria. Click Reset to clear filters.</td></tr>`;
+        return;
+      }
+
+      const fmtPctCell = (v, colorize = false) => {
+        if (v == null || !isFinite(v)) return `<span class="text-slate-500">—</span>`;
+        const cls = colorize ? (v >= 0 ? "text-emerald-400" : "text-rose-400") : "text-slate-200";
+        return `<span class="${cls}">${colorize && v > 0 ? "+" : ""}${Number(v).toFixed(1)}%</span>`;
+      };
+      const fmtMultCell = (v) => (v != null && isFinite(v)) ? `${Number(v).toFixed(2)}x` : `<span class="text-slate-500">—</span>`;
+
+      tbody.innerHTML = list.map(c => {
+        const sc = c.screener || {};
+        const d1 = Number(c.dayChangePct || 0);
+        const safeT = escapeHtml(c.ticker);
+        const safeN = escapeHtml(c.name);
+        return `
+          <tr data-ticker="${safeT}" class="scr-row cursor-pointer transition hover:bg-slate-800/60">
+            <td class="py-2 px-3 sticky left-0 bg-slate-950/90 backdrop-blur">
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-indigo-400 w-11 shrink-0">${safeT}</span>
+                <span class="text-slate-100 font-medium truncate max-w-[190px]" title="${safeN}">${safeN}</span>
+                ${sc.hasBonds ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="Bond / Sukuk Issuer">BOND</span>' : ''}
+              </div>
+            </td>
+            <td class="py-2 px-2.5 text-slate-400">${escapeHtml(c.sectorGroup || "—")}</td>
+            <td class="py-2 px-2.5 text-right font-mono text-white font-semibold">${fmtPrice(c.price)}</td>
+            <td class="py-2 px-2.5 text-right font-mono ${d1 >= 0 ? "text-emerald-400" : "text-rose-400"}">${d1 >= 0 ? "+" : ""}${d1.toFixed(2)}%</td>
+            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.perf1yPct, true)}</td>
+            <td class="py-2 px-2.5 text-right font-mono text-slate-200">${fmtLarge(c.marketCapOmr)}</td>
+            <td class="py-2 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pe)}</td>
+            <td class="py-2 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pb)}</td>
+            <td class="py-2 px-2.5 text-right font-mono text-slate-300">${fmtMultCell(sc.evToEbitda)}</td>
+            <td class="py-2 px-2.5 text-right font-mono text-emerald-400">${sc.divYieldPct != null && sc.divYieldPct > 0 ? sc.divYieldPct.toFixed(2) + "%" : "<span class='text-slate-500'>—</span>"}</td>
+            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.roePct, false)}</td>
+            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.netMarginPct, false)}</td>
+            <td class="py-2 px-2.5 text-right font-mono">${fmtPctCell(sc.npGrowthPct, true)}</td>
+            <td class="py-2 px-2.5 text-right font-mono text-slate-300">${sc.totalDebtOmr != null && sc.totalDebtOmr > 0 ? fmtLarge(sc.totalDebtOmr) : "<span class='text-slate-500'>—</span>"}</td>
+            <td class="py-2 px-3 text-right font-mono text-slate-300">${fmtMultCell(sc.debtToEbitda)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function resetScreenerFilters() {
+      ["scr-search", "scr-mcap-min", "scr-pe-max", "scr-pb-max", "scr-div-min", "scr-roe-min", "scr-growth-min", "scr-de-max"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const sec = document.getElementById("scr-sector");
+      const mkt = document.getElementById("scr-market");
+      if (sec) sec.value = "All";
+      if (mkt) mkt.value = "All";
+      scrBondOnly = false;
+      scrSortCol = "marketCapOmr";
+      scrSortDir = -1;
+      setScreenerPresetBtn("all");
+      renderScreenerTable();
+    }
+
+    function setScreenerPresetBtn(preset) {
+      scrPreset = preset;
+      document.querySelectorAll(".scr-preset-btn").forEach(b => {
+        const act = b.getAttribute("data-preset") === preset;
+        b.classList.toggle("bg-indigo-600", act);
+        b.classList.toggle("text-white", act);
+        b.classList.toggle("border-indigo-500", act);
+        b.classList.toggle("bg-slate-900", !act);
+        b.classList.toggle("text-slate-300", !act);
+        b.classList.toggle("border-slate-700/80", !act);
+      });
+    }
+
+    function applyScreenerPreset(preset) {
+      resetScreenerFilters();
+      setScreenerPresetBtn(preset);
+      if (preset === "dividend") {
+        document.getElementById("scr-div-min").value = "5";
+        scrSortCol = "divYieldPct"; scrSortDir = -1;
+      } else if (preset === "value") {
+        document.getElementById("scr-pe-max").value = "12";
+        document.getElementById("scr-pb-max").value = "1.5";
+        scrSortCol = "pe"; scrSortDir = 1;
+      } else if (preset === "roe") {
+        document.getElementById("scr-roe-min").value = "12";
+        scrSortCol = "roePct"; scrSortDir = -1;
+      } else if (preset === "growth") {
+        document.getElementById("scr-growth-min").value = "15";
+        scrSortCol = "npGrowthPct"; scrSortDir = -1;
+      } else if (preset === "lowdebt") {
+        document.getElementById("scr-de-max").value = "2";
+        scrSortCol = "debtToEbitda"; scrSortDir = 1;
+      } else if (preset === "bonds") {
+        scrBondOnly = true;
+        scrSortCol = "totalDebtOmr"; scrSortDir = -1;
+      }
+      renderScreenerTable();
+    }
+
+    function exportScreenerCsv() {
+      const list = getScreenerFiltered();
+      const cCode = currCode();
+      const fx = currRate();
+      const headers = ["Ticker", "Company", "Sector", "Market", `Price (${cCode})`, "1D %", "1Y %", `Market Cap (${cCode})`, "P/E", "P/B", "EV/EBITDA", "Div Yield %", "ROE %", "Net Margin %", "NP YoY %", `Total Debt (${cCode})`, "Debt/EBITDA"];
+      const csvEsc = (v) => {
+        const s = v == null ? "" : String(v);
+        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const rows = list.map(c => {
+        const sc = c.screener || {};
+        return [
+          c.ticker, c.name, c.sectorGroup || "", c.market || "",
+          c.price != null ? (Number(c.price) * fx).toFixed(3) : "",
+          c.dayChangePct != null ? Number(c.dayChangePct).toFixed(2) : "",
+          sc.perf1yPct != null ? sc.perf1yPct.toFixed(2) : "",
+          c.marketCapOmr != null ? Math.round(Number(c.marketCapOmr) * fx) : "",
+          sc.pe ?? "", sc.pb ?? "", sc.evToEbitda ?? "", sc.divYieldPct ?? "",
+          sc.roePct ?? "", sc.netMarginPct ?? "", sc.npGrowthPct ?? "",
+          sc.totalDebtOmr != null ? Math.round(Number(sc.totalDebtOmr) * fx) : "",
+          sc.debtToEbitda ?? ""
+        ].map(csvEsc).join(",");
+      });
+      const blob = new Blob([[headers.map(csvEsc).join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MSX_Screener_${cCode}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    const screenerModal = document.getElementById("screener-modal");
+    document.getElementById("open-screener-btn").addEventListener("click", () => {
+      initScreenerOptions();
+      renderScreenerTable();
+      screenerModal.classList.remove("hidden");
+      safeCreateIcons();
+      document.getElementById("scr-search")?.focus();
+    });
+    document.getElementById("close-screener-modal").addEventListener("click", () => screenerModal.classList.add("hidden"));
+    screenerModal.addEventListener("click", (e) => { if (e.target === screenerModal) screenerModal.classList.add("hidden"); });
+    document.getElementById("scr-reset-btn").addEventListener("click", resetScreenerFilters);
+    document.getElementById("scr-export-csv").addEventListener("click", exportScreenerCsv);
+    document.getElementById("scr-presets").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-preset]");
+      if (btn) applyScreenerPreset(btn.getAttribute("data-preset"));
+    });
+    ["scr-search", "scr-sector", "scr-market", "scr-mcap-min", "scr-pe-max", "scr-pb-max", "scr-div-min", "scr-roe-min", "scr-growth-min", "scr-de-max"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => renderScreenerTable());
+    });
+    document.querySelectorAll(".scr-th").forEach(th => {
+      th.addEventListener("click", () => {
+        const col = th.getAttribute("data-sort");
+        if (scrSortCol === col) scrSortDir *= -1;
+        else { scrSortCol = col; scrSortDir = (col === "ticker" || col === "sectorGroup" || col === "pe" || col === "pb" || col === "debtToEbitda") ? 1 : -1; }
+        renderScreenerTable();
+      });
+    });
+    document.getElementById("scr-table-body").addEventListener("click", (e) => {
+      const row = e.target.closest("tr[data-ticker]");
+      if (row) {
+        screenerModal.classList.add("hidden");
+        selectCompany(row.getAttribute("data-ticker"));
       }
     });
 

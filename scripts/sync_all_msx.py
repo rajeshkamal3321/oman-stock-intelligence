@@ -3024,9 +3024,101 @@ def build_company_json(rec, bench_map, synced_stamp):
         "marketCapOmr": round(mcap_omr, 2),
         "marketCapFmt": fmt_omr_large(mcap_omr),
         "isFlagship": sym in FLAGSHIP_VERIFIED,
+        "screener": build_screener_metrics(company_obj),
         "dataFile": f"data/{sym}.json",
     }
     return company_obj, index_entry
+
+
+def build_screener_metrics(comp):
+    """Extract compact, verified valuation, profitability, growth, debt & ownership metrics for the client-side screener."""
+    st = comp.get("statements") or {}
+    val_cards = comp.get("valuation") or []
+    dp = comp.get("debtProfile") or {}
+    dp_kpis = dp.get("kpis") or {}
+    prices = (comp.get("series") or {}).get("prices") or []
+
+    def _parse_card_num(prefix):
+        for c in val_cards:
+            lbl = str(c.get("label") or "")
+            if lbl.lower().startswith(prefix.lower()):
+                v = str(c.get("value") or "").replace(",", "").strip()
+                m = re.match(r"^(-?\d+(?:\.\d+)?)\s*[x%]$", v, re.I)
+                if m:
+                    return float(m.group(1))
+        return None
+
+    def _row_vals(sec, key):
+        for r in st.get(sec) or []:
+            if r.get("key") == key:
+                return r.get("values") or {}
+        return {}
+
+    def _pick_val(vals, prefer=("FY2025", "FY2024", "Q26_CUR", "FY2023")):
+        for pk in prefer:
+            if pk in vals and vals[pk] is not None:
+                return vals[pk]
+        return None
+
+    rev_vals = _row_vals("incomeStatement", "revenue") or _row_vals("incomeStatement", "opInc")
+    np_vals = _row_vals("incomeStatement", "netProfit")
+    ebitda_vals = _row_vals("incomeStatement", "ebitda")
+    eq_vals = _row_vals("balanceSheet", "totalEquity") or _row_vals("balanceSheet", "equity")
+
+    rev_fy = _pick_val(rev_vals, ("FY2025", "FY2024", "FY2023"))
+    np_fy = _pick_val(np_vals, ("FY2025", "FY2024", "FY2023"))
+    ebitda_fy = _pick_val(ebitda_vals, ("FY2025", "FY2024", "FY2023"))
+    eq_lat = _pick_val(eq_vals, ("Q26_CUR", "FY2025", "FY2024"))
+
+    mcap = comp.get("marketCapOmr") or 0.0
+    pe = _parse_card_num("P/E Ratio")
+    if pe is None and mcap > 0 and np_fy and np_fy > 0:
+        pe = round(mcap / np_fy, 2)
+    pb = _parse_card_num("Price / Book") or _parse_card_num("P/B")
+    if pb is None and mcap > 0 and eq_lat and eq_lat > 0:
+        pb = round(mcap / eq_lat, 2)
+    ev_eb = _parse_card_num("EV / EBITDA")
+    if ev_eb is None and comp.get("sectorGroup") != "Banking" and mcap > 0 and ebitda_fy and ebitda_fy > 0:
+        nd = dp_kpis.get("netDebtOmr") or 0.0
+        if mcap + nd > 0:
+            ev_eb = round((mcap + nd) / ebitda_fy, 2)
+
+    perf_1y = round((prices[-1] / prices[0] - 1.0) * 100.0, 2) if (len(prices) >= 2 and prices[0] and prices[0] > 0) else None
+
+    roe = _pick_val(_row_vals("keyStats", "roe"), ("FY2025", "FY2024", "Q26_CUR"))
+    roa = _pick_val(_row_vals("keyStats", "roa"), ("FY2025", "FY2024", "Q26_CUR"))
+    net_margin = _pick_val(_row_vals("keyStats", "netMargin"), ("FY2025", "FY2024", "Q26_CUR"))
+    rev_g = _pick_val(_row_vals("keyStats", "revGrowth"), ("FY2025", "Q26_CUR", "FY2024"))
+    np_g = _pick_val(_row_vals("keyStats", "npGrowth"), ("FY2025", "Q26_CUR", "FY2024"))
+    d_to_eq = _pick_val(_row_vals("keyStats", "debtToEquity"), ("Q26_CUR", "FY2025", "FY2024"))
+
+    own_bd = (comp.get("ownership") or {}).get("breakdown") or []
+    omani_pct = next((b.get("pct") for b in own_bd if "Omani" in str(b.get("label"))), None)
+    foreign_pct = next((b.get("pct") for b in own_bd if "Foreign" in str(b.get("label"))), None)
+
+    return {
+        "pe": pe,
+        "pb": pb,
+        "evToEbitda": ev_eb,
+        "divYieldPct": round(float(comp.get("dividendYieldPct")), 2) if comp.get("dividendYieldPct") is not None else None,
+        "perf1yPct": perf_1y,
+        "revenueOmr": rev_fy,
+        "netProfitOmr": np_fy,
+        "netMarginPct": net_margin,
+        "roePct": roe,
+        "roaPct": roa,
+        "revGrowthPct": rev_g,
+        "npGrowthPct": np_g,
+        "totalDebtOmr": dp_kpis.get("totalDebtOmr"),
+        "netDebtOmr": dp_kpis.get("netDebtOmr"),
+        "debtToEbitda": dp_kpis.get("debtToEbitda"),
+        "debtToEquity": d_to_eq,
+        "interestCoverage": dp_kpis.get("interestCoverage"),
+        "hasBonds": len(dp.get("bonds") or []) > 0,
+        "omaniPct": omani_pct,
+        "foreignPct": foreign_pct,
+        "boardOnWeb": bool((comp.get("governance") or {}).get("boardDisclosedOnWebsite")),
+    }
 
 
 def main():
