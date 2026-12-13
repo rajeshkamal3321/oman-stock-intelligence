@@ -531,6 +531,8 @@ def parse_xbrl_statement_text(text, patterns, is_interim_is=False):
 
 BS_PATTERNS = {
     "shareCapital": [r"^Share\s+capital\b", r"^Issued\s+capital\b", r"^Unit\s+capital\b"],
+    "sharePremium": [r"^Share\s+premium\b"],
+    "goodwill": [r"^Goodwill\b"],
     "totalAssets": [r"^Total\s+assets\b"],
     "totalEquity": [
         r"^Total\s+equity\b(?!.*(?:liabilit|attributable))",
@@ -540,9 +542,13 @@ BS_PATTERNS = {
     ],
     "attrEquity": [r"^Total\s+[Ee]quity\s+attributable\s+to(?!.*liabilit)"],
     "totalLiabilities": [r"^Total\s+liabilities\b(?!.*equity)", r"^Total\s+llabilities\b(?!.*equity)"],
-    "loans": [r"^Loans\s+and\s+advances\b"],
+    "loans": [
+        r"^Loans\s+and\s+advances\b",
+        r"^Net\s+investment\s+in\s+finance\s+lease",
+        r"^Finance\s+lease\s+receivables\b",
+    ],
     "islamicFin": [r"^Islamic\s+financing\s+receivables\b"],
-    "deposits": [r"^Deposits\s+from\s+customers\b"],
+    "deposits": [r"^Deposits\s+from\s+customers\b", r"^Corporate\s+and\s+other\s+deposits\b"],
     "islamicDep": [
         r"^Islamic\s+customers?\s+deposit",
         r"^Total\s+[Ee]quity\s+of\s+unrestricted\s+investment\s+account",
@@ -593,6 +599,7 @@ BS_PATTERNS = {
     "payables": [
         r"^Trade\s+and\s+other\s+(?:current\s+)?payables\b",
         r"^Trade\s+payables\b",
+        r"^Accounts?\s+and\s+other\s+[Pp]ay\s*ables?\b",
         r"^Accounts?\s+[Pp]ay\s*ables?(?:\s+and\s+accrued\s+expenses)?\b",
         r"^Accruals\s+and\s+other\s+[Pp]ay\s*ables?\b",
         r"^Other\s+[Pp]ay\s*ables?\b",
@@ -601,7 +608,11 @@ BS_PATTERNS = {
     "totalNonCurrentLiabilities": [r"^Total\s+non-current\s+liabilities\b"],
     "retainedEarnings": [r"^Retained\s+earnings\b", r"^Accumulated\s+(?:profits?(?:\s*/\s*losses?)?|losses?)\b"],
     "reserves": [r"^Legal\s+reserve\b", r"^Other\s+reserves\b", r"^Statutory\s+reserve\b", r"^Units\s+surplus\b"],
-    "tier1Securities": [r"^Perpetual\s+(?:Tier\s*1|bonds)\b", r"^Subordinated\s+(?:debt|liabilities|sukuk)\b"],
+    "tier1Securities": [
+        r"^Perpetual\s+(?:Tier\s*1|bonds|sukuk|capital|notes)\b",
+        r"^Subordinated\s+(?:debt|liabilities|sukuk)\b",
+        r"^Other\s+equity\s+components\b",
+    ],
     "dueFromBanks": [r"^Due\s+from\s+banks\b", r"^Placements?\s+with\s+banks\b", r"^Bank\s+deposits\b"],
     "investmentSecurities": [
         r"^Investment\s+securities\b",
@@ -643,6 +654,7 @@ IS_PATTERNS = {
     "da": [r"^Depreciation(?:,\s*depletion)?\s+and\s+amortis?ation"],
     "financeIncome": [r"^Finance\s+income\b", r"^Total\s+finance\s+income\b", r"^Interest/Finance\s+income\b", r"^Interest\s+income\s+on\s+deposits\b"],
     "financeCosts": [r"^Finance\s+costs?\b", r"^Finance\s+charges?\b", r"^Total\s+finance\s+costs?\b"],
+    "netFinanceIncome": [r"^Net\s+finance\s+income\b"],
     "impairment": [
         r"^(?:Net\s+)?[Ii]mpairment\s+(?:losses?|charges?)\b",
         r"^Credit\s+loss\s+expense\b",
@@ -802,14 +814,20 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
             b_c = b_c_raw or 0.0
             l_nc = l_nc_raw or 0.0
             l_c = l_c_raw or 0.0
-            tot_borrow = (b_nc + b_c) if (b_nc_raw is not None or b_c_raw is not None) else (b_tot_raw or 0.0)
-            tot_lease = (l_nc + l_c) if (l_nc_raw is not None or l_c_raw is not None) else (l_tot_raw or 0.0)
-            tot_debt = tot_borrow + tot_lease
-            # Backfill long-term borrowings for Order-of-Liquidity filers (OMVS, LIVA, etc.) that report a single Borrowings line
-            if b_nc_raw is None and b_c_raw is None and b_tot_raw is not None:
+            # Backfill long-term borrowings for Order-of-Liquidity filers (NFCI, OMVS, LIVA, etc.) that report a single Borrowings line
+            if b_nc_raw is None and b_tot_raw is not None:
                 b_nc_raw = b_tot_raw
-            if l_nc_raw is None and l_c_raw is None and l_tot_raw is not None:
+                b_nc = b_tot_raw
+                tot_borrow = b_tot_raw + b_c
+            else:
+                tot_borrow = (b_nc + b_c) if (b_nc_raw is not None or b_c_raw is not None) else (b_tot_raw or 0.0)
+            if l_nc_raw is None and l_tot_raw is not None:
                 l_nc_raw = l_tot_raw
+                l_nc = l_tot_raw
+                tot_lease = l_tot_raw + l_c
+            else:
+                tot_lease = (l_nc + l_c) if (l_nc_raw is not None or l_c_raw is not None) else (l_tot_raw or 0.0)
+            tot_debt = tot_borrow + tot_lease
 
             rev_v = scale(inc, "revenue", idx)
             opex_v = scale(inc, "opEx", idx)
@@ -851,6 +869,22 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
             cash_v = scale(bs, "cash", idx)
             net_debt_v = round(tot_debt - cash_v, 2) if cash_v is not None else None
 
+            tot_eq_v = scale(bs, "totalEquity", idx)
+            attr_eq_v = scale(bs, "attrEquity", idx)
+            tier1_v = scale(bs, "tier1Securities", idx)
+            if attr_eq_v is not None:
+                equity_v = attr_eq_v
+            elif tot_eq_v is not None and tier1_v is not None and 0 < tier1_v < tot_eq_v:
+                equity_v = round(tot_eq_v - tier1_v, 2)
+            else:
+                equity_v = tot_eq_v
+
+            net_fin_inc_v = scale(inc, "netFinanceIncome", idx)
+            if net_fin_inc_v is None and rev_v is None and fin_inc_v is not None and fin_cost_v is not None:
+                net_fin_inc_v = round(fin_inc_v - abs(fin_cost_v), 2)
+            if rev_v is not None:
+                net_fin_inc_v = None
+
             return {
                 "revenue": rev_v,
                 "costOfSales": scale(inc, "costOfSales", idx),
@@ -874,6 +908,7 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
                 "opEx": opex_v,
                 "financeIncome": fin_inc_v,
                 "financeCosts": fin_cost_v,
+                "netFinanceIncome": net_fin_inc_v,
                 "impairment": scale(inc, "impairment", idx),
                 "insuranceServiceExp": scale(inc, "insuranceServiceExp", idx),
                 "insuranceServiceResult": scale(inc, "insuranceServiceResult", idx),
@@ -882,9 +917,11 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
                 "netProfit": net_p_v,
                 "eps": eps_v,
                 "shareCapital": scale(bs, "shareCapital", idx),
+                "sharePremium": scale(bs, "sharePremium", idx),
+                "goodwill": scale(bs, "goodwill", idx),
                 "assets": scale(bs, "totalAssets", idx),
-                "equity": scale(bs, "attrEquity", idx) or scale(bs, "totalEquity", idx),
-                "totalEquity": scale(bs, "totalEquity", idx),
+                "equity": equity_v,
+                "totalEquity": tot_eq_v,
                 "liabilities": scale(bs, "totalLiabilities", idx),
                 "loans": round((loans_c or 0.0) + isl_fin, 2) if (loans_c is not None or scale(bs, "islamicFin", idx) is not None) else None,
                 "deposits": round((dep_c or 0.0) + isl_dep, 2) if (dep_c is not None or scale(bs, "islamicDep", idx) is not None) else None,
@@ -907,7 +944,7 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
                 "totalNonCurrentLiabilities": scale(bs, "totalNonCurrentLiabilities", idx),
                 "retainedEarnings": scale(bs, "retainedEarnings", idx),
                 "reserves": scale(bs, "reserves", idx),
-                "tier1Securities": scale(bs, "tier1Securities", idx),
+                "tier1Securities": tier1_v,
                 "dueFromBanks": scale(bs, "dueFromBanks", idx),
                 "investmentSecurities": scale(bs, "investmentSecurities", idx),
                 "dueToBanks": scale(bs, "dueToBanks", idx),
@@ -1583,9 +1620,11 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("liabilities", "Total Liabilities", "currency", "total"),
             ("__section__", "sec_eq", "Shareholders' Equity"),
             ("shareCapital", "Share Capital", "currency", "normal"),
+            ("sharePremium", "Share Premium", "currency", "normal"),
             ("reserves", "Legal & Other Reserves", "currency", "normal"),
             ("retainedEarnings", "Retained Earnings", "currency", "normal"),
             ("equity", "Equity Attributable to Shareholders", "currency", "subtotal"),
+            ("tier1Securities", "Perpetual Sukuk / Tier-1 Capital", "currency", "normal"),
             ("totalEquity", "Total Equity", "currency", "total"),
             ("nav", "Book Value / NAV per Share (OMR)", "perShare", "normal"),
         ]
@@ -1605,6 +1644,7 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("__section__", "sec_fin", "Finance & Pre-Tax"),
             ("financeIncome", "Finance Income", "currency", "normal"),
             ("financeCosts", "Finance Costs", "currency", "normal"),
+            ("netFinanceIncome", "Net Finance Income", "currency", "subtotal"),
             ("impairment", "Impairment / Provisions", "currency", "normal"),
             ("profitBeforeTax", "Profit Before Tax", "currency", "subtotal"),
             ("taxExpense", "Income Tax Expense", "currency", "normal"),
@@ -1618,18 +1658,21 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("cash", "Cash & Bank Balances", "currency", "normal"),
             ("termDeposits", "Term Deposits", "currency", "normal"),
             ("receivables", "Trade & Other Receivables", "currency", "normal"),
+            ("loans", "Finance Lease & Factoring Receivables", "currency", "subtotal"),
             ("inventories", "Inventories", "currency", "normal"),
             ("totalCurrentAssets", "Total Current Assets", "currency", "subtotal"),
             ("__section__", "sec_nca", "Non-Current Assets"),
             ("ppe", "Property, Plant & Equipment", "currency", "normal"),
             ("investmentProperties", "Investment Properties", "currency", "normal"),
             ("rouAssets", "Right-of-Use Assets", "currency", "normal"),
+            ("goodwill", "Goodwill", "currency", "normal"),
             ("intangibles", "Intangible Assets & Goodwill", "currency", "normal"),
             ("investmentSecurities", "Investments & Financial Assets", "currency", "normal"),
             ("totalNonCurrentAssets", "Total Non-Current Assets", "currency", "subtotal"),
             ("assets", "Total Assets", "currency", "total"),
             ("__section__", "sec_cl", "Current Liabilities"),
             ("payables", "Trade & Other Payables", "currency", "normal"),
+            ("deposits", "Corporate & Customer Deposits", "currency", "normal"),
             ("borrowingsC", "Short-Term Borrowings", "currency", "normal"),
             ("leaseC", "Current Lease Liabilities", "currency", "normal"),
             ("totalCurrentLiabilities", "Total Current Liabilities", "currency", "subtotal"),
@@ -1640,9 +1683,11 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("liabilities", "Total Liabilities", "currency", "total"),
             ("__section__", "sec_eq", "Shareholders' Equity & Debt Summary"),
             ("shareCapital", "Share Capital", "currency", "normal"),
+            ("sharePremium", "Share Premium", "currency", "normal"),
             ("reserves", "Legal & Other Reserves", "currency", "normal"),
             ("retainedEarnings", "Retained Earnings", "currency", "normal"),
             ("equity", "Equity Attributable to Shareholders", "currency", "subtotal"),
+            ("tier1Securities", "Perpetual Sukuk / Tier-1 Capital", "currency", "normal"),
             ("totalEquity", "Total Equity", "currency", "total"),
             ("debt", "Total Debt (Borrowings + Leases)", "currency", "normal"),
             ("netDebt", "Net Debt (Total Debt − Cash)", "currency", "normal"),
@@ -1801,6 +1846,8 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
         ratio_defs = [
             ("__section__", "ks_growth", "Growth (YoY)"),
             ("revGrowth", "Revenue Growth (YoY)", "pct", "subtotal", False, lambda d, pri, af, y: pct_growth(d.get("revenue"), pri.get("revenue"))),
+            ("finIncGrowth", "Finance Income Growth (YoY)", "pct", "subtotal", False, lambda d, pri, af, y: pct_growth(d.get("financeIncome"), pri.get("financeIncome")) if d.get("revenue") is None else None),
+            ("netFinIncGrowth", "Net Finance Income Growth (YoY)", "pct", "normal", False, lambda d, pri, af, y: pct_growth(d.get("netFinanceIncome"), pri.get("netFinanceIncome")) if d.get("revenue") is None else None),
             ("gpGrowth", "Gross Profit Growth (YoY)", "pct", "normal", False, lambda d, pri, af, y: pct_growth(d.get("grossProfit"), pri.get("grossProfit"))),
             ("ebitdaGrowth", "EBITDA Growth (YoY)", "pct", "normal", False, lambda d, pri, af, y: pct_growth(d.get("ebitda"), pri.get("ebitda"))),
             ("ebitGrowth", "EBIT Growth (YoY)", "pct", "normal", False, lambda d, pri, af, y: pct_growth(d.get("opProfit"), pri.get("opProfit"))),
@@ -1809,7 +1856,7 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("grossMargin", "Gross Margin", "pct", "normal", False, lambda d, pri, af, y: pct_ratio(d.get("grossProfit"), d.get("revenue"))),
             ("ebitdaMargin", "EBITDA Margin", "pct", "subtotal", False, lambda d, pri, af, y: pct_ratio(d.get("ebitda"), d.get("revenue"))),
             ("ebitMargin", "EBIT Margin", "pct", "normal", False, lambda d, pri, af, y: pct_ratio(d.get("opProfit"), d.get("revenue"))),
-            ("netMargin", "Net Profit Margin", "pct", "subtotal", False, lambda d, pri, af, y: pct_ratio(d.get("netProfit"), d.get("revenue"))),
+            ("netMargin", "Net Profit Margin", "pct", "subtotal", False, lambda d, pri, af, y: pct_ratio(d.get("netProfit"), d.get("revenue") or d.get("financeIncome"))),
             ("roe", "Return on Equity (ROE)", "pct", "normal", True, lambda d, pri, af, y: pct_ratio(d["netProfit"] * af if d.get("netProfit") is not None else None, d.get("equity"))),
             ("roa", "Return on Assets (ROA)", "pct", "normal", True, lambda d, pri, af, y: pct_ratio(d["netProfit"] * af if d.get("netProfit") is not None else None, d.get("assets"))),
             ("__section__", "ks_cf", "Cash Conversion & CapEx"),
