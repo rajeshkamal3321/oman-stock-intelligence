@@ -727,6 +727,10 @@ IS_PATTERNS = {
         r"^Profit\s*/\s*\(loss\)\s+per\s+unit\b",
     ],
     "epsCont": [r"^Basic\s+earnings\s*\(loss\)\s+per\s+share\s+from\s+continuing\s+operations\b"],
+    "epsDiluted": [
+        r"^Total\s+diluted\s+earnings\s*\(loss\)\s+per\s+share\b",
+        r"^Diluted\s+earnings\s*\(loss\)\s+per\s+share\b",
+    ],
 }
 
 CF_PATTERNS = {
@@ -823,7 +827,7 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
             if not pair or pair[idx] is None:
                 return None
             val = pair[idx]
-            if k in ("eps", "epsCont"):
+            if k in ("eps", "epsCont", "epsDiluted"):
                 # Normalize baisa (> 1.5 on a par 0.100 stock) to OMR
                 return round(val / 1000.0, 4) if abs(val) > 1.5 else round(val, 4)
             if k == "nav":
@@ -890,6 +894,11 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
             eps_cont_v = scale(inc, "epsCont", idx)
             if (eps_v is None or eps_v == 0.0) and eps_cont_v not in (None, 0.0):
                 eps_v = eps_cont_v
+            eps_dil_v = scale(inc, "epsDiluted", idx)
+            if (eps_v is None or eps_v == 0.0) and eps_dil_v not in (None, 0.0):
+                eps_v = eps_dil_v
+            if eps_v == 0.0 and net_p_v is not None and abs(net_p_v) > 10000.0:
+                eps_v = None
 
             sga_v = scale(inc, "sgaExpenses", idx)
             if sga_v is None:
