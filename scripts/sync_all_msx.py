@@ -304,6 +304,8 @@ def parse_line_numbers_with_pos(line):
     clean = re.sub(r"\b\d{2}/\d{2}/\d{4}\b", lambda m: " " * len(m.group(0)), line)
     out = []
     for m in NUM_TOKEN_RE.finditer(clean):
+        if m.start() > 0 and clean[m.start() - 1].isalpha():
+            continue
         tk = m.group(0)
         raw_s = tk.replace(" ", "")
         neg = raw_s.startswith("(") and raw_s.endswith(")")
@@ -545,8 +547,10 @@ BS_PATTERNS = {
     "loans": [
         r"^Loans\s+and\s+advances\b",
         r"^Net\s+investment\s+in\s+finance\s+lease",
-        r"^Finance\s+lease\s+receivables\b",
+        r"^Finance\s+lease\s+receivables?\b",
     ],
+    "loansNC": [r"^Non-current\s+finance\s+lease\s+receivables?\b"],
+    "loansC": [r"^Current\s+finance\s+lease\s+receivables?\b"],
     "islamicFin": [r"^Islamic\s+financing\s+receivables\b"],
     "deposits": [r"^Deposits\s+from\s+customers\b", r"^Corporate\s+and\s+other\s+deposits\b"],
     "islamicDep": [
@@ -645,8 +649,8 @@ BS_PATTERNS = {
 
 IS_PATTERNS = {
     "revenue": [
-        r"^Revenue\b",
         r"^Total\s+revenue\b",
+        r"^Revenue\b(?!\s+from\s+dividends)",
         r"^Insurance\s+revenue\b",
         r"^Reinsurance\s+revenue\b",
         r"^Insurance\s+contract\s+revenue\b",
@@ -836,6 +840,11 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
 
         def build_period(idx):
             loans_c = scale(bs, "loans", idx)
+            if loans_c is None:
+                l_fl_nc = scale(bs, "loansNC", idx)
+                l_fl_c = scale(bs, "loansC", idx)
+                if l_fl_nc is not None or l_fl_c is not None:
+                    loans_c = round((l_fl_nc or 0.0) + (l_fl_c or 0.0), 2)
             isl_fin = scale(bs, "islamicFin", idx) or 0.0
             dep_c = scale(bs, "deposits", idx)
             isl_dep = scale(bs, "islamicDep", idx) or 0.0
@@ -1639,6 +1648,7 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("insuranceServiceExp", "Insurance Service Expenses", "currency", "normal"),
             ("insuranceServiceResult", "Insurance Service Result", "currency", "subtotal"),
             ("investmentIncome", "Net Investment Income", "currency", "normal"),
+            ("opInc", "Net Insurance & Investment Result", "currency", "subtotal"),
             ("otherOpInc", "Other Operating Income", "currency", "normal"),
             ("opEx", "Operating & Administrative Expenses", "currency", "normal"),
             ("opProfit", "Operating Profit (EBIT)", "currency", "subtotal"),
