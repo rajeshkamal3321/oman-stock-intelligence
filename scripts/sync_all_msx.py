@@ -1231,14 +1231,65 @@ def fetch_global_registries():
     except Exception as e:
         print(f"    Warning: msx.om/bonds.aspx/List fetch failed: {e}")
 
+    # Fetch live MSX Dividends Registry (msx.om/dividends.aspx/MasterList) across 2022-2027
+    # Attributed to true fiscal year: Jan-Apr AGM payouts (month <= 4) belong to FY(year-1),
+    # May-Dec interim payouts (month >= 5) belong to FY(year), unless Comment_en specifies a year.
+    msx_dps_by_sym = {}
+    try:
+        http_get("https://www.msx.om/dividends.aspx", timeout=20)
+        seen_divs = set()
+        for dy in range(2022, datetime.datetime.now().year + 2):
+            try:
+                d_rows = http_post_json(
+                    "https://www.msx.om/dividends.aspx/MasterList",
+                    {"Year": str(dy)},
+                    "https://www.msx.om/dividends.aspx",
+                    timeout=18,
+                    retries=1,
+                ).get("d", [])
+            except Exception:
+                d_rows = []
+            for dr in d_rows or []:
+                dsym = str(dr.get("Symbol") or "").strip().upper()
+                if not dsym or dsym not in saog_set:
+                    continue
+                cash_ro = parse_float(dr.get("CashRO1") or dr.get("CashRO"), 0.0)
+                if not cash_ro or cash_ro <= 0:
+                    continue
+                cutoff_str = str(dr.get("CutoffDate1") or dr.get("CutoffDate") or "").strip()
+                comment_en = str(dr.get("Comment_en") or "").strip()
+                dedup_key = (dsym, cutoff_str, round(cash_ro, 6), comment_en)
+                if dedup_key in seen_divs:
+                    continue
+                seen_divs.add(dedup_key)
+
+                fy = None
+                cm_yr = re.search(r"\b(20\d{2})\b", comment_en)
+                if cm_yr:
+                    fy = int(cm_yr.group(1))
+                elif cutoff_str:
+                    try:
+                        dt = datetime.datetime.strptime(cutoff_str, "%b %d, %Y")
+                        fy = (dt.year - 1) if dt.month <= 4 else dt.year
+                    except Exception:
+                        fy = None
+                if fy is None:
+                    fy = int(parse_float(dr.get("DividendYear"), dy))
+                fy_key = f"FY{fy}"
+                msx_dps_by_sym.setdefault(dsym, {})
+                msx_dps_by_sym[dsym][fy_key] = round(msx_dps_by_sym[dsym].get(fy_key, 0.0) + cash_ro, 5)
+        print(f"    Loaded MSX Dividends Registry across {len(msx_dps_by_sym)} SAOGs ({len(seen_divs)} payouts).")
+    except Exception as e:
+        print(f"    Warning: msx.om/dividends.aspx/MasterList fetch failed: {e}")
+
     print(f"    Discovered {len(universe)} active MSX SAOG public companies.")
-    return universe, mcd_saog, majors_by_isin, xsrf, mcd_cookies, msx_by_sym, fin_pref_by_sym, msx_bonds_by_sym
+    return universe, mcd_saog, majors_by_isin, xsrf, mcd_cookies, msx_by_sym, fin_pref_by_sym, msx_bonds_by_sym, msx_dps_by_sym
 
 
 # ==============================================================================
 # STEP 2: PER-COMPANY WORKER (MSX + MCD NATIONALITY + XBRL PDF PARSER)
 # ==============================================================================
-def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin_pref, msx_bonds=None):
+def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin_pref, msx_bonds=None, msx_dps=None):
     isin = mcd_info.get("ISINCode", "")
     snap_url = f"https://www.msx.om/snapshot.aspx?s={sym}"
     paid_up_cap = parse_float(mcd_info.get("CapitalPaid"), 0.0)
@@ -1386,6 +1437,7 @@ def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin
         "filings": chosen_filings,
         "parsedFin": parsed_fin,
         "msxBonds": msx_bonds or [],
+        "msxDps": msx_dps or {},
     }
 
 
@@ -1479,13 +1531,13 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             if period_map["Q26_PRI"].get("netProfit") is None:
                 period_map["Q26_PRI"]["netProfit"] = fp_pp
 
-    # Attach DPS per period and derive consistent subtotals (fcf, netDebt, ebit, ebitda, grossProfit)
+    # Attach DPS per period (MSX Dividends Registry overrides Cash Flow timing) and derive subtotals
     for k, d in period_map.items():
         if not isinstance(d, dict):
             continue
-        if dps_by_period and k in dps_by_period and d.get("dps") is None:
+        if dps_by_period and k in dps_by_period and dps_by_period[k] is not None:
             d["dps"] = dps_by_period[k]
-        if k == "Q26_CUR" and q26_dps is not None and d.get("dps") is None:
+        if k == "Q26_CUR" and q26_dps is not None:
             d["dps"] = q26_dps
         if d.get("profitBeforeTax") is None and d.get("pbtCf") is not None:
             d["profitBeforeTax"] = d["pbtCf"]
@@ -2787,17 +2839,19 @@ def build_company_json(rec, bench_map, synced_stamp):
                     return round(val, 4)
             return None
 
+        msx_dps = rec.get("msxDps") or {}
         dps_by_period = {}
         for idx_y, y in enumerate(yr_keys):
+            if y in msx_dps:
+                dps_by_period[y] = round(msx_dps[y], 4)
+                continue
             p_cur = pf[y]
             if p_cur.get("dps") is not None:
                 dps_by_period[y] = p_cur["dps"]
                 continue
-            # Check if dividends for fiscal year y were paid in the following period (y+1 or 9M 2026)
             next_p = pf.get("Q26_CUR") if (y == "FY2025" and pf.get("Q26_CUR")) else (pf.get(yr_keys[idx_y + 1]) if idx_y + 1 < len(yr_keys) else None)
             cur_dp = get_div_paid_dps(p_cur)
             nxt_dp = get_div_paid_dps(next_p) if next_p else None
-            # For FY2025, if 9M 2026 has cash dividends paid (March/April 2026 AGM payout for FY2025) and FY2025 wasn't a semi-annual payer where 9M 2026 is smaller than H1+H2
             if y == "FY2025" and nxt_dp is not None and (cur_dp is None or nxt_dp >= cur_dp * 0.75):
                 dps_by_period[y] = nxt_dp
             elif cur_dp is not None:
@@ -2805,11 +2859,9 @@ def build_company_json(rec, bench_map, synced_stamp):
             else:
                 dps_by_period[y] = nxt_dp
 
-        # 9M 2026 interim row: only show a 9M 2026 DPS if an interim dividend for 2026 was explicitly set (not the FY2025 final dividend paid in March/April 2026)
-        q26_dps = q_cur.get("dps")
+        q26_dps = round(msx_dps["FY2026"], 4) if "FY2026" in msx_dps else q_cur.get("dps")
         if q26_dps is None:
             q_dp = get_div_paid_dps(q_cur)
-            # If q_dp was already attributed as the FY2025 annual dividend paid in March/April 2026, do not double-count it as a 9M 2026 interim dividend
             if q_dp is not None and dps_by_period.get("FY2025") != q_dp:
                 q26_dps = q_dp
 
@@ -3242,7 +3294,7 @@ def main():
     t0 = time.time()
     gst_tz = datetime.timezone(datetime.timedelta(hours=4))
     synced_stamp = datetime.datetime.now(gst_tz).strftime("%Y-%m-%d %H:%M GST")
-    universe, mcd_saog, majors_by_isin, xsrf, mcd_cookies, msx_by_sym, fin_pref_by_sym, msx_bonds_by_sym = fetch_global_registries()
+    universe, mcd_saog, majors_by_isin, xsrf, mcd_cookies, msx_by_sym, fin_pref_by_sym, msx_bonds_by_sym, msx_dps_by_sym = fetch_global_registries()
 
     print(f"3/4 Syncing all {len(universe)} MSX SAOG companies concurrently (6 threads)...")
     records = {}
@@ -3253,7 +3305,7 @@ def main():
         nonlocal done_cnt
         info = mcd_saog[sym]
         isin = info.get("ISINCode", "")
-        rec = fetch_one_company(sym, info, majors_by_isin.get(isin, []), xsrf, mcd_cookies, msx_by_sym[sym], fin_pref_by_sym.get(sym), msx_bonds_by_sym.get(sym, []))
+        rec = fetch_one_company(sym, info, majors_by_isin.get(isin, []), xsrf, mcd_cookies, msx_by_sym[sym], fin_pref_by_sym.get(sym), msx_bonds_by_sym.get(sym, []), msx_dps_by_sym.get(sym, {}))
         with lock:
             records[sym] = rec
             done_cnt += 1
