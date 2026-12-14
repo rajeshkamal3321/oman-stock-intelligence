@@ -1,7 +1,7 @@
 {
   "exchange": "Muscat Stock Exchange (MSX)",
   "currency": "OMR",
-  "generatedAt": "2026-12-14 17:45 GST",
+  "generatedAt": "2026-12-14 21:31 GST",
   "totalCompanies": 113,
   "sources": [
     {
@@ -1144,7 +1144,7 @@
         "pe": 12.76,
         "pb": 4.7,
         "evToEbitda": 10.18,
-        "divYieldPct": 38.25,
+        "divYieldPct": 3.83,
         "perf1yPct": 71.03,
         "revenueOmr": 72951493.0,
         "netProfitOmr": 14337993.0,
@@ -2060,12 +2060,12 @@
     },
     {
       "ticker": "SPSI",
-      "name": "Salalah Port Services SAOG",
+      "name": "Salalah Port Service SAOG",
       "exchange": "MSX",
       "market": "Parallel Market",
       "isin": "OM0000002333",
       "sectorGroup": "Services",
-      "sector": "Services • Logistics",
+      "sector": "Services",
       "price": 0.4,
       "dayChange": 0.0,
       "dayChangePct": 0.0,
@@ -2688,12 +2688,12 @@
     },
     {
       "ticker": "SMNP",
-      "name": "Smn Power Holding SAOG",
+      "name": "Smn Power SAOG",
       "exchange": "MSX",
       "market": "Regular Market",
       "isin": "OM0000004248",
-      "sectorGroup": "Energy & Utilities",
-      "sector": "Services • Energy",
+      "sectorGroup": "Services",
+      "sector": "Services",
       "price": 0.172,
       "dayChange": 0.0,
       "dayChangePct": 0.0,

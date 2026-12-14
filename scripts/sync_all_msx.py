@@ -1264,15 +1264,25 @@ def fetch_global_registries():
                 seen_divs.add(dedup_key)
 
                 fy = None
+                cutoff_dt = None
+                if cutoff_str:
+                    try:
+                        cutoff_dt = datetime.datetime.strptime(cutoff_str, "%b %d, %Y")
+                    except Exception:
+                        cutoff_dt = None
+                # Adjust pre-split Cash DPS by any subsequent stock split factor (e.g. VOES 10:1 on 2026-06-08)
+                for sp in STOCK_SPLITS.get(dsym, []):
+                    try:
+                        sp_dt = datetime.datetime.strptime(sp["effectiveDate"], "%Y-%m-%d")
+                        if cutoff_dt and cutoff_dt < sp_dt and sp.get("factor", 1.0) > 1.0:
+                            cash_ro = cash_ro / float(sp["factor"])
+                    except Exception:
+                        pass
                 cm_yr = re.search(r"\b(20\d{2})\b", comment_en)
                 if cm_yr:
                     fy = int(cm_yr.group(1))
-                elif cutoff_str:
-                    try:
-                        dt = datetime.datetime.strptime(cutoff_str, "%b %d, %Y")
-                        fy = (dt.year - 1) if dt.month <= 4 else dt.year
-                    except Exception:
-                        fy = None
+                elif cutoff_dt is not None:
+                    fy = (cutoff_dt.year - 1) if cutoff_dt.month <= 4 else cutoff_dt.year
                 if fy is None:
                     fy = int(parse_float(dr.get("DividendYear"), dy))
                 fy_key = f"FY{fy}"
@@ -2860,7 +2870,7 @@ def build_company_json(rec, bench_map, synced_stamp):
                 dps_by_period[y] = nxt_dp
 
         q26_dps = round(msx_dps["FY2026"], 4) if "FY2026" in msx_dps else q_cur.get("dps")
-        if q26_dps is None:
+        if q26_dps is None and not msx_dps:
             q_dp = get_div_paid_dps(q_cur)
             if q_dp is not None and dps_by_period.get("FY2025") != q_dp:
                 q26_dps = q_dp
