@@ -2242,8 +2242,10 @@
     function renderEarningsDiscussionSubTab(company) {
       const panel = document.getElementById("fin-discussion-panel");
       if (!panel) return;
-      const items = Array.isArray(company.earningsDiscussions) ? company.earningsDiscussions : [];
-      document.getElementById("fin-period-summary").textContent = `${items.length} Discussion Disclosure${items.length === 1 ? "" : "s"}`;
+      const rawItems = Array.isArray(company.earningsDiscussions) ? company.earningsDiscussions : [];
+      const linkItems = rawItems.filter(it => it.hasRecordingLink || (Array.isArray(it.links) && it.links.length > 0));
+      const items = linkItems.length > 0 ? linkItems : rawItems;
+      document.getElementById("fin-period-summary").textContent = `${items.length} Discussion Session${items.length === 1 ? "" : "s"}`;
 
       if (items.length === 0) {
         panel.innerHTML = `
@@ -2258,7 +2260,13 @@
       panel.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${items.map(it => {
-            const links = Array.isArray(it.links) ? it.links : [];
+            const seenUrls = new Set();
+            const links = (Array.isArray(it.links) ? it.links : []).filter(lk => {
+              const k = String(lk.url || "").replace(/\/+$/, "");
+              if (!k || seenUrls.has(k)) return false;
+              seenUrls.add(k);
+              return true;
+            });
             const linkBtns = links.map(lk => {
               const isRec = lk.type === "recording";
               const isPres = lk.type === "presentation";

@@ -2404,8 +2404,9 @@ def extract_urls_from_discussion_pdf(pdf_bytes, filing_url):
         low = u.lower()
         if any(sh in low for sh in skip_hosts) or u == filing_url:
             return
-        if u not in seen:
-            seen.add(u)
+        norm_key = u.rstrip("/")
+        if norm_key not in seen:
+            seen.add(norm_key)
             urls.append(u)
 
     try:
@@ -2483,7 +2484,8 @@ def extract_earnings_discussions(sym, news_raw):
             "hasRecordingLink": is_link_filing,
             "links": media_links,
         })
-    return items[:12]
+    with_links = [x for x in items if x["hasRecordingLink"] or x["links"]]
+    return (with_links or items)[:12]
 
 
 def build_company_json(rec, bench_map, synced_stamp):
