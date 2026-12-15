@@ -2395,19 +2395,30 @@ def extract_urls_from_discussion_pdf(pdf_bytes, filing_url):
     """Extract recording, webcast, and presentation URLs from MSX discussion PDF text and raw /URI annotations."""
     urls = []
     seen = set()
-    skip_hosts = ("adobe.com", "w3.org", "purl.org", "ns.adobe.com", "microsoft.com/en-us/download")
+    skip_hosts = ("adobe.com", "w3.org", "purl.org", "ns.adobe.com", "microsoft.com/en-us/download", "pdf-tools.com")
 
     def add_url(raw_u):
-        u = str(raw_u or "").strip().rstrip(").,،;\"'<>")
-        if not u.startswith(("http://", "https://")):
-            return
-        low = u.lower()
-        if any(sh in low for sh in skip_hosts) or u == filing_url:
-            return
-        norm_key = u.rstrip("/")
-        if norm_key not in seen:
-            seen.add(norm_key)
-            urls.append(u)
+        for chunk in re.split(r"(?=https?://)", str(raw_u or "")):
+            u = chunk.strip().rstrip(").,،;\"'<>#")
+            if not u.startswith(("http://", "https://")):
+                continue
+            low = u.lower()
+            if any(sh in low for sh in skip_hosts) or u == filing_url:
+                continue
+            parsed = urllib.parse.urlparse(u)
+            if not parsed.netloc or "." not in parsed.netloc:
+                continue
+            # Reject obvious line-wrap fragments ending in '-' or empty youtu.be/
+            if u.endswith("-") or parsed.netloc.endswith("-") or (parsed.netloc in ("youtu.be", "www.youtu.be") and len(parsed.path.strip("/")) < 6):
+                continue
+            norm_key = u.rstrip("/")
+            if norm_key not in seen:
+                seen.add(norm_key)
+                urls.append(u)
+
+    # Prefer raw PDF /URI annotations & byte-level URLs first (complete unwrapped links), then text fallback
+    for m in re.findall(rb"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+", pdf_bytes):
+        add_url(m.decode("latin1", "ignore"))
 
     try:
         txt = extract_pdf_text_bytes(pdf_bytes, 2)
@@ -2416,13 +2427,13 @@ def extract_urls_from_discussion_pdf(pdf_bytes, filing_url):
     except Exception:
         pass
 
-    for m in re.findall(rb"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+", pdf_bytes):
-        add_url(m.decode("latin1", "ignore"))
+    # Drop any URL that is a strict prefix of a longer URL in the same PDF (line-wrap truncation)
+    urls = [u for u in urls if not any(u2 != u and u2.rstrip("/").startswith(u.rstrip("/")) for u2 in urls)]
 
     classified = []
     for u in urls:
         low = u.lower()
-        if any(k in low for k in ("youtu.be", "youtube.com", ".mp4", ".m4a", ".mp3", "brrmedia", "zoom.us", "teams.microsoft", "vimeo.com", "webex")):
+        if any(k in low for k in ("youtu.be", "youtube.com", ".mp4", ".m4a", ".mp3", "brrmedia", "media-server.com", "zoom.us", "teams.microsoft", "vimeo.com", "webex")):
             utype, ulabel = "recording", "Watch / Listen Recording"
         elif low.endswith(".pdf") or ".pdf?" in low:
             fname = urllib.parse.unquote(u.split("?")[0].rstrip("/").split("/")[-1])
