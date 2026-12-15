@@ -1432,6 +1432,8 @@ def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin
             parsed_fin["Q26_PRI"] = resq["prior"]
             parsed_fin["Q26_LABEL"] = rep_q26.get("NameEn", "2026 Interim")
 
+    earnings_discussions = extract_earnings_discussions(sym, news_raw)
+
     return {
         "sym": sym,
         "mcdInfo": mcd_info,
@@ -1444,6 +1446,7 @@ def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin
         "histRaw": hist_raw,
         "bodRaw": bod_raw,
         "newsRaw": news_raw,
+        "earningsDiscussions": earnings_discussions,
         "filings": chosen_filings,
         "parsedFin": parsed_fin,
         "msxBonds": msx_bonds or [],
@@ -2388,6 +2391,101 @@ def build_debt_profile(sym, statements_payload, period_map, msx_bonds, is_bank, 
     }
 
 
+def extract_urls_from_discussion_pdf(pdf_bytes, filing_url):
+    """Extract recording, webcast, and presentation URLs from MSX discussion PDF text and raw /URI annotations."""
+    urls = []
+    seen = set()
+    skip_hosts = ("adobe.com", "w3.org", "purl.org", "ns.adobe.com", "microsoft.com/en-us/download")
+
+    def add_url(raw_u):
+        u = str(raw_u or "").strip().rstrip(").,،;\"'<>")
+        if not u.startswith(("http://", "https://")):
+            return
+        low = u.lower()
+        if any(sh in low for sh in skip_hosts) or u == filing_url:
+            return
+        if u not in seen:
+            seen.add(u)
+            urls.append(u)
+
+    try:
+        txt = extract_pdf_text_bytes(pdf_bytes, 2)
+        for m in re.findall(r"https?://[^\s\)\]\>\"\'<،]+", txt):
+            add_url(m)
+    except Exception:
+        pass
+
+    for m in re.findall(rb"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+", pdf_bytes):
+        add_url(m.decode("latin1", "ignore"))
+
+    classified = []
+    for u in urls:
+        low = u.lower()
+        if any(k in low for k in ("youtu.be", "youtube.com", ".mp4", ".m4a", ".mp3", "brrmedia", "zoom.us", "teams.microsoft", "vimeo.com", "webex")):
+            utype, ulabel = "recording", "Watch / Listen Recording"
+        elif low.endswith(".pdf") or ".pdf?" in low:
+            fname = urllib.parse.unquote(u.split("?")[0].rstrip("/").split("/")[-1])
+            ulabel = fname if len(fname) <= 42 else "Presentation / Release PDF"
+            utype = "presentation"
+        else:
+            utype, ulabel = "portal", "Investor Relations / Session Link"
+        classified.append({"url": u, "type": utype, "label": ulabel})
+    return classified
+
+
+def extract_earnings_discussions(sym, news_raw):
+    """Collect MSX Discussion Session disclosures and extract embedded recording/presentation links."""
+    disc_cache_dir = os.path.join(CACHE_DIR, "discussions")
+    os.makedirs(disc_cache_dir, exist_ok=True)
+    items = []
+    seen_titles_dates = set()
+    for item in news_raw or []:
+        title = str(item.get("TitleEn") or item.get("Title_En") or item.get("Title") or item.get("title") or "").strip()
+        if not title:
+            continue
+        low = title.lower()
+        if not any(k in low for k in ("discussion session", "earnings call", "investor call", "webcast")):
+            continue
+        dt_str = str(item.get("DateTime") or "").strip()
+        key = (title, dt_str)
+        if key in seen_titles_dates:
+            continue
+        seen_titles_dates.add(key)
+
+        doc_file = str(item.get("Doc_News") or "").strip()
+        pdf_link = f"https://www.msx.om/MSMDocs/Images/NewsDocs/{doc_file}" if doc_file else f"https://www.msx.om/snapshot.aspx?s={sym}&se=4&ni={item.get('NewsID','')}"
+        period_m = re.search(r"\b(Q[1-4]|H[12]|9M|Annual|FY\s*20\d{2})\b", title, re.I)
+        period_lbl = period_m.group(1).upper() if period_m else "Session"
+
+        is_link_filing = ("link" in low) or ("recording" in low)
+        media_links = []
+        if doc_file and doc_file.lower().endswith(".pdf") and is_link_filing:
+            cpath = os.path.join(disc_cache_dir, os.path.basename(doc_file))
+            pdf_bytes = None
+            if os.path.exists(cpath) and os.path.getsize(cpath) > 100:
+                pdf_bytes = open(cpath, "rb").read()
+            else:
+                try:
+                    pdf_bytes = http_get(pdf_link, timeout=10, retries=0)
+                    if pdf_bytes:
+                        with open(cpath, "wb") as cf:
+                            cf.write(pdf_bytes)
+                except Exception:
+                    pdf_bytes = None
+            if pdf_bytes:
+                media_links = extract_urls_from_discussion_pdf(pdf_bytes, pdf_link)
+
+        items.append({
+            "title": title,
+            "period": period_lbl,
+            "date": dt_str,
+            "filingPdfUrl": pdf_link,
+            "hasRecordingLink": is_link_filing,
+            "links": media_links,
+        })
+    return items[:12]
+
+
 def build_company_json(rec, bench_map, synced_stamp):
     sym = rec["sym"]
     mcd = rec["mcdInfo"]
@@ -3084,6 +3182,8 @@ def build_company_json(rec, bench_map, synced_stamp):
         filings=filings,
     )
 
+    earnings_discussions = rec.get("earningsDiscussions") if rec.get("earningsDiscussions") is not None else extract_earnings_discussions(sym, rec.get("newsRaw") or [])
+
     company_obj = {
         "ticker": sym,
         "exchange": "MSX",
@@ -3172,6 +3272,7 @@ def build_company_json(rec, bench_map, synced_stamp):
         "governance": gov,
         "filings": filings,
         "disclosures": disclosures,
+        "earningsDiscussions": earnings_discussions,
         "verificationUrls": verification_urls,
         "lastUpdated": synced_stamp,
         "dataSource": f"msx.om & mcd.om ({sym}:MSX)",
