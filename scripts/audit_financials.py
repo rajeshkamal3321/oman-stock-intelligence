@@ -230,6 +230,42 @@ def audit_company(ticker, data):
                 "detail": f"Identical FY2025 == FY2024 values in {dup_fields}",
             })
 
+    # 10. Borrowings continuity & unexplained Non-Current Liabilities gap (catches 'non current' / 'Borrowings' misses)
+    for idx_p in range(1, len(periods)):
+        pk = periods[idx_p]
+        prev_pk = periods[idx_p - 1]
+        b_nc = (bs_map.get("borrowingsNC") or {}).get(pk)
+        b_nc_prev = (bs_map.get("borrowingsNC") or {}).get(prev_pk)
+        ncl = (bs_map.get("totalNonCurrentLiabilities") or {}).get(pk)
+        ncl_prev = (bs_map.get("totalNonCurrentLiabilities") or {}).get(prev_pk)
+        if b_nc_prev and b_nc_prev > 5_000_000 and b_nc is None and ncl and ncl_prev and ncl >= 0.5 * ncl_prev:
+            issues.append({
+                "code": "missing_borrowings_continuity",
+                "period": pk,
+                "detail": f"borrowingsNC dropped from {b_nc_prev:,.0f} ({prev_pk}) to None while NCL stayed {ncl:,.0f}",
+            })
+
+    for pk in periods:
+        ncl = (bs_map.get("totalNonCurrentLiabilities") or {}).get(pk)
+        b_nc = (bs_map.get("borrowingsNC") or {}).get(pk) or 0.0
+        l_nc = (bs_map.get("leaseNC") or {}).get(pk) or 0.0
+        fc = abs((is_map.get("financeCosts") or {}).get(pk) or 0.0)
+        if ncl and ncl > 10_000_000 and b_nc == 0.0 and l_nc < 0.1 * ncl and fc > 250_000:
+            warnings.append({
+                "code": "unexplained_ncl_gap",
+                "period": pk,
+                "detail": f"NCL {ncl:,.0f} & Finance Costs {fc:,.0f} but borrowingsNC is 0/None",
+            })
+
+    # 11. Extreme dividend yield check (catches unadjusted stock splits)
+    div_y = data.get("dividendYieldPct")
+    if isinstance(div_y, (int, float)) and div_y > 20.0:
+        warnings.append({
+            "code": "extreme_div_yield",
+            "period": "Latest",
+            "detail": f"Dividend yield {div_y:.2f}% exceeds 20% (possible unadjusted stock split)",
+        })
+
     # 10. YoY scale anomalies across annual periods
     annuals = [p for p in periods if p.startswith("FY")]
     rev_key = (

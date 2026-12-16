@@ -566,11 +566,11 @@ BS_PATTERNS = {
         r"^Balances\s+with\s+banks\b",
     ],
     "borrowingsNC": [
-        r"^Borrowings,\s*non-current\b",
-        r"^Non-current\s+borrowings\b",
-        r"^Term\s+loans,\s*non-current\b",
+        r"^Borrowings,\s*non[\s-]+current\b",
+        r"^Non[\s-]+current\s+borrowings\b",
+        r"^Term\s+loans,\s*non[\s-]+current\b",
         r"^Long[\s-]+term\s+(?:borrowings|loans)\b",
-        r"^Bank\s+borrowings,\s*non-current\b",
+        r"^Bank\s+borrowings,\s*non[\s-]+current\b",
     ],
     "borrowingsC": [
         r"^Borrowings,\s*current\b",
@@ -580,7 +580,7 @@ BS_PATTERNS = {
         r"^Bank\s+overdrafts?\b",
     ],
     "borrowingsTotal": [r"^Borrowings\s+[\(\-\d]", r"^Bank\s+loans?\b"],
-    "leaseNC": [r"^Non-current\s+lease\s+liabilities\b", r"^Lease\s+liabilities,\s*non-current\b"],
+    "leaseNC": [r"^Non[\s-]+current\s+lease\s+liabilities\b", r"^Lease\s+liabilities,\s*non[\s-]+current\b"],
     "leaseC": [r"^Current\s+lease\s+liabilities\b", r"^Lease\s+liabilities,\s*current\b"],
     "leaseTotal": [r"^Lease\s+liabilities\s+[\(\-\d]", r"^Finance\s+lease\s+liabilities\b"],
     "nav": [r"^Net\s+assets\s+per\s+share\b"],
@@ -599,7 +599,7 @@ BS_PATTERNS = {
     "ppe": [r"^Property,\s*plant\s+and\s+equipment\b", r"^Property\s+and\s+equipment\b", r"^Fixtures,\s*furniture\s+and\s+equipment\b"],
     "rouAssets": [r"^Right[\s-]+of[\s-]+use\s+assets?\b"],
     "intangibles": [r"^Intangible\s+assets\b", r"^Goodwill\s+and\s+intangible\s+assets\b", r"^Intangible\s+assets\s*\(including\s+goodwill\)"],
-    "totalNonCurrentAssets": [r"^Total\s+non-current\s+assets\b"],
+    "totalNonCurrentAssets": [r"^Total\s+non[\s-]+current\s+assets\b"],
     "payables": [
         r"^Trade\s+and\s+other\s+(?:current\s+)?payables\b",
         r"^Trade\s+payables\b",
@@ -609,7 +609,7 @@ BS_PATTERNS = {
         r"^Other\s+[Pp]ay\s*ables?\b",
     ],
     "totalCurrentLiabilities": [r"^Total\s+current\s+liabilities\b(?!.*other\s+than)", r"^Total\s+current\s+liabilities\b"],
-    "totalNonCurrentLiabilities": [r"^Total\s+non-current\s+liabilities\b"],
+    "totalNonCurrentLiabilities": [r"^Total\s+non[\s-]+current\s+liabilities\b"],
     "retainedEarnings": [r"^Retained\s+earnings\b", r"^Accumulated\s+(?:profits?(?:\s*/\s*losses?)?|losses?)\b"],
     "reserves": [r"^Legal\s+reserve\b", r"^Other\s+reserves\b", r"^Statutory\s+reserve\b", r"^Units\s+surplus\b"],
     "tier1Securities": [
