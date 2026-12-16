@@ -986,6 +986,11 @@
               <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
               <span>Debt &amp; Borrowings</span>
             </button>
+            <button data-fin-subtab="discussion" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="video" class="w-3.5 h-3.5"></i>
+              <span>Earnings Discussion</span>
+              <span id="fin-disc-count" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">0</span>
+            </button>
           </div>
           <span id="fin-period-summary" class="text-[11px] font-mono text-slate-400">—</span>
         </div>
@@ -2269,7 +2274,7 @@
 
       panel.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${items.map(it => {
+          ${items.map((it, idx) => {
             const seenUrls = new Set();
             const links = (Array.isArray(it.links) ? it.links : []).filter(lk => {
               const k = String(lk.url || "").replace(/\/+$/, "");
@@ -2299,8 +2304,27 @@
                 </a>`
               : "";
 
+            const hasTr = Boolean(it.transcript && it.transcript.trim());
+            const trSrcLabel = it.transcriptSource === "youtube_captions" ? "YouTube Captions" : "Whisper Transcript";
+            const trBtn = hasTr
+              ? `<button type="button" data-tr-idx="${idx}" class="disc-tr-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-500/35 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 transition">
+                  <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
+                  <span>Read Transcript</span>
+                </button>`
+              : "";
+
+            const trBox = hasTr
+              ? `<div id="disc-tr-box-${idx}" class="hidden mt-3 pt-3 border-t border-slate-800/80 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300">${escapeHtml(trSrcLabel)} • ${escapeHtml((it.transcriptLang || "en").toUpperCase())}</span>
+                    <input type="text" data-tr-search="${idx}" placeholder="Filter transcript keywords..." class="px-2.5 py-1 rounded-md bg-slate-950/90 border border-slate-700/80 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-48" />
+                  </div>
+                  <div id="disc-tr-text-${idx}" class="max-h-72 overflow-y-auto rounded-lg bg-slate-950/70 border border-slate-800/80 p-3 text-xs leading-relaxed text-slate-300 whitespace-pre-line font-sans">${escapeHtml(it.transcript)}</div>
+                </div>`
+              : "";
+
             return `
-              <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-4 flex flex-col justify-between gap-3">
+              <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-4 flex flex-col justify-between gap-3 ${hasTr ? "md:col-span-2" : ""}">
                 <div>
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${escapeHtml(it.period || "Session")}</span>
@@ -2310,13 +2334,34 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/70">
                   ${linkBtns}
+                  ${trBtn}
                   ${msxBtn}
                 </div>
+                ${trBox}
               </div>
             `;
           }).join("")}
         </div>
       `;
+      panel.querySelectorAll(".disc-tr-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = btn.getAttribute("data-tr-idx");
+          const box = document.getElementById(`disc-tr-box-${i}`);
+          if (box) box.classList.toggle("hidden");
+        });
+      });
+      panel.querySelectorAll("[data-tr-search]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const i = Number(inp.getAttribute("data-tr-search"));
+          const raw = (items[i] && items[i].transcript) || "";
+          const q = inp.value.trim().toLowerCase();
+          const out = document.getElementById(`disc-tr-text-${i}`);
+          if (!out) return;
+          if (!q) { out.textContent = raw; return; }
+          const paras = raw.split(/\n\n+/).filter(p => p.toLowerCase().includes(q));
+          out.textContent = paras.length ? paras.join("\n\n") : `No paragraphs matching "${inp.value.trim()}".`;
+        });
+      });
       lucide.createIcons();
     }
 
@@ -2328,26 +2373,43 @@
       const footEl = document.getElementById("fin-stmt-footnotes");
       const tableWrapEl = document.getElementById("fin-stmt-table-wrap");
       const debtPanelEl = document.getElementById("fin-debt-panel");
-      if (currentFinSubTab === "discussion") currentFinSubTab = "income";
+      const discPanelEl = document.getElementById("fin-discussion-panel");
       const isDebtTab = currentFinSubTab === "debt";
+      const isDiscTab = currentFinSubTab === "discussion";
 
-      if (tableWrapEl) tableWrapEl.classList.toggle("hidden", isDebtTab);
-      if (footEl) footEl.classList.toggle("hidden", isDebtTab);
+      const discList = Array.isArray(company.earningsDiscussions) ? company.earningsDiscussions : [];
+      const discBadgeEl = document.getElementById("fin-disc-count");
+      if (discBadgeEl) {
+        const recCount = discList.filter(x => (x.links && x.links.length > 0) || x.hasRecordingLink).length;
+        discBadgeEl.textContent = recCount || discList.length;
+        discBadgeEl.classList.toggle("hidden", discList.length === 0);
+      }
+
+      if (tableWrapEl) tableWrapEl.classList.toggle("hidden", isDebtTab || isDiscTab);
+      if (footEl) footEl.classList.toggle("hidden", isDebtTab || isDiscTab);
       if (debtPanelEl) debtPanelEl.classList.toggle("hidden", !isDebtTab);
+      if (discPanelEl) discPanelEl.classList.toggle("hidden", !isDiscTab);
 
       document.getElementById("fin-tab-title").innerHTML = `<i data-lucide="table-2" class="w-4 h-4 text-indigo-400"></i> Financial Statements &amp; Key Stats (${cCode})`;
       document.getElementById("fin-tab-subtitle").textContent = currentCurrency === "USD"
         ? "Last 4 audited fiscal years and latest YTD interim results from MSX XBRL filings, converted to USD at the CBO fixed peg (1 OMR = $2.6008)."
         : "Last 4 audited fiscal years and latest YTD interim results extracted directly from MSX XBRL financial statement filings in OMR.";
-      document.getElementById("fin-tab-unit").textContent = isDebtTab
-        ? `Unit: ${cCode} Millions • IFRS 7 Debt Notes & msx.om/bonds`
-        : currentFinSubTab === "ratios"
-          ? `Ratios & Margins (%, x) • Currency: ${cCode}`
-          : `Unit: ${cCode} Millions • Per-Share in ${cCode}`;
+      document.getElementById("fin-tab-unit").textContent = isDiscTab
+        ? "Source: MSX Discussion Session Disclosures & IR Links"
+        : isDebtTab
+          ? `Unit: ${cCode} Millions • IFRS 7 Debt Notes & msx.om/bonds`
+          : currentFinSubTab === "ratios"
+            ? `Ratios & Margins (%, x) • Currency: ${cCode}`
+            : `Unit: ${cCode} Millions • Per-Share in ${cCode}`;
 
       if (isDebtTab) {
         document.getElementById("fin-template-badge").textContent = (stmts && stmts.templateLabel) || "IFRS Debt";
         renderDebtSubTab(company);
+        return;
+      }
+      if (isDiscTab) {
+        document.getElementById("fin-template-badge").textContent = "MSX Calls & Decks";
+        renderEarningsDiscussionSubTab(company);
         return;
       }
 

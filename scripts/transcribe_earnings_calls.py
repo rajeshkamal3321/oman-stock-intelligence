@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""
+Zero-AI-Credit Earnings Discussion Transcript Extractor (for GitHub Actions Ubuntu runner).
+
+Extracts transcripts from MSX Earnings Discussion links without any paid AI credits
+and without requiring local Mac installs when run in GitHub Actions:
+  1. YouTube links -> free YouTube captions/subtitles (`youtube-transcript-api` or `yt-dlp`).
+  2. Direct MP4 / webcast audio (or YouTube without captions) -> `yt-dlp` + `ffmpeg` + `faster-whisper` (CPU int8).
+
+Writes: data/earnings_transcripts.json (keyed by canonical media key, e.g. "yt:<video_id>" or URL).
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import tempfile
+import time
+import urllib.parse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(ROOT, "data")
+OUT_PATH = os.path.join(DATA_DIR, "earnings_transcripts.json")
+
+NON_DOWNLOADABLE_HOSTS = (
+    "teams.microsoft.com/l/meetup-join",
+    "zoom.us/j/",
+    "webex.com/meet/",
+)
+
+
+def extract_youtube_id(url):
+    u = str(url or "").strip()
+    m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{11})", u)
+    if m:
+        return m.group(1)
+    parsed = urllib.parse.urlparse(u)
+    qs = urllib.parse.parse_qs(parsed.query)
+    if "v" in qs and qs["v"]:
+        vid = qs["v"][0]
+        if re.match(r"^[A-Za-z0-9_-]{11}$", vid):
+            return vid
+    return None
+
+
+def canonical_media_key(url):
+    vid = extract_youtube_id(url)
+    if vid:
+        return f"yt:{vid}"
+    return str(url or "").strip().split("#")[0]
+
+
+def clean_transcript_text(segments):
+    """Join caption/whisper segments into readable paragraphs capped at 50k chars."""
+    lines = []
+    buf = []
+    for seg in segments:
+        txt = re.sub(r"\s+", " ", str(seg or "")).strip()
+        if not txt or txt in ("[Music]", "[Applause]", "[BLANK_AUDIO]"):
+            continue
+        buf.append(txt)
+        if len(" ".join(buf)) >= 320 and txt.endswith((".", "?", "!", "؟")):
+            lines.append(" ".join(buf))
+            buf = []
+    if buf:
+        lines.append(" ".join(buf))
+    out = "\n\n".join(lines).strip()
+    return out[:50000]
+
+
+def fetch_youtube_captions(video_id):
+    """Try youtube-transcript-api (v1.x or v0.6.x) for English/Arabic captions (0 AI credits)."""
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi
+    except ImportError:
+        return None, None
+
+    try:
+        api = YouTubeTranscriptApi()
+        if hasattr(api, "fetch"):
+            fetched = api.fetch(video_id, languages=["en", "en-US", "en-GB", "ar"])
+            segs = [getattr(s, "text", None) or (s.get("text") if isinstance(s, dict) else "") for s in fetched]
+            lang = getattr(fetched, "language_code", "en")
+            txt = clean_transcript_text(segs)
+            if txt:
+                return txt, lang
+        elif hasattr(YouTubeTranscriptApi, "get_transcript"):
+            tlist = YouTubeTranscriptApi.get_transcript(video_id, languages=["en", "en-US", "en-GB", "ar"])
+            txt = clean_transcript_text([s.get("text", "") for s in tlist])
+            if txt:
+                return txt, "en"
+    except Exception:
+        pass
+    return None, None
+
+
+def transcribe_with_whisper(url, model_size="base"):
+    """Download audio via yt-dlp/ffmpeg and transcribe locally with faster-whisper (0 AI credits)."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return None, "missing_faster_whisper"
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        audio_tpl = os.path.join(tmpdir, "audio.%(ext)s")
+        wav_path = os.path.join(tmpdir, "audio_16k.wav")
+        try:
+            cmd = [
+                "yt-dlp",
+                "--no-playlist",
+                "--quiet",
+                "--no-warnings",
+                "-x",
+                "--audio-format",
+                "wav",
+                "-o",
+                audio_tpl,
+                url,
+            ]
+            subprocess.run(cmd, check=True, timeout=240)
+            src_audio = next(
+                (os.path.join(tmpdir, f) for f in os.listdir(tmpdir) if f.startswith("audio.")),
+                None,
+            )
+            if not src_audio:
+                return None, "download_empty"
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", src_audio, "-ar", "16000", "-ac", "1", wav_path],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=120,
+            )
+            model = WhisperModel(model_size, device="cpu", compute_type="int8")
+            segments, info = model.transcribe(wav_path, beam_size=3, vad_filter=True)
+            texts = [seg.text for seg in segments]
+            txt = clean_transcript_text(texts)
+            if txt:
+                return txt, getattr(info, "language", "en") or "en"
+            return None, "empty_transcript"
+        except Exception as e:
+            return None, str(e)[:120]
+
+
+def collect_targets(tickers_filter=""):
+    idx = json.load(open(os.path.join(DATA_DIR, "index.json"), encoding="utf-8"))
+    all_tickers = [c["ticker"] for c in idx.get("companies") or []]
+    if tickers_filter:
+        tset = {x.strip().upper() for x in tickers_filter.split(",") if x.strip()}
+        all_tickers = [t for t in all_tickers if t in tset]
+
+    targets = []
+    seen_keys = set()
+    for sym in all_tickers:
+        fpath = os.path.join(DATA_DIR, f"{sym}.json")
+        if not os.path.exists(fpath):
+            continue
+        d = json.load(open(fpath, encoding="utf-8"))
+        for ed in d.get("earningsDiscussions") or []:
+            for lk in ed.get("links") or []:
+                if lk.get("type") != "recording":
+                    continue
+                url = lk.get("url") or ""
+                if not url or any(h in url.lower() for h in NON_DOWNLOADABLE_HOSTS):
+                    continue
+                mkey = canonical_media_key(url)
+                if mkey in seen_keys:
+                    continue
+                seen_keys.add(mkey)
+                targets.append({
+                    "ticker": sym,
+                    "period": ed.get("period") or "",
+                    "title": ed.get("title") or "",
+                    "url": url,
+                    "mediaKey": mkey,
+                    "youtubeId": extract_youtube_id(url),
+                })
+    return targets
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Zero-AI-credit earnings call transcript extractor")
+    ap.add_argument("--tickers", default="", help="Optional comma-separated tickers")
+    ap.add_argument("--only-missing", action="store_true", help="Skip media keys already in earnings_transcripts.json")
+    ap.add_argument("--skip-whisper", action="store_true", help="Only fetch YouTube captions, skip Whisper fallback")
+    ap.add_argument("--whisper-model", default="base", help="faster-whisper model size (tiny, base, small)")
+    ap.add_argument("--max", type=int, default=60, help="Max recordings to process per run")
+    args = ap.parse_args()
+
+    existing = json.load(open(OUT_PATH, encoding="utf-8")) if os.path.exists(OUT_PATH) else {}
+    targets = collect_targets(args.tickers)
+    if args.only_missing:
+        targets = [t for t in targets if t["mediaKey"] not in existing]
+    if args.max and args.max > 0:
+        targets = targets[: args.max]
+
+    print(f"Processing {len(targets)} earnings call recordings (existing={len(existing)})...")
+    t0 = time.time()
+    added = 0
+
+    for i, t in enumerate(targets, 1):
+        mkey = t["mediaKey"]
+        yt_id = t["youtubeId"]
+        txt = None
+        src = None
+        lang = "en"
+
+        if yt_id:
+            txt, lang = fetch_youtube_captions(yt_id)
+            if txt:
+                src = "youtube_captions"
+
+        if not txt and not args.skip_whisper:
+            txt, lang_or_err = transcribe_with_whisper(t["url"], model_size=args.whisper_model)
+            if txt:
+                src = f"whisper_{args.whisper_model}"
+                lang = lang_or_err
+
+        if txt:
+            existing[mkey] = {
+                "ticker": t["ticker"],
+                "url": t["url"],
+                "source": src,
+                "language": lang,
+                "updatedAt": time.strftime("%Y-%m-%d"),
+                "transcript": txt,
+            }
+            added += 1
+            print(f"  [{i}/{len(targets)}] {t['ticker']:5s} ({time.time()-t0:5.1f}s) OK [{src}, {lang}, {len(txt)} chars]")
+        else:
+            print(f"  [{i}/{len(targets)}] {t['ticker']:5s} ({time.time()-t0:5.1f}s) SKIP (no captions/audio)")
+
+        if i % 10 == 0 or i == len(targets):
+            with open(OUT_PATH, "w", encoding="utf-8") as f:
+                json.dump(existing, f, indent=2, ensure_ascii=False)
+
+    print(f"Done! Added {added} transcripts (total={len(existing)}) -> {OUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()

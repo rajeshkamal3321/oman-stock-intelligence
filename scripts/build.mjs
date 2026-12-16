@@ -22,7 +22,8 @@ function copyRecursive(src, dest) {
         entry === "corporate_governance_overrides.json" ||
         entry === "shareholder_translations.json" ||
         entry === "historical_ocr_backfill.json" ||
-        entry === "debt_profiles.json"
+        entry === "debt_profiles.json" ||
+        entry === "earnings_transcripts.json"
       ) continue;
       copyRecursive(path.join(src, entry), path.join(dest, entry));
     }

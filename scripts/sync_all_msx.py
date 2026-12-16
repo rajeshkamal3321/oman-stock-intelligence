@@ -115,6 +115,14 @@ try:
 except Exception:
     DEBT_PROFILES = {}
 
+# Load zero-AI-credit earnings call transcripts (generated in GitHub Actions via YouTube captions / faster-whisper)
+EARNINGS_TRANSCRIPTS_PATH = os.path.join(DATA_DIR, "earnings_transcripts.json")
+try:
+    with open(EARNINGS_TRANSCRIPTS_PATH, encoding="utf-8") as _etf:
+        EARNINGS_TRANSCRIPTS = json.load(_etf)
+except Exception:
+    EARNINGS_TRANSCRIPTS = {}
+
 # Corporate bond/sukuk symbol -> parent SAOG ticker mapping for SPVC / subsidiary issues on msx.om/bonds.aspx/List
 BOND_SYMBOL_TO_SAOG = {
     # Ahli Bank (ABOB)
@@ -2550,14 +2558,25 @@ def extract_earnings_discussions(sym, news_raw):
             if pdf_bytes:
                 media_links = extract_urls_from_discussion_pdf(pdf_bytes, pdf_link)
 
-        items.append({
+        disc_entry = {
             "title": title,
             "period": period_lbl,
             "date": dt_str,
             "filingPdfUrl": pdf_link,
             "hasRecordingLink": is_link_filing,
             "links": media_links,
-        })
+        }
+        for lk in media_links:
+            u = lk.get("url") or ""
+            yt_m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{11})", u)
+            mkey = f"yt:{yt_m.group(1)}" if yt_m else u.split("#")[0]
+            tr_obj = EARNINGS_TRANSCRIPTS.get(mkey)
+            if tr_obj and tr_obj.get("transcript"):
+                disc_entry["transcript"] = tr_obj["transcript"]
+                disc_entry["transcriptSource"] = tr_obj.get("source") or "transcript"
+                disc_entry["transcriptLang"] = tr_obj.get("language") or "en"
+                break
+        items.append(disc_entry)
     with_links = [x for x in items if x["hasRecordingLink"] or x["links"]]
     return (with_links or items)[:12]
 
