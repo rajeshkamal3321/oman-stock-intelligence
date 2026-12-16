@@ -1114,6 +1114,11 @@
             <!-- Populated by JS -->
           </div>
         </div>
+
+        <!-- Earnings Discussion Sub-Tab Panel -->
+        <div id="fin-discussion-panel" class="hidden space-y-4">
+          <!-- Populated by JS -->
+        </div>
       </section>
     </div>
 
@@ -2253,14 +2258,21 @@
       return stmts.incomeStatement || [];
     }
 
-    function renderEarningsDiscussionSection(company) {
-      const panel = document.getElementById("filings-discussion-panel");
+    function renderEarningsDiscussionSubTab(company) {
+      return renderEarningsDiscussionSection(company, "fin-discussion-panel");
+    }
+
+    function renderEarningsDiscussionSection(company, targetPanelId = "filings-discussion-panel") {
+      const panel = document.getElementById(targetPanelId);
       const countEl = document.getElementById("filings-disc-count");
       if (!panel) return;
       const rawItems = Array.isArray(company.earningsDiscussions) ? company.earningsDiscussions : [];
       const linkItems = rawItems.filter(it => it.hasRecordingLink || (Array.isArray(it.links) && it.links.length > 0));
       const items = linkItems.length > 0 ? linkItems : rawItems;
       if (countEl) countEl.textContent = `${items.length} Discussion Session${items.length === 1 ? "" : "s"}`;
+      if (targetPanelId === "fin-discussion-panel") {
+        document.getElementById("fin-period-summary").textContent = `${items.length} Discussion Session${items.length === 1 ? "" : "s"}`;
+      }
 
       if (items.length === 0) {
         panel.innerHTML = `
