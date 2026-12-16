@@ -1394,6 +1394,28 @@
     </div>
   </div>
 
+  <!-- FINANCIAL NUMBER PROVENANCE MODAL -->
+  <div id="fin-source-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full border border-slate-700 shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="fin-src-badge" class="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/35 mb-1.5">MSX XBRL PDF</span>
+          <h3 id="fin-src-title" class="text-base font-bold text-white">—</h3>
+          <p id="fin-src-period" class="text-xs font-mono text-slate-400 mt-0.5">—</p>
+        </div>
+        <button id="close-fin-source-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="fin-src-body" class="space-y-2.5 text-xs">
+        <!-- Populated by JS -->
+      </div>
+      <div id="fin-src-actions" class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-end gap-2">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
   <!-- SHARE / MOBILE QR MODAL -->
   <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-slate-700 shadow-2xl relative">
@@ -2402,7 +2424,11 @@
                   valColor = "text-white";
                 }
                 const ytdCls = p.isYtd ? "fin-ytd-cell bg-indigo-500/5 border-l border-indigo-500/20" : "";
-                return `<td class="py-2.5 px-4 text-right font-mono tabular-nums whitespace-nowrap ${ytdCls} ${valColor}">${text}</td>`;
+                const clickableAttrs = text !== "—"
+                  ? `data-fin-row="${escapeHtml(r.key)}" data-fin-period="${escapeHtml(p.key)}" title="Click to inspect data source"`
+                  : "";
+                const clickCls = text !== "—" ? "cursor-pointer hover:underline decoration-dotted underline-offset-4" : "";
+                return `<td ${clickableAttrs} class="py-2.5 px-4 text-right font-mono tabular-nums whitespace-nowrap ${ytdCls} ${valColor} ${clickCls}">${text}</td>`;
               }).join("")}
             </tr>
           `;
@@ -2413,9 +2439,89 @@
       if (currentFinSubTab === "ratios" && stmts.annualizeNote) {
         notes.push(`<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed">${stmts.annualizeNote}</div>`);
       }
-      notes.push(`<div class="text-slate-500">Source: MSX XBRL financial statement filings (msx.om)${currentCurrency === "USD" ? " • Converted at CBO fixed peg (1 OMR = $2.6008)" : ""}. Negative figures in parentheses.</div>`);
+      notes.push(`<div class="text-slate-500">Source: MSX XBRL financial statement filings (msx.om)${currentCurrency === "USD" ? " • Converted at CBO fixed peg (1 OMR = $2.6008)" : ""}. Click any figure to inspect its exact source.</div>`);
       footEl.innerHTML = notes.join("");
     }
+
+    function openFinSourceModal(rowKey, periodKey) {
+      if (!currentCompanyData || !currentCompanyData.statements) return;
+      const stmts = currentCompanyData.statements;
+      const rows = getActiveFinRows(stmts);
+      const row = rows.find(r => r.key === rowKey);
+      const periodObj = (stmts.periods || []).find(p => p.key === periodKey);
+      if (!row || !periodObj) return;
+
+      const rawVal = (row.values || {})[periodKey];
+      const { text } = fmtStmtValue(rawVal, row.fmt);
+      const cCode = currCode();
+      const src = ((row.sources || {})[periodKey]) || {};
+      const pSrc = ((stmts.periodSources || {})[periodKey]) || {};
+
+      const badgeMap = {
+        pdf: ["MSX XBRL PDF", "bg-emerald-500/15 text-emerald-400 border-emerald-500/35"],
+        calc: ["Calculated Formula", "bg-indigo-500/15 text-indigo-300 border-indigo-500/35"],
+        div: ["MSX Dividends Registry", "bg-cyan-500/15 text-cyan-400 border-cyan-500/35"],
+        prosp: ["MSX Prospectus / Audited", "bg-amber-500/15 text-amber-300 border-amber-500/35"],
+      };
+      const stype = src.t || (currentFinSubTab === "ratios" ? "calc" : (pSrc.url ? "pdf" : "calc"));
+      const [badgeTxt, badgeCls] = badgeMap[stype] || badgeMap.pdf;
+
+      const badgeEl = document.getElementById("fin-src-badge");
+      badgeEl.textContent = badgeTxt;
+      badgeEl.className = `inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border mb-1.5 ${badgeCls}`;
+      document.getElementById("fin-src-title").textContent = row.label.replace(/OMR/g, cCode);
+      document.getElementById("fin-src-period").textContent = `${currentCompanyData.ticker} • ${periodObj.label} • Displayed: ${text}`;
+
+      const exactOmr = (row.fmt === "currency" && rawVal != null)
+        ? `OMR ${Number(rawVal).toLocaleString("en-US", { maximumFractionDigits: 2 })}`
+        : text;
+
+      const detailRows = [
+        `<div class="flex justify-between gap-4 py-1.5 border-b border-slate-800/60"><span class="text-slate-400">Exact Value</span><span class="font-mono font-semibold text-slate-100">${escapeHtml(exactOmr)}</span></div>`,
+      ];
+      if (src.pdf) {
+        detailRows.push(`<div class="flex justify-between gap-4 py-1.5 border-b border-slate-800/60"><span class="text-slate-400">PDF File</span><span class="font-mono text-slate-200 text-right break-all">${escapeHtml(src.pdf)}</span></div>`);
+      }
+      if (src.line) {
+        detailRows.push(`<div class="flex justify-between gap-4 py-1.5 border-b border-slate-800/60"><span class="text-slate-400">Printed PDF Line</span><span class="font-mono text-emerald-300 text-right">${escapeHtml(src.line)}</span></div>`);
+      }
+      if (src.raw != null) {
+        const multLabel = src.mult === 1000 ? "Thousands (×1,000)" : src.mult === 1000000 ? "Millions (×1,000,000)" : "Actuals (×1)";
+        detailRows.push(`<div class="flex justify-between gap-4 py-1.5 border-b border-slate-800/60"><span class="text-slate-400">Raw PDF Figure</span><span class="font-mono text-slate-200">${Number(src.raw).toLocaleString("en-US")} • ${multLabel}</span></div>`);
+      }
+      if (src.f) {
+        detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Derivation / Rule</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(src.f)}</div></div>`);
+      }
+      if (pSrc.filingType) {
+        detailRows.push(`<div class="flex justify-between gap-4 py-1.5"><span class="text-slate-400">MSX Filing</span><span class="font-mono text-slate-300">${escapeHtml(pSrc.filingType)}</span></div>`);
+      }
+      document.getElementById("fin-src-body").innerHTML = detailRows.join("");
+
+      const actionsEl = document.getElementById("fin-src-actions");
+      const filingUrl = pSrc.url || (stype === "div" ? `https://www.msx.om/dividends.aspx` : currentCompanyData.msxUrl);
+      actionsEl.innerHTML = filingUrl
+        ? `<a href="${escapeHtml(filingUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition" style="color:#fff !important"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open MSX Source Filing</a>`
+        : "";
+      document.getElementById("fin-source-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    (function bindFinSourceModal() {
+      const tbody = document.getElementById("fin-stmt-body");
+      const modal = document.getElementById("fin-source-modal");
+      const closeBtn = document.getElementById("close-fin-source-modal");
+      if (tbody) {
+        tbody.addEventListener("click", (e) => {
+          const td = e.target.closest("td[data-fin-row][data-fin-period]");
+          if (!td) return;
+          openFinSourceModal(td.getAttribute("data-fin-row"), td.getAttribute("data-fin-period"));
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+        modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+      }
+    })();
 
     function renderDebtSubTab(company) {
       const dp = company.debtProfile;

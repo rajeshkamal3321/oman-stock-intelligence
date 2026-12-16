@@ -466,7 +466,7 @@ def pick_pair_aligned(num_pos_list, layout_info, is_four_col=False, is_interim_i
     return pick_pair(nums, is_four_col=is_four_col, is_interim_is=is_interim_is)
 
 
-def parse_xbrl_statement_text(text, patterns, is_interim_is=False):
+def parse_xbrl_statement_text(text, patterns, is_interim_is=False, pdf_name=""):
     """Search P&L / BS / CF text using column-aligned X-coordinates and safe truncation."""
     for cut in ["Subclassifications of", "Analysis of income", "Analysis of Income"]:
         idx = text.find(cut)
@@ -510,7 +510,7 @@ def parse_xbrl_statement_text(text, patterns, is_interim_is=False):
         elif len(dates_found) >= 4 and len(set(dates_found[:4])) <= 2:
             is_four_col = True
 
-    out = {"_unitMult": unit_mult, "_fourCol": is_four_col}
+    out = {"_unitMult": unit_mult, "_fourCol": is_four_col, "_meta": {}}
     raw_lines = [ln.rstrip() for ln in text.splitlines() if ln.strip()]
     layout_info = detect_layout_and_anchors(raw_lines, is_four_col=is_four_col, is_interim_is=is_interim_is)
 
@@ -524,6 +524,8 @@ def parse_xbrl_statement_text(text, patterns, is_interim_is=False):
                         c_val, p_val = pick_pair_aligned(num_pos, layout_info, is_four_col=is_four_col, is_interim_is=is_interim_is)
                         if c_val is not None or p_val is not None:
                             out[key] = (c_val, p_val)
+                            lbl_clean = re.split(r"\s{2,}", ln.lstrip())[0][:68].strip()
+                            out["_meta"][key] = (lbl_clean, c_val, p_val, pdf_name)
                             matched = True
                             break
             if matched:
@@ -785,22 +787,22 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
             for n in names:
                 base = os.path.basename(n)
                 if base.startswith(prefix):
-                    return zf.read(n)
-            return None
+                    return zf.read(n), base
+            return None, ""
 
-        bs_bytes = find_pdf("2_")
-        is_bytes = find_pdf("3_")
-        cf_bytes = find_pdf("4_")
-        fi_bytes = find_pdf("11_")
+        bs_bytes, bs_name = find_pdf("2_")
+        is_bytes, is_name = find_pdf("3_")
+        cf_bytes, cf_name = find_pdf("4_")
+        fi_bytes, _fi_name = find_pdf("11_")
 
         bs_text = extract_pdf_text_bytes(bs_bytes, 4) if bs_bytes else ""
         is_text = extract_pdf_text_bytes(is_bytes, 3) if is_bytes else ""
         cf_text = extract_pdf_text_bytes(cf_bytes, 3) if cf_bytes else ""
         fi_text = extract_pdf_text_bytes(fi_bytes, 1) if fi_bytes else ""
 
-        bs = parse_xbrl_statement_text(bs_text, BS_PATTERNS, False) if bs_text else {}
-        inc = parse_xbrl_statement_text(is_text, IS_PATTERNS, is_interim) if is_text else {}
-        cf = parse_xbrl_statement_text(cf_text, CF_PATTERNS, False) if cf_text else {}
+        bs = parse_xbrl_statement_text(bs_text, BS_PATTERNS, False, bs_name) if bs_text else {}
+        inc = parse_xbrl_statement_text(is_text, IS_PATTERNS, is_interim, is_name) if is_text else {}
+        cf = parse_xbrl_statement_text(cf_text, CF_PATTERNS, False, cf_name) if cf_text else {}
 
         # Auto-calibrate unit multiplier (1x vs 1000x) using 11_FilingInformation, statement headers, and MCD paid-up capital
         mult = bs.get("_unitMult", 1.0)
@@ -838,7 +840,19 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
                 return round(val / 1000.0, 4) if abs(val) > 5.0 else round(val, 4)
             return round(val * mult, 2)
 
+        def collect_pdf_src(idx):
+            src_map = {}
+            for st_dict in (bs, inc, cf):
+                meta = st_dict.get("_meta") or {}
+                for k, (lbl, cv, pv, pname) in meta.items():
+                    raw_v = cv if idx == 0 else pv
+                    if raw_v is not None:
+                        eff_m = 1 if k in ("eps", "epsCont", "epsDiluted", "dps", "nav") else int(mult)
+                        src_map[k] = {"t": "pdf", "pdf": pname, "line": lbl, "raw": raw_v, "mult": eff_m}
+            return src_map
+
         def build_period(idx):
+            src_map = collect_pdf_src(idx)
             loans_c = scale(bs, "loans", idx)
             if loans_c is None:
                 l_fl_nc = scale(bs, "loansNC", idx)
@@ -937,6 +951,7 @@ def parse_filing_zip_in_memory(zip_url, referer, paid_up_cap_omr, is_interim=Fal
                 net_fin_inc_v = None
 
             return {
+                "_src": src_map,
                 "revenue": rev_v,
                 "costOfSales": scale(inc, "costOfSales", idx),
                 "grossProfit": scale(inc, "grossProfit", idx),
@@ -1404,13 +1419,15 @@ def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin
             })
 
     # Parse XBRL PDFs in memory for ALL companies (including flagship 8, so every company gets full P&L, BS, CF line items)
-    parsed_fin = {}
+    parsed_fin = {"_periodSources": {}}
     if rep_fy25:
         u25 = f"https://www.msx.om/MSMDOCS/FinancialReports/{urllib.parse.quote(rep_fy25['FileNameEn'])}"
         res25 = parse_filing_zip_in_memory(u25, snap_url, paid_up_cap, is_interim=False)
         if res25:
             parsed_fin["FY2025"] = res25["current"]
             parsed_fin["FY2024"] = res25["prior"]
+            parsed_fin["_periodSources"]["FY2025"] = {"filingType": "FY2025-Annual", "url": u25}
+            parsed_fin["_periodSources"]["FY2024"] = {"filingType": "FY2025-Annual", "url": u25}
     if rep_fy23:
         yr_tag = rep_fy23.get("ReportYear", "2023")
         u23 = f"https://www.msx.om/MSMDOCS/FinancialReports/{urllib.parse.quote(rep_fy23['FileNameEn'])}"
@@ -1419,11 +1436,15 @@ def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin
             if yr_tag == "2023":
                 parsed_fin["FY2023"] = res23["current"]
                 parsed_fin["FY2022"] = res23["prior"]
+                parsed_fin["_periodSources"]["FY2023"] = {"filingType": "FY2023-Annual", "url": u23}
+                parsed_fin["_periodSources"]["FY2022"] = {"filingType": "FY2023-Annual", "url": u23}
             elif yr_tag == "2024":
                 if "FY2024" not in parsed_fin:
                     parsed_fin["FY2024"] = res23["current"]
+                    parsed_fin["_periodSources"]["FY2024"] = {"filingType": "FY2024-Annual", "url": u23}
                 if "FY2023" not in parsed_fin:
                     parsed_fin["FY2023"] = res23["prior"]
+                    parsed_fin["_periodSources"]["FY2023"] = {"filingType": "FY2024-Annual", "url": u23}
     if rep_q26:
         uq = f"https://www.msx.om/MSMDOCS/FinancialReports/{urllib.parse.quote(rep_q26['FileNameEn'])}"
         resq = parse_filing_zip_in_memory(uq, snap_url, paid_up_cap, is_interim=True)
@@ -1431,6 +1452,7 @@ def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin
             parsed_fin["Q26_CUR"] = resq["current"]
             parsed_fin["Q26_PRI"] = resq["prior"]
             parsed_fin["Q26_LABEL"] = rep_q26.get("NameEn", "2026 Interim")
+            parsed_fin["_periodSources"]["Q26_CUR"] = {"filingType": rep_q26.get("NameEn") or "2026 Interim", "url": uq}
 
     earnings_discussions = extract_earnings_discussions(sym, news_raw)
 
@@ -1625,22 +1647,54 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
     def make_field_rows(spec_list, neg_outflow_keys=()):
         """Convert [(key, label, fmt, style), ...] into pruned rows with section headers."""
         raw_rows = []
+        def _derived_src(d, k):
+            if k == "ebitda":
+                return {"t": "calc", "f": "Operating Profit (EBIT) + Depreciation & Amortisation"}
+            if k == "grossProfit":
+                return {"t": "calc", "f": "Revenue − Cost of Sales"}
+            if k == "netFinanceIncome":
+                return {"t": "calc", "f": "Finance Income − Finance Costs"}
+            if k == "debt":
+                return {"t": "calc", "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"}
+            if k == "netDebt":
+                return {"t": "calc", "f": "Total Debt − Cash & Bank Balances"}
+            if k == "fcf":
+                return {"t": "calc", "f": "Operating Cash Flow (OCF) − |CapEx|"}
+            if k == "dps":
+                return {"t": "div", "f": "MSX Dividends Registry (fiscal-year attributed)"}
+            if k == "equity" and d.get("tier1Securities"):
+                return {"t": "calc", "f": "Total Equity − Perpetual / Tier-1 Securities"}
+            if k == "loans" and (d.get("_src") or {}).get("loansNC"):
+                return {"t": "calc", "f": "Non-Current + Current Finance Lease Receivables"}
+            if flag or prosp_cfg:
+                return {"t": "prosp", "f": "MSX Prospectus / Verified Annual Filing"}
+            return {"t": "calc", "f": "Derived from MSX XBRL filing"}
+
         for item in spec_list:
             if item[0] == "__section__":
                 raw_rows.append({"key": item[1], "label": item[2], "rowType": "section"})
                 continue
             fkey, flabel, ffmt, fstyle = item
             vals = {}
+            srcs = {}
             any_val = False
             for p in periods:
-                d = period_map.get(p["key"]) or {}
+                pk = p["key"]
+                d = period_map.get(pk) or {}
                 dec = 4 if ffmt == "perShare" else 2
                 v = clean_num(d.get(fkey), dec)
                 if v is not None and fkey in neg_outflow_keys and v != 0:
                     v = -abs(v)
-                vals[p["key"]] = v
+                vals[pk] = v
                 if v is not None:
                     any_val = True
+                    d_src = (d.get("_src") or {}).get(fkey)
+                    if fkey == "dps" and ((dps_by_period and pk in dps_by_period) or (pk == "Q26_CUR" and q26_dps is not None)):
+                        srcs[pk] = {"t": "div", "f": "MSX Dividends Registry (Jan–Apr AGM -> FY(T-1), May–Dec -> FY(T))"}
+                    elif d_src:
+                        srcs[pk] = d_src
+                    else:
+                        srcs[pk] = _derived_src(d, fkey)
             if any_val:
                 raw_rows.append({
                     "key": fkey,
@@ -1648,6 +1702,7 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
                     "fmt": ffmt,
                     "style": fstyle,
                     "values": vals,
+                    "sources": srcs,
                 })
         # Prune section headers that have no data rows immediately following them
         pruned = []
@@ -2008,10 +2063,18 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             f"({ytd_formula}) against period-end balance sheet stock. YoY growth compares {ytd_label} against the prior-year interim period."
         )
 
+    period_sources = {}
+    raw_ps = (parsed_fin or {}).get("_periodSources") or {}
+    for p in periods:
+        pk = p["key"]
+        if pk in raw_ps:
+            period_sources[pk] = raw_ps[pk]
+
     statements_payload = {
         "template": template,
         "templateLabel": template_label,
         "periods": periods,
+        "periodSources": period_sources,
         "annualizeNote": ann_note,
         "incomeStatement": income_rows,
         "balanceSheet": balance_rows,
