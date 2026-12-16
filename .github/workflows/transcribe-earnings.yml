@@ -1,6 +1,11 @@
 name: Transcribe Earnings Calls (Zero-AI-Credit Cloud Runner)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/transcribe-earnings.yml"
+      - "scripts/transcribe_earnings_calls.py"
   schedule:
     # Weekly on Sunday at 07:00 UTC (11:00 Oman GST)
     - cron: "0 7 * * 0"
