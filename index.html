@@ -986,11 +986,6 @@
               <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
               <span>Debt &amp; Borrowings</span>
             </button>
-            <button data-fin-subtab="discussion" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
-              <i data-lucide="video" class="w-3.5 h-3.5"></i>
-              <span>Earnings Discussion</span>
-              <span id="fin-disc-count" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">0</span>
-            </button>
           </div>
           <span id="fin-period-summary" class="text-[11px] font-mono text-slate-400">—</span>
         </div>
@@ -1113,11 +1108,6 @@
           <div id="debt-footnotes" class="space-y-1.5 text-[11px] font-mono text-slate-400">
             <!-- Populated by JS -->
           </div>
-        </div>
-
-        <!-- Earnings Discussion Sub-Tab Panel -->
-        <div id="fin-discussion-panel" class="hidden space-y-4">
-          <!-- Populated by JS -->
         </div>
       </section>
     </div>
@@ -2258,21 +2248,14 @@
       return stmts.incomeStatement || [];
     }
 
-    function renderEarningsDiscussionSubTab(company) {
-      return renderEarningsDiscussionSection(company, "fin-discussion-panel");
-    }
-
-    function renderEarningsDiscussionSection(company, targetPanelId = "filings-discussion-panel") {
-      const panel = document.getElementById(targetPanelId);
+    function renderEarningsDiscussionSection(company) {
+      const panel = document.getElementById("filings-discussion-panel");
       const countEl = document.getElementById("filings-disc-count");
       if (!panel) return;
       const rawItems = Array.isArray(company.earningsDiscussions) ? company.earningsDiscussions : [];
       const linkItems = rawItems.filter(it => it.hasRecordingLink || (Array.isArray(it.links) && it.links.length > 0));
       const items = linkItems.length > 0 ? linkItems : rawItems;
       if (countEl) countEl.textContent = `${items.length} Discussion Session${items.length === 1 ? "" : "s"}`;
-      if (targetPanelId === "fin-discussion-panel") {
-        document.getElementById("fin-period-summary").textContent = `${items.length} Discussion Session${items.length === 1 ? "" : "s"}`;
-      }
 
       if (items.length === 0) {
         panel.innerHTML = `
@@ -2385,43 +2368,26 @@
       const footEl = document.getElementById("fin-stmt-footnotes");
       const tableWrapEl = document.getElementById("fin-stmt-table-wrap");
       const debtPanelEl = document.getElementById("fin-debt-panel");
-      const discPanelEl = document.getElementById("fin-discussion-panel");
+      if (currentFinSubTab === "discussion") currentFinSubTab = "income";
       const isDebtTab = currentFinSubTab === "debt";
-      const isDiscTab = currentFinSubTab === "discussion";
 
-      const discList = Array.isArray(company.earningsDiscussions) ? company.earningsDiscussions : [];
-      const discBadgeEl = document.getElementById("fin-disc-count");
-      if (discBadgeEl) {
-        const recCount = discList.filter(x => (x.links && x.links.length > 0) || x.hasRecordingLink).length;
-        discBadgeEl.textContent = recCount || discList.length;
-        discBadgeEl.classList.toggle("hidden", discList.length === 0);
-      }
-
-      if (tableWrapEl) tableWrapEl.classList.toggle("hidden", isDebtTab || isDiscTab);
-      if (footEl) footEl.classList.toggle("hidden", isDebtTab || isDiscTab);
+      if (tableWrapEl) tableWrapEl.classList.toggle("hidden", isDebtTab);
+      if (footEl) footEl.classList.toggle("hidden", isDebtTab);
       if (debtPanelEl) debtPanelEl.classList.toggle("hidden", !isDebtTab);
-      if (discPanelEl) discPanelEl.classList.toggle("hidden", !isDiscTab);
 
       document.getElementById("fin-tab-title").innerHTML = `<i data-lucide="table-2" class="w-4 h-4 text-indigo-400"></i> Financial Statements &amp; Key Stats (${cCode})`;
       document.getElementById("fin-tab-subtitle").textContent = currentCurrency === "USD"
         ? "Last 4 audited fiscal years and latest YTD interim results from MSX XBRL filings, converted to USD at the CBO fixed peg (1 OMR = $2.6008)."
         : "Last 4 audited fiscal years and latest YTD interim results extracted directly from MSX XBRL financial statement filings in OMR.";
-      document.getElementById("fin-tab-unit").textContent = isDiscTab
-        ? "Source: MSX Discussion Session Disclosures & IR Links"
-        : isDebtTab
-          ? `Unit: ${cCode} Millions • IFRS 7 Debt Notes & msx.om/bonds`
-          : currentFinSubTab === "ratios"
-            ? `Ratios & Margins (%, x) • Currency: ${cCode}`
-            : `Unit: ${cCode} Millions • Per-Share in ${cCode}`;
+      document.getElementById("fin-tab-unit").textContent = isDebtTab
+        ? `Unit: ${cCode} Millions • IFRS 7 Debt Notes & msx.om/bonds`
+        : currentFinSubTab === "ratios"
+          ? `Ratios & Margins (%, x) • Currency: ${cCode}`
+          : `Unit: ${cCode} Millions • Per-Share in ${cCode}`;
 
       if (isDebtTab) {
         document.getElementById("fin-template-badge").textContent = (stmts && stmts.templateLabel) || "IFRS Debt";
         renderDebtSubTab(company);
-        return;
-      }
-      if (isDiscTab) {
-        document.getElementById("fin-template-badge").textContent = "MSX Calls & Decks";
-        renderEarningsDiscussionSubTab(company);
         return;
       }
 
