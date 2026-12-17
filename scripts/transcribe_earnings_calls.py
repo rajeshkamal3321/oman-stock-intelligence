@@ -106,11 +106,21 @@ def transcribe_with_whisper(url, model_size="base"):
         audio_tpl = os.path.join(tmpdir, "audio.%(ext)s")
         wav_path = os.path.join(tmpdir, "audio_16k.wav")
         try:
-            cmd = [
-                "yt-dlp",
+            import shutil, sys
+            ffmpeg_bin = shutil.which("ffmpeg")
+            if not ffmpeg_bin:
+                try:
+                    import imageio_ffmpeg
+                    ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+                except Exception:
+                    ffmpeg_bin = "ffmpeg"
+            yt_dlp_cmd = [shutil.which("yt-dlp")] if shutil.which("yt-dlp") else [sys.executable, "-m", "yt_dlp"]
+            cmd = yt_dlp_cmd + [
                 "--no-playlist",
                 "--quiet",
                 "--no-warnings",
+                "--ffmpeg-location",
+                ffmpeg_bin,
                 "-x",
                 "--audio-format",
                 "wav",
@@ -126,7 +136,7 @@ def transcribe_with_whisper(url, model_size="base"):
             if not src_audio:
                 return None, "download_empty"
             subprocess.run(
-                ["ffmpeg", "-y", "-i", src_audio, "-ar", "16000", "-ac", "1", wav_path],
+                [ffmpeg_bin, "-y", "-i", src_audio, "-ar", "16000", "-ac", "1", wav_path],
                 check=True,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,

@@ -2627,6 +2627,9 @@ def extract_earnings_discussions(sym, news_raw):
                 disc_entry["transcript"] = tr_obj["transcript"]
                 disc_entry["transcriptSource"] = tr_obj.get("source") or "transcript"
                 disc_entry["transcriptLang"] = tr_obj.get("language") or "en"
+                if tr_obj.get("summary"):
+                    disc_entry["summary"] = tr_obj["summary"]
+                    disc_entry["summarySource"] = tr_obj.get("summarySource") or "gemma"
                 break
         items.append(disc_entry)
     items.sort(key=lambda x: parse_discussion_dt(x.get("date")), reverse=True)

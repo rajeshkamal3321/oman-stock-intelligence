@@ -55,6 +55,7 @@ jobs:
           else
             python3 scripts/transcribe_earnings_calls.py --only-missing --max "${{ inputs.max || '10' }}"
           fi
+          python3 scripts/summarize_transcripts.py --only-missing --extractive-fallback
 
       - name: Commit updated data/earnings_transcripts.json back to repo
         run: |
