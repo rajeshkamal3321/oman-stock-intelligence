@@ -18,7 +18,7 @@ on:
       max:
         description: "Max recordings to transcribe in this run"
         required: false
-        default: "60"
+        default: "10"
 
 permissions:
   contents: write
@@ -51,9 +51,9 @@ jobs:
       - name: Extract YouTube captions & Whisper transcripts (0 AI credits)
         run: |
           if [ -n "${{ inputs.tickers }}" ]; then
-            python3 scripts/transcribe_earnings_calls.py --tickers "${{ inputs.tickers }}" --only-missing --max "${{ inputs.max || '60' }}"
+            python3 scripts/transcribe_earnings_calls.py --tickers "${{ inputs.tickers }}" --only-missing --max "${{ inputs.max || '10' }}"
           else
-            python3 scripts/transcribe_earnings_calls.py --only-missing --max "${{ inputs.max || '60' }}"
+            python3 scripts/transcribe_earnings_calls.py --only-missing --max "${{ inputs.max || '10' }}"
           fi
 
       - name: Commit updated data/earnings_transcripts.json back to repo
@@ -62,8 +62,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/earnings_transcripts.json ]; then
             git add data/earnings_transcripts.json
-            git diff --staged --quiet || git commit -m "chore: add zero-credit earnings call transcripts"
-            git push
+            git diff --staged --quiet || (git commit -m "chore: add zero-credit earnings call transcripts" && git pull --rebase origin main && git push)
           fi
 
       - name: Refresh company JSONs & build dist/
