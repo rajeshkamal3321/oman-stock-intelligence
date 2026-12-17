@@ -257,6 +257,11 @@
     html.light .rk-logo-adaptive {
       filter: opacity(0.90);
     }
+    html.light .disc-tr-text {
+      background: #f8fafc !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
 
     .disclaimer-trigger {
       position: relative;
@@ -985,6 +990,11 @@
             <button data-fin-subtab="debt" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
               <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
               <span>Debt &amp; Borrowings</span>
+            </button>
+            <button data-fin-subtab="discussion" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="video" class="w-3.5 h-3.5"></i>
+              <span>Earnings Discussion</span>
+              <span id="fin-disc-count" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">0</span>
             </button>
           </div>
           <span id="fin-period-summary" class="text-[11px] font-mono text-slate-400">—</span>
@@ -2318,7 +2328,7 @@
                     <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300">${escapeHtml(trSrcLabel)} • ${escapeHtml((it.transcriptLang || "en").toUpperCase())}</span>
                     <input type="text" data-tr-search="${idx}" placeholder="Filter transcript keywords..." class="px-2.5 py-1 rounded-md bg-slate-950/90 border border-slate-700/80 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-48" />
                   </div>
-                  <div id="disc-tr-text-${idx}" class="max-h-72 overflow-y-auto rounded-lg bg-slate-950/70 border border-slate-800/80 p-3 text-xs leading-relaxed text-slate-300 whitespace-pre-line font-sans">${escapeHtml(it.transcript)}</div>
+                  <div id="disc-tr-text-${idx}" class="disc-tr-text max-h-72 overflow-y-auto rounded-lg bg-slate-950/70 border border-slate-800/80 p-3 text-xs leading-relaxed text-slate-300 whitespace-pre-line font-sans">${escapeHtml(it.transcript)}</div>
                 </div>`
               : "";
 
