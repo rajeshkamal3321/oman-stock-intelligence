@@ -176,6 +176,8 @@ def collect_targets(tickers_filter=""):
                     "mediaKey": mkey,
                     "youtubeId": extract_youtube_id(url),
                 })
+    # Prioritize direct non-YouTube recordings (.mp4 / webcasts) first so cloud batches don't stall on YouTube bot-checks
+    targets.sort(key=lambda t: (1 if t["youtubeId"] else 0, t["ticker"]))
     return targets
 
 
