@@ -2516,6 +2516,59 @@ def extract_urls_from_discussion_pdf(pdf_bytes, filing_url):
     return classified
 
 
+def parse_discussion_dt(dt_str):
+    s = str(dt_str or "").strip()
+    for fmt in ("%b %d, %Y %I:%M %p", "%b %d, %Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(s, fmt)
+        except Exception:
+            pass
+    return datetime.datetime.min
+
+
+def infer_discussion_period_label(title, dt_str):
+    """Infer clean reporting period + year (e.g. 'H1 2026', 'FY 2025', 'Q3 2026') without verbose MSX link wording."""
+    t = str(title or "").strip()
+    low = t.lower()
+    dt = parse_discussion_dt(dt_str)
+    yr_m = re.search(r"\b(20\d{2})\b", t)
+    explicit_yr = int(yr_m.group(1)) if yr_m else None
+
+    if any(k in low for k in ("annual", "yearly", "full year")) or re.search(r"\bfy\b", low):
+        if explicit_yr:
+            yr = explicit_yr
+        elif dt != datetime.datetime.min:
+            yr = (dt.year - 1) if dt.month <= 5 else dt.year
+        else:
+            yr = datetime.datetime.now().year - 1
+        return f"FY {yr}"
+
+    p_tok = None
+    if re.search(r"\bq1\b|first\s+quarter", low):
+        p_tok = "Q1"
+    elif re.search(r"\bq2\b|second\s+quarter", low):
+        p_tok = "Q2"
+    elif re.search(r"\bh1\b|half[\s-]+year|6m\b", low):
+        p_tok = "H1"
+    elif re.search(r"\bq3\b|third\s+quarter|9m\b", low):
+        p_tok = "Q3"
+    elif re.search(r"\bq4\b|fourth\s+quarter", low):
+        p_tok = "Q4"
+
+    if p_tok:
+        if explicit_yr:
+            yr = explicit_yr
+        elif dt != datetime.datetime.min:
+            yr = (dt.year - 1) if (dt.month <= 2 and p_tok in ("Q4", "H1")) else dt.year
+        else:
+            yr = datetime.datetime.now().year
+        return f"{p_tok} {yr}"
+
+    if dt != datetime.datetime.min:
+        return dt.strftime("%b %Y")
+    return "Session"
+
+
 def extract_earnings_discussions(sym, news_raw):
     """Collect MSX Discussion Session disclosures and extract embedded recording/presentation links."""
     disc_cache_dir = os.path.join(CACHE_DIR, "discussions")
@@ -2537,8 +2590,7 @@ def extract_earnings_discussions(sym, news_raw):
 
         doc_file = str(item.get("Doc_News") or "").strip()
         pdf_link = f"https://www.msx.om/MSMDocs/Images/NewsDocs/{doc_file}" if doc_file else f"https://www.msx.om/snapshot.aspx?s={sym}&se=4&ni={item.get('NewsID','')}"
-        period_m = re.search(r"\b(Q[1-4]|H[12]|9M|Annual|FY\s*20\d{2})\b", title, re.I)
-        period_lbl = period_m.group(1).upper() if period_m else "Session"
+        period_lbl = infer_discussion_period_label(title, dt_str)
 
         is_link_filing = ("link" in low) or ("recording" in low)
         media_links = []
@@ -2559,7 +2611,7 @@ def extract_earnings_discussions(sym, news_raw):
                 media_links = extract_urls_from_discussion_pdf(pdf_bytes, pdf_link)
 
         disc_entry = {
-            "title": title,
+            "title": period_lbl,
             "period": period_lbl,
             "date": dt_str,
             "filingPdfUrl": pdf_link,
@@ -2577,8 +2629,9 @@ def extract_earnings_discussions(sym, news_raw):
                 disc_entry["transcriptLang"] = tr_obj.get("language") or "en"
                 break
         items.append(disc_entry)
+    items.sort(key=lambda x: parse_discussion_dt(x.get("date")), reverse=True)
     with_links = [x for x in items if x["hasRecordingLink"] or x["links"]]
-    return (with_links or items)[:12]
+    return (with_links or items)[:4]
 
 
 def build_company_json(rec, bench_map, synced_stamp):
@@ -3219,6 +3272,11 @@ def build_company_json(rec, bench_map, synced_stamp):
         if not title or title in seen_titles:
             continue
         seen_titles.add(title)
+        dt_str = item.get("DateTime", "")
+        low_t = title.lower()
+        if any(k in low_t for k in ("discussion session", "earnings call", "investor call", "webcast")):
+            p_lbl = infer_discussion_period_label(title, dt_str)
+            title = f"{p_lbl} Earnings Discussion" + (" (Recording)" if ("link" in low_t or "recording" in low_t) else " (Notice)")
         cat, sent = classify_disclosure(title)
         doc_file = item.get("Doc_News")
         pdf_link = f"https://www.msx.om/MSMDocs/Images/NewsDocs/{doc_file}" if doc_file else f"https://www.msx.om/snapshot.aspx?s={sym}&se=4&ni={item.get('NewsID','')}"

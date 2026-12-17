@@ -5198,7 +5198,7 @@
       "summary": "MSX regulatory disclosure filed by Jazeera Steel Products SAOG (ATMI) on Aug 31, 2026 09:08 AM. File: ATMI-30082026-36.pdf"
     },
     {
-      "title": "Link of MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Recording)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Aug 11, 2026 09:09 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-10082026-17.pdf",
@@ -5207,7 +5207,7 @@
       "summary": "MSX regulatory disclosure filed by Jazeera Steel Products SAOG (ATMI) on Aug 11, 2026 09:09 AM. File: ATMI-10082026-17.pdf"
     },
     {
-      "title": "MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Notice)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Aug 01, 2026 10:13 PM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-30072026-53.pdf",
@@ -5245,8 +5245,8 @@
   ],
   "earningsDiscussions": [
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2026",
+      "period": "H1 2026",
       "date": "Aug 11, 2026 09:09 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-10082026-17.pdf",
       "hasRecordingLink": true,
@@ -5262,8 +5262,8 @@
       "transcriptLang": "en"
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2025",
+      "period": "FY 2025",
       "date": "Mar 01, 2026 06:27 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-26022026-26.pdf",
       "hasRecordingLink": true,
@@ -5276,8 +5276,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2025",
+      "period": "H1 2025",
       "date": "Aug 12, 2025 08:05 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-11082025-0.pdf",
       "hasRecordingLink": true,
@@ -5295,8 +5295,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2024",
+      "period": "FY 2024",
       "date": "Feb 27, 2025 09:01 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-26022025-27.pdf",
       "hasRecordingLink": true,
@@ -5305,90 +5305,6 @@
           "url": "https://youtu.be/UJWUUJ83-w0",
           "type": "recording",
           "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
-      "date": "Aug 15, 2024 08:05 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-14082024-28.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/m8ddlE0BoxE",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
-      "date": "Mar 10, 2024 09:12 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-10032024-21.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/Se8YoDE7qqM",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link for MSX Discussion Session- H1 2023",
-      "period": "H1",
-      "date": "Sep 05, 2023 08:49 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-04092023-19.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/emo-00eZHf0",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session",
-      "period": "Session",
-      "date": "Feb 26, 2023 08:33 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-23022023-36.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/k-IvIuGp8-k",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of discussion session",
-      "period": "Session",
-      "date": "Nov 03, 2022 09:43 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-03112022-24.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://tinyurl.com/4h6mxjax",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of discussion session",
-      "period": "Session",
-      "date": "Aug 31, 2022 08:50 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/ATMI-31082022-35.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://tinyurl.com/Jazeera-Steel",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
         }
       ]
     }

@@ -5110,7 +5110,7 @@
       "summary": "MSX regulatory disclosure filed by AL Anwar Ceramic SAOG (AACT) on Oct 11, 2026 08:31 AM. File: AACT-08102026-47.pdf"
     },
     {
-      "title": "Link of MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Recording)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Aug 13, 2026 08:33 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-13082026-3.pdf",
@@ -5119,7 +5119,7 @@
       "summary": "MSX regulatory disclosure filed by AL Anwar Ceramic SAOG (AACT) on Aug 13, 2026 08:33 AM. File: AACT-13082026-3.pdf"
     },
     {
-      "title": "MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Notice)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Aug 09, 2026 08:21 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-06082026-23.pdf",
@@ -5155,7 +5155,7 @@
       "summary": "MSX regulatory disclosure filed by AL Anwar Ceramic SAOG (AACT) on Mar 26, 2026 03:50 PM. File: AACT-26032026-24.pdf"
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
+      "title": "FY 2025 Earnings Discussion (Recording)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Mar 15, 2026 09:14 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-15032026-26.pdf",
@@ -5175,8 +5175,8 @@
   ],
   "earningsDiscussions": [
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2026",
+      "period": "H1 2026",
       "date": "Aug 13, 2026 08:33 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-13082026-3.pdf",
       "hasRecordingLink": true,
@@ -5189,8 +5189,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2025",
+      "period": "FY 2025",
       "date": "Mar 15, 2026 09:14 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-15032026-26.pdf",
       "hasRecordingLink": true,
@@ -5203,8 +5203,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2025",
+      "period": "H1 2025",
       "date": "Aug 31, 2025 09:29 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-30082025-43.pdf",
       "hasRecordingLink": true,
@@ -5217,111 +5217,10 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2024",
+      "period": "FY 2024",
       "date": "Mar 23, 2025 09:05 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-21032025-50.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://alshams.org/results-and-reports/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
-      "date": "Sep 01, 2024 08:48 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-31082024-11.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://alshams.org/results-and-reports/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
-      "date": "Aug 26, 2024 07:56 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-25082024-35.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_M2NhYjAxNjQtOTNlMC00YzQyLTg3N2ItY2FjMmJkODJiMzY0%40thread.v2/0?context=%7b%22Tid%22%3a%22310accbc-3460-4e20-95ae-151ca517ba21%22%2c%22Oid%22%3a%22c6c43678-9acb-43e5-b661-ae348fac0b0e%22%7d",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
-      "date": "Mar 31, 2024 08:26 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-30032024-33.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://www.youtube.com/watch?v=CmGIDodIgHI",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ],
-      "transcript": "welcome to this discussion session and um Salam alaykum and Ramadan Karim to all present here okay and as Alan Ceramics um you know uh the U financials have been uploaded and then I'm sure you have all had a look at the financials just to give a brief uh where the uh we have done about the gross sales of about 20 21 million as against 27.6 Million last year with a drop of about 25% and then uh we had a profit before tax we grew by about 31% basically riding on uh other income and uh we had some gain on the invest fair value uh gains on investments and profit after tax stood at about uh 3.8 million as against 2.9 Million of last year signifying a growth of 30% though operationally we were down over last year significantly for the reasons which has already been mentioned in the in our director's report and uh the EPS for the year was at about 17 bisa as against 13 baisa and uh the book value stands at a very healthy 154 baa as compared to 145 baa of last year so with this uh just opening comment I would uh you know leave the floor to the uh members present here so that we can spend more time on your queries and then we can you know take answer as much as possible all your questions that you have now I leave the uh floor to the members and the yeah Salam alikum wum Salam Mr Ki yeah yeah Mr K yeah uh what is the Outlook uh for ceramic this year or the future outlook of the ceramic here inan oric yeah see the future outlook as we have already uh mentioned in our uh report the Outlook seems to be a little better as compared to what we ended last year with last year if you see the last two quarters was not all that uh uh impressive we barely made any profits during the last two quarters whereas uh what we uh foresee now is uh much better than what we did in the last two quarters basically because there has been some uh m in the as mentioned in our report uh there has been some movement in the uh customs duty relief in the Saudi Arabian uh from the Saudi Arabian Customs so they have started giving the refunds and things like that to so that uh we are able to move some materials into Saudi Arabia though we have not got back the full uh volumes which we were expecting but it has started trickling in and then um uh in the meantime we had some uh what do you call a temporary uh constraint in terms of the uh movement of materials to Saudi area because of the Red Sea problem because of which the transport uh has become a little difficult now but otherwise that we foresee as a very temporary phenomena uh hopefully going forward we should be able to overcome that and uh coming to the uh Oman Market in fact uh we see that the Manan Market is quite stable and then after having the government um announcing uh loans to the citizens so we expect that the demand should pick up and also the government has announced the higham city and then they are coming out with some bigger projects so which will auger well for our industry so overall uh as of now for this year we see that the Oman Market should be stable of what we have been doing okay thank you very much it's clear thank you yeah thank you yeah hi good afternoon this is Samir fromg Hermes yeah good afternoon Samir how are you doing fine thank you so much how are you thank all all good all good thank you so much for the uh session um just I want to get get some update on the Saudi market so uh in terms of the when you mentioned about the relief uh what kind of um you know relief you're seeing in terms of uh volum growth in terms of the pricing scenario there can you quantify that um how how big that moment is see that movement started off pretty well in the beginning of the uh or during the last quarter it's end of last quarter we had a good movement in the Saudi Market but uh this quarter there has been some disturbances in the uh what you call because of the trucking otherwise the order book is quite decent uh in that market and uh coming to the pricing also it is not as low as what it had uh gone down to in the last uh year first half because there also I think the government has also put some restrictions on the local companies not to get into a price War kind of a thing so the prices have somewhat stabilized but still it is not the same what we used to obtain uh previously but it is much better than what we were obtaining uh you know uh last year beginning so we need to wait and see for another one or two quarters till we know resolve this uh geopolitical situation is resolved and then we are able to have a free movement of uh our material into Saudi I mean as far as order book is concerned it is pretty decent whereas the movement is temporarily I mean we have some constraints which we are trying to overcome now because it's it's not in our hands because the trucking and the shipping industry is in a turmoil because of the uh situation on the ground so that's where we stand on the Saudi markets got you got you and and in terms of the Your Capacity uh what's I mean your um capacity expansion the first phase is already done right so could you remind what where do you stand right now and yeah see we we have completed the first phase which means uh our current capacity is anywhere between we can say anywhere between 19 and a half or 199 to 20 million depending on what products we produce and uh currently we are operating at about 80 to 85% okay and then if everything goes well and if uh the normal C is uh returned to Saudi then we can look at you know upping our Capac utilizations okay and in terms of the product profile you you mentioned about you know your new capacity will be more digitalized or you know large format tiles and the margins will be better so were you able to uh realize those um you know um margin active products or how are you seeing that I mean is those products are getting uh in enough you know uh demand in the market okay uh see we we uh in the uh last expansion phase in fact we wanted to or rather we uh put up the missionary which which is capable of producing large format tiles and then we have already introduced in the market because of all these turmoils and things like that it is not uh what do you call uh shaped up to the the way we wanted it or we would have loved to have it but uh having said that still we have been able to you know C to the market whichever wherever there is a demand for this products we are able to catter to it and then uh we will need to see we have to go to the next step of upping it and then seeing how we can you know further improve the market for those uh products but we have the capability we have the latest equipment for it and then we have uh already uh uh introduced about three four sizes the large format sizes which is well accepted in the Market we're just waiting for it to you know uh sink in and then uh become a success maybe one last question from my side um you watch your like this Oman Market I think there were some uh in terms of Supply the alh Sim ceramic if I you know pronouncing it correctly uh it has been acquired and they are in the market so you already have a large Supply um do you have any status of those their products in the market and how that's impacting you know Oman Market see see according to the information which I have uh alh is planning to do more of porceline tiles so which is not in com direct competition with us so to that extent uh uh I wouldn't be able to comment as to what stage they are in okay but having they being basically focusing on the porceline tiles to that extent it has not affected Us in any way as of now and we don't see that it will affect us also if if they're going to continue producing the poine tiles as what they have uh envisaged thank you so much for your time okay yeah gentlemen anybody else any other uh questions yeah hi Joyce yeah I see you raising your hand hi thank you yeah uh thank you for the call uh so just you know uh further picking up in Saudi again uh you said that there is a six months waivers on payment of Duty uh yes so what what does that mean see basically uh the Saudi uh uh Customs imposition was basically saying that if you prove that you are a GCC manufacturer with a minimum value audition as stipulated by their country of origin rules they will give a waiver to the our uh our customers saying that they don't need to pay that Duty for 6 months and every 6 months it will be renewed as and when we resubmit the uh the revised documents every 6 months we have to submit the documents uh saying proving that we are a local company and then we have a value addition which is uh meeting the uh the uh local content yeah the the local content as laid down in the uh in their loss so that is how it happens and some of our customers have in fact got that exemption the exemption doesn't mean that uh you know they are totally off it it means that they don't need to pay the duty when they are importing it but however they have to submit all the papers and ensure that you know if they are satisfied then uh that is the end of it if they if the authorities are not satisfied then they may impose the duty on them okay so as far as the very proof that you know the very uh proof that we have already submitted all the documents and they have already got the waivers means all our papers are in place and then uh our customers are enjoying that uh duty-free import into Saudi okay okay and uh in our last discussions we were disc you said that you are discounting the 15% duty to the dealers in Saudi yeah 12% yes yes 12% uh so uh when we start to uh when this money starts to you know hit the accounts uh does it mean that does it mean that you will reverse that uh in the cost of sales see what has already been paid and what has been uh by them and where they have not been able to claim it we will not be able to get it back okay prospectively in fact last as as I mentioned to you in the last uh conversation also during our last uh discussion meeting very clearly that going forward is what they have uh started giving and in fact from I think uh August or September onwards they have already started refunding uh August September 23 onwards they have started refunding the amounts and from them for those periods we have not provided at all so what we have provided if uh we get back we will be reversing it which is a remote possibility okay got it and uh on uh the uh inventories I'm seeing little bit of inventory built up in the balance sheet yeah uh so uh when will will we be able to push this inventory out of uh our stock see I would I would say that what inventory we are holding is not very high because you are comparing it to the opening of the year or the the closing of the previous year which was pretty low because uh the previous year was a very very good year and then we were not able to uh maintain the inventory which we would allowed to what we hold is not more than two two and a half months of inventory which is a very Optimum inventory but having said that uh once the uh situation uh is streamlined and once it Go gets back into normal on the Red Sea Side and the movement to the Saudi and other things for sure the inventories will start coming down still we don't want it to bring it down to a level where uh know it's going to be uh very low we should be able to maintain Optimum inventory to service the uh demand comfortably okay okay and uh our DSO is uh has reached almost six months uh so sorry uh the uh DSO the receivables yeah almost 10 million 11 million R that's right so you know where is this pressure coming from and how are we planning to manage this uh it's it's across all the markets it's it's across all the markets there is a stress on uh collections but then uh like what I had mentioned even during my last discussions we have been very very careful on extending credit we are extending credit to whom we are comfortable with who have been with us for 20 25 years right from the beginning with us and those kind of things we are ensured and we have put a you know system in place and we are not uncomfortable with this credit but at the same time we are ensuring that you know we are keeping an eye on it and then uh maybe going forward once the situation improves in Saudi uh probably I think it should come back to the normal levels okay just uh I'm I'm know my question was whether we will we should be expecting any uh any impairment uh provisions on this amount and the Aging how do you see no no there is no requirement for any impairment uh at all because it has been uh the impairment testing has been done by the Auditors and whatever has been whatever is required has already adequately been provided already in the books if you see there has been adequate provision already made for the exped credit losses has been taken care of in the audit itself so I don't see that itself is I would say that you know we have we have a comfortable level because we which as per IFRS we have to make the working and then we have to uh disclose it and then we have to accounted which we have done and uh in fact going forward uh once the collection starts coming in and things like that there can be a small reversal from the TCL but I don't foresee uh any uh major um impairment that needs to be written off okay okay got it and uh is there any possibility of further impairment uh right of uh right back from uh the uh Investments uh from the Investments no this year already we have matured everything in 2024 first quarter we already matured everything and whatever is there has been accounted probably when we release the first quarter accounts you will see what is the status on that okay fine uh thank you very much okay thank you thank you Joy pleasure speaking to you yeah sure pleasure yeah hi bishan yeah hi good afternoon Mr s thank you for the call and the answ so far just a few followup questions to what my colleagues asked you know first on the operating side I mean I'm just going to round it up we've seen sort of a big drop in the numbers and you've explained the reasons for that heading into q1 uh do you see a similar Trend Trend compared to Q4 where you have you know let's say a below 5 million quarter in terms of Top Line and and lower realization prices and margins how do you see first quarter and the rest of 24 from operating perspective firstly as as I uh uh told in the uh beginning the what we had uh experienced in the last two quarters of last year here is behind us I can clearly say that it is behind us and then uh q1 Q2 as we see should be better than what we did in the last two quarters certainly it should be better okay how much better and things like that it all depends on uh know how quickly the resolution happens on the current situation in the uh in the what do you call in the region right so so have even even without that also there should be a decent what do you call for sure there will be a decent growth over what we did in the last two quarters in terms of realization how do you see those planning out because you've seen a drop I mean just purely because we have two main ceramic listed companies and both have different strategies your strategy has always been to maintain market share because when the tide turns You' be able to push higher realization prices whereas probably one of your uh peers have the philosophy of maintaining realization prices so so if you could just comment on on that uh would you continue to sort of push out at low realization prices to maintain market share hoping that once the tie turns it would be in your favor that's tonight that has been always been our strategy and then we will continue with the same strategy okay so what on on the realization front it is not uh you know what uh happened in the last second half of 2023 as I said is behind us and there is a small uptick into in the realization overall realization when I say it is not Market specific for the compan as such I am saying that uh it it there is there will be uptick uh in the uh realization but we need to wait and see how much we can appropriate and then how how much we can uh you know uh uh take it up or whether we need to you know maintain it to ensure that we push out more of volumes I mean all those things strategically we will it's a very Dynamic decision which we keep taking it so I wouldn't be able to comment uh whether we will be going our realization or whether we'll be pushing it up for sure overall performance we want to ensure that it is going to be better now you mentioned in in in the previous calls that in order to offset the drop in Saudi volumes we were looking at alternate markets like Yemen and Jordan and you were facing some challenges in Jordan because of the conflict how are those two markets currently doing let's say for 24 what is your outlook you expect it to to to be weak or or you see some uptick over there if the current situation is is resolved okay uh see in Jordan we need to wait till the situation is uh know resolved because the current situation is clearly you know prohibiting us from moving materials through the sea because of the very exorbitant freight cost so there very clearly we need to wait but emmen predominantly it is going by road so not predominantly more 100% is going by Road via salala So to that extent we don't have any major issues there except that there will be some uh what do you call Price war on on Imports coming in from Saudi and things like that which we have been able to manage it quite well so in fact 2024 m is looking robust there is no major issues on that front and also we are also looking at other markets you know pushing up little on the other markets like Qatar Kuwait and bahin and things like that though it may not be significant in volume terms but whatever we are able to get additional volumes there will help us in our bottom line noted now if I look at your balance sheet your uh investment book you had a 2.5 million drop in investment book during the fourth quarter now those the entire 2.5 was maturity and did you realize the entire amount uh investment through I mean I I'm I'm not which number you are you referring to so I I'll so if I look at your Q3 balance sheet you had a financial asset held to maturity of 5.96 million which came up which came down to 3.46 6 million that's right 2 2.5 million that was I would I would assume that was that was a maturity amount that's right did you realize the entire the entire amount was realized yes entire amount was realized that is why you will see that uh you know there is a fair value gain also a substantial fair value gain which we have reported you know there also we have reported if you see in our pendl we have said that there is a realized uh what do you call um gain of 1.7 million and then and still and still we are carry we were carrying uh 240,000 of unrealized gain also at the end of the year and now in February you had this maturity of the balance 3.46 million so you realized the entire 3.46 million that's right and and and there would be then a gain of 240,000 on that that's right you can expect in q1 numbers that's right but already it has been accounted last year right right okay fine and and and what would be the plan with this with this majority amount going forward it would be in fixed deposits or today today we are a debt free company I mean if you see we had term loans uh okay so we uh because even fixed deposit the term loans interest rates are obviously higher than the fixed deposit so presently we have already uh you know foreclosed all our loans so we are a debt free company and then our finance cost will considerably come down now noted noted now you know you you mentioned about the Outlook uh and an optimism around the 85% utilization on a 19 million capacity and you mentioned you know you have the sultan haam City and you have a few more projects but just given the pure nature of of the ceramic sector which is the last the last leg of infrastructure you know it comes at the right last leg and most of these projects have not hit the ground probably that's so how how how confident are you of achieving that 85% utilization I'm not talking of prices right now just on hitting that 85 % utilization as a company in fi 24 on that 19 Million number uh see 85 see already if you see our numbers uh of 23 also we had almost achieved 80% okay so going by without uh the Saudi uh you know playing a major role during the year at at least major part of the year so considering that Saudi is partially back I think maintaining this 85% is not a major issue what I was telling you is that with all these projects coming up and especially with uh 50,000 loans for the citizens given that is that will happen very quickly I mean because they are all individual Villa uh Villas and houses which the locals will I mean the citizens will be building so those demand will start coming up in the next four five months six months having said that that is going all going to be the additional demand already the existing demand is continuing to be there as we are seeing that you know month after month we have uh there is a stability in the demand on that this is the growth demand which we want to tap and then see that uh we appropriate as much as possible and then see that we grow above that 85% that's what I was trying to refer to understood now you you have liquidated in in first quarter the the balance uh Investments uh going forward we see a drop in finance cost but the investment income that the company us to record to the tune of 1 to 1.5 million real historically last you know last two three years that would also significantly come down right that that that that there will be there will be a drop in that to years okay so effectively the core the core contributed to net profit would be operating income then operating income plus the other Investments see above the line there are other Investments through for comprehensive income Investments are there and then whatever is the excess cash that we will be having we will be investing it and then I mean those things will still continue but not to the extent what we have enjoyed it in the past right and and if you were to if if things go your way the way they were let's say a year and a half back what sort of margins does a company see on operating in on a net level or at least on operating level what sort of aspirational margins do you see given the current reality and the way things are shaping up see we would like to go back to what we were doing earlier but uh that is going to be that that will take some more time and then uh uh we can't put a timeline to it but we will try our best to see what more we can do I mean strategically what are the areas on uh because for us more than increasing the realization the challenges will be to reduce cost okay so you know cost control is going to be one of the major uh initiative which we will take so which will also compensate the uh the realization losses in the market so I mean I can't put a number to it but then all the efforts are there on that uh Direction but when you talk of cost I mean if if we look at you know the the fixed cost was is the variable variable cost structure for the company there is a huge operating leverage that the company enjoyed when the utilization levels increased in the last few years what sort of reduction or what sort of scope do you see on the cost side even if you were able to achieve your sort of cost control initiatives yeah see cost control initiatives uh I mean it can it it is a continuous process it is it's a very very what do you call Dynamic and a very continuous process I mean I can't put a number to it but then if we are able to achieve say 95% capacity utilization for example there will be a substantial uh uh benefit on a on a on a per unit cost you know straight away so all those things will you know uh directly hit the bottom line okay so that's more on the operating leverage you're talking about the higher the utilization automatically AB fix cost okay okay that's all right uh that's it for me Mr s wish you all the best and thank you so much thank you thank you so much yeah Jo I think you have a followup yeah just just a followup on uh on on the Deb side uh did you did you mention that you prepaid all the loans that we are carrying at the end of the year during this year that's right okay okay fine thank you yeah okay yeah Samir think you have a follow uh yeah just to follow up in in 2023 which can you give um like Revenue which Market gave you the maximum revenue and what's the contribution from Saudi um because Saudi used to be your like 30 35% of your Revenue right so where where do you stand in 2023 just want to see 2023 it went down uh significantly okay but as but always Oman has been our Prime market and it continues to be our Prime Market okay and then we don't see a change in that even going forward and even in 23 our Prime Market was uh our home Market of Oman okay and uh Saudi Market yes there was a significant drop because especially in the second half of last year so overall on an annualized basis there appear to be a drop but that I think we should catch up uh this year going forward got you but yeah also on in Saudi the gas price has increased by almost 50 55% uh from early this year and um the you know how that's going to impact you like is that the reason why you think that you think that uh price can be improved in that market uh okay I mean actually I was not aware that the price gases have increased there but even without knowing that I mean as I told you earlier the uh the local manufacturers there have uh you know have increased their prices they were uh you know undercutting each other and then they were uh selling it at ridiculously low prices which they have stopped now so maybe one of the reason is because the gas prices have gone up so that's that's really good for us it really is good news for us and then uh for sure that will you know help us in uh increasing our realizations there oh okay okay got you and and in terms of your uh you know Logistics how how you're managing it from uh are you tracking it from Oman to Saudi and or is it through uh ship no it's all trucking from Oman see most of most of the exporters from Oman are using the trucking uh method only yeah mode only okay so are you using the new road through the Saudi yes we are the New Roads we are using the new road yes that's right okay okay okay got you got you um okay that's it from my side and thank you so much for your answers thank you H Am side yeah hi I have I have just one followup on the KSC situation currently yeah so uh do you see any positive impact in terms of uh quantity on the company's earnings in the first three months of 24 any uh ballpark number if you have currently with you I I I I don't think so I'll be able to uh give you a ballpark number on that because we have still not concluded the uh what do you call the quarter and then the initial numbers are still not out so I'm afraid I'll be able to share that information with you but having said that I had also told you that you know the numbers should be good but there are it could have been even better but for the challenges in the trucking okay okay so price relations will be good as compared to uh quarter 4 and quarter three price realization in that market is certainly uh better but overall we need to see how it will pan out I mean I I I wouldn't have a number on that now okay uh sure thanks RH yeah okay yeah anybody else any other uh questions if there are no questions then uh maybe we can uh wind up the meeting is that fine okay thank you gentlemen thank you for uh your uh patient hearing and then your uh your queries I think uh most of your queries have been answered and then look forward to seeing you in the next meeting",
-      "transcriptSource": "youtube_captions",
-      "transcriptLang": "en"
-    },
-    {
-      "title": "Link for MSX Discussion Session",
-      "period": "Session",
-      "date": "Nov 26, 2023 08:57 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-22112023-51.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://alshams.org/results-and-reports/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link for MSX discussion session",
-      "period": "Session",
-      "date": "Mar 26, 2023 08:25 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-25032023-44.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://alshams.org/results-and-reports/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of discussion session",
-      "period": "Session",
-      "date": "Nov 10, 2022 08:56 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-10112022-13.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://alshams.org/results-and-reports/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of discussion session",
-      "period": "Session",
-      "date": "Aug 25, 2022 09:01 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AACT-25082022-34.pdf",
       "hasRecordingLink": true,
       "links": [
         {

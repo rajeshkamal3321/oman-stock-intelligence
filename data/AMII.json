@@ -3996,7 +3996,7 @@
   ],
   "disclosures": [
     {
-      "title": "Link of MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Recording)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Dec 08, 2026 09:10 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMII-07122026-3.pdf",
@@ -4005,7 +4005,7 @@
       "summary": "MSX regulatory disclosure filed by AL Madina Investment Holding SAOG (AMII) on Dec 08, 2026 09:10 AM. File: AMII-07122026-3.pdf"
     },
     {
-      "title": "MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Notice)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Dec 03, 2026 09:22 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMII-03122026-57.pdf",
@@ -4079,8 +4079,8 @@
   ],
   "earningsDiscussions": [
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2026",
+      "period": "H1 2026",
       "date": "Dec 08, 2026 09:10 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMII-07122026-3.pdf",
       "hasRecordingLink": true,
@@ -4093,8 +4093,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2026",
+      "period": "FY 2026",
       "date": "Jun 17, 2026 08:46 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMII-16062026-7.pdf",
       "hasRecordingLink": true,
@@ -4110,8 +4110,8 @@
       "transcriptLang": "ar"
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2024",
+      "period": "FY 2024",
       "date": "Jun 25, 2024 02:34 PM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMII-25062024-56.pdf",
       "hasRecordingLink": true,
@@ -4124,8 +4124,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion Session , Q2 2023",
-      "period": "Q2",
+      "title": "Q2 2023",
+      "period": "Q2 2023",
       "date": "Dec 10, 2023 08:52 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMII-09122023-9.pdf",
       "hasRecordingLink": true,

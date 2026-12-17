@@ -4987,7 +4987,7 @@
       "summary": "MSX regulatory disclosure filed by Aljazeera Services SAOG (AJSS) on Oct 15, 2026 08:47 AM. File: AJSS-14102026-7.pdf"
     },
     {
-      "title": "Link of MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Recording)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Sep 06, 2026 07:42 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-03092026-45.pdf",
@@ -4996,7 +4996,7 @@
       "summary": "MSX regulatory disclosure filed by Aljazeera Services SAOG (AJSS) on Sep 06, 2026 07:42 AM. File: AJSS-03092026-45.pdf"
     },
     {
-      "title": "MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Notice)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Aug 19, 2026 09:08 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-19082026-20.pdf",
@@ -5025,8 +5025,8 @@
   ],
   "earningsDiscussions": [
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2026",
+      "period": "H1 2026",
       "date": "Sep 06, 2026 07:42 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-03092026-45.pdf",
       "hasRecordingLink": true,
@@ -5039,8 +5039,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2025",
+      "period": "FY 2025",
       "date": "Mar 18, 2026 09:06 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-17032026-25.pdf",
       "hasRecordingLink": true,
@@ -5053,8 +5053,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2025",
+      "period": "H1 2025",
       "date": "Sep 08, 2025 08:29 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-04092025-8.pdf",
       "hasRecordingLink": true,
@@ -5067,8 +5067,8 @@
       ]
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2024",
+      "period": "FY 2024",
       "date": "Mar 27, 2025 09:16 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-26032025-1.pdf",
       "hasRecordingLink": true,
@@ -5079,130 +5079,6 @@
           "label": "Investor Relations / Session Link"
         }
       ]
-    },
-    {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
-      "date": "Sep 16, 2024 08:03 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-12092024-1.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "http://www.color.org",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        },
-        {
-          "url": "https://aljazeiraservices.com/media/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        },
-        {
-          "url": "http://www.aiim.org/pdfa/ns/id/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
-      "date": "Sep 08, 2024 02:57 PM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-08092024-20.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "http://www.color.org",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        },
-        {
-          "url": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_OTg2Yjc4MWItMDkzZS00ZjczLTkyOWYtMjkzZTBhNTVkYjdj%40thread.v2/0?context=%7b%22Tid%22%3a%2257e43429-428a-4973-9720-e6907ae94def%22%2c%22Oid%22%3a%2233640aa2-e9e5-491a-ad67-77a8a105d718%22%7d",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        },
-        {
-          "url": "http://www.aiim.org/pdfa/ns/id/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
-      "date": "Mar 28, 2024 09:09 PM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-28032024-27.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://aljazeiraservices.com/media/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion Session , Q3 2023",
-      "period": "Q3",
-      "date": "Nov 30, 2023 03:54 PM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-30112023-7.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://aljazeiraservices.com/media/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link for MSX discussion session",
-      "period": "Session",
-      "date": "Mar 29, 2023 08:10 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-28032023-7.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://aljazeiraservices.com/media/",
-          "type": "portal",
-          "label": "Investor Relations / Session Link"
-        }
-      ]
-    },
-    {
-      "title": "Link of discussion session",
-      "period": "Session",
-      "date": "Nov 20, 2022 07:55 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-17112022-35.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/Qs2VtXnIsoQ",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ],
-      "transcript": "good afternoon ladies and gentlemen welcome to the discussion on Al Jazeera Services third quarter Financial results and causes of decrease in profit of the company we will share the income statement for a brief on major reasons for decline in profit for third quarter of 2022. revenue from catering and Allied Services for the period was six million thirty seven thousand 473 an increase of 8 percent compared to the same period last year operating profit at real money 452 836 was down by Thirteen percent mainly due to increase in material cost and direct labor cost the company is trying his best to pass on the increase in direct cost to customers but the success rate is low due to the intense competition in this business segment having said the profit from catering business has improved in third quarter of 2022.\n\nas mentioned in our last interaction with investors and analysts the management is trying its best to increase the contribution from our catering business no the major reason of decline in profitability of third quarter was due to share of profit from a landmark ceramic tiles which was down by 67 percent to real Omani 581 000 108 against Real Money one million seven fifty six eight forty three for the corresponding nine months in 2021.\n\nthe reason of this decline as reported by alanver ceramic types is because of impairment charge of real Omani three million to seventy six thousand two seventy eight due to fair value changes in their investment this is unrealized in nature and considered in compliance with I of rs9 by the associated company lnver ceramic types company saog but this has affected our profit negatively by one million two hundred eleven nine one seven this is the major reason of decline of performance for the nine months ended 30th September 2022. you can see the bottom line you know whatever profit we are showing and down if we add This 1.2 million our profit is down only by four percent for further detail on this investment please refer to along our ceramic discussion session held on 9th November 2022 with investors and analysts uploaded in MSX website now the floor is open for discussion please go ahead with your questions queries foreign hi um I have a couple of questions firstly thank you for running us through your presentation welcome welcome always thank you for joining thank you uh so you had mentioned that uh most of your Revenue was from the catering business yes so what Outlook going forward do you think that would be contributing to most of the revenue in future as well you have contracts coming forward yeah actually if you see our Revenue has increased by eight percent while compared to 30th September 2021 and this increase is due to increase in our mandates for catering and uh we see the visibility in good visibility in this business and as you know our Core Business is catering and Allied Services business and we uh we are concentrating on this business going forward and we hope uh that we will see the management trying its best and we hope that we will see uh the turnover wise and contribution wise also increase going forward we are not saying about three months of next three months we are saying going forward okay thank you also uh so your Revenue is majorly from the oil and gas sector how much is the non-oil sector contributing to the revenue actually majority is oil and gas sector and uh you know we are trying now to go for non-oil sector also and uh if you see more than 85 percent is a from oil and gas sector if your question is specific for percentage but we are trying our best to go for known oil and gas sector also and we are bidding for those contacts us okay okay also in terms of your housing of workers what is your pack size the capacity size capacity means you are saying number of employees yeah in terms of housing of workers actually we are not providing uh this this service is we are catering and ID and it's just like for housekeeping Etc cleaning Etc okay okay listen do you have any expansion plans in token at this moment we don't have okay uh thank you so much that's it welcome always thanks for your questions please it's not really yeah yes in Opera 350 ultimate okay symptoms as there is no further question we will conclude the session thank you very much for joining",
-      "transcriptSource": "youtube_captions",
-      "transcriptLang": "en"
-    },
-    {
-      "title": "Link of discussion session",
-      "period": "Session",
-      "date": "Sep 11, 2022 08:30 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AJSS-08092022-2.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/2sEhd097cl4",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ],
-      "transcript": "good afternoon everybody warm welcome to the discussion session on financial statements for the half year ended on 30th June 2022 our sincere thanks to Muscat Stock Exchange and Capital Market Authority for providing this excellent opportunity to the investors analysts and all other interested parties to directly interact with the company twice in a year I am gulam Hussain finance manager and with me is Mr nadarthaya general manager of the company as the financial statements for the H1 2022 is uploaded on MSX website we are sharing the income statement and statement of financial position as on 30th June 2022 for your lady reference now the floor is open for the discussion session please go ahead with your questions hello hello hi good afternoon good afternoon hi this is asset management um just tuned in could you just give us a brief update on how the operating environment has been so far and how do you see it going forward okay uh Mission uh first of all we I welcome you to this session uh the operating environment if you see uh is improving and uh the operating profit which we have reported for 382 for 200 of 245 00036 what we expect is the uh second half of 2022 is expected to be better than this actually if you see my you know operating profit for first quarter it was 97 526 and uh uh during the three months of Q2 we we logged operating profit of 147 Which is higher than my first quarter and we expect uh going forward uh you know second half to be better than first half okay thank you and sort of fy23 uh as you are aware uh we are in a contract catering and our British from investment side that is associated you know from a separate listed entity so we we expect our Core Business of catering and and Allied Services to do better uh hopefully and we are more focused on that business and other Investments Etc are you know subject to the market and the performance of those investing companies thank you thank you thanks thanks Bishop any question please any further question please hello hello yeah since another participants have asked any question I can I'll try and uh I'll jump in again please give us some some sense of sort of how do you see costs pressure or sort of how what the cost Outlook is I mean you've given us an overall overview but sort of how do you see the cost structure behaving currently and going forward you know in view of what has been happening globally if you just give us some insights into that thank you welcome uh yeah just like for cost structure you know we are in catering and Allied Services business and there is a inflation in you know food material direct material cost also related to direct salaries Etc they are cost compositions uh are uh you know was there if you see my first habit was at higher side but uh we are able to sustain you know contain the inflationary pressure from foot side uh by changing our you know and importing and doing so many cost based engineering so that our cost structure is a you know uh under control I feel you see my first quarter actually the cost has increased if you see in this terminal quarter to quarter it was for material eight percent and for sale is 12 but once you take for the cost of sales percentage wise the total you know the increase is of one percent for material and around two percent of salaries and other overheads so that is three percent so we are we are from our side we are trying to to control the cost and we are trying to get the good context but you know there are a lot of competition in this business segment and we are facing one of some of the very you know big uh this one established operators and uh we are trying our best to do better as I have told you that we expect our S2 to be better than this one you know uh the reason I ask is because so far you know uh companies have been able to either with withstand the cost pressure or they've refrain from passing it on to the customers how do you see that panning out because uh you know the rationals or the reasons for this inflationary pressure have not eased yet of what we understand because of you know no residue position on the conflict side and in general uh you know the costs remain where they are so how do you see that panning out or going forward yeah we agree with you the pressures are there from both sides but we are trying to to address uh you know to find find solace in both sides there like we are trying to reach out to customers for uh for passing on the cost increasing the cost and we are also trying to have alternate uh source of Supply so that you know we can contain our cost to the except you know to to to the best Market the procurement so from both sides we are trying our best and uh our bids for new thing new new contacts Etc are in line with that okay and what are the major contract renewals or sort of when does the next round of building happen on the major contract actually these things are on you know regular in any process actually this is as per the requirement New York as you know we are in oil and gas sector and mostly you know once there it's a new rates start or you know the additions or mandates to Rick sorry are in place our operations so as we specialize in you know capturing and Allied Services to mostly to one and gas sector so our constant business concentration is to that sector and we are trying our best and the bits are as per the you know the movement of customers you know and opening of new bricks that is the major otherwise there are certain there are certain customers for example in Mineral side Etc we are exploring those those areas also we are also uh for you know I guess Defense Forces and all those those you know you know the portfolio is more than 27 to 28 clients whom we concentrate and they are big uh you know this uh contractors for it all right thank you so much any further question please foreign foreign hello yes can you hear me hello your voice is not clear please yeah is it Google now right now yeah yeah it is clear yes please yeah this is yeah I'm part of investing in Al Jazeera service so I have just a question related to the volume of trading which is right now going on and further for looking for muscular security that's to increase that volume of trading just my question regarding to attract Gulf and other investors from outside that one what's the company is looking behind on that one because we know that it's just in Moscow security but we need more Brokers and Traders as to look outside Market globally and increase the volume of trading over here as we know that this is a service I'm one of the lucky person that I'm investing here and I got very good income also over here but to increase that market Global uh focus on that one Trader to come here and invest in Jazeera what kind of you are looking for in this uh in this Behavior this question pertains to you want us to be I like to Global just like for investors to come and continue to and to invest in Services as you know as per the market requirement uh the you know the disclosures and other requirements of a capital Market Authority we are in compliance and we are disclosing our things our our information disclosable events uh and our information to proactivity proactively to shareholders on as per the time it happens so from our side we are doing all the all the things which are required and uh and beyond that is for the Muscat is to exchange and Capital Market of the authority and you know they have already taken the call you see the investors uh they they are doing the conference for investors Etc which was happening in the first uh week of September so those things are from the regulator or the stock exchange side which you are saying for highlighting of the companies Etc we are we have to follow to the Moscow security exchange requirements or Capital Market authorities regulatory requirements so that we are doing uh from our side inshallah we hope uh the way you know uh the The Regulators and the security exchange is handling the issue these all the companies who are listed here are going to be highlighted on to the outside the market we hope station okay thank you yeah any more question five minutes spiritual assignments sequenced any further questions as there is no further question uh we we run this session thank you very much everybody for joining I'll see you again thank you",
-      "transcriptSource": "youtube_captions",
-      "transcriptLang": "en"
     }
   ],
   "verificationUrls": {

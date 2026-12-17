@@ -4798,7 +4798,7 @@
       "summary": "MSX regulatory disclosure filed by Almaha Ceramics SAOG (AMCI) on Oct 18, 2026 08:38 AM. File: AMCI-18102026-27.pdf"
     },
     {
-      "title": "Link of MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Recording)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Aug 26, 2026 07:32 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-25082026-56.pdf",
@@ -4807,7 +4807,7 @@
       "summary": "MSX regulatory disclosure filed by Almaha Ceramics SAOG (AMCI) on Aug 26, 2026 07:32 AM. File: AMCI-25082026-56.pdf"
     },
     {
-      "title": "MSX Discussion session – H1",
+      "title": "H1 2026 Earnings Discussion (Notice)",
       "source": "Muscat Stock Exchange (msx.om)",
       "date": "Aug 20, 2026 08:41 AM",
       "link": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-19082026-19.pdf",
@@ -4863,8 +4863,8 @@
   ],
   "earningsDiscussions": [
     {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
+      "title": "H1 2026",
+      "period": "H1 2026",
       "date": "Aug 26, 2026 07:32 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-25082026-56.pdf",
       "hasRecordingLink": true,
@@ -4880,8 +4880,8 @@
       "transcriptLang": "en"
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2025",
+      "period": "FY 2025",
       "date": "Mar 18, 2026 09:32 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-18032026-26.pdf",
       "hasRecordingLink": true,
@@ -4897,77 +4897,22 @@
       "transcriptLang": "en"
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2024",
+      "period": "FY 2024",
       "date": "Apr 05, 2025 06:58 PM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-01042025-4.pdf",
       "hasRecordingLink": true,
       "links": []
     },
     {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
+      "title": "FY 2024",
+      "period": "FY 2024",
       "date": "Mar 25, 2025 09:43 AM",
       "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-24032025-38.pdf",
       "hasRecordingLink": true,
       "links": [
         {
           "url": "https://us06web.zoom.us/j/84427383015?pwd=N8FeFBNk",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – H1",
-      "period": "H1",
-      "date": "Oct 06, 2024 08:11 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-03102024-23.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/NMQdRgvc5cs",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        },
-        {
-          "url": "https://youtu.be/NMQdRqvc5cs",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of MSX Discussion session – Annual",
-      "period": "ANNUAL",
-      "date": "Apr 04, 2024 09:37 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-04042024-20.pdf",
-      "hasRecordingLink": true,
-      "links": []
-    },
-    {
-      "title": "Link for MSX Discussion Session - H1 2023",
-      "period": "H1",
-      "date": "Sep 24, 2023 08:15 AM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-22092023-44.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://www.youtube.com/watch?v=ZrZtR_d0DF4",
-          "type": "recording",
-          "label": "Watch / Listen Recording"
-        }
-      ]
-    },
-    {
-      "title": "Link of discussion session",
-      "period": "Session",
-      "date": "Aug 29, 2022 02:12 PM",
-      "filingPdfUrl": "https://www.msx.om/MSMDocs/Images/NewsDocs/AMCI-29082022-41.pdf",
-      "hasRecordingLink": true,
-      "links": [
-        {
-          "url": "https://youtu.be/lG9ns53Suew",
           "type": "recording",
           "label": "Watch / Listen Recording"
         }
