@@ -5064,7 +5064,21 @@
           "type": "recording",
           "label": "Watch / Listen Recording"
         }
-      ]
+      ],
+      "transcript": "Good afternoon, ladies and gentlemen. Welcome to the discussion session. I'm from Nisham Statement for H1 2025. We are sharing the income statement and the reference to discuss the performance of the company. As you see revenue from Caffeine and I services for the period was 5.5 million, up by 2% compared to 5.4 million for H1 2024. Operating profit for the period was the allowment 300, up to 5,000 against that is 368,000 for the year June 1024. Profit from investment side was 121,000. The share of profit from associated was 196,000. The net profit for the period was 562,000 against 558,000 for six months in 2024. Shareholder's equity 1030, 1020, 25 was 14.8 million. With the net asset per share of 190, now the floor is open.\n\nFor discussion, please go ahead and take your consideration. Take your questions for the required clarifications. Any questions on financial statement for H1 2025? If you have any query, please ask BISLR. Actually I have a cellar. Any questions please? There is no question if I may come into the session. I pay the time square root.",
+      "transcriptSource": "whisper_base",
+      "transcriptLang": "en",
+      "summary": {
+        "highlights": [
+          "Revenue for the period reached 5.5 million, representing a 2% increase compared to the 5.4 million reported in H1 2024.",
+          "Net profit for the period was 562,000, compared to 558,000 for the six months of 2024.",
+          "The company reported a net asset per share of 190.",
+          "Profit from the investment side was 121,000, and the share of profit from associates was 196,000."
+        ],
+        "guidance": [],
+        "qa": []
+      },
+      "summarySource": "gemma-4-e4b"
     },
     {
       "title": "FY 2024",

@@ -95,10 +95,10 @@ def fetch_youtube_captions(video_id):
     return None, None
 
 
-def transcribe_with_whisper(url, model_size="base"):
+def transcribe_with_whisper(url, model_size="base", item_timeout=240):
     """Download audio via yt-dlp/ffmpeg and transcribe locally with faster-whisper (0 AI credits)."""
     try:
-        from faster_whisper import WhisperModel
+        import faster_whisper  # noqa: F401
     except ImportError:
         return None, "missing_faster_whisper"
 
@@ -119,6 +119,8 @@ def transcribe_with_whisper(url, model_size="base"):
                 "--no-playlist",
                 "--quiet",
                 "--no-warnings",
+                "--socket-timeout",
+                "20",
                 "--ffmpeg-location",
                 ffmpeg_bin,
                 "-x",
@@ -128,7 +130,7 @@ def transcribe_with_whisper(url, model_size="base"):
                 audio_tpl,
                 url,
             ]
-            subprocess.run(cmd, check=True, timeout=240)
+            subprocess.run(cmd, check=True, timeout=90)
             src_audio = next(
                 (os.path.join(tmpdir, f) for f in os.listdir(tmpdir) if f.startswith("audio.")),
                 None,
@@ -140,15 +142,29 @@ def transcribe_with_whisper(url, model_size="base"):
                 check=True,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
-                timeout=120,
+                timeout=60,
             )
-            model = WhisperModel(model_size, device="cpu", compute_type="int8")
-            segments, info = model.transcribe(wav_path, beam_size=3, vad_filter=True)
-            texts = [seg.text for seg in segments]
-            txt = clean_transcript_text(texts)
+            worker_code = (
+                "import json, sys; "
+                "from faster_whisper import WhisperModel; "
+                "m = WhisperModel(sys.argv[2], device='cpu', compute_type='int8'); "
+                "segs, info = m.transcribe(sys.argv[1], beam_size=3, vad_filter=True); "
+                "print(json.dumps({'lang': getattr(info, 'language', 'en') or 'en', 'texts': [s.text for s in segs]}))"
+            )
+            res = subprocess.run(
+                [sys.executable, "-c", worker_code, wav_path, model_size],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=item_timeout,
+            )
+            payload = json.loads(res.stdout.strip().splitlines()[-1])
+            txt = clean_transcript_text(payload.get("texts") or [])
             if txt:
-                return txt, getattr(info, "language", "en") or "en"
+                return txt, payload.get("lang") or "en"
             return None, "empty_transcript"
+        except subprocess.TimeoutExpired:
+            return None, f"timeout_{item_timeout}s"
         except Exception as e:
             return None, str(e)[:120]
 
@@ -197,7 +213,9 @@ def main():
     ap.add_argument("--only-missing", action="store_true", help="Skip media keys already in earnings_transcripts.json")
     ap.add_argument("--skip-whisper", action="store_true", help="Only fetch YouTube captions, skip Whisper fallback")
     ap.add_argument("--whisper-model", default="base", help="faster-whisper model size (tiny, base, small)")
-    ap.add_argument("--max", type=int, default=60, help="Max recordings to process per run")
+    ap.add_argument("--max", type=int, default=60, help="Max recordings to process per run (0 = all)")
+    ap.add_argument("--item-timeout", type=int, default=240, help="Max seconds for Whisper per recording before skipping")
+    ap.add_argument("--skip-log", default="", help="Optional path to write JSON list of skipped recordings")
     args = ap.parse_args()
 
     existing = json.load(open(OUT_PATH, encoding="utf-8")) if os.path.exists(OUT_PATH) else {}
@@ -210,6 +228,7 @@ def main():
     print(f"Processing {len(targets)} earnings call recordings (existing={len(existing)})...")
     t0 = time.time()
     added = 0
+    skipped = []
 
     for i, t in enumerate(targets, 1):
         mkey = t["mediaKey"]
@@ -217,6 +236,7 @@ def main():
         txt = None
         src = None
         lang = "en"
+        skip_reason = "no_captions_or_audio"
 
         if yt_id:
             txt, lang = fetch_youtube_captions(yt_id)
@@ -224,10 +244,14 @@ def main():
                 src = "youtube_captions"
 
         if not txt and not args.skip_whisper:
-            txt, lang_or_err = transcribe_with_whisper(t["url"], model_size=args.whisper_model)
+            txt, lang_or_err = transcribe_with_whisper(
+                t["url"], model_size=args.whisper_model, item_timeout=args.item_timeout
+            )
             if txt:
                 src = f"whisper_{args.whisper_model}"
                 lang = lang_or_err
+            elif lang_or_err:
+                skip_reason = lang_or_err
 
         if txt:
             existing[mkey] = {
@@ -241,13 +265,22 @@ def main():
             added += 1
             print(f"  [{i}/{len(targets)}] {t['ticker']:5s} ({time.time()-t0:5.1f}s) OK [{src}, {lang}, {len(txt)} chars]")
         else:
-            print(f"  [{i}/{len(targets)}] {t['ticker']:5s} ({time.time()-t0:5.1f}s) SKIP (no captions/audio)")
+            skipped.append({
+                "ticker": t["ticker"],
+                "period": t.get("period") or "",
+                "url": t["url"],
+                "reason": skip_reason,
+            })
+            print(f"  [{i}/{len(targets)}] {t['ticker']:5s} ({time.time()-t0:5.1f}s) SKIP ({skip_reason})")
 
-        if i % 10 == 0 or i == len(targets):
+        if i % 5 == 0 or i == len(targets):
             with open(OUT_PATH, "w", encoding="utf-8") as f:
                 json.dump(existing, f, indent=2, ensure_ascii=False)
+            if args.skip_log:
+                with open(args.skip_log, "w", encoding="utf-8") as sf:
+                    json.dump(skipped, sf, indent=2, ensure_ascii=False)
 
-    print(f"Done! Added {added} transcripts (total={len(existing)}) -> {OUT_PATH}")
+    print(f"Done! Added {added} transcripts, skipped {len(skipped)} (total={len(existing)}) -> {OUT_PATH}")
 
 
 if __name__ == "__main__":
