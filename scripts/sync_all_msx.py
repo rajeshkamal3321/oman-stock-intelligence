@@ -2621,6 +2621,19 @@ def extract_earnings_discussions(sym, news_raw):
             if period_lbl in _bkmb_yt and not any(lk.get("url") == _bkmb_yt[period_lbl] for lk in media_links):
                 media_links.insert(0, {"url": _bkmb_yt[period_lbl], "type": "recording", "label": "Watch / Listen Recording"})
                 is_link_filing = True
+        for lk in list(media_links):
+            u = lk.get("url") or ""
+            if "me-qr.com" in u.lower() or "me-gr.com" in u.lower():
+                try:
+                    ru = u.replace("gr.me-gr.com", "qr.me-qr.com")
+                    r = requests.get(ru, allow_redirects=True, timeout=8, headers={"User-Agent": "Mozilla/5.0"})
+                    if r.url and ("youtube.com" in r.url or "youtu.be" in r.url):
+                        clean_yt = r.url.split("&feature=")[0]
+                        if not any(x.get("url") == clean_yt for x in media_links):
+                            media_links.insert(0, {"url": clean_yt, "type": "recording", "label": "Watch / Listen Recording"})
+                            is_link_filing = True
+                except Exception:
+                    pass
 
         disc_entry = {
             "title": period_lbl,
