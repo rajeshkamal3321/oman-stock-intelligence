@@ -2610,6 +2610,18 @@ def extract_earnings_discussions(sym, news_raw):
             if pdf_bytes:
                 media_links = extract_urls_from_discussion_pdf(pdf_bytes, pdf_link)
 
+        media_links = [lk for lk in media_links if lk.get("url") != "http://www.iec.ch"]
+        if ticker == "BKMB":
+            _bkmb_yt = {
+                "H1 2026": "https://www.youtube.com/watch?v=V1k-yRGhd-A",
+                "FY 2025": "https://www.youtube.com/watch?v=M8JZwqwwXsw",
+                "H1 2025": "https://www.youtube.com/watch?v=IMc8Zq6IzJk",
+                "FY 2024": "https://www.youtube.com/watch?v=gdUxrgXly1I",
+            }
+            if period_lbl in _bkmb_yt and not any(lk.get("url") == _bkmb_yt[period_lbl] for lk in media_links):
+                media_links.insert(0, {"url": _bkmb_yt[period_lbl], "type": "recording", "label": "Watch / Listen Recording"})
+                is_link_filing = True
+
         disc_entry = {
             "title": period_lbl,
             "period": period_lbl,
