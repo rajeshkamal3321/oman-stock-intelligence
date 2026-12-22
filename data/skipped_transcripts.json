@@ -3,55 +3,49 @@
     "ticker": "ABRJ",
     "period": "FY 2025",
     "url": "https://youtu.be/sXLiJi85r",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "truncated_youtube_id"
   },
   {
     "ticker": "AMII",
     "period": "H1 2026",
     "url": "https://www.youtube.com/watch?v=TauN_kP",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "truncated_youtube_id"
   },
   {
     "ticker": "ASCO",
     "period": "Q3 2026",
     "url": "https://stream.brrmedia.co.uk/broadcast/6ae72bb66c0f168550974967",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "ERROR: Unsupported URL: https://stream.brrmedia.co.uk/broadcast/6ae72bb66c0f168550974967"
   },
   {
     "ticker": "ASCO",
     "period": "H1 2026",
     "url": "https://stream.brrmedia.co.uk/broadcast/6a70e4d555a407001314a5e1",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "ERROR: Unsupported URL: https://stream.brrmedia.co.uk/broadcast/6a70e4d555a407001314a5e1"
   },
   {
     "ticker": "ASCO",
     "period": "FY 2025",
     "url": "https://stream.brrmedia.co.uk/broadcast/69847440f3a28000134ef317",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "ERROR: Unsupported URL: https://stream.brrmedia.co.uk/broadcast/69847440f3a28000134ef317"
   },
   {
     "ticker": "BACS",
     "period": "FY 2025",
     "url": "https://www.youtube.com/watch?v=2AwA4e7",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "truncated_youtube_id"
   },
   {
     "ticker": "DTCS",
     "period": "FY 2025",
     "url": "https://zoom.us/rec/share/Kl2kEXMmvazXEiCVAHhYlyLgpShHw2VdBcMuypSEjVNMea9IJjwVJHb",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "ERROR: [zoom] Kl2kEXMmvazXEiCVAHhYlyLgpShHw2VdBcMuypSEjVNMea9IJjwVJHb: Unable to extract data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the late"
   },
   {
     "ticker": "GFIC",
     "period": "FY 2025",
-    "url": "https://gfioman.com/im/Interactive_Meeting_2025_P2.mp4)Tj",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "GFIC",
-    "period": "FY 2024",
-    "url": "https://gfioman.com/wp/gfih/wp-content/uploads/sites/2/2025/04/Interactive_Meeting_2024_SecondtHalf.mp4",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "url": "https://gfioman.com/im/Interactive_Meeting_2025_P2.mp4",
+    "reason": "timeout_240s"
   },
   {
     "ticker": "OETI",
@@ -63,222 +57,6 @@
     "ticker": "OMIF",
     "period": "H1 2026",
     "url": "https://edge.media-server.com/mmc/p/o2x9nx65",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "RNSS",
-    "period": "FY 2025",
-    "url": "https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fyoutu.be%2FGyORMXBnpcg&data=05%7C02%7Chatim%40renaissanceservices.com%7C373f0defff3641c9272508de74827d09%7C718eacfd67a9455bb3dbe9d4f034f2ef%7C0%7C0%7C639076300981408920%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=FM5WB2zxfQ3khN2wqso3bmzxR1%2BNykexwCIwsroJOyw%3D&reserved=0",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "SMNP",
-    "period": "H1 2026",
-    "url": "https://vimeo.com/1221427888?fl=ip&fe=ec",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "AJSS",
-    "period": "FY 2025",
-    "url": "https://youtu.be/LQhf9eEoDcs",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "ATMI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/jsn6oaumqhm",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "BKNZ",
-    "period": "H1 2026",
-    "url": "https://youtu.be/q2CEWYnP7r4",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "DBCI",
-    "period": "FY 2024",
-    "url": "https://youtu.be/KHpc6C2l-A0",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "HMCI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/6RJNhVdfga4",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "LIVA",
-    "period": "FY 2025",
-    "url": "https://youtu.be/22hopjodds4",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "LIVA",
-    "period": "H1 2025",
-    "url": "https://youtu.be/imoujtglahg?si=x_qcoowy837zsri6",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "MCTI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/Vaz8FNnqSQQ",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "NAPI",
-    "period": "FY 2025",
-    "url": "https://youtu.be/oYbMZIfJKr8",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "NAPI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/ODbG0j8xjiM",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "NBOB",
-    "period": "H1 2026",
-    "url": "https://youtu.be/RmrtHoxbqIA",
-    "reason": "timeout_240s"
-  },
-  {
-    "ticker": "NDTI",
-    "period": "H1 2026",
-    "url": "https://youtu.be/IMfXnvhUDZY",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "NMWI",
-    "period": "FY 2023",
-    "url": "https://youtu.be/qWBPOP7bHQg",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "OCOI",
-    "period": "Q1 2025",
-    "url": "https://youtu.be/GYw02nU9MJU",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "OEFI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/UKA9bVSAH78",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "OEFI",
-    "period": "FY 2024",
-    "url": "https://www.youtube.com/watch?v=ySwy-6IR65Y",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "OMRF",
-    "period": "Dec 2024",
-    "url": "https://youtube.com/live/bMYD6noVms8?feature=share",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "OQGN",
-    "period": "H1 2026",
-    "url": "https://www.youtube.com/watch?v=gFMACuwmThs",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "OQGN",
-    "period": "Q1 2026",
-    "url": "https://www.youtube.com/watch?v=hfhq8fnzdYk",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "ORCI",
-    "period": "H1 2026",
-    "url": "https://youtu.be/sQo1EMNw-EO",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "ORCI",
-    "period": "FY 2025",
-    "url": "https://youtu.be/KEV7-LE-ZDA",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "ORCI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/OM28U5xqEZo",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "ORCI",
-    "period": "FY 2024",
-    "url": "https://youtu.be/FWR2Z4Hmlfg",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "ORDS",
-    "period": "Q3 2026",
-    "url": "https://youtu.be/vud1PwJG3zU",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "ORIC",
-    "period": "FY 2025",
-    "url": "https://youtu.be/fmgT_iOm1Tc",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "PHPC",
-    "period": "H1 2026",
-    "url": "https://youtu.be/AlNnfLZxNrM",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "SPSI",
-    "period": "FY 2024",
-    "url": "https://youtu.be/nhsltZNKmUY",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "TFCI",
-    "period": "H1 2026",
-    "url": "https://www.youtube.com/watch?v=DZewJv2LBP4",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "TFCI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/x41tGZSeMxc",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "TFCI",
-    "period": "FY 2024",
-    "url": "https://www.youtube.com/watch?v=DNpui_925G0",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "UFCI",
-    "period": "H1 2025",
-    "url": "https://youtu.be/cOHbLKUM1pM",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "VOES",
-    "period": "FY 2025",
-    "url": "https://youtu.be/u04vbzODXPI",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "VOES",
-    "period": "H1 2025",
-    "url": "https://youtu.be/NQPgXcC-AuI",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
-  },
-  {
-    "ticker": "VOES",
-    "period": "FY 2024",
-    "url": "https://youtu.be/rIJ2LNMjkCA",
-    "reason": "Command '['/Users/rajesh/.cache/msx-transcribe-venv/bin/python', '-m', 'yt_dlp', '--no-playlist', '--quiet', '--no-warni"
+    "reason": "ERROR: Unsupported URL: https://edge.media-server.com/mmc/p/o2x9nx65"
   }
 ]
