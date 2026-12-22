@@ -51,20 +51,23 @@ jobs:
       - name: Extract YouTube captions & Whisper transcripts (0 AI credits)
         run: |
           if [ -n "${{ inputs.tickers }}" ]; then
-            python3 scripts/transcribe_earnings_calls.py --tickers "${{ inputs.tickers }}" --only-missing --max "${{ inputs.max || '10' }}"
+            python3 scripts/transcribe_earnings_calls.py --tickers "${{ inputs.tickers }}" --only-missing --max "${{ inputs.max || '10' }}" --skip-log data/skipped_transcripts.json
           else
-            python3 scripts/transcribe_earnings_calls.py --only-missing --max "${{ inputs.max || '10' }}"
+            python3 scripts/transcribe_earnings_calls.py --only-missing --max "${{ inputs.max || '10' }}" --skip-log data/skipped_transcripts.json
           fi
           python3 scripts/summarize_transcripts.py --only-missing --extractive-fallback
 
-      - name: Commit updated data/earnings_transcripts.json back to repo
+      - name: Commit updated data/earnings_transcripts.json & skip log back to repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/earnings_transcripts.json ]; then
             git add data/earnings_transcripts.json
-            git diff --staged --quiet || (git commit -m "chore: add zero-credit earnings call transcripts" && git pull --rebase origin main && git push)
           fi
+          if [ -f data/skipped_transcripts.json ]; then
+            git add data/skipped_transcripts.json
+          fi
+          git diff --staged --quiet || (git commit -m "chore: add zero-credit earnings call transcripts" && git pull --rebase origin main && git push)
 
       - name: Refresh company JSONs & build dist/
         run: |

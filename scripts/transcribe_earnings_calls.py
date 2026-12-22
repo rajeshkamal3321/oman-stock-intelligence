@@ -30,9 +30,36 @@ NON_DOWNLOADABLE_HOSTS = (
 )
 
 
-def extract_youtube_id(url):
+def normalize_media_url(url):
+    """Unwrap Outlook SafeLinks and strip trailing PDF stream artifacts (e.g. ')Tj')."""
     u = str(url or "").strip()
-    m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{11})", u)
+    if not u:
+        return ""
+    # Strip trailing PDF text-object artifacts / stray punctuation attached during PDF extraction
+    u = re.sub(r"\)[Tt][Jj]$", "", u).strip()
+    u = u.rstrip(").,;]>")
+    # Unwrap Outlook SafeLinks wrappers (e.g. eur02/eur04.safelinks.protection.outlook.com/?url=...)
+    parsed = urllib.parse.urlparse(u)
+    if "safelinks.protection.outlook.com" in (parsed.netloc or "").lower():
+        qs = urllib.parse.parse_qs(parsed.query)
+        if qs.get("url"):
+            inner = urllib.parse.unquote(qs["url"][0]).strip()
+            if inner and inner != u:
+                return normalize_media_url(inner)
+    return u
+
+
+def is_truncated_youtube_url(url):
+    """Return True for YouTube URLs whose video ID is shorter than 11 characters."""
+    u = normalize_media_url(url)
+    if "youtu" not in u.lower():
+        return False
+    return extract_youtube_id(u) is None
+
+
+def extract_youtube_id(url):
+    u = normalize_media_url(url)
+    m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])", u)
     if m:
         return m.group(1)
     parsed = urllib.parse.urlparse(u)
@@ -45,10 +72,11 @@ def extract_youtube_id(url):
 
 
 def canonical_media_key(url):
-    vid = extract_youtube_id(url)
+    u = normalize_media_url(url)
+    vid = extract_youtube_id(u)
     if vid:
         return f"yt:{vid}"
-    return str(url or "").strip().split("#")[0]
+    return u.split("#")[0]
 
 
 def clean_transcript_text(segments):
@@ -97,6 +125,7 @@ def fetch_youtube_captions(video_id):
 
 def transcribe_with_whisper(url, model_size="base", item_timeout=240):
     """Download audio via yt-dlp/ffmpeg and transcribe locally with faster-whisper (0 AI credits)."""
+    url = normalize_media_url(url)
     try:
         import faster_whisper  # noqa: F401
     except ImportError:
@@ -130,7 +159,7 @@ def transcribe_with_whisper(url, model_size="base", item_timeout=240):
                 audio_tpl,
                 url,
             ]
-            subprocess.run(cmd, check=True, timeout=90)
+            subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=90)
             src_audio = next(
                 (os.path.join(tmpdir, f) for f in os.listdir(tmpdir) if f.startswith("audio.")),
                 None,
@@ -165,8 +194,12 @@ def transcribe_with_whisper(url, model_size="base", item_timeout=240):
             return None, "empty_transcript"
         except subprocess.TimeoutExpired:
             return None, f"timeout_{item_timeout}s"
+        except subprocess.CalledProcessError as e:
+            err_lines = [ln.strip() for ln in (e.stderr or e.stdout or "").splitlines() if ln.strip()]
+            detail = err_lines[-1] if err_lines else str(e)
+            return None, detail[:240]
         except Exception as e:
-            return None, str(e)[:120]
+            return None, str(e)[:240]
 
 
 def collect_targets(tickers_filter=""):
@@ -187,7 +220,7 @@ def collect_targets(tickers_filter=""):
             for lk in ed.get("links") or []:
                 if lk.get("type") != "recording":
                     continue
-                url = lk.get("url") or ""
+                url = normalize_media_url(lk.get("url") or "")
                 if not url or any(h in url.lower() for h in NON_DOWNLOADABLE_HOSTS):
                     continue
                 mkey = canonical_media_key(url)
@@ -238,12 +271,14 @@ def main():
         lang = "en"
         skip_reason = "no_captions_or_audio"
 
-        if yt_id:
+        if is_truncated_youtube_url(t["url"]):
+            skip_reason = "truncated_youtube_id"
+        elif yt_id:
             txt, lang = fetch_youtube_captions(yt_id)
             if txt:
                 src = "youtube_captions"
 
-        if not txt and not args.skip_whisper:
+        if not txt and not args.skip_whisper and skip_reason != "truncated_youtube_id":
             txt, lang_or_err = transcribe_with_whisper(
                 t["url"], model_size=args.whisper_model, item_timeout=args.item_timeout
             )
