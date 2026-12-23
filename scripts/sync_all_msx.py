@@ -1155,9 +1155,9 @@ def parse_hist_series(raw_pts, sym=None):
 def classify_disclosure(title):
     t = (title or "").lower()
     if any(k in t for k in ["financial", "profit", "quarter", "results", "audited", "unaudited", "revenue"]):
-        return "Financials", "Bullish" if any(w in t for w in ["growth", "increase", "profit"]) else "Neutral"
+        return "Financials", "Neutral"
     if any(k in t for k in ["dividend", "distribution", "cash", "buyback"]):
-        return "Dividends", "Bullish"
+        return "Dividends", "Neutral"
     if any(k in t for k in ["board", "agm", "general meeting", "nominee", "director", "chief", "cfo", "ceo", "resign", "governance"]):
         return "Governance", "Neutral"
     return "Corporate", "Neutral"
@@ -3157,9 +3157,18 @@ def build_company_json(rec, bench_map, synced_stamp):
         eq_latest = q_cur.get("equity") or latest_ann.get("equity")
         ast_latest = q_cur.get("assets") or latest_ann.get("assets")
         nav_latest = q_cur.get("nav") or latest_ann.get("nav") or ((eq_latest / shares_out_raw) if (eq_latest and shares_out_raw) else None)
-        pe_val = (mcap_omr / np_ann) if (np_ann and np_ann > 0 and mcap_omr > 0) else None
+        eps_ann = latest_ann.get("eps")
+        if eps_ann is not None and eps_ann > 0 and price > 0:
+            pe_val = price / eps_ann
+        else:
+            pe_val = (mcap_omr / np_ann) if (np_ann and np_ann > 0 and mcap_omr > 0) else None
         pb_val = (price / nav_latest) if (nav_latest and nav_latest > 0 and price > 0) else None
-        roe_val = (np_ann / latest_ann["equity"] * 100) if (np_ann is not None and latest_ann.get("equity") and latest_ann["equity"] > 0) else None
+        attr_np_ann = np_ann
+        if eps_ann is not None and eps_ann > 0 and shares_out_raw > 0:
+            eps_impl_np = eps_ann * shares_out_raw
+            if np_ann is None or abs(eps_impl_np - np_ann) > 0.05 * abs(np_ann or 1):
+                attr_np_ann = eps_impl_np
+        roe_val = (attr_np_ann / latest_ann["equity"] * 100) if (attr_np_ann is not None and latest_ann.get("equity") and latest_ann["equity"] > 0) else None
         roa_val = (np_ann / latest_ann["assets"] * 100) if (np_ann is not None and latest_ann.get("assets") and latest_ann["assets"] > 0) else None
 
         if is_bank:
@@ -3214,7 +3223,8 @@ def build_company_json(rec, bench_map, synced_stamp):
             a_cash = latest_ann.get("cash")
             cash_v = q_cash if (q_cash is not None and q_cash > 0) else (a_cash if a_cash is not None else 0.0)
             net_debt = debt_v - cash_v
-            ev_v = mcap_omr + net_debt if mcap_omr > 0 else None
+            nci_v = max(0.0, (latest_ann.get("totalEquity") or 0.0) - (latest_ann.get("equity") or 0.0) - (latest_ann.get("tier1Securities") or 0.0))
+            ev_v = (mcap_omr + net_debt + nci_v) if mcap_omr > 0 else None
             ev_eb = (ev_v / ebitda_v) if (ev_v and ebitda_v and ebitda_v > 0) else None
             ocf_v = latest_ann.get("ocf")
             capex_v = latest_ann.get("capex")
@@ -3671,7 +3681,19 @@ def main():
         ],
         "companies": index_companies,
     }
-    with open(os.path.join(DATA_DIR, "index.json"), "w", encoding="utf-8") as f:
+    index_path = os.path.join(DATA_DIR, "index.json")
+    prev_count = 0
+    if os.path.exists(index_path):
+        try:
+            prev_count = len(json.load(open(index_path, encoding="utf-8")).get("companies") or [])
+        except Exception:
+            prev_count = 0
+    if len(index_companies) < 90 or (prev_count >= 90 and len(index_companies) < int(prev_count * 0.9)):
+        raise SystemExit(
+            f"ABORTING: refusing to overwrite data/index.json with only {len(index_companies)} companies "
+            f"(previous={prev_count}). Likely partial MSX API response."
+        )
+    with open(index_path, "w", encoding="utf-8") as f:
         json.dump(index_payload, f, indent=2, ensure_ascii=False)
 
     elapsed = time.time() - t0

@@ -82,6 +82,11 @@ for (const cdn of forbiddenCdns) {
 
 // Validate JSON integrity before emitting static bundle
 const indexJson = JSON.parse(fs.readFileSync(path.join(dataDir, "index.json"), "utf-8"));
+if (!Array.isArray(indexJson.companies) || indexJson.companies.length < 90) {
+  throw new Error(
+    `Refusing to build: data/index.json has only ${indexJson.companies?.length ?? 0} companies (expected >= 90).`
+  );
+}
 for (const c of indexJson.companies) {
   const cPath = path.join(rootDir, c.dataFile);
   if (!fs.existsSync(cPath)) throw new Error(`Missing company JSON: ${c.dataFile}`);

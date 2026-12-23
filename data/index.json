@@ -72,7 +72,9 @@
         "topHolderLabel": "Royal Court Affairs (27.3%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/BKMB.json"
+      "dataFile": "data/BKMB.json",
+      "securityType": "ordinary",
+      "pe": 13.48
     },
     {
       "ticker": "BKSB",
@@ -136,7 +138,9 @@
         "topHolderLabel": "Royal Court Affairs (19.4%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/BKSB.json"
+      "dataFile": "data/BKSB.json",
+      "securityType": "ordinary",
+      "pe": 12.07
     },
     {
       "ticker": "NBOB",
@@ -196,7 +200,9 @@
         "topHolderLabel": "THE COMMERCIAL BANK OF QATAR (34.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/NBOB.json"
+      "dataFile": "data/NBOB.json",
+      "securityType": "ordinary",
+      "pe": 15.73
     },
     {
       "ticker": "BKDB",
@@ -264,7 +270,9 @@
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (23.3%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/BKDB.json"
+      "dataFile": "data/BKDB.json",
+      "securityType": "ordinary",
+      "pe": 17.15
     },
     {
       "ticker": "OQGN",
@@ -312,7 +320,9 @@
         "topHolderLabel": "OQ SAOC (51.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OQGN.json"
+      "dataFile": "data/OQGN.json",
+      "securityType": "ordinary",
+      "pe": 17.88
     },
     {
       "ticker": "OQEP",
@@ -360,7 +370,9 @@
         "topHolderLabel": "OQ SAOC (75.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OQEP.json"
+      "dataFile": "data/OQEP.json",
+      "securityType": "ordinary",
+      "pe": 12.91
     },
     {
       "ticker": "ABRJ",
@@ -416,7 +428,9 @@
         "topHolderLabel": "OQ SAOC (51.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/ABRJ.json"
+      "dataFile": "data/ABRJ.json",
+      "securityType": "ordinary",
+      "pe": 19.17
     },
     {
       "ticker": "PHPC",
@@ -476,7 +490,9 @@
         "topHolderLabel": "AXIA POWER HOLDING B V (32.5%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/PHPC.json"
+      "dataFile": "data/PHPC.json",
+      "securityType": "ordinary",
+      "pe": 11.22
     },
     {
       "ticker": "OMIF",
@@ -532,7 +548,9 @@
         "topHolderLabel": "OQ SAOC (37.5%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OMIF.json"
+      "dataFile": "data/OMIF.json",
+      "securityType": "ordinary",
+      "pe": 11.19
     },
     {
       "ticker": "ASCO",
@@ -580,7 +598,9 @@
         "topHolderLabel": "ASYAD GROUP SAOC (73.6%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/ASCO.json"
+      "dataFile": "data/ASCO.json",
+      "securityType": "ordinary",
+      "pe": 19.91
     },
     {
       "ticker": "OTEL",
@@ -632,7 +652,10 @@
         "topHolderLabel": "UNITED INTERNATIONAL TELECOMMUNICATION INVESTMENTS AND PROJECTS COMPANY LLC (51.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OTEL.json"
+      "dataFile": "data/OTEL.json",
+      "securityType": "ordinary",
+      "pe": 11.47,
+      "evEbitda": 5.11
     },
     {
       "ticker": "OQBI",
@@ -684,7 +707,9 @@
         "topHolderLabel": "OQ SAOC (51.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OQBI.json"
+      "dataFile": "data/OQBI.json",
+      "securityType": "ordinary",
+      "pe": 17.0
     },
     {
       "ticker": "ABOB",
@@ -748,7 +773,9 @@
         "topHolderLabel": "Royal Court Affairs (17.1%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/ABOB.json"
+      "dataFile": "data/ABOB.json",
+      "securityType": "ordinary",
+      "pe": 11.76
     },
     {
       "ticker": "OAB",
@@ -800,7 +827,9 @@
         "topHolderLabel": "ARAB BANK (49.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OAB.json"
+      "dataFile": "data/OAB.json",
+      "securityType": "ordinary",
+      "pe": 15.53
     },
     {
       "ticker": "OMVS",
@@ -852,7 +881,9 @@
         "topHolderLabel": "AL HILAL INVESTMENT CO LLC (19.4%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OMVS.json"
+      "dataFile": "data/OMVS.json",
+      "securityType": "ordinary",
+      "pe": 10.84
     },
     {
       "ticker": "BKNZ",
@@ -904,7 +935,9 @@
         "topHolderLabel": "AFLAG FINANCIAL INVESTMENT HOLDING SAOC (35.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/BKNZ.json"
+      "dataFile": "data/BKNZ.json",
+      "securityType": "ordinary",
+      "pe": 18.0
     },
     {
       "ticker": "OCAI",
@@ -960,7 +993,9 @@
         "topHolderLabel": "DRAKA HOLDING B.V. (51.2%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OCAI.json"
+      "dataFile": "data/OCAI.json",
+      "securityType": "ordinary",
+      "pe": 11.88
     },
     {
       "ticker": "SSPW",
@@ -1016,7 +1051,9 @@
         "topHolderLabel": "SEMBCORP OMAN FIRST INVESTMENT HOLDING CO LTD (40.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SSPW.json"
+      "dataFile": "data/SSPW.json",
+      "securityType": "ordinary",
+      "pe": 10.79
     },
     {
       "ticker": "OCOI",
@@ -1068,7 +1105,9 @@
         "topHolderLabel": "ABRA HOLDINGS LTD (64.7%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OCOI.json"
+      "dataFile": "data/OCOI.json",
+      "securityType": "ordinary",
+      "pe": 29.0
     },
     {
       "ticker": "ORDS",
@@ -1124,7 +1163,9 @@
         "topHolderLabel": "Siyoula International Investments Company (شركه سيوله للاستثمارات الدوليه) (55.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/ORDS.json"
+      "dataFile": "data/ORDS.json",
+      "securityType": "ordinary",
+      "pe": 348.0
     },
     {
       "ticker": "VOES",
@@ -1184,7 +1225,9 @@
         "topHolderLabel": "SABCO LLC (سابكـــو  ش.م.م) (21.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/VOES.json"
+      "dataFile": "data/VOES.json",
+      "securityType": "ordinary",
+      "pe": 11.83
     },
     {
       "ticker": "SUWP",
@@ -1248,7 +1291,9 @@
         "topHolderLabel": "KAHRABEL FZE (29.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SUWP.json"
+      "dataFile": "data/SUWP.json",
+      "securityType": "ordinary",
+      "pe": 10.13
     },
     {
       "ticker": "BATP",
@@ -1312,7 +1357,9 @@
         "topHolderLabel": "KAHRABEL FZE (29.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/BATP.json"
+      "dataFile": "data/BATP.json",
+      "securityType": "ordinary",
+      "pe": 10.22
     },
     {
       "ticker": "NFCI",
@@ -1364,7 +1411,9 @@
         "topHolderLabel": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG (34.6%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/NFCI.json"
+      "dataFile": "data/NFCI.json",
+      "securityType": "ordinary",
+      "pe": 8.8
     },
     {
       "ticker": "DIDI",
@@ -1424,7 +1473,10 @@
         "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (19.8%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/DIDI.json"
+      "dataFile": "data/DIDI.json",
+      "securityType": "ordinary",
+      "pe": 6.36,
+      "evEbitda": 40.01
     },
     {
       "ticker": "LIVA",
@@ -1484,7 +1536,9 @@
         "topHolderLabel": "JABREEN INVESTMENT VENTURES SAOC (52.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/LIVA.json"
+      "dataFile": "data/LIVA.json",
+      "securityType": "ordinary",
+      "pe": 9.97
     },
     {
       "ticker": "OETI",
@@ -1536,7 +1590,9 @@
         "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (37.7%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OETI.json"
+      "dataFile": "data/OETI.json",
+      "securityType": "ordinary",
+      "pe": 12.16
     },
     {
       "ticker": "ATMI",
@@ -1596,7 +1652,9 @@
         "topHolderLabel": "Amal Suhail Salim Al Mukhaini (امل سهيل سالم المخينى) (51.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/ATMI.json"
+      "dataFile": "data/ATMI.json",
+      "securityType": "ordinary",
+      "pe": 11.65
     },
     {
       "ticker": "PRFD",
@@ -1656,7 +1714,9 @@
         "topHolderLabel": "OMAN TELECOMMUNICATIONS COMPANY SAOG (24.1%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/PRFD.json"
+      "dataFile": "data/PRFD.json",
+      "securityType": "ordinary",
+      "pe": 13.38
     },
     {
       "ticker": "OFMI",
@@ -1712,7 +1772,9 @@
         "topHolderLabel": "OMAN FOOD INVESTMENT CO LLC (31.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OFMI.json"
+      "dataFile": "data/OFMI.json",
+      "securityType": "ordinary",
+      "pe": 12.83
     },
     {
       "ticker": "OMRF",
@@ -1760,7 +1822,9 @@
         "topHolderLabel": "SOCIAL PROTECTION FUND (75.7%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OMRF.json"
+      "dataFile": "data/OMRF.json",
+      "securityType": "ordinary",
+      "pe": 14.71
     },
     {
       "ticker": "MHAS",
@@ -1816,7 +1880,9 @@
         "topHolderLabel": "ABS LUBRICANTS (40.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/MHAS.json"
+      "dataFile": "data/MHAS.json",
+      "securityType": "ordinary",
+      "pe": 15.73
     },
     {
       "ticker": "OOMS",
@@ -1872,7 +1938,9 @@
         "topHolderLabel": "OQ SAOC (46.3%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OOMS.json"
+      "dataFile": "data/OOMS.json",
+      "securityType": "ordinary",
+      "pe": 12.5
     },
     {
       "ticker": "SPFI",
@@ -1936,7 +2004,9 @@
         "topHolderLabel": "Zulal Investment (زلال للاستثمار) (33.2%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SPFI.json"
+      "dataFile": "data/SPFI.json",
+      "securityType": "ordinary",
+      "pe": 11.33
     },
     {
       "ticker": "SOMS",
@@ -2004,7 +2074,9 @@
         "topHolderLabel": "B V DORDTSCHE PETROLEUM MAATSCHAPPIJ (19.7%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/SOMS.json"
+      "dataFile": "data/SOMS.json",
+      "securityType": "ordinary",
+      "pe": 14.75
     },
     {
       "ticker": "GFIC",
@@ -2056,7 +2128,9 @@
         "topHolderLabel": "Hassan Ihsan Naseeb Al Naseeb (حسن احسان نصيب ال نصيب) (20.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/GFIC.json"
+      "dataFile": "data/GFIC.json",
+      "securityType": "ordinary",
+      "pe": 4.53
     },
     {
       "ticker": "SPSI",
@@ -2120,7 +2194,9 @@
         "topHolderLabel": "APM TERMINALS B V (30.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SPSI.json"
+      "dataFile": "data/SPSI.json",
+      "securityType": "ordinary",
+      "pe": 9.76
     },
     {
       "ticker": "RNSS",
@@ -2188,7 +2264,10 @@
         "topHolderLabel": "Tawoos LLC (شركه الطاؤوس ش م م) (15.8%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/RNSS.json"
+      "dataFile": "data/RNSS.json",
+      "securityType": "ordinary",
+      "pe": 9.55,
+      "evEbitda": 7.51
     },
     {
       "ticker": "RCCI",
@@ -2199,8 +2278,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Cement",
       "price": 0.163,
-      "dayChange": -0.005,
-      "dayChangePct": -2.87,
+      "dayChange": -0.011,
+      "dayChangePct": -6.32,
       "marketCapOmr": 65200000.0,
       "marketCapFmt": "OMR 65.20M",
       "isFlagship": false,
@@ -2256,7 +2335,8 @@
         "topHolderLabel": "Abu Dhabi Fund for Development (صندوق ابوظبى للتنميه) (15.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/RCCI.json"
+      "dataFile": "data/RCCI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "AAIC",
@@ -2304,7 +2384,9 @@
         "topHolderLabel": "MASOUD HUMAID MALIK AL HARTHY (12.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/AAIC.json"
+      "dataFile": "data/AAIC.json",
+      "securityType": "ordinary",
+      "pe": 18.55
     },
     {
       "ticker": "DFIN",
@@ -2364,7 +2446,9 @@
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (34.5%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/DFIN.json"
+      "dataFile": "data/DFIN.json",
+      "securityType": "ordinary",
+      "pe": 32.11
     },
     {
       "ticker": "AOFS",
@@ -2432,7 +2516,9 @@
         "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (18.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/AOFS.json"
+      "dataFile": "data/AOFS.json",
+      "securityType": "ordinary",
+      "pe": 13.46
     },
     {
       "ticker": "ORCI",
@@ -2492,7 +2578,9 @@
         "topHolderLabel": "Mohammed & Obaid Al Mulla LLC (محمد و عبيد الملا ش ذ م م) (20.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/ORCI.json"
+      "dataFile": "data/ORCI.json",
+      "securityType": "ordinary",
+      "pe": 13.77
     },
     {
       "ticker": "GECP",
@@ -2556,7 +2644,8 @@
         "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (21.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/GECP.json"
+      "dataFile": "data/GECP.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "SFMI",
@@ -2624,7 +2713,9 @@
         "topHolderLabel": "ME (O) SOLARIS INVESTMENTS HOLDING LTD (20.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SFMI.json"
+      "dataFile": "data/SFMI.json",
+      "securityType": "ordinary",
+      "pe": 16.64
     },
     {
       "ticker": "DICS",
@@ -2684,7 +2775,9 @@
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (50.3%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/DICS.json"
+      "dataFile": "data/DICS.json",
+      "securityType": "ordinary",
+      "pe": 7.23
     },
     {
       "ticker": "SMNP",
@@ -2740,7 +2833,9 @@
         "topHolderLabel": "KAHRABEL FZE (30.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SMNP.json"
+      "dataFile": "data/SMNP.json",
+      "securityType": "ordinary",
+      "pe": 26.29
     },
     {
       "ticker": "GECS",
@@ -2808,7 +2903,9 @@
         "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (9.7%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/GECS.json"
+      "dataFile": "data/GECS.json",
+      "securityType": "ordinary",
+      "pe": 8.89
     },
     {
       "ticker": "UFCI",
@@ -2868,7 +2965,9 @@
         "topHolderLabel": "OMAN HOTELS & TOURISM COMPANY SAOC (31.8%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/UFCI.json"
+      "dataFile": "data/UFCI.json",
+      "securityType": "ordinary",
+      "pe": 11.25
     },
     {
       "ticker": "AACT",
@@ -2928,7 +3027,9 @@
         "topHolderLabel": "Al Jazeira Services Company SAOG (شركه الجزيره للخدمات ش م ع ع) (28.6%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/AACT.json"
+      "dataFile": "data/AACT.json",
+      "securityType": "ordinary",
+      "pe": 48.33
     },
     {
       "ticker": "OUIC",
@@ -2992,7 +3093,9 @@
         "topHolderLabel": "UNITED SECURITIES COMPANY /TRUST OMANI (18.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OUIC.json"
+      "dataFile": "data/OUIC.json",
+      "securityType": "ordinary",
+      "pe": 5.88
     },
     {
       "ticker": "TFCI",
@@ -3060,7 +3163,9 @@
         "topHolderLabel": "INVESTMENT AUTHORITY LLC (30.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/TFCI.json"
+      "dataFile": "data/TFCI.json",
+      "securityType": "ordinary",
+      "pe": 7.33
     },
     {
       "ticker": "OQIC",
@@ -3112,7 +3217,9 @@
         "topHolderLabel": "QATAR INSURANCE COMPANY (58.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OQIC.json"
+      "dataFile": "data/OQIC.json",
+      "securityType": "ordinary",
+      "pe": 9.14
     },
     {
       "ticker": "ORIC",
@@ -3172,7 +3279,9 @@
         "topHolderLabel": "TRUST INTERNATIONAL INSURANCE AND REINSURANCE CO.B.S.C.(CLOSED) TRUST RE (44.7%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/ORIC.json"
+      "dataFile": "data/ORIC.json",
+      "securityType": "ordinary",
+      "pe": 6.03
     },
     {
       "ticker": "GMPI",
@@ -3228,7 +3337,9 @@
         "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (41.3%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/GMPI.json"
+      "dataFile": "data/GMPI.json",
+      "securityType": "ordinary",
+      "pe": 10.39
     },
     {
       "ticker": "BWPC",
@@ -3280,7 +3391,9 @@
         "topHolderLabel": "ACWA POWER BARKA PROJECT LLC (58.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/BWPC.json"
+      "dataFile": "data/BWPC.json",
+      "securityType": "ordinary",
+      "pe": 19.88
     },
     {
       "ticker": "AFAI",
@@ -3348,7 +3461,8 @@
         "topHolderLabel": "Mona Noor Brian Ritchie (منى نور براين رتشى) (27.3%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/AFAI.json"
+      "dataFile": "data/AFAI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "MSPW",
@@ -3408,7 +3522,9 @@
         "topHolderLabel": "Oman Oil Facilities Development Company LLC (42.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/MSPW.json"
+      "dataFile": "data/MSPW.json",
+      "securityType": "ordinary",
+      "pe": 9.74
     },
     {
       "ticker": "ONES",
@@ -3476,7 +3592,9 @@
         "topHolderLabel": "ZAWAWI TRADING CO LLC (15.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/ONES.json"
+      "dataFile": "data/ONES.json",
+      "securityType": "ordinary",
+      "pe": 8.33
     },
     {
       "ticker": "SAHS",
@@ -3544,7 +3662,9 @@
         "topHolderLabel": "Catering & Supplies Company (شركة التموين والتجهيزات) (20.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SAHS.json"
+      "dataFile": "data/SAHS.json",
+      "securityType": "ordinary",
+      "pe": 8.14
     },
     {
       "ticker": "MFCI",
@@ -3608,7 +3728,9 @@
         "topHolderLabel": "FINCORP INVESTMENTS LLC (18.3%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/MFCI.json"
+      "dataFile": "data/MFCI.json",
+      "securityType": "ordinary",
+      "pe": 22.33
     },
     {
       "ticker": "AJSP",
@@ -3664,7 +3786,8 @@
         "topHolderLabel": "THARWAT INVEST MUSCAT LLC (60.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/AJSP.json"
+      "dataFile": "data/AJSP.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "DGEN",
@@ -3724,7 +3847,9 @@
         "topHolderLabel": "MAP Power Holding Company Limited (ماب باور هولدينج كومبانى ليمتد) (27.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/DGEN.json"
+      "dataFile": "data/DGEN.json",
+      "securityType": "ordinary",
+      "pe": 42.5
     },
     {
       "ticker": "AMAT",
@@ -3780,7 +3905,9 @@
         "topHolderLabel": "Mohammed Al Barwani LLC (شركه محمد البروانى  ش.م.م) (25.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/AMAT.json"
+      "dataFile": "data/AMAT.json",
+      "securityType": "ordinary",
+      "pe": 4.52
     },
     {
       "ticker": "OCCI",
@@ -3848,7 +3975,9 @@
         "topHolderLabel": "MINERALS DEVELOPMENT OMAN SAOC (15.4%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OCCI.json"
+      "dataFile": "data/OCCI.json",
+      "securityType": "ordinary",
+      "pe": 31.65
     },
     {
       "ticker": "KPCS",
@@ -3904,7 +4033,8 @@
         "topHolderLabel": "NATIONAL POWER AL KAMIL INVESTMENTS LTD (48.7%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/KPCS.json"
+      "dataFile": "data/KPCS.json",
+      "securityType": "liquidation"
     },
     {
       "ticker": "TAOI",
@@ -3964,7 +4094,9 @@
         "topHolderLabel": "JABREEN INVESTMENT VENTURES SAOC (56.1%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/TAOI.json"
+      "dataFile": "data/TAOI.json",
+      "securityType": "ordinary",
+      "pe": 32.5
     },
     {
       "ticker": "SHRQ",
@@ -4020,7 +4152,9 @@
         "topHolderLabel": "VEOLIA MIDDLE EAST (35.8%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SHRQ.json"
+      "dataFile": "data/SHRQ.json",
+      "securityType": "ordinary",
+      "pe": 32.4
     },
     {
       "ticker": "NGCI",
@@ -4084,7 +4218,9 @@
         "topHolderLabel": "AL SHARQIYA INVESTMENT HOLDING CO SAOG (11.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/NGCI.json"
+      "dataFile": "data/NGCI.json",
+      "securityType": "ordinary",
+      "evEbitda": 11.15
     },
     {
       "ticker": "AMCI",
@@ -4148,7 +4284,9 @@
         "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (18.7%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/AMCI.json"
+      "dataFile": "data/AMCI.json",
+      "securityType": "ordinary",
+      "pe": 55.0
     },
     {
       "ticker": "BACS",
@@ -4200,7 +4338,9 @@
         "topHolderLabel": "Human Investment LLC (76.4%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/BACS.json"
+      "dataFile": "data/BACS.json",
+      "securityType": "ordinary",
+      "pe": 16.88
     },
     {
       "ticker": "AFIC",
@@ -4260,7 +4400,9 @@
         "topHolderLabel": "ARABIA GROUP HOLDING LIMITED (50.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/AFIC.json"
+      "dataFile": "data/AFIC.json",
+      "securityType": "ordinary",
+      "pe": 6.14
     },
     {
       "ticker": "MCDE",
@@ -4316,7 +4458,9 @@
         "topHolderLabel": "SUMMIT WATER MIDDLE EAST COMPANY (32.5%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/MCDE.json"
+      "dataFile": "data/MCDE.json",
+      "securityType": "ordinary",
+      "pe": 5.5
     },
     {
       "ticker": "OEIO",
@@ -4376,7 +4520,10 @@
         "topHolderLabel": "MASOUD HUMAID MALIK AL HARTHY (25.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OEIO.json"
+      "dataFile": "data/OEIO.json",
+      "securityType": "ordinary",
+      "pe": 99.0,
+      "evEbitda": 155.64
     },
     {
       "ticker": "BRDE",
@@ -4436,7 +4583,9 @@
         "topHolderLabel": "I-ENVIRONMENT INVESTMENTS MIDDLE EAST LIMITED (21.6%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/BRDE.json"
+      "dataFile": "data/BRDE.json",
+      "securityType": "ordinary",
+      "pe": 7.69
     },
     {
       "ticker": "DTCS",
@@ -4500,7 +4649,8 @@
         "topHolderLabel": "SINDBAD INTERNATIONAL TRADING LLC (21.9%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/DTCS.json"
+      "dataFile": "data/DTCS.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "GHOS",
@@ -4556,7 +4706,9 @@
         "topHolderLabel": "GOLDEN SANDS AND CO LLC (61.9%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/GHOS.json"
+      "dataFile": "data/GHOS.json",
+      "securityType": "ordinary",
+      "pe": 28.33
     },
     {
       "ticker": "OCHL",
@@ -4620,7 +4772,10 @@
         "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (22.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OCHL.json"
+      "dataFile": "data/OCHL.json",
+      "securityType": "ordinary",
+      "pe": 7.23,
+      "evEbitda": 8.14
     },
     {
       "ticker": "AMAN",
@@ -4672,7 +4827,9 @@
         "topHolderLabel": "LUBAN DEVELOPMENT AND INVESTMENT LLC (75.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/AMAN.json"
+      "dataFile": "data/AMAN.json",
+      "securityType": "ordinary",
+      "pe": 27.0
     },
     {
       "ticker": "AJSS",
@@ -4740,7 +4897,9 @@
         "topHolderLabel": "Daico Investment LLC (شركه دايكو للاستثمار ذ م م) (13.2%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/AJSS.json"
+      "dataFile": "data/AJSS.json",
+      "securityType": "ordinary",
+      "pe": 22.64
     },
     {
       "ticker": "NDTI",
@@ -4808,7 +4967,9 @@
         "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (24.9%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/NDTI.json"
+      "dataFile": "data/NDTI.json",
+      "securityType": "ordinary",
+      "pe": 23.57
     },
     {
       "ticker": "UBAR",
@@ -4860,7 +5021,8 @@
         "topHolderLabel": "Mohammed Al Barwani Investment LLC (محمد البروانى للاستثمار ش.م.م) (63.7%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/UBAR.json"
+      "dataFile": "data/UBAR.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "SIHC",
@@ -4924,7 +5086,9 @@
         "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (15.8%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SIHC.json"
+      "dataFile": "data/SIHC.json",
+      "securityType": "ordinary",
+      "pe": 2.66
     },
     {
       "ticker": "NRED",
@@ -4992,7 +5156,9 @@
         "topHolderLabel": "Ali Kamal Mohammed Dawood (على كمال محمد داود) (39.5%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/NRED.json"
+      "dataFile": "data/NRED.json",
+      "securityType": "ordinary",
+      "pe": 13.83
     },
     {
       "ticker": "OPCI",
@@ -5060,7 +5226,9 @@
         "topHolderLabel": "Al Saud Limited / Ubhar Capital (شركه السعود المحدوده / اوبار للاستثمارات الماليه) (14.2%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OPCI.json"
+      "dataFile": "data/OPCI.json",
+      "securityType": "ordinary",
+      "pe": 33.57
     },
     {
       "ticker": "MCTI",
@@ -5124,7 +5292,9 @@
         "topHolderLabel": "Waleed Omar Abdul Munem Al Zawawi (وليد عمر عبدالمنعم الزواوى) (20.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/MCTI.json"
+      "dataFile": "data/MCTI.json",
+      "securityType": "ordinary",
+      "pe": 5.65
     },
     {
       "ticker": "NBII",
@@ -5180,7 +5350,9 @@
         "topHolderLabel": "AMFIS HOLDINGS LIMITED (55.2%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/NBII.json"
+      "dataFile": "data/NBII.json",
+      "securityType": "ordinary",
+      "pe": 6.44
     },
     {
       "ticker": "FINC",
@@ -5240,7 +5412,8 @@
         "topHolderLabel": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG (51.2%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/FINC.json"
+      "dataFile": "data/FINC.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "SOMP",
@@ -5288,7 +5461,8 @@
         "topHolderLabel": "SHELL OVERSEAS INVESTMENTS B V (100.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/SOMP.json"
+      "dataFile": "data/SOMP.json",
+      "securityType": "preference"
     },
     {
       "ticker": "SHPS",
@@ -5348,7 +5522,9 @@
         "topHolderLabel": "KAHRABEL FZE (35.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/SHPS.json"
+      "dataFile": "data/SHPS.json",
+      "securityType": "ordinary",
+      "pe": 0.31
     },
     {
       "ticker": "CMII",
@@ -5416,7 +5592,9 @@
         "topHolderLabel": "KHALID  ABDULLA  MOHAMMED SAEED  ALJABERI (24.9%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/CMII.json"
+      "dataFile": "data/CMII.json",
+      "securityType": "ordinary",
+      "pe": 549.32
     },
     {
       "ticker": "FSCI",
@@ -5472,7 +5650,9 @@
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (48.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/FSCI.json"
+      "dataFile": "data/FSCI.json",
+      "securityType": "ordinary",
+      "pe": 47.2
     },
     {
       "ticker": "MTMI",
@@ -5540,7 +5720,9 @@
         "topHolderLabel": "Qais Omani Establishment (مؤسسة قيس العمانية) (19.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/MTMI.json"
+      "dataFile": "data/MTMI.json",
+      "securityType": "ordinary",
+      "pe": 11.14
     },
     {
       "ticker": "MGMC",
@@ -5592,7 +5774,9 @@
         "topHolderLabel": "AL WAHAJ AL AZRAQ FOR MANUFACTURING (57.1%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/MGMC.json"
+      "dataFile": "data/MGMC.json",
+      "securityType": "ordinary",
+      "pe": 2.94
     },
     {
       "ticker": "OFCI",
@@ -5644,7 +5828,8 @@
         "topHolderLabel": "AQUA HOLDING COMPANY (31.4%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OFCI.json"
+      "dataFile": "data/OFCI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "HMCI",
@@ -5708,7 +5893,9 @@
         "topHolderLabel": "Al Shahbaa Investment LLC (شركه الشهباء للاستثمار ش م م) (39.7%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/HMCI.json"
+      "dataFile": "data/HMCI.json",
+      "securityType": "ordinary",
+      "pe": 4.14
     },
     {
       "ticker": "DBCI",
@@ -5776,7 +5963,8 @@
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (25.4%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/DBCI.json"
+      "dataFile": "data/DBCI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "AMII",
@@ -5836,7 +6024,8 @@
         "topHolderLabel": "MOHAMMED ALI AL NAKI (10.2%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/AMII.json"
+      "dataFile": "data/AMII.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "DBIH",
@@ -5896,7 +6085,8 @@
         "topHolderLabel": "Yassin Abdulaziz Ahmed Al Anizi (ياسين عبدالعزيز احمد العنيزى) (17.2%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/DBIH.json"
+      "dataFile": "data/DBIH.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "OEFI",
@@ -5948,7 +6138,8 @@
         "topHolderLabel": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG (80.8%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OEFI.json"
+      "dataFile": "data/OEFI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "GICI",
@@ -6004,7 +6195,9 @@
         "topHolderLabel": "Musallam Ali Ahmed Al Maashani (مسلم على احمد المعشنى) (6.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/GICI.json"
+      "dataFile": "data/GICI.json",
+      "securityType": "ordinary",
+      "pe": 17.5
     },
     {
       "ticker": "NMWI",
@@ -6068,7 +6261,8 @@
         "topHolderLabel": "Heirs of Sayyid Hamad Hamoud Hamad Al Busaidi (ورثه السيد حمد حمود حمد البوسعيدى) (40.7%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/NMWI.json"
+      "dataFile": "data/NMWI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "OOMP",
@@ -6116,7 +6310,8 @@
         "topHolderLabel": "OQ SAOC (100.0%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/OOMP.json"
+      "dataFile": "data/OOMP.json",
+      "securityType": "preference"
     },
     {
       "ticker": "NAPI",
@@ -6180,7 +6375,8 @@
         "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (20.6%)",
         "boardOnWeb": true
       },
-      "dataFile": "data/NAPI.json"
+      "dataFile": "data/NAPI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "HECI",
@@ -6244,7 +6440,8 @@
         "topHolderLabel": "Maqbool Ali Salman Al Lawati (مقبول على سلمان اللواتى) (25.1%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/HECI.json"
+      "dataFile": "data/HECI.json",
+      "securityType": "liquidation"
     },
     {
       "ticker": "ABMI",
@@ -6255,8 +6452,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Constructions Materials Support",
       "price": 0.04,
-      "dayChange": 0.0,
-      "dayChangePct": 0.0,
+      "dayChange": -0.01,
+      "dayChangePct": -20.0,
       "marketCapOmr": 40000.0,
       "marketCapFmt": "OMR 40.0K",
       "isFlagship": false,
@@ -6312,7 +6509,8 @@
         "topHolderLabel": "Mohammed Habib Salman Al Lawati (محمد حبيب سلمان اللواتى) (14.6%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/ABMI.json"
+      "dataFile": "data/ABMI.json",
+      "securityType": "liquidation"
     },
     {
       "ticker": "OSCI",
@@ -6323,8 +6521,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Food",
       "price": 0.001,
-      "dayChange": 0.0,
-      "dayChangePct": 0.0,
+      "dayChange": -0.549,
+      "dayChangePct": -99.82,
       "marketCapOmr": 7000.0,
       "marketCapFmt": "OMR 7.0K",
       "isFlagship": false,
@@ -6380,7 +6578,8 @@
         "topHolderLabel": "MOHAMMED ABDUL HUSSAIN BAQER AL LAWATI (11.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OSCI.json"
+      "dataFile": "data/OSCI.json",
+      "securityType": "liquidation"
     },
     {
       "ticker": "ABHS",
@@ -6436,7 +6635,8 @@
         "topHolderLabel": "Abdulrahman Nasser Humaid Al Naimi (عبدالرحمن ناصر حميد النعيمى) (49.6%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/ABHS.json"
+      "dataFile": "data/ABHS.json",
+      "securityType": "liquidation"
     },
     {
       "ticker": "CGPI",
@@ -6488,7 +6688,8 @@
         "topHolderLabel": "Ali Hamil Khadim Ghaith Al Ghaith Al Qubaisi (على هامل خادم غيث ال غيث القبيسى) (84.2%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/CGPI.json"
+      "dataFile": "data/CGPI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "DVOD",
@@ -6548,7 +6749,8 @@
         "topHolderLabel": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG (14.5%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/DVOD.json"
+      "dataFile": "data/DVOD.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "GSCI",
@@ -6600,7 +6802,8 @@
         "topHolderLabel": "Arab Mining Company (الشركة العربية للتعدين) (25.0%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/GSCI.json"
+      "dataFile": "data/GSCI.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "OFII",
@@ -6648,7 +6851,8 @@
         "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (84.9%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OFII.json"
+      "dataFile": "data/OFII.json",
+      "securityType": "ordinary"
     },
     {
       "ticker": "OMCI",
@@ -6708,7 +6912,8 @@
         "topHolderLabel": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م) (40.5%)",
         "boardOnWeb": false
       },
-      "dataFile": "data/OMCI.json"
+      "dataFile": "data/OMCI.json",
+      "securityType": "liquidation"
     }
   ]
 }
