@@ -330,6 +330,44 @@ for (const c of indexJson.companies) {
 }
 if (adjustedCount < 80) throw new Error(`Publish check failed: only ${adjustedCount} adjusted figures were found.`);
 
+// IPO tracker: sourced terms, amounts that add up, and returns recalculated here from the stored closes
+const ipoStore = JSON.parse(fs.readFileSync(path.join(dataDir, "ipos.json"), "utf-8"));
+const indexHistory = JSON.parse(fs.readFileSync(path.join(dataDir, "indices.json"), "utf-8"));
+if (ipoStore.ipos.length < 9) throw new Error(`Publish check failed: only ${ipoStore.ipos.length} IPOs (expected at least 9).`);
+for (const o of ipoStore.ipos) {
+  const bad = (why) => { throw new Error(`Publish check failed: IPO ${o.ticker}: ${why}.`); };
+  const f = o.facts;
+  for (const doc of Object.values(o.docs)) if (!/^https:\/\/www\.msx\.om\/MSM/i.test(doc.url)) bad(`${doc.label} is not on msx.om`);
+  for (const [k, x] of Object.entries(f)) {
+    if (x.value == null ? !x.reason : x.basis === "Reported" ? !(o.docs[x.doc] && x.page) : !x.formula) bad(`${k} has no source, formula or reason`);
+  }
+  if (f.amountRaised.value != null) {
+    const sum = o.tranches ? o.tranches.reduce((m, g) => m + g.shares * g.price, 0) : f.offerPrice.value * f.sharesOffered.value;
+    if (Math.abs(sum - f.amountRaised.value) > 1) bad("offer price x shares offered does not equal the amount raised");
+  }
+  const acts = o.actions || actionStore.companies[o.ticker] || [];
+  const steps = acts.filter((a) => a.factor && ["Approved", "Paid", "Completed"].includes(a.status)).map((a) => ({ day: a.recordDate || a.effectiveDate, factor: a.factor })).filter((a) => a.day >= o.listingDate);
+  const since = (day) => steps.filter((s) => s.day >= day).reduce((m, s) => m * s.factor, 1);
+  for (const [k, r] of Object.entries(o.results)) {
+    const c = o.closes[k];
+    if (c.close == null) {
+      if (r.price.pct != null || !r.price.reason) bad(`${k} shows a return without a close`);
+      continue;
+    }
+    if (c.date > c.target || c.target > ipoStore.asOf) bad(`${k} uses a close from after its date`);
+    const now = c.close / since(c.date), paid = f.retailPrice.value / since("");
+    if (Math.abs((now / paid - 1) * 100 - r.price.pct) > 0.011) bad(`${k} price return is wrong`);
+    if (r.total.pct == null ? !r.total.reason : Math.abs(((now + r.total.dividends) / paid - 1) * 100 - r.total.pct) > 0.011) bad(`${k} return including dividends is wrong`);
+    for (const [name, key] of [["MSX30", "msx30"], ["MSXTR", "msxtr"]]) {
+      const x = r[key], h = indexHistory[name], at = (d) => h.values[h.dates.indexOf(d)];
+      if (x.pct == null) { if (!x.reason) bad(`${k} ${name} has no reason`); continue; }
+      if (x.startDate >= o.listingDate || x.endDate > r.date || Math.abs((at(x.endDate) / at(x.startDate) - 1) * 100 - x.pct) > 0.011) bad(`${k} ${name} return is wrong`);
+    }
+  }
+  const page = details[o.ticker], last = o.results.latest;
+  if (page && last.close && (page.series.fullDates.at(-1).slice(0, 10) !== last.date || Math.abs(page.series.prices.at(-1) - last.close) > 0.0006)) bad("latest close differs from the company page");
+}
+
 // Self-hosted vendor JS libraries and WOFF2 fonts
 const vendorFiles = [
   {

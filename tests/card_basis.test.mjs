@@ -67,6 +67,12 @@ test("OQGN CapEx shows the two filing lines it adds up", () => {
 });
 
 test("the unofficial MSX 30 line is gone", () => {
-  assert.ok(!/MSX 30|toggle-benchmark|benchmarkIndexed/.test(html));
+  // Only the IPO tracker may name the index, and only from the official MSX closes
+  const rest = html.replace(/<!-- IPO TRACKER VIEW -->[\s\S]*?<!-- VIEW 3/, "").replace(/\/\/ IPO TRACKER VIEW[\s\S]*?\/\/ PEER COMPARISON VIEW/, "");
+  assert.ok(html.length - rest.length > 10000 && html.length - rest.length < 40000);
+  assert.ok(!/MSX 30|MSX30|toggle-benchmark/.test(rest));
+  assert.ok(!/benchmarkIndexed/.test(html));
+  const indices = JSON.parse(fs.readFileSync(new URL("../data/indices.json", import.meta.url), "utf-8"));
+  assert.match(indices.source, /^https:\/\/www\.msx\.om\/performance-chart-data\.aspx/);
   for (const d of companies) assert.ok(!("benchmarkIndexed" in d.series), d.ticker);
 });

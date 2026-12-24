@@ -10,6 +10,7 @@ Guidance for coding agents working in this repository.
 Features:
 - Google-style landing page with company search and full-page **Screener**
 - **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button on company pages
+- **IPO Tracker** (`?view=ipos`): offer terms and returns against the offer price for MSX offers listed since January 2022, next to the MSX 30
 - Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
 - Source inspection modal for financial cells & Overview KPI cards (links to period-specific `msx.om` filings; raw XBRL vs. calculated formula breakdowns)
 - Light & Dark mode, 1-page PDF export, CSV/JSON exports (all carrying the short disclaimer), About & Full Disclaimer modal, and `Report an error` mailto link
@@ -26,6 +27,7 @@ Features:
 │   ├── build.mjs                     # Static bundle builder -> dist/ + strict publish checks
 │   ├── shared_calc.py                # Shared formulas: calendar returns, bank cost-to-income, and their checks
 │   ├── corporate_actions.py          # Splits, bonus shares and dividends: the only place figures are adjusted
+│   ├── ipo_tracker.py                # IPO returns and their checks: the only place they are calculated
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
 │   ├── apply_enrichment.py           # Copies transcripts & AI enrichment into company JSONs (no full sync)
@@ -39,6 +41,8 @@ Features:
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
+│   ├── ipos.json                     # IPO offer terms (entered by hand), closes used and results
+│   ├── indices.json                  # Official MSX 30 and total return closes since December 2021
 │   ├── corporate_actions.json        # Every dividend, bonus, split, rights issue, reduction and merger since 2021
 ├── .github/workflows/
 │   ├── daily-price-refresh.yml       # Scheduled Mon-Thu+Sun 11:45 UTC (15:45 GST) price refresh
@@ -83,6 +87,13 @@ The source of truth for corporate actions; a full sync does not touch it. The da
 - `factor` = new shares per old share. It is set only for bonus shares, splits and reductions that cancel shares without paying cash, and it is what adjusts older figures. Rights issues and reductions that pay cash have no factor.
 - `basis`: figures whose filing used a different share count than its date suggests, each with the reason. `unverified`: filed figures hidden as "Unverified". `periodEnds`: financial years that do not end in December.
 
+### `data/ipos.json` and `data/indices.json`
+A full sync does not touch them. **Add a new offer by hand from its prospectus and MSX listing notice**, then run the daily refresh, which fills `closes` and `results`.
+- `ipos[]`: `ticker`, `name`, `sector`, `listingDate`, `docs` (dated msx.om files), `facts.<field>` (`value`, `basis`, `doc` and `page`, or `formula`; or `value: null` with a `reason`), `tranches[]` (only when investor groups paid different prices), `note`, `closes.<first|1m|6m|1y|latest>`, `results`. `actions` exists only when the site has no company page (`JREF`).
+- Returns start from the price individual investors paid (`retailPrice`). Offer price, closes and dividends are adjusted for later splits and bonus shares. Dividends are added, not reinvested.
+- `undatedDividends`: dividends without an ex-date, and between which dates a return including dividends is N/A.
+- `indices.json`: `MSX30` and `MSXTR` (`dates`, `values`) from `msx.om/performance-chart-data.aspx?i=`. The index starts from its last close before the listing day.
+
 ### `data/<TICKER>.json`
 - Core: `ticker`, `name`, `isin`, `sector`, `sectorGroup`, `market`, `securityType`, `ceo`, `website`, `msxUrl`, `auditor`, `faceValue`, `highlights[]`
 - Quotes & dates: `price`, `prevClose`, `dayChange`, `dayChangePct`, `volume`, `volumeRaw`, `turnover`, `turnoverOmr`, `volatility` (annualized 1Y from `series.prices`), `marketCapOmr`, `marketCapFmt`, `low52w`, `high52w`, `dpsOmr`, `dividendYieldPct`, `priceDate` (MSX trading date from `series.fullDates[-1]`), `lastUpdated` (download time in `GST`), `dormant` (`bool`), `staleQuote` (`bool`, last trade > 30 days ago), `oldFinancials` (`bool`), `paidAboveEarnings` (`bool`), `pbUnverified` (`bool`)
@@ -105,6 +116,7 @@ The source of truth for corporate actions; a full sync does not touch it. The da
    - Runs `python3 scripts/daily_price_refresh.py` (`max_workers=4`, retries with backoff) against:
      - `https://www.msx.om/snapshot.aspx/company` (live quotes, volume, turnover)
      - `https://www.msx.om/company-chart-data.aspx?s=<SYM>` (rolling 1Y chart history; no invented days)
+     - `https://www.msx.om/performance-chart-data.aspx?i=MSX30` and `MSXTR`, plus the `JREF` chart, for the IPO tracker (best effort)
      - Best-effort `mcd.om` `ListedInstrumentsInfo` share-count check: a difference is only flagged on the company page. Market cap keeps the stored count until the owner reviews it.
    - Runs `npm test` (every deploying workflow does) and **all publish checks** in both `daily_price_refresh.py` and `scripts/build.mjs`.
    - Commits updated `data/` back to `main` (`permissions: contents: write`) and deploys `dist/` to Cloudflare Pages.
@@ -139,6 +151,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 13. **Sector figures:** all seven banks have both ratios for FY2025 and the latest interim period, and every power and water company has a contract expiry or a reason. Each figure has a unit, basis, PDF page and that period's MSX link.
 14. **Corporate actions:** yearly dividends equal the DPS shown or the gap has a reason; proposed and cancelled actions are never counted; every adjusted figure equals the filed figure ÷ factor once; prices do not jump at an adjusted date; `Paid` needs a filing; every action other than a registry dividend or bonus has a dated msx.om link.
 15. **Comparison:** every compared figure equals the company page and the screener and has a period; every gap has a reason.
+16. **IPO tracker:** every term has a dated msx.om document and page, a formula or a reason; offer price × shares equals the amount raised (by investor group when prices differ); sellers and groups add up to the shares offered; returns follow from the stored closes; the latest close equals the company page; index closes are in order.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -149,6 +162,10 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`AMII` capital reduction:** capital was cut from OMR 8.50M to 4.31M on 30 July 2026 to cancel losses, with no cash paid. It works like a reverse split, so older prices and per-share figures are divided by `0.507059`. Reductions that pay cash back (`AJSS`, `AACT`) are listed only.
 - **Unverified EPS:** `BACS` 9M 2026 (the filing prints `0.108`; profit ÷ shares is about `0.011`) and `SHPS` FY2022/FY2023 (the EPS line holds net assets per share). Listed under `unverified` in `corporate_actions.json`.
 - **Registry errors:** `SMNP` lists its FY2025 dividend twice (see `ignored`); `AMAN` December 2024 is `0.00367`, not `0.00387`; the second `OQEP` row dated 28 August 2025 is the Q3 2025 dividend; `PHPC`'s "January 2027" dividend was cancelled by the meeting of 7 October 2026.
+- **IPO list:** a company belongs to it when its public offer was listed on the MSX from 1 January 2022. `ORIC` listed on 2 November 2021, so it is not on it. `JREF` is on the IPO page only. `ASCO`'s October 2026 follow-on offer is a note.
+- **`OQEP` IPO:** the amount raised is `N/A` because the final split between investor groups, who paid 0.390 or 0.351, was not found. Its Q3 2025 dividend has no clear ex-date, so the 1-year return with dividends is `N/A`.
+- **`OQGN` listing decision** wrongly says all 4,330,623,920 shares were offered; the prospectus and price notice say 2,122,005,720. `ABRJ`'s listing circular now opens another company's file, so its price notice is the source.
+- **`BRDE` November 2026 dividend:** the registry says "up to 12 baisas"; the board set 6 baisas with a record date of 5 November 2026 (see `ignored`).
 - **Dividend years:** a record date in January to April belongs to the previous financial year. `AMAN` (2023, 2026) and `GICI` (2024) held late annual meetings, so their `fy` is set by hand.
 - **Bank cost-to-income:** filings include impairment in "Total operating expenses". Store the filed total in `opEx`, the impairment in `impairment`, and let `shared_calc.py` subtract it. Never store a cost total that already leaves it out (`BKMB` FY2025 used to).
 - **`OTEL` (Omantel) minority interest:** Consolidated FY2025 net profit (`OMR 371M`) includes ~`OMR 282.6M` belonging to minorities. **P/E** uses `price / Basic EPS` (`0.118`), **ROE** uses `EPS × shares / attributable equity`, **EV** includes Minority Interest (~`OMR 2.27B`), and the Net Profit card is labeled **`Net Profit — Group (FY2025)`**.
@@ -177,7 +194,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Unexplained capital changes:** `DIDI` (2026), `OMRF` (2023, 2024), `AOFS` (2023, 2024), `DICS` (2023 to 2025) and `AMII` (2023) have no matching msx.om notice. The company page says so.
 - **Corporate action dates:** MSX does not publish payment dates, so `Paid` means the year's cash flow statement shows the same total. Not every dividend has a matching notice (coverage is weakest for 2021 to 2023).
 - **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.
-- **No market index line:** the old "MSX 30" chart line was home-made and has been removed. Add one only from official index data.
+- **No market index line on company charts:** the old "MSX 30" line was home-made and has been removed. Official closes are now in `data/indices.json`. MSX can add a day late, so an index return may end a day before the share price.
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
 - **`OFCI` P/B** (7.00x) uses FY2025 book value (`0.003`); its 9M 2026 book value is negative (`-0.005`). Not changed; for the owner to decide.
 - **Capital adequacy and bad-loan ratios** start at FY2024. Ahli Bank's notes are page images, so read them by eye.
