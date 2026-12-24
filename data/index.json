@@ -33,7 +33,7 @@
       "marketCapFmt": "OMR 3.14B",
       "isFlagship": true,
       "screener": {
-        "pe": 12.28,
+        "pe": 13.48,
         "pb": 1.44,
         "evToEbitda": null,
         "divYieldPct": 4.31,
@@ -41,7 +41,7 @@
         "revenueOmr": 588284000.0,
         "netProfitOmr": 255535000.0,
         "netMarginPct": 43.4,
-        "roePct": 12.2,
+        "roePct": 11.2,
         "roaPct": 1.7,
         "revGrowthPct": null,
         "npGrowthPct": 13.3,
@@ -91,7 +91,7 @@
       "marketCapFmt": "OMR 1.39B",
       "isFlagship": true,
       "screener": {
-        "pe": 13.83,
+        "pe": 12.07,
         "pb": 1.23,
         "evToEbitda": null,
         "divYieldPct": 2.21,
@@ -99,7 +99,7 @@
         "revenueOmr": 252477000.0,
         "netProfitOmr": 100467000.0,
         "netMarginPct": 39.8,
-        "roePct": 10.5,
+        "roePct": 12.1,
         "roaPct": 1.1,
         "revGrowthPct": null,
         "npGrowthPct": 0.3,
@@ -157,7 +157,7 @@
       "marketCapFmt": "OMR 843.87M",
       "isFlagship": true,
       "screener": {
-        "pe": 12.02,
+        "pe": 15.73,
         "pb": 1.31,
         "evToEbitda": null,
         "divYieldPct": 2.02,
@@ -165,7 +165,7 @@
         "revenueOmr": 163494000.0,
         "netProfitOmr": 70207000.0,
         "netMarginPct": 42.9,
-        "roePct": 11.7,
+        "roePct": 8.9,
         "roaPct": 1.3,
         "revGrowthPct": null,
         "npGrowthPct": 11.3,
@@ -219,7 +219,7 @@
       "marketCapFmt": "OMR 677.88M",
       "isFlagship": true,
       "screener": {
-        "pe": 13.28,
+        "pe": 17.15,
         "pb": 1.06,
         "evToEbitda": null,
         "divYieldPct": 3.36,
@@ -227,7 +227,7 @@
         "revenueOmr": 169784000.0,
         "netProfitOmr": 51051000.0,
         "netMarginPct": 30.1,
-        "roePct": 8.3,
+        "roePct": 6.4,
         "roaPct": 0.9,
         "revGrowthPct": null,
         "npGrowthPct": 17.1,
@@ -289,7 +289,7 @@
       "marketCapFmt": "OMR 913.76M",
       "isFlagship": true,
       "screener": {
-        "pe": 17.83,
+        "pe": 17.88,
         "pb": 1.41,
         "evToEbitda": 16.13,
         "divYieldPct": 4.98,
@@ -339,7 +339,7 @@
       "marketCapFmt": "OMR 3.62B",
       "isFlagship": true,
       "screener": {
-        "pe": 13.01,
+        "pe": 12.91,
         "pb": 3.65,
         "evToEbitda": 4.06,
         "divYieldPct": 7.61,
@@ -389,7 +389,7 @@
       "marketCapFmt": "OMR 339.66M",
       "isFlagship": true,
       "screener": {
-        "pe": 19.22,
+        "pe": 19.17,
         "pb": 2.29,
         "evToEbitda": 9.29,
         "divYieldPct": 3.83,
@@ -447,7 +447,7 @@
       "marketCapFmt": "OMR 295.45M",
       "isFlagship": true,
       "screener": {
-        "pe": 11.35,
+        "pe": 11.22,
         "pb": 0.91,
         "evToEbitda": 6.45,
         "divYieldPct": 2.72,
@@ -509,7 +509,7 @@
       "marketCapFmt": "OMR 1.38B",
       "isFlagship": false,
       "screener": {
-        "pe": 11.21,
+        "pe": 11.19,
         "pb": 4.96,
         "evToEbitda": 7.76,
         "divYieldPct": 7.87,
@@ -567,8 +567,8 @@
       "marketCapFmt": "OMR 1.14B",
       "isFlagship": false,
       "screener": {
-        "pe": 20.21,
-        "pb": 2.4,
+        "pe": 19.91,
+        "pb": 2.41,
         "evToEbitda": 9.12,
         "divYieldPct": 5.07,
         "perf1yPct": 17.11,
@@ -617,15 +617,15 @@
       "marketCapFmt": "OMR 1.01B",
       "isFlagship": false,
       "screener": {
-        "pe": 2.74,
-        "pb": 0.32,
-        "evToEbitda": 3.24,
+        "pe": 11.47,
+        "pb": 1.36,
+        "evToEbitda": 5.11,
         "divYieldPct": 4.07,
         "perf1yPct": 25.51,
         "revenueOmr": 3413055000.0,
         "netProfitOmr": 371015000.0,
         "netMarginPct": 10.9,
-        "roePct": 51.7,
+        "roePct": 12.3,
         "roaPct": 4.2,
         "revGrowthPct": 11.4,
         "npGrowthPct": 87.6,
@@ -672,7 +672,7 @@
       "marketCapFmt": "OMR 823.36M",
       "isFlagship": false,
       "screener": {
-        "pe": 17.27,
+        "pe": 17.0,
         "pb": 2.23,
         "evToEbitda": 11.17,
         "divYieldPct": 4.16,
@@ -726,7 +726,7 @@
       "marketCapFmt": "OMR 555.66M",
       "isFlagship": false,
       "screener": {
-        "pe": 12.0,
+        "pe": 11.76,
         "pb": 1.2,
         "evToEbitda": null,
         "divYieldPct": 3.0,
@@ -792,7 +792,7 @@
       "marketCapFmt": "OMR 549.88M",
       "isFlagship": false,
       "screener": {
-        "pe": 16.01,
+        "pe": 15.53,
         "pb": 1.14,
         "evToEbitda": null,
         "divYieldPct": 1.89,
@@ -846,15 +846,15 @@
       "marketCapFmt": "OMR 450.26M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.44,
-        "pb": 0.99,
+        "pe": 10.84,
+        "pb": 1.24,
         "evToEbitda": 34.45,
         "divYieldPct": 4.99,
         "perf1yPct": 20.42,
         "revenueOmr": 442699000.0,
         "netProfitOmr": 47717000.0,
         "netMarginPct": 10.8,
-        "roePct": 14.2,
+        "roePct": 12.4,
         "roaPct": 3.4,
         "revGrowthPct": 21.6,
         "npGrowthPct": 32.9,
@@ -900,7 +900,7 @@
       "marketCapFmt": "OMR 322.12M",
       "isFlagship": false,
       "screener": {
-        "pe": 16.07,
+        "pe": 18.0,
         "pb": 1.17,
         "evToEbitda": null,
         "divYieldPct": 1.88,
@@ -908,7 +908,7 @@
         "revenueOmr": 62654000.0,
         "netProfitOmr": 20051000.0,
         "netMarginPct": 32.0,
-        "roePct": 7.7,
+        "roePct": 6.9,
         "roaPct": 1.0,
         "revGrowthPct": null,
         "npGrowthPct": 10.7,
@@ -954,7 +954,7 @@
       "marketCapFmt": "OMR 288.83M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.9,
+        "pe": 11.88,
         "pb": 1.67,
         "evToEbitda": 7.86,
         "divYieldPct": 2.97,
@@ -1012,7 +1012,7 @@
       "marketCapFmt": "OMR 247.23M",
       "isFlagship": false,
       "screener": {
-        "pe": 10.61,
+        "pe": 10.79,
         "pb": 1.2,
         "evToEbitda": 5.64,
         "divYieldPct": 3.09,
@@ -1070,7 +1070,7 @@
       "marketCapFmt": "OMR 239.88M",
       "isFlagship": false,
       "screener": {
-        "pe": 28.89,
+        "pe": 29.0,
         "pb": 2.48,
         "evToEbitda": 14.31,
         "divYieldPct": 6.41,
@@ -1124,7 +1124,7 @@
       "marketCapFmt": "OMR 226.53M",
       "isFlagship": false,
       "screener": {
-        "pe": 249.21,
+        "pe": 348.0,
         "pb": 0.87,
         "evToEbitda": 3.66,
         "divYieldPct": 3.3,
@@ -1132,7 +1132,7 @@
         "revenueOmr": 242059000.0,
         "netProfitOmr": 909000.0,
         "netMarginPct": 0.4,
-        "roePct": 0.4,
+        "roePct": 0.3,
         "roaPct": 0.2,
         "revGrowthPct": -3.8,
         "npGrowthPct": -92.3,
@@ -1176,21 +1176,21 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Electrical",
       "price": 0.181,
-      "dayChange": -0.001,
-      "dayChangePct": -0.55,
+      "dayChange": -0.002,
+      "dayChangePct": -1.09,
       "marketCapOmr": 181000000.0,
       "marketCapFmt": "OMR 181.00M",
       "isFlagship": false,
       "screener": {
-        "pe": 12.62,
-        "pb": 4.65,
+        "pe": 11.83,
+        "pb": 5.32,
         "evToEbitda": 10.13,
         "divYieldPct": 3.87,
         "perf1yPct": 70.75,
         "revenueOmr": 72951493.0,
         "netProfitOmr": 14337993.0,
         "netMarginPct": 19.7,
-        "roePct": 45.7,
+        "roePct": 48.7,
         "roaPct": 21.2,
         "revGrowthPct": 75.6,
         "npGrowthPct": 136.1,
@@ -1244,7 +1244,7 @@
       "marketCapFmt": "OMR 166.46M",
       "isFlagship": false,
       "screener": {
-        "pe": 10.22,
+        "pe": 10.13,
         "pb": 1.21,
         "evToEbitda": 6.11,
         "divYieldPct": 3.0,
@@ -1310,7 +1310,7 @@
       "marketCapFmt": "OMR 158.60M",
       "isFlagship": false,
       "screener": {
-        "pe": 10.36,
+        "pe": 10.22,
         "pb": 1.22,
         "evToEbitda": 7.23,
         "divYieldPct": 3.23,
@@ -1376,15 +1376,15 @@
       "marketCapFmt": "OMR 143.15M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.41,
-        "pb": 0.94,
+        "pe": 8.8,
+        "pb": 1.22,
         "evToEbitda": null,
         "divYieldPct": 6.82,
         "perf1yPct": 43.79,
         "revenueOmr": null,
         "netProfitOmr": 15210000.0,
         "netMarginPct": 21.0,
-        "roePct": 13.1,
+        "roePct": 14.1,
         "roaPct": 2.2,
         "revGrowthPct": null,
         "npGrowthPct": 25.6,
@@ -1430,15 +1430,15 @@
       "marketCapFmt": "OMR 138.90M",
       "isFlagship": false,
       "screener": {
-        "pe": 7.28,
-        "pb": 0.62,
-        "evToEbitda": 36.75,
+        "pe": 6.36,
+        "pb": 0.77,
+        "evToEbitda": 40.01,
         "divYieldPct": 1.43,
         "perf1yPct": 5.66,
         "revenueOmr": 110138148.0,
         "netProfitOmr": 19085799.0,
         "netMarginPct": 17.3,
-        "roePct": 11.7,
+        "roePct": 13.4,
         "roaPct": 3.3,
         "revGrowthPct": 220.2,
         "npGrowthPct": 130.3,
@@ -1493,8 +1493,8 @@
       "marketCapFmt": "OMR 135.05M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.5,
-        "pb": 0.98,
+        "pe": 9.97,
+        "pb": 1.15,
         "evToEbitda": null,
         "divYieldPct": 2.95,
         "perf1yPct": 13.0,
@@ -1555,7 +1555,7 @@
       "marketCapFmt": "OMR 126.00M",
       "isFlagship": false,
       "screener": {
-        "pe": 12.12,
+        "pe": 12.16,
         "pb": 3.21,
         "evToEbitda": 6.9,
         "divYieldPct": 5.56,
@@ -1609,8 +1609,8 @@
       "marketCapFmt": "OMR 112.03M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.7,
-        "pb": 1.73,
+        "pe": 11.65,
+        "pb": 1.77,
         "evToEbitda": 11.69,
         "divYieldPct": 4.46,
         "perf1yPct": 38.64,
@@ -1671,7 +1671,7 @@
       "marketCapFmt": "OMR 102.91M",
       "isFlagship": false,
       "screener": {
-        "pe": 12.91,
+        "pe": 13.38,
         "pb": 1.55,
         "evToEbitda": 14.4,
         "divYieldPct": 6.49,
@@ -1733,15 +1733,15 @@
       "marketCapFmt": "OMR 102.45M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.83,
-        "pb": 1.14,
+        "pe": 12.83,
+        "pb": 1.18,
         "evToEbitda": 9.74,
         "divYieldPct": 4.24,
         "perf1yPct": 22.92,
         "revenueOmr": 135034324.0,
         "netProfitOmr": 8662811.0,
         "netMarginPct": 6.4,
-        "roePct": 10.4,
+        "roePct": 9.6,
         "roaPct": 4.8,
         "revGrowthPct": 6.1,
         "npGrowthPct": 17.1,
@@ -1791,7 +1791,7 @@
       "marketCapFmt": "OMR 102.15M",
       "isFlagship": false,
       "screener": {
-        "pe": 25.22,
+        "pe": 14.71,
         "pb": 1.16,
         "evToEbitda": 24.23,
         "divYieldPct": 5.83,
@@ -1799,7 +1799,7 @@
         "revenueOmr": 8280409.0,
         "netProfitOmr": 4050148.0,
         "netMarginPct": 48.9,
-        "roePct": 5.9,
+        "roePct": 10.2,
         "roaPct": 3.8,
         "revGrowthPct": 31.1,
         "npGrowthPct": 12.3,
@@ -1841,7 +1841,7 @@
       "marketCapFmt": "OMR 96.60M",
       "isFlagship": false,
       "screener": {
-        "pe": 15.67,
+        "pe": 15.73,
         "pb": 1.92,
         "evToEbitda": 12.32,
         "divYieldPct": 6.07,
@@ -1899,15 +1899,15 @@
       "marketCapFmt": "OMR 88.85M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.83,
-        "pb": 0.9,
+        "pe": 12.5,
+        "pb": 0.95,
         "evToEbitda": 5.26,
         "divYieldPct": 4.14,
         "perf1yPct": 79.01,
         "revenueOmr": 850599979.0,
         "netProfitOmr": 7513495.0,
         "netMarginPct": 0.9,
-        "roePct": 8.3,
+        "roePct": 7.9,
         "roaPct": 2.4,
         "revGrowthPct": 9.0,
         "npGrowthPct": 48.2,
@@ -1957,7 +1957,7 @@
       "marketCapFmt": "OMR 81.60M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.38,
+        "pe": 11.33,
         "pb": 1.59,
         "evToEbitda": 9.6,
         "divYieldPct": 3.97,
@@ -2023,8 +2023,8 @@
       "marketCapFmt": "OMR 74.29M",
       "isFlagship": false,
       "screener": {
-        "pe": 14.04,
-        "pb": 1.3,
+        "pe": 14.75,
+        "pb": 1.37,
         "evToEbitda": 6.09,
         "divYieldPct": 5.12,
         "perf1yPct": 9.22,
@@ -2093,8 +2093,8 @@
       "marketCapFmt": "OMR 73.40M",
       "isFlagship": false,
       "screener": {
-        "pe": 4.55,
-        "pb": 0.97,
+        "pe": 4.53,
+        "pb": 1.45,
         "evToEbitda": 2.44,
         "divYieldPct": 4.9,
         "perf1yPct": 75.6,
@@ -2147,7 +2147,7 @@
       "marketCapFmt": "OMR 71.93M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.86,
+        "pe": 9.76,
         "pb": 0.86,
         "evToEbitda": 0.92,
         "divYieldPct": 3.75,
@@ -2213,15 +2213,15 @@
       "marketCapFmt": "OMR 69.98M",
       "isFlagship": false,
       "screener": {
-        "pe": 14.25,
-        "pb": 0.69,
-        "evToEbitda": 6.59,
+        "pe": 9.55,
+        "pb": 0.74,
+        "evToEbitda": 7.51,
         "divYieldPct": 10.14,
         "perf1yPct": -10.84,
         "revenueOmr": 108215000.0,
         "netProfitOmr": 4909000.0,
         "netMarginPct": 4.5,
-        "roePct": 5.6,
+        "roePct": 8.4,
         "roaPct": 2.5,
         "revGrowthPct": 0.3,
         "npGrowthPct": -43.0,
@@ -2292,7 +2292,7 @@
         "revenueOmr": 90668108.0,
         "netProfitOmr": -15885078.0,
         "netMarginPct": -17.5,
-        "roePct": -149.7,
+        "roePct": null,
         "roaPct": -11.3,
         "revGrowthPct": 29.0,
         "npGrowthPct": -22.3,
@@ -2336,7 +2336,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/RCCI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "AAIC",
@@ -2353,7 +2354,7 @@
       "marketCapFmt": "OMR 62.73M",
       "isFlagship": false,
       "screener": {
-        "pe": 26.3,
+        "pe": 18.55,
         "pb": 1.03,
         "evToEbitda": 63.81,
         "divYieldPct": 1.96,
@@ -2361,7 +2362,7 @@
         "revenueOmr": null,
         "netProfitOmr": 2385000.0,
         "netMarginPct": 86.7,
-        "roePct": 6.4,
+        "roePct": 9.0,
         "roaPct": 3.6,
         "revGrowthPct": null,
         "npGrowthPct": 348.3,
@@ -2403,8 +2404,8 @@
       "marketCapFmt": "OMR 57.13M",
       "isFlagship": false,
       "screener": {
-        "pe": 32.09,
-        "pb": 1.21,
+        "pe": 32.11,
+        "pb": 1.2,
         "evToEbitda": 11.67,
         "divYieldPct": 0.0,
         "perf1yPct": 275.32,
@@ -2465,7 +2466,7 @@
       "marketCapFmt": "OMR 55.20M",
       "isFlagship": false,
       "screener": {
-        "pe": 13.95,
+        "pe": 13.46,
         "pb": 0.85,
         "evToEbitda": null,
         "divYieldPct": 6.29,
@@ -2535,7 +2536,7 @@
       "marketCapFmt": "OMR 53.00M",
       "isFlagship": false,
       "screener": {
-        "pe": 13.7,
+        "pe": 13.77,
         "pb": 0.64,
         "evToEbitda": 4.46,
         "divYieldPct": 1.32,
@@ -2645,7 +2646,8 @@
         "boardOnWeb": true
       },
       "dataFile": "data/GECP.json",
-      "securityType": "ordinary"
+      "securityType": "preference",
+      "pe": null
     },
     {
       "ticker": "SFMI",
@@ -2662,7 +2664,7 @@
       "marketCapFmt": "OMR 40.54M",
       "isFlagship": false,
       "screener": {
-        "pe": 16.62,
+        "pe": 16.64,
         "pb": 0.9,
         "evToEbitda": 11.48,
         "divYieldPct": 9.24,
@@ -2732,7 +2734,7 @@
       "marketCapFmt": "OMR 39.56M",
       "isFlagship": false,
       "screener": {
-        "pe": 7.38,
+        "pe": 7.23,
         "pb": 0.94,
         "evToEbitda": null,
         "divYieldPct": 5.15,
@@ -2794,15 +2796,15 @@
       "marketCapFmt": "OMR 36.73M",
       "isFlagship": false,
       "screener": {
-        "pe": 24.65,
-        "pb": 0.89,
+        "pe": 26.29,
+        "pb": 0.91,
         "evToEbitda": 4.42,
         "divYieldPct": 27.17,
         "perf1yPct": -18.58,
         "revenueOmr": 74300000.0,
         "netProfitOmr": 1490000.0,
         "netMarginPct": 2.0,
-        "roePct": 3.6,
+        "roePct": 3.3,
         "roaPct": 1.5,
         "revGrowthPct": -9.7,
         "npGrowthPct": -67.4,
@@ -2852,15 +2854,15 @@
       "marketCapFmt": "OMR 32.48M",
       "isFlagship": false,
       "screener": {
-        "pe": 6.24,
-        "pb": 1.14,
+        "pe": 8.89,
+        "pb": 1.17,
         "evToEbitda": 4.89,
         "divYieldPct": 0.0,
         "perf1yPct": 150.0,
         "revenueOmr": 285638000.0,
         "netProfitOmr": 5202000.0,
         "netMarginPct": 1.8,
-        "roePct": 21.7,
+        "roePct": 15.3,
         "roaPct": 1.6,
         "revGrowthPct": -0.1,
         "npGrowthPct": 233.0,
@@ -2922,8 +2924,8 @@
       "marketCapFmt": "OMR 32.05M",
       "isFlagship": false,
       "screener": {
-        "pe": 10.8,
-        "pb": 0.63,
+        "pe": 11.25,
+        "pb": 0.62,
         "evToEbitda": null,
         "divYieldPct": 5.56,
         "perf1yPct": 28.57,
@@ -2978,13 +2980,13 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Constructions Materials Support",
       "price": 0.145,
-      "dayChange": 0.0,
-      "dayChangePct": 0.0,
+      "dayChange": 0.001,
+      "dayChangePct": 0.69,
       "marketCapOmr": 31900000.0,
       "marketCapFmt": "OMR 31.90M",
       "isFlagship": false,
       "screener": {
-        "pe": 57.29,
+        "pe": 48.33,
         "pb": 1.06,
         "evToEbitda": 11.66,
         "divYieldPct": 2.07,
@@ -2992,7 +2994,7 @@
         "revenueOmr": 18445389.0,
         "netProfitOmr": 556806.0,
         "netMarginPct": 3.0,
-        "roePct": 1.9,
+        "roePct": 2.2,
         "roaPct": 1.4,
         "revGrowthPct": 0.9,
         "npGrowthPct": 223.0,
@@ -3046,7 +3048,7 @@
       "marketCapFmt": "OMR 31.50M",
       "isFlagship": false,
       "screener": {
-        "pe": 6.12,
+        "pe": 5.88,
         "pb": 1.05,
         "evToEbitda": null,
         "divYieldPct": 6.67,
@@ -3112,8 +3114,8 @@
       "marketCapFmt": "OMR 31.21M",
       "isFlagship": false,
       "screener": {
-        "pe": 7.48,
-        "pb": 0.4,
+        "pe": 7.33,
+        "pb": 0.58,
         "evToEbitda": null,
         "divYieldPct": 5.82,
         "perf1yPct": -15.38,
@@ -3182,7 +3184,7 @@
       "marketCapFmt": "OMR 30.95M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.0,
+        "pe": 9.14,
         "pb": 0.76,
         "evToEbitda": null,
         "divYieldPct": 3.39,
@@ -3236,7 +3238,7 @@
       "marketCapFmt": "OMR 28.12M",
       "isFlagship": false,
       "screener": {
-        "pe": 6.05,
+        "pe": 6.03,
         "pb": 0.62,
         "evToEbitda": null,
         "divYieldPct": 0.0,
@@ -3298,7 +3300,7 @@
       "marketCapFmt": "OMR 26.68M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.39,
+        "pe": 10.39,
         "pb": 1.87,
         "evToEbitda": 7.67,
         "divYieldPct": 4.72,
@@ -3306,7 +3308,7 @@
         "revenueOmr": 12008646.0,
         "netProfitOmr": 2342226.0,
         "netMarginPct": 19.5,
-        "roePct": 18.3,
+        "roePct": 20.0,
         "roaPct": 11.6,
         "revGrowthPct": 5.8,
         "npGrowthPct": 20.3,
@@ -3356,7 +3358,7 @@
       "marketCapFmt": "OMR 25.44M",
       "isFlagship": false,
       "screener": {
-        "pe": 20.26,
+        "pe": 19.88,
         "pb": 0.89,
         "evToEbitda": 5.01,
         "divYieldPct": 26.1,
@@ -3462,7 +3464,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/AFAI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "MSPW",
@@ -3479,7 +3482,7 @@
       "marketCapFmt": "OMR 23.30M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.87,
+        "pe": 9.74,
         "pb": 1.73,
         "evToEbitda": 9.22,
         "divYieldPct": 8.34,
@@ -3541,8 +3544,8 @@
       "marketCapFmt": "OMR 22.50M",
       "isFlagship": false,
       "screener": {
-        "pe": 8.34,
-        "pb": 0.63,
+        "pe": 8.33,
+        "pb": 0.65,
         "evToEbitda": 13.4,
         "divYieldPct": 6.67,
         "perf1yPct": 6.38,
@@ -3611,7 +3614,7 @@
       "marketCapFmt": "OMR 22.19M",
       "isFlagship": false,
       "screener": {
-        "pe": 8.15,
+        "pe": 8.14,
         "pb": 0.76,
         "evToEbitda": 1.66,
         "divYieldPct": 8.93,
@@ -3681,7 +3684,7 @@
       "marketCapFmt": "OMR 20.58M",
       "isFlagship": false,
       "screener": {
-        "pe": 24.07,
+        "pe": 22.33,
         "pb": 0.51,
         "evToEbitda": null,
         "divYieldPct": 2.54,
@@ -3689,7 +3692,7 @@
         "revenueOmr": null,
         "netProfitOmr": 855000.0,
         "netMarginPct": 8.0,
-        "roePct": 2.2,
+        "roePct": 2.3,
         "roaPct": 0.8,
         "revGrowthPct": null,
         "npGrowthPct": 3.3,
@@ -3787,7 +3790,8 @@
         "boardOnWeb": true
       },
       "dataFile": "data/AJSP.json",
-      "securityType": "ordinary"
+      "securityType": "preference",
+      "pe": null
     },
     {
       "ticker": "DGEN",
@@ -3804,7 +3808,7 @@
       "marketCapFmt": "OMR 18.89M",
       "isFlagship": false,
       "screener": {
-        "pe": 43.14,
+        "pe": 42.5,
         "pb": 0.35,
         "evToEbitda": 10.68,
         "divYieldPct": 0.0,
@@ -3866,8 +3870,8 @@
       "marketCapFmt": "OMR 18.20M",
       "isFlagship": false,
       "screener": {
-        "pe": 4.55,
-        "pb": 0.77,
+        "pe": 4.52,
+        "pb": 0.79,
         "evToEbitda": null,
         "divYieldPct": 7.69,
         "perf1yPct": 9.47,
@@ -3924,7 +3928,7 @@
       "marketCapFmt": "OMR 18.15M",
       "isFlagship": false,
       "screener": {
-        "pe": 34.76,
+        "pe": 31.65,
         "pb": 2.63,
         "evToEbitda": 10.65,
         "divYieldPct": 1.0,
@@ -3932,7 +3936,7 @@
         "revenueOmr": 4891324.0,
         "netProfitOmr": 522170.0,
         "netMarginPct": 10.7,
-        "roePct": 8.0,
+        "roePct": 8.8,
         "roaPct": 6.0,
         "revGrowthPct": -0.3,
         "npGrowthPct": -47.9,
@@ -4034,7 +4038,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/KPCS.json",
-      "securityType": "liquidation"
+      "securityType": "liquidation",
+      "pe": null
     },
     {
       "ticker": "TAOI",
@@ -4051,15 +4056,15 @@
       "marketCapFmt": "OMR 16.25M",
       "isFlagship": false,
       "screener": {
-        "pe": 28.31,
-        "pb": 1.42,
+        "pe": 32.5,
+        "pb": 1.71,
         "evToEbitda": null,
         "divYieldPct": 3.69,
         "perf1yPct": 16.07,
         "revenueOmr": 21717122.0,
         "netProfitOmr": 573988.0,
         "netMarginPct": 2.6,
-        "roePct": 3.1,
+        "roePct": 2.7,
         "roaPct": 2.9,
         "revGrowthPct": 70.7,
         "npGrowthPct": 131.1,
@@ -4113,7 +4118,7 @@
       "marketCapFmt": "OMR 15.84M",
       "isFlagship": false,
       "screener": {
-        "pe": 31.54,
+        "pe": 32.4,
         "pb": 1.05,
         "evToEbitda": 12.29,
         "divYieldPct": 9.26,
@@ -4172,8 +4177,8 @@
       "isFlagship": false,
       "screener": {
         "pe": null,
-        "pb": 0.53,
-        "evToEbitda": 8.15,
+        "pb": 0.78,
+        "evToEbitda": 11.15,
         "divYieldPct": 1.34,
         "perf1yPct": 88.42,
         "revenueOmr": 83404623.0,
@@ -4220,7 +4225,8 @@
       },
       "dataFile": "data/NGCI.json",
       "securityType": "ordinary",
-      "evEbitda": 11.15
+      "evEbitda": 11.15,
+      "pe": null
     },
     {
       "ticker": "AMCI",
@@ -4237,7 +4243,7 @@
       "marketCapFmt": "OMR 15.13M",
       "isFlagship": false,
       "screener": {
-        "pe": 50.89,
+        "pe": 55.0,
         "pb": 1.9,
         "evToEbitda": 14.03,
         "divYieldPct": 1.45,
@@ -4245,7 +4251,7 @@
         "revenueOmr": 6970251.0,
         "netProfitOmr": 297211.0,
         "netMarginPct": 4.3,
-        "roePct": 3.9,
+        "roePct": 3.6,
         "roaPct": 2.5,
         "revGrowthPct": 41.4,
         "npGrowthPct": 120.3,
@@ -4303,15 +4309,15 @@
       "marketCapFmt": "OMR 14.18M",
       "isFlagship": false,
       "screener": {
-        "pe": 19.22,
-        "pb": 0.98,
+        "pe": 16.88,
+        "pb": 0.93,
         "evToEbitda": 16.11,
         "divYieldPct": 5.33,
         "perf1yPct": 0.75,
         "revenueOmr": 4439987.0,
         "netProfitOmr": 737473.0,
         "netMarginPct": 16.6,
-        "roePct": 5.2,
+        "roePct": 5.9,
         "roaPct": 4.7,
         "revGrowthPct": 8.1,
         "npGrowthPct": -19.7,
@@ -4357,8 +4363,8 @@
       "marketCapFmt": "OMR 13.95M",
       "isFlagship": false,
       "screener": {
-        "pe": 6.13,
-        "pb": 0.59,
+        "pe": 6.14,
+        "pb": 0.61,
         "evToEbitda": null,
         "divYieldPct": 8.89,
         "perf1yPct": 0.0,
@@ -4419,7 +4425,7 @@
       "marketCapFmt": "OMR 13.69M",
       "isFlagship": false,
       "screener": {
-        "pe": 5.62,
+        "pe": 5.5,
         "pb": 0.49,
         "evToEbitda": 6.67,
         "divYieldPct": 5.8,
@@ -4477,15 +4483,15 @@
       "marketCapFmt": "OMR 12.67M",
       "isFlagship": false,
       "screener": {
-        "pe": 32.93,
-        "pb": 0.42,
-        "evToEbitda": 136.2,
+        "pe": 99.0,
+        "pb": 0.51,
+        "evToEbitda": 155.64,
         "divYieldPct": 7.27,
         "perf1yPct": -3.88,
         "revenueOmr": 2988996.0,
         "netProfitOmr": 384693.0,
         "netMarginPct": null,
-        "roePct": -12.1,
+        "roePct": 0.6,
         "roaPct": -6.7,
         "revGrowthPct": null,
         "npGrowthPct": -250.4,
@@ -4540,7 +4546,7 @@
       "marketCapFmt": "OMR 12.31M",
       "isFlagship": false,
       "screener": {
-        "pe": 7.7,
+        "pe": 7.69,
         "pb": 0.61,
         "evToEbitda": 8.75,
         "divYieldPct": 7.36,
@@ -4650,7 +4656,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/DTCS.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "GHOS",
@@ -4667,7 +4674,7 @@
       "marketCapFmt": "OMR 11.66M",
       "isFlagship": false,
       "screener": {
-        "pe": 28.36,
+        "pe": 28.33,
         "pb": 0.48,
         "evToEbitda": 12.52,
         "divYieldPct": 5.88,
@@ -4725,9 +4732,9 @@
       "marketCapFmt": "OMR 11.37M",
       "isFlagship": false,
       "screener": {
-        "pe": 7.07,
-        "pb": 0.36,
-        "evToEbitda": 7.15,
+        "pe": 7.23,
+        "pb": 0.48,
+        "evToEbitda": 8.14,
         "divYieldPct": 3.14,
         "perf1yPct": -33.75,
         "revenueOmr": 27021334.0,
@@ -4792,7 +4799,7 @@
       "marketCapFmt": "OMR 10.80M",
       "isFlagship": false,
       "screener": {
-        "pe": 42.81,
+        "pe": 27.0,
         "pb": 0.51,
         "evToEbitda": 42.81,
         "divYieldPct": 7.78,
@@ -4800,7 +4807,7 @@
         "revenueOmr": 639249.0,
         "netProfitOmr": 252292.0,
         "netMarginPct": 39.5,
-        "roePct": 1.2,
+        "roePct": 1.8,
         "roaPct": 1.2,
         "revGrowthPct": -60.2,
         "npGrowthPct": -83.5,
@@ -4846,7 +4853,7 @@
       "marketCapFmt": "OMR 10.67M",
       "isFlagship": false,
       "screener": {
-        "pe": 12.56,
+        "pe": 22.64,
         "pb": 0.7,
         "evToEbitda": 18.1,
         "divYieldPct": 8.03,
@@ -4854,7 +4861,7 @@
         "revenueOmr": 11517647.0,
         "netProfitOmr": 849450.0,
         "netMarginPct": 7.4,
-        "roePct": 5.6,
+        "roePct": 3.1,
         "roaPct": 4.5,
         "revGrowthPct": 7.4,
         "npGrowthPct": -12.1,
@@ -4916,7 +4923,7 @@
       "marketCapFmt": "OMR 9.90M",
       "isFlagship": false,
       "screener": {
-        "pe": 23.4,
+        "pe": 23.57,
         "pb": 0.63,
         "evToEbitda": 9.39,
         "divYieldPct": 5.05,
@@ -5022,7 +5029,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/UBAR.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "SIHC",
@@ -5039,7 +5047,7 @@
       "marketCapFmt": "OMR 9.09M",
       "isFlagship": false,
       "screener": {
-        "pe": 2.68,
+        "pe": 2.66,
         "pb": 0.46,
         "evToEbitda": 2.99,
         "divYieldPct": 5.94,
@@ -5175,7 +5183,7 @@
       "marketCapFmt": "OMR 7.62M",
       "isFlagship": false,
       "screener": {
-        "pe": 31.9,
+        "pe": 33.57,
         "pb": 0.96,
         "evToEbitda": 8.23,
         "divYieldPct": 4.26,
@@ -5245,8 +5253,8 @@
       "marketCapFmt": "OMR 6.67M",
       "isFlagship": false,
       "screener": {
-        "pe": 5.67,
-        "pb": 0.35,
+        "pe": 5.65,
+        "pb": 0.36,
         "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": -23.42,
@@ -5311,7 +5319,7 @@
       "marketCapFmt": "OMR 5.90M",
       "isFlagship": false,
       "screener": {
-        "pe": 6.45,
+        "pe": 6.44,
         "pb": 0.67,
         "evToEbitda": 3.52,
         "divYieldPct": 8.47,
@@ -5370,7 +5378,7 @@
       "isFlagship": false,
       "screener": {
         "pe": null,
-        "pb": 0.69,
+        "pb": 0.98,
         "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": 100.0,
@@ -5413,7 +5421,8 @@
         "boardOnWeb": true
       },
       "dataFile": "data/FINC.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "SOMP",
@@ -5462,7 +5471,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/SOMP.json",
-      "securityType": "preference"
+      "securityType": "preference",
+      "pe": null
     },
     {
       "ticker": "SHPS",
@@ -5611,7 +5621,7 @@
       "marketCapFmt": "OMR 4.72M",
       "isFlagship": false,
       "screener": {
-        "pe": 48.22,
+        "pe": 47.2,
         "pb": 1.35,
         "evToEbitda": 16.64,
         "divYieldPct": 0.0,
@@ -5669,7 +5679,7 @@
       "marketCapFmt": "OMR 4.53M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.94,
+        "pe": 11.14,
         "pb": 1.7,
         "evToEbitda": 8.23,
         "divYieldPct": 5.1,
@@ -5677,7 +5687,7 @@
         "revenueOmr": 4562363.0,
         "netProfitOmr": 379859.0,
         "netMarginPct": 8.3,
-        "roePct": 15.5,
+        "roePct": 16.6,
         "roaPct": 10.1,
         "revGrowthPct": 6.6,
         "npGrowthPct": 3.9,
@@ -5787,8 +5797,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Food",
       "price": 0.021,
-      "dayChange": 0.001,
-      "dayChangePct": 4.76,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 3823646.38,
       "marketCapFmt": "OMR 3.82M",
       "isFlagship": false,
@@ -5829,7 +5839,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/OFCI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "HMCI",
@@ -5964,7 +5975,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/DBCI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "AMII",
@@ -6025,7 +6037,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/AMII.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "DBIH",
@@ -6043,7 +6056,7 @@
       "isFlagship": false,
       "screener": {
         "pe": null,
-        "pb": 1.12,
+        "pb": 1.13,
         "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": -2.78,
@@ -6086,7 +6099,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/DBIH.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "OEFI",
@@ -6139,7 +6153,8 @@
         "boardOnWeb": true
       },
       "dataFile": "data/OEFI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "GICI",
@@ -6156,7 +6171,7 @@
       "marketCapFmt": "OMR 1.47M",
       "isFlagship": false,
       "screener": {
-        "pe": 17.43,
+        "pe": 17.5,
         "pb": 0.55,
         "evToEbitda": 15.68,
         "divYieldPct": 5.57,
@@ -6208,8 +6223,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Food",
       "price": 0.044,
-      "dayChange": 0.0,
-      "dayChangePct": 0.0,
+      "dayChange": -0.002,
+      "dayChangePct": -4.35,
       "marketCapOmr": 1188133.76,
       "marketCapFmt": "OMR 1.19M",
       "isFlagship": false,
@@ -6262,7 +6277,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/NMWI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "OOMP",
@@ -6311,7 +6327,8 @@
         "boardOnWeb": true
       },
       "dataFile": "data/OOMP.json",
-      "securityType": "preference"
+      "securityType": "preference",
+      "pe": null
     },
     {
       "ticker": "NAPI",
@@ -6376,7 +6393,8 @@
         "boardOnWeb": true
       },
       "dataFile": "data/NAPI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "HECI",
@@ -6441,7 +6459,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/HECI.json",
-      "securityType": "liquidation"
+      "securityType": "liquidation",
+      "pe": null
     },
     {
       "ticker": "ABMI",
@@ -6510,7 +6529,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/ABMI.json",
-      "securityType": "liquidation"
+      "securityType": "liquidation",
+      "pe": null
     },
     {
       "ticker": "OSCI",
@@ -6579,7 +6599,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/OSCI.json",
-      "securityType": "liquidation"
+      "securityType": "liquidation",
+      "pe": null
     },
     {
       "ticker": "ABHS",
@@ -6636,7 +6657,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/ABHS.json",
-      "securityType": "liquidation"
+      "securityType": "liquidation",
+      "pe": null
     },
     {
       "ticker": "CGPI",
@@ -6689,7 +6711,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/CGPI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "DVOD",
@@ -6750,7 +6773,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/DVOD.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "GSCI",
@@ -6803,7 +6827,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/GSCI.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "OFII",
@@ -6852,7 +6877,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/OFII.json",
-      "securityType": "ordinary"
+      "securityType": "ordinary",
+      "pe": null
     },
     {
       "ticker": "OMCI",
@@ -6913,7 +6939,8 @@
         "boardOnWeb": false
       },
       "dataFile": "data/OMCI.json",
-      "securityType": "liquidation"
+      "securityType": "liquidation",
+      "pe": null
     }
   ]
 }

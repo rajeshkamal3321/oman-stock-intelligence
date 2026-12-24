@@ -1962,9 +1962,16 @@
       }
 
       const stampGst = formatTimestampGst(company.lastUpdated);
+      const updMs = Date.parse(String(company.lastUpdated || "").replace(" UTC", "Z"));
+      const ageDays = Number.isFinite(updMs) ? (Date.now() - updMs) / 86400000 : 0;
+      const isDelayed = ageDays > 3;
       document.getElementById("company-msx-link").href = company.msxUrl;
       document.getElementById("exchange-badge").textContent = company.dataSource || `msx.om (${company.ticker})`;
-      document.getElementById("last-updated-tag").textContent = stampGst;
+      const lutEl = document.getElementById("last-updated-tag");
+      lutEl.textContent = isDelayed ? `Prices delayed • ${stampGst}` : stampGst;
+      lutEl.className = isDelayed
+        ? "text-[11px] font-mono px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/35"
+        : "text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25";
       const webHost = hasWeb ? ` • ${company.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}` : "";
       document.getElementById("footer-status").textContent = `Sources: msx.om • mcd.om${webHost} • Snapshot: ${stampGst}`;
 
@@ -1989,12 +1996,18 @@
       document.getElementById("hero-price-label").textContent = currentCurrency === "USD" ? "MSX Share Price (USD • CBO Peg)" : "MSX Share Price (OMR)";
       document.getElementById("current-price").textContent = (company.price && Number(company.price) > 0) ? fmtPrice(company.price) : "No recent trade";
 
+      const hasPrice = Boolean(company.price && Number(company.price) > 0);
       const badge = document.getElementById("price-change-badge");
-      const is1YPos = ret1Y >= 0;
-      badge.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold border ${
-        is1YPos ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-rose-500/15 text-rose-400 border-rose-500/30"
-      }`;
-      badge.textContent = `${is1YPos ? '+' : ''}${ret1Y.toFixed(2)}% (1Y)`;
+      if (!hasPrice) {
+        badge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold border bg-slate-800/70 text-slate-400 border-slate-700/70";
+        badge.textContent = "No recent trade";
+      } else {
+        const is1YPos = ret1Y >= 0;
+        badge.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold border ${
+          is1YPos ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-rose-500/15 text-rose-400 border-rose-500/30"
+        }`;
+        badge.textContent = `${is1YPos ? '+' : ''}${ret1Y.toFixed(2)}% (1Y)`;
+      }
 
       const dayChgNum = Number(company.dayChange || 0);
       const dayPctNum = Number(company.dayChangePct || 0);
@@ -2010,9 +2023,11 @@
       const rangePos = denom > 0 ? Math.min(100, Math.max(4, ((Number(company.price || 0) - Number(company.low52w || 0)) / denom) * 100)) : 50;
       document.getElementById("range-52w-bar").style.width = `${rangePos}%`;
       const divYieldNum = Number(company.dividendYieldPct || 0);
-      document.getElementById("hero-mcap-yield").textContent = divYieldNum > 0
-        ? `${fmtLarge(company.marketCapOmr)} • ${divYieldNum.toFixed(2)}% Div`
-        : `${fmtLarge(company.marketCapOmr)} • ${company.market || "MSX"}`;
+      document.getElementById("hero-mcap-yield").textContent = !hasPrice
+        ? `— • ${company.market || "MSX"}`
+        : divYieldNum > 0
+          ? `${fmtLarge(company.marketCapOmr)} • ${divYieldNum.toFixed(2)}% Div`
+          : `${fmtLarge(company.marketCapOmr)} • ${company.market || "MSX"}`;
 
       // Return Strip
       document.getElementById("ret-1m").innerHTML = formatPctBadge(ret1M);

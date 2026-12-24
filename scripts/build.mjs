@@ -87,10 +87,40 @@ if (!Array.isArray(indexJson.companies) || indexJson.companies.length < 90) {
     `Refusing to build: data/index.json has only ${indexJson.companies?.length ?? 0} companies (expected >= 90).`
   );
 }
+const parseCardNum = (s) => {
+  if (s == null || s === "N/A") return null;
+  const m = String(s).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+};
+
 for (const c of indexJson.companies) {
   const cPath = path.join(rootDir, c.dataFile);
   if (!fs.existsSync(cPath)) throw new Error(`Missing company JSON: ${c.dataFile}`);
-  JSON.parse(fs.readFileSync(cPath, "utf-8"));
+  const d = JSON.parse(fs.readFileSync(cPath, "utf-8"));
+  const sc = c.screener || {};
+  if (sc.pb != null && sc.pb > 50) {
+    throw new Error(`Publish check failed: ${c.ticker} has implausible P/B ${sc.pb}x (> 50x).`);
+  }
+  let pagePe = null, pageRoe = null, pagePb = null;
+  for (const card of (d.valuation || [])) {
+    const lbl = (card.label || "").toLowerCase();
+    if (lbl.startsWith("p/e ratio")) pagePe = parseCardNum(card.value);
+    else if (lbl.startsWith("return on equity")) pageRoe = parseCardNum(card.value);
+    else if (lbl.startsWith("price / book")) pagePb = parseCardNum(card.value);
+    else if (lbl.startsWith("ev / ebitda")) {
+      const m = String(card.sub || "").match(/P\/B:\s*([\d.]+)x/);
+      if (m) pagePb = Number(m[1]);
+    }
+  }
+  if (pagePe != null && sc.pe != null && Math.abs(pagePe - sc.pe) > 0.05) {
+    throw new Error(`Publish check failed: ${c.ticker} P/E mismatch (page=${pagePe}, screener=${sc.pe}).`);
+  }
+  if (pageRoe != null && sc.roePct != null && Math.abs(pageRoe - sc.roePct) > 0.2) {
+    throw new Error(`Publish check failed: ${c.ticker} ROE mismatch (page=${pageRoe}, screener=${sc.roePct}).`);
+  }
+  if (pagePb != null && sc.pb != null && Math.abs(pagePb - sc.pb) > 0.05) {
+    throw new Error(`Publish check failed: ${c.ticker} P/B mismatch (page=${pagePb}, screener=${sc.pb}).`);
+  }
 }
 
 // Self-hosted vendor JS libraries and WOFF2 fonts
