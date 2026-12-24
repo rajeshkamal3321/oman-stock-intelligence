@@ -70,7 +70,8 @@
           }
         ],
         "topHolderLabel": "Royal Court Affairs (27.3%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/BKMB.json",
       "securityType": "ordinary",
@@ -137,7 +138,8 @@
           }
         ],
         "topHolderLabel": "Royal Court Affairs (19.4%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/BKSB.json",
       "securityType": "ordinary",
@@ -200,7 +202,8 @@
           }
         ],
         "topHolderLabel": "THE COMMERCIAL BANK OF QATAR (34.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/NBOB.json",
       "securityType": "ordinary",
@@ -271,7 +274,8 @@
           }
         ],
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (23.3%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/BKDB.json",
       "securityType": "ordinary",
@@ -322,7 +326,8 @@
           }
         ],
         "topHolderLabel": "OQ SAOC (51.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OQGN.json",
       "securityType": "ordinary",
@@ -373,7 +378,8 @@
           }
         ],
         "topHolderLabel": "OQ SAOC (75.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OQEP.json",
       "securityType": "ordinary",
@@ -432,7 +438,8 @@
           }
         ],
         "topHolderLabel": "OQ SAOC (51.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ABRJ.json",
       "securityType": "ordinary",
@@ -495,7 +502,8 @@
           }
         ],
         "topHolderLabel": "AXIA POWER HOLDING B V (32.5%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/PHPC.json",
       "securityType": "ordinary",
@@ -554,7 +562,8 @@
           }
         ],
         "topHolderLabel": "OQ SAOC (37.5%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OMIF.json",
       "securityType": "ordinary",
@@ -605,7 +614,8 @@
           }
         ],
         "topHolderLabel": "ASYAD GROUP SAOC (73.6%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/ASCO.json",
       "securityType": "ordinary",
@@ -660,7 +670,8 @@
           }
         ],
         "topHolderLabel": "UNITED INTERNATIONAL TELECOMMUNICATION INVESTMENTS AND PROJECTS COMPANY LLC (51.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OTEL.json",
       "securityType": "ordinary",
@@ -716,7 +727,8 @@
           }
         ],
         "topHolderLabel": "OQ SAOC (51.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OQBI.json",
       "securityType": "ordinary",
@@ -783,7 +795,8 @@
           }
         ],
         "topHolderLabel": "Royal Court Affairs (17.1%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ABOB.json",
       "securityType": "ordinary",
@@ -838,7 +851,8 @@
           }
         ],
         "topHolderLabel": "ARAB BANK (49.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OAB.json",
       "securityType": "ordinary",
@@ -893,7 +907,8 @@
           }
         ],
         "topHolderLabel": "AL HILAL INVESTMENT CO LLC (19.4%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OMVS.json",
       "securityType": "ordinary",
@@ -948,7 +963,8 @@
           }
         ],
         "topHolderLabel": "AFLAG FINANCIAL INVESTMENT HOLDING SAOC (35.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/BKNZ.json",
       "securityType": "ordinary",
@@ -1007,7 +1023,8 @@
           }
         ],
         "topHolderLabel": "DRAKA HOLDING B.V. (51.2%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OCAI.json",
       "securityType": "ordinary",
@@ -1066,7 +1083,8 @@
           }
         ],
         "topHolderLabel": "SEMBCORP OMAN FIRST INVESTMENT HOLDING CO LTD (40.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SSPW.json",
       "securityType": "ordinary",
@@ -1121,7 +1139,8 @@
           }
         ],
         "topHolderLabel": "ABRA HOLDINGS LTD (64.7%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/OCOI.json",
       "securityType": "ordinary",
@@ -1180,7 +1199,8 @@
           }
         ],
         "topHolderLabel": "Siyoula International Investments Company (شركه سيوله للاستثمارات الدوليه) (55.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/ORDS.json",
       "securityType": "ordinary",
@@ -1243,7 +1263,8 @@
           }
         ],
         "topHolderLabel": "SABCO LLC (سابكـــو  ش.م.م) (21.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/VOES.json",
       "securityType": "ordinary",
@@ -1310,7 +1331,8 @@
           }
         ],
         "topHolderLabel": "KAHRABEL FZE (29.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SUWP.json",
       "securityType": "ordinary",
@@ -1377,7 +1399,8 @@
           }
         ],
         "topHolderLabel": "KAHRABEL FZE (29.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/BATP.json",
       "securityType": "ordinary",
@@ -1432,7 +1455,8 @@
           }
         ],
         "topHolderLabel": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG (34.6%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/NFCI.json",
       "securityType": "ordinary",
@@ -1495,7 +1519,8 @@
           }
         ],
         "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (19.8%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DIDI.json",
       "securityType": "ordinary",
@@ -1559,7 +1584,8 @@
           }
         ],
         "topHolderLabel": "JABREEN INVESTMENT VENTURES SAOC (52.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/LIVA.json",
       "securityType": "ordinary",
@@ -1614,7 +1640,8 @@
           }
         ],
         "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (37.7%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OETI.json",
       "securityType": "ordinary",
@@ -1677,7 +1704,8 @@
           }
         ],
         "topHolderLabel": "Amal Suhail Salim Al Mukhaini (امل سهيل سالم المخينى) (51.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ATMI.json",
       "securityType": "ordinary",
@@ -1740,7 +1768,8 @@
           }
         ],
         "topHolderLabel": "OMAN TELECOMMUNICATIONS COMPANY SAOG (24.1%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/PRFD.json",
       "securityType": "ordinary",
@@ -1799,7 +1828,8 @@
           }
         ],
         "topHolderLabel": "OMAN FOOD INVESTMENT CO LLC (31.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OFMI.json",
       "securityType": "ordinary",
@@ -1850,7 +1880,8 @@
           }
         ],
         "topHolderLabel": "SOCIAL PROTECTION FUND (75.7%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OMRF.json",
       "securityType": "ordinary",
@@ -1909,7 +1940,8 @@
           }
         ],
         "topHolderLabel": "ABS LUBRICANTS (40.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/MHAS.json",
       "securityType": "ordinary",
@@ -1968,7 +2000,8 @@
           }
         ],
         "topHolderLabel": "OQ SAOC (46.3%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OOMS.json",
       "securityType": "ordinary",
@@ -2035,7 +2068,8 @@
           }
         ],
         "topHolderLabel": "Zulal Investment (زلال للاستثمار) (33.2%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SPFI.json",
       "securityType": "ordinary",
@@ -2106,7 +2140,8 @@
           }
         ],
         "topHolderLabel": "B V DORDTSCHE PETROLEUM MAATSCHAPPIJ (19.7%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SOMS.json",
       "securityType": "ordinary",
@@ -2161,7 +2196,8 @@
           }
         ],
         "topHolderLabel": "Hassan Ihsan Naseeb Al Naseeb (حسن احسان نصيب ال نصيب) (20.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/GFIC.json",
       "securityType": "ordinary",
@@ -2228,7 +2264,8 @@
           }
         ],
         "topHolderLabel": "APM TERMINALS B V (30.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SPSI.json",
       "securityType": "ordinary",
@@ -2299,7 +2336,8 @@
           }
         ],
         "topHolderLabel": "Tawoos LLC (شركه الطاؤوس ش م م) (15.8%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/RNSS.json",
       "securityType": "ordinary",
@@ -2371,7 +2409,8 @@
           }
         ],
         "topHolderLabel": "Abu Dhabi Fund for Development (صندوق ابوظبى للتنميه) (15.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/RCCI.json",
       "securityType": "ordinary",
@@ -2422,7 +2461,8 @@
           }
         ],
         "topHolderLabel": "MASOUD HUMAID MALIK AL HARTHY (12.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AAIC.json",
       "securityType": "ordinary",
@@ -2485,7 +2525,8 @@
           }
         ],
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (34.5%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DFIN.json",
       "securityType": "ordinary",
@@ -2556,7 +2597,8 @@
           }
         ],
         "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (18.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AOFS.json",
       "securityType": "ordinary",
@@ -2619,7 +2661,8 @@
           }
         ],
         "topHolderLabel": "Mohammed & Obaid Al Mulla LLC (محمد و عبيد الملا ش ذ م م) (20.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ORCI.json",
       "securityType": "ordinary",
@@ -2686,7 +2729,8 @@
           }
         ],
         "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (21.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/GECP.json",
       "securityType": "preference",
@@ -2757,7 +2801,8 @@
           }
         ],
         "topHolderLabel": "ME (O) SOLARIS INVESTMENTS HOLDING LTD (20.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/SFMI.json",
       "securityType": "ordinary",
@@ -2820,7 +2865,8 @@
           }
         ],
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (50.3%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DICS.json",
       "securityType": "ordinary",
@@ -2879,7 +2925,8 @@
           }
         ],
         "topHolderLabel": "KAHRABEL FZE (30.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/SMNP.json",
       "securityType": "ordinary",
@@ -2950,7 +2997,8 @@
           }
         ],
         "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (9.7%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/GECS.json",
       "securityType": "ordinary",
@@ -3013,7 +3061,8 @@
           }
         ],
         "topHolderLabel": "OMAN HOTELS & TOURISM COMPANY SAOC (31.8%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/UFCI.json",
       "securityType": "ordinary",
@@ -3076,7 +3125,8 @@
           }
         ],
         "topHolderLabel": "Al Jazeira Services Company SAOG (شركه الجزيره للخدمات ش م ع ع) (28.6%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AACT.json",
       "securityType": "ordinary",
@@ -3143,7 +3193,8 @@
           }
         ],
         "topHolderLabel": "UNITED SECURITIES COMPANY /TRUST OMANI (18.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OUIC.json",
       "securityType": "ordinary",
@@ -3214,7 +3265,8 @@
           }
         ],
         "topHolderLabel": "INVESTMENT AUTHORITY LLC (30.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/TFCI.json",
       "securityType": "ordinary",
@@ -3269,7 +3321,8 @@
           }
         ],
         "topHolderLabel": "QATAR INSURANCE COMPANY (58.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OQIC.json",
       "securityType": "ordinary",
@@ -3332,7 +3385,8 @@
           }
         ],
         "topHolderLabel": "TRUST INTERNATIONAL INSURANCE AND REINSURANCE CO.B.S.C.(CLOSED) TRUST RE (44.7%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ORIC.json",
       "securityType": "ordinary",
@@ -3391,7 +3445,8 @@
           }
         ],
         "topHolderLabel": "Muscat Overseas Company LLC (شركه مسقط اوفر سيز ش.م.م) (41.3%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/GMPI.json",
       "securityType": "ordinary",
@@ -3446,7 +3501,8 @@
           }
         ],
         "topHolderLabel": "ACWA POWER BARKA PROJECT LLC (58.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/BWPC.json",
       "securityType": "ordinary",
@@ -3517,7 +3573,8 @@
           }
         ],
         "topHolderLabel": "Mona Noor Brian Ritchie (منى نور براين رتشى) (27.3%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/AFAI.json",
       "securityType": "ordinary",
@@ -3580,7 +3637,8 @@
           }
         ],
         "topHolderLabel": "Oman Oil Facilities Development Company LLC (42.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/MSPW.json",
       "securityType": "ordinary",
@@ -3651,7 +3709,8 @@
           }
         ],
         "topHolderLabel": "ZAWAWI TRADING CO LLC (15.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ONES.json",
       "securityType": "ordinary",
@@ -3722,7 +3781,8 @@
           }
         ],
         "topHolderLabel": "Catering & Supplies Company (شركة التموين والتجهيزات) (20.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SAHS.json",
       "securityType": "ordinary",
@@ -3789,7 +3849,8 @@
           }
         ],
         "topHolderLabel": "FINCORP INVESTMENTS LLC (18.3%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/MFCI.json",
       "securityType": "ordinary",
@@ -3848,7 +3909,8 @@
           }
         ],
         "topHolderLabel": "THARWAT INVEST MUSCAT LLC (60.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AJSP.json",
       "securityType": "preference",
@@ -3911,7 +3973,8 @@
           }
         ],
         "topHolderLabel": "MAP Power Holding Company Limited (ماب باور هولدينج كومبانى ليمتد) (27.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DGEN.json",
       "securityType": "ordinary",
@@ -3970,7 +4033,8 @@
           }
         ],
         "topHolderLabel": "Mohammed Al Barwani LLC (شركه محمد البروانى  ش.م.م) (25.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AMAT.json",
       "securityType": "ordinary",
@@ -4041,7 +4105,8 @@
           }
         ],
         "topHolderLabel": "MINERALS DEVELOPMENT OMAN SAOC (15.4%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OCCI.json",
       "securityType": "ordinary",
@@ -4100,7 +4165,8 @@
           }
         ],
         "topHolderLabel": "NATIONAL POWER AL KAMIL INVESTMENTS LTD (48.7%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/KPCS.json",
       "securityType": "liquidation",
@@ -4163,7 +4229,8 @@
           }
         ],
         "topHolderLabel": "JABREEN INVESTMENT VENTURES SAOC (56.1%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/TAOI.json",
       "securityType": "ordinary",
@@ -4222,7 +4289,8 @@
           }
         ],
         "topHolderLabel": "VEOLIA MIDDLE EAST (35.8%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/SHRQ.json",
       "securityType": "ordinary",
@@ -4289,7 +4357,8 @@
           }
         ],
         "topHolderLabel": "AL SHARQIYA INVESTMENT HOLDING CO SAOG (11.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/NGCI.json",
       "securityType": "ordinary",
@@ -4357,7 +4426,8 @@
           }
         ],
         "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (18.7%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AMCI.json",
       "securityType": "ordinary",
@@ -4412,7 +4482,8 @@
           }
         ],
         "topHolderLabel": "Human Investment LLC (76.4%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/BACS.json",
       "securityType": "ordinary",
@@ -4475,7 +4546,8 @@
           }
         ],
         "topHolderLabel": "ARABIA GROUP HOLDING LIMITED (50.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AFIC.json",
       "securityType": "ordinary",
@@ -4534,7 +4606,8 @@
           }
         ],
         "topHolderLabel": "SUMMIT WATER MIDDLE EAST COMPANY (32.5%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/MCDE.json",
       "securityType": "ordinary",
@@ -4597,7 +4670,8 @@
           }
         ],
         "topHolderLabel": "MASOUD HUMAID MALIK AL HARTHY (25.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/OEIO.json",
       "securityType": "ordinary",
@@ -4661,7 +4735,8 @@
           }
         ],
         "topHolderLabel": "I-ENVIRONMENT INVESTMENTS MIDDLE EAST LIMITED (21.6%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/BRDE.json",
       "securityType": "ordinary",
@@ -4728,7 +4803,8 @@
           }
         ],
         "topHolderLabel": "SINDBAD INTERNATIONAL TRADING LLC (21.9%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DTCS.json",
       "securityType": "ordinary",
@@ -4787,7 +4863,8 @@
           }
         ],
         "topHolderLabel": "GOLDEN SANDS AND CO LLC (61.9%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/GHOS.json",
       "securityType": "ordinary",
@@ -4854,7 +4931,8 @@
           }
         ],
         "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (22.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OCHL.json",
       "securityType": "ordinary",
@@ -4910,7 +4988,8 @@
           }
         ],
         "topHolderLabel": "LUBAN DEVELOPMENT AND INVESTMENT LLC (75.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/AMAN.json",
       "securityType": "ordinary",
@@ -4981,7 +5060,8 @@
           }
         ],
         "topHolderLabel": "Daico Investment LLC (شركه دايكو للاستثمار ذ م م) (13.2%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/AJSS.json",
       "securityType": "ordinary",
@@ -5052,7 +5132,8 @@
           }
         ],
         "topHolderLabel": "AL ANWAR INVESTMENTS SAOG (24.9%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/NDTI.json",
       "securityType": "ordinary",
@@ -5075,7 +5156,7 @@
       "isFlagship": false,
       "screener": {
         "pe": null,
-        "pb": 2.31,
+        "pb": null,
         "evToEbitda": 104.81,
         "divYieldPct": 0.0,
         "perf1yPct": null,
@@ -5107,7 +5188,9 @@
           }
         ],
         "topHolderLabel": "Mohammed Al Barwani Investment LLC (محمد البروانى للاستثمار ش.م.م) (63.7%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false,
+        "pbUnverified": true
       },
       "dataFile": "data/UBAR.json",
       "securityType": "ordinary",
@@ -5174,7 +5257,8 @@
           }
         ],
         "topHolderLabel": "AL WAHAJ INVESTMENT COMPANY LLC (15.8%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SIHC.json",
       "securityType": "ordinary",
@@ -5245,7 +5329,8 @@
           }
         ],
         "topHolderLabel": "Ali Kamal Mohammed Dawood (على كمال محمد داود) (39.5%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/NRED.json",
       "securityType": "ordinary",
@@ -5316,7 +5401,8 @@
           }
         ],
         "topHolderLabel": "Al Saud Limited / Ubhar Capital (شركه السعود المحدوده / اوبار للاستثمارات الماليه) (14.2%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": true
       },
       "dataFile": "data/OPCI.json",
       "securityType": "ordinary",
@@ -5383,7 +5469,8 @@
           }
         ],
         "topHolderLabel": "Waleed Omar Abdul Munem Al Zawawi (وليد عمر عبدالمنعم الزواوى) (20.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/MCTI.json",
       "securityType": "ordinary",
@@ -5442,7 +5529,8 @@
           }
         ],
         "topHolderLabel": "AMFIS HOLDINGS LIMITED (55.2%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/NBII.json",
       "securityType": "ordinary",
@@ -5505,7 +5593,8 @@
           }
         ],
         "topHolderLabel": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG (51.2%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/FINC.json",
       "securityType": "ordinary",
@@ -5556,7 +5645,8 @@
           }
         ],
         "topHolderLabel": "SHELL OVERSEAS INVESTMENTS B V (100.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SOMP.json",
       "securityType": "preference",
@@ -5619,7 +5709,8 @@
           }
         ],
         "topHolderLabel": "KAHRABEL FZE (35.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/SHPS.json",
       "securityType": "ordinary",
@@ -5690,7 +5781,8 @@
           }
         ],
         "topHolderLabel": "KHALID  ABDULLA  MOHAMMED SAEED  ALJABERI (24.9%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/CMII.json",
       "securityType": "ordinary",
@@ -5749,7 +5841,8 @@
           }
         ],
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (48.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/FSCI.json",
       "securityType": "ordinary",
@@ -5820,7 +5913,8 @@
           }
         ],
         "topHolderLabel": "Qais Omani Establishment (مؤسسة قيس العمانية) (19.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/MTMI.json",
       "securityType": "ordinary",
@@ -5875,7 +5969,8 @@
           }
         ],
         "topHolderLabel": "AL WAHAJ AL AZRAQ FOR MANUFACTURING (57.1%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/MGMC.json",
       "securityType": "ordinary",
@@ -5930,7 +6025,8 @@
           }
         ],
         "topHolderLabel": "AQUA HOLDING COMPANY (31.4%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OFCI.json",
       "securityType": "ordinary",
@@ -5997,7 +6093,8 @@
           }
         ],
         "topHolderLabel": "Al Shahbaa Investment LLC (شركه الشهباء للاستثمار ش م م) (39.7%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/HMCI.json",
       "securityType": "ordinary",
@@ -6068,7 +6165,8 @@
           }
         ],
         "topHolderLabel": "Dhofar International Development & Investment Co (SAOG) (25.4%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DBCI.json",
       "securityType": "ordinary",
@@ -6131,7 +6229,8 @@
           }
         ],
         "topHolderLabel": "MOHAMMED ALI AL NAKI (10.2%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/AMII.json",
       "securityType": "ordinary",
@@ -6194,7 +6293,8 @@
           }
         ],
         "topHolderLabel": "Yassin Abdulaziz Ahmed Al Anizi (ياسين عبدالعزيز احمد العنيزى) (17.2%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DBIH.json",
       "securityType": "ordinary",
@@ -6249,7 +6349,8 @@
           }
         ],
         "topHolderLabel": "OMAN AND EMIRATES INVESTMENT HOLDING COMPANY SAOG (80.8%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OEFI.json",
       "securityType": "ordinary",
@@ -6308,7 +6409,8 @@
           }
         ],
         "topHolderLabel": "Musallam Ali Ahmed Al Maashani (مسلم على احمد المعشنى) (6.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/GICI.json",
       "securityType": "ordinary",
@@ -6375,7 +6477,8 @@
           }
         ],
         "topHolderLabel": "Heirs of Sayyid Hamad Hamoud Hamad Al Busaidi (ورثه السيد حمد حمود حمد البوسعيدى) (40.7%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/NMWI.json",
       "securityType": "ordinary",
@@ -6426,7 +6529,8 @@
           }
         ],
         "topHolderLabel": "OQ SAOC (100.0%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OOMP.json",
       "securityType": "preference",
@@ -6493,7 +6597,8 @@
           }
         ],
         "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (20.6%)",
-        "boardOnWeb": true
+        "boardOnWeb": true,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/NAPI.json",
       "securityType": "ordinary",
@@ -6560,7 +6665,8 @@
           }
         ],
         "topHolderLabel": "Maqbool Ali Salman Al Lawati (مقبول على سلمان اللواتى) (25.1%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/HECI.json",
       "securityType": "liquidation",
@@ -6631,7 +6737,8 @@
           }
         ],
         "topHolderLabel": "Mohammed Habib Salman Al Lawati (محمد حبيب سلمان اللواتى) (14.6%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ABMI.json",
       "securityType": "liquidation",
@@ -6702,7 +6809,8 @@
           }
         ],
         "topHolderLabel": "MOHAMMED ABDUL HUSSAIN BAQER AL LAWATI (11.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OSCI.json",
       "securityType": "liquidation",
@@ -6761,7 +6869,8 @@
           }
         ],
         "topHolderLabel": "Abdulrahman Nasser Humaid Al Naimi (عبدالرحمن ناصر حميد النعيمى) (49.6%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/ABHS.json",
       "securityType": "liquidation",
@@ -6816,7 +6925,8 @@
           }
         ],
         "topHolderLabel": "Ali Hamil Khadim Ghaith Al Ghaith Al Qubaisi (على هامل خادم غيث ال غيث القبيسى) (84.2%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/CGPI.json",
       "securityType": "ordinary",
@@ -6879,7 +6989,8 @@
           }
         ],
         "topHolderLabel": "OMAN INTERNATIONAL DEVELOPMENT & INVESTMENT COMPANY SAOG (14.5%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/DVOD.json",
       "securityType": "ordinary",
@@ -6934,7 +7045,8 @@
           }
         ],
         "topHolderLabel": "Arab Mining Company (الشركة العربية للتعدين) (25.0%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/GSCI.json",
       "securityType": "ordinary",
@@ -6985,7 +7097,8 @@
           }
         ],
         "topHolderLabel": "International Financial Investments Holding Co. SAOG (الشركه الدوليه للاستثمارات الماليه القابضه ش .م.ع.ع) (84.9%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OFII.json",
       "securityType": "ordinary",
@@ -7048,7 +7161,8 @@
           }
         ],
         "topHolderLabel": "Middle East Investment LLC (الشرق الاوسط للاستثمار ش.م.م) (40.5%)",
-        "boardOnWeb": false
+        "boardOnWeb": false,
+        "paidAboveEarnings": false
       },
       "dataFile": "data/OMCI.json",
       "securityType": "liquidation",

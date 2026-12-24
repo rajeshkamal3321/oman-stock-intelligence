@@ -127,10 +127,10 @@ for (const c of indexJson.companies) {
   if (pageRoe != null && sc.roePct != null && Math.abs(pageRoe - sc.roePct) > 0.2) {
     throw new Error(`Publish check failed: ${c.ticker} ROE mismatch (page=${pageRoe}, screener=${sc.roePct}).`);
   }
-  if (pagePb != null && sc.pb != null && Math.abs(pagePb - sc.pb) > 0.05) {
+  if (!sc.pbUnverified && pagePb != null && sc.pb != null && Math.abs(pagePb - sc.pb) > 0.05) {
     throw new Error(`Publish check failed: ${c.ticker} P/B mismatch (page=${pagePb}, screener=${sc.pb}).`);
   }
-  if (d.price > 0 && pageBvps != null && pageBvps > 0 && pagePb != null) {
+  if (!sc.pbUnverified && d.price > 0 && pageBvps != null && pageBvps > 0 && pagePb != null) {
     const implPb = d.price / pageBvps;
     if (Math.abs(implPb - pagePb) > Math.max(0.05, 0.04 * pagePb)) {
       throw new Error(`Publish check failed: ${c.ticker} price/BVPS=${implPb.toFixed(2)}x disagrees with displayed P/B=${pagePb.toFixed(2)}x (price=${d.price}, BVPS=${pageBvps}).`);

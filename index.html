@@ -1324,6 +1324,7 @@
       <div class="text-center sm:text-left leading-relaxed max-w-4xl">
         <span>Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.</span>
         <button type="button" id="open-disclaimer-btn" class="ml-2 underline decoration-dotted underline-offset-4 text-indigo-400 hover:text-indigo-300 font-medium whitespace-nowrap">About &amp; Full Disclaimer</button>
+        <a id="report-error-link" href="mailto:omanstockintelligence@gmail.com?subject=Oman%20Stock%20Intelligence%20-%20error%20report" class="ml-2 underline decoration-dotted underline-offset-4 text-amber-400 hover:text-amber-300 font-medium whitespace-nowrap">Report an error</a>
       </div>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 shrink-0">
         <span id="footer-status" class="text-slate-500">msx.om • mcd.om</span>
@@ -1355,7 +1356,7 @@
         <p>The site is provided as is, without warranties of any kind. To the fullest extent permitted by law, its owner accepts no liability for any loss arising from its use. Company names, trademarks and source documents belong to their respective owners. To report an error or request removal of content, use the contact link on this page.</p>
       </div>
       <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-        <span id="disclaimer-contact-wrap">Contact: <span class="font-mono text-slate-300">(pending owner contact address)</span></span>
+        <span id="disclaimer-contact-wrap">Contact: <a href="mailto:omanstockintelligence@gmail.com?subject=Oman%20Stock%20Intelligence%20-%20correction%20or%20removal%20request" class="font-mono text-indigo-400 hover:text-indigo-300 underline underline-offset-2">omanstockintelligence@gmail.com</a></span>
         <button type="button" id="close-disclaimer-btn-2" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">Close</button>
       </div>
     </div>
@@ -2001,6 +2002,8 @@
       const oldFinBadge = company.oldFinancials ? " • Old financials" : "";
       document.getElementById("exchange-badge").textContent = (company.dataSource || `msx.om (${company.ticker})`) + oldFinBadge;
       const lutEl = document.getElementById("last-updated-tag");
+      const repEl = document.getElementById("report-error-link");
+      if (repEl) repEl.href = `mailto:omanstockintelligence@gmail.com?subject=${encodeURIComponent(`Oman Stock Intelligence - error report (${company.ticker})`)}`;
       lutEl.textContent = isDelayed ? `Prices delayed • ${stampGst}` : stampGst;
       lutEl.className = isDelayed
         ? "text-[11px] font-mono px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/35"
@@ -4171,6 +4174,7 @@
         if (peMax != null && (sc.pe == null || sc.pe <= 0 || sc.pe > peMax)) return false;
         if (pbMax != null && (sc.pb == null || sc.pb <= 0 || sc.pb > pbMax)) return false;
         if (divMin != null && (sc.divYieldPct == null || sc.divYieldPct < divMin)) return false;
+        if (scrActivePreset === "dividend" && c.oldFinancials) return false;
         if (roeMin != null && (sc.roePct == null || sc.roePct < roeMin)) return false;
         if (growthMin != null && (sc.npGrowthPct == null || sc.npGrowthPct < growthMin)) return false;
         if (foreignMin != null && (sc.foreignPct == null || sc.foreignPct < foreignMin)) return false;
@@ -4240,6 +4244,7 @@
                 <span class="font-mono font-bold text-indigo-400 w-11 shrink-0">${safeT}</span>
                 <span class="text-slate-100 font-medium truncate max-w-[190px]" title="${safeN}">${safeN}</span>
                 ${sc.hasBonds ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="Bond / Sukuk Issuer">BOND</span>' : ''}
+                ${c.oldFinancials ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30" title="Old financials (FY2023)">OLD</span>' : ''}
               </div>
             </td>
             <td class="py-2.5 px-2.5 text-slate-400">${escapeHtml(c.sectorGroup || "—")}</td>
@@ -4250,7 +4255,7 @@
             <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pe)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pb)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono text-slate-300">${fmtMultCell(sc.evToEbitda)}</td>
-            <td class="py-2.5 px-2.5 text-right font-mono text-emerald-400">${sc.divYieldPct != null && sc.divYieldPct > 0 ? sc.divYieldPct.toFixed(2) + "%" : "<span class='text-slate-500'>—</span>"}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-emerald-400">${sc.divYieldPct != null && sc.divYieldPct > 0 ? sc.divYieldPct.toFixed(2) + "%" + (sc.paidAboveEarnings ? ' <span class="block text-[9px] text-amber-400 font-sans font-medium leading-tight">Paid above earnings</span>' : '') : "<span class='text-slate-500'>—</span>"}</td>
             <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.roePct, false)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.netMarginPct, false)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.npGrowthPct, true)}</td>
@@ -4264,6 +4269,7 @@
     }
 
     function resetScreenerFilters() {
+      scrActivePreset = null;
       ["scr-search", "scr-holder-search", "scr-mcap-min", "scr-pe-max", "scr-pb-max", "scr-div-min", "scr-roe-min", "scr-growth-min", "scr-de-max", "scr-foreign-min"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
@@ -4292,8 +4298,10 @@
       });
     }
 
+    let scrActivePreset = null;
     function applyScreenerPreset(preset) {
       resetScreenerFilters();
+      scrActivePreset = preset;
       setScreenerPresetBtn(preset);
       if (preset === "dividend") {
         document.getElementById("scr-div-min").value = "5";
