@@ -45,7 +45,7 @@
     "ticker": "GFIC",
     "period": "FY 2025",
     "url": "https://gfioman.com/im/Interactive_Meeting_2025_P2.mp4",
-    "reason": "timeout_240s"
+    "reason": "ERROR: Unsupported URL: https://gfioman.com/im/Interactive_Meeting_2025_P2.mp4"
   },
   {
     "ticker": "OETI",
