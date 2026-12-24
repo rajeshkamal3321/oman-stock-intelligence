@@ -23,6 +23,7 @@ Features:
 │   ├── build.mjs                     # Static bundle builder -> dist/ + strict publish checks
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
+│   ├── apply_enrichment.py           # Copies transcripts & AI enrichment into company JSONs (no full sync)
 │   ├── sync_all_msx.py               # Full MSX/MCD/PDF scraper (manual / heavy sync)
 │   ├── transcribe_earnings_calls.py  # Zero-credit YouTube captions / faster-whisper transcriber
 │   └── summarize_transcripts.py      # Local LM Studio (Gemma 4) + CI extractive summarizer
@@ -81,6 +82,11 @@ Features:
    - `schedule:` has been **removed** so it cannot race with `daily-price-refresh.yml`.
    - On `push` to `main`, skips `sync_all_msx.py`, runs `npm run build` (including all publish checks), and deploys `dist/` to Cloudflare Pages.
    - Only run `sync-msx.yml` via `workflow_dispatch` when doing a full filing/governance/statement resync.
+
+3. **Transcripts & AI enrichment (`transcribe-earnings.yml` weekly, `enrich-ai-profiles.yml` quarterly):**
+   - Never run `sync_all_msx.py`: it drops the manual corrections in section 6. They run `python3 scripts/apply_enrichment.py`, which edits only transcripts/summaries, overview text, governance and debt-note fields, then runs the publish checks (`--dry-run` previews).
+   - A blank `ceo` stays blank, and transcripts whose link is shared by several discussions are not attached.
+   - Both share the `msx-deploy` concurrency group.
 
 ---
 

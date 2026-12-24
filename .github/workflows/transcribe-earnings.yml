@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/transcribe-earnings.yml"
       - "scripts/transcribe_earnings_calls.py"
+      - "scripts/apply_enrichment.py"
   schedule:
     # Weekly on Sunday at 07:00 UTC (11:00 Oman GST)
     - cron: "0 7 * * 0"
@@ -64,6 +65,9 @@ jobs:
           fi
           python3 scripts/summarize_transcripts.py --only-missing --extractive-fallback
 
+      - name: Apply transcripts to company JSONs (no full sync; keeps manual corrections)
+        run: python3 scripts/apply_enrichment.py
+
       - name: Commit updated data/earnings_transcripts.json & skip log back to repo
         run: |
           git config user.name "github-actions[bot]"
@@ -74,6 +78,7 @@ jobs:
           if [ -f data/skipped_transcripts.json ]; then
             git add data/skipped_transcripts.json
           fi
+          git add data/index.json data/[A-Z]*.json
           git diff --staged --quiet || (git commit -m "chore: add zero-credit earnings call transcripts" && git pull --rebase origin main && git push)
 
       # Do not run sync_all_msx.py here: it rebuilds company JSONs without the manual corrections (CLAUDE.md section 6)
