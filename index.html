@@ -2002,7 +2002,13 @@
       const lutEl = document.getElementById("last-updated-tag");
       const repEl = document.getElementById("report-error-link");
       if (repEl) repEl.href = `mailto:omanstockintelligence@gmail.com?subject=${encodeURIComponent(`Oman Stock Intelligence - error report (${company.ticker})`)}`;
-      lutEl.textContent = isDelayed ? `Prices delayed • ${stampGst}` : stampGst;
+      const pDate = company.priceDate || "";
+      if (company.dormant) {
+        lutEl.textContent = pDate ? `Last trade: ${pDate} • No recent trade` : `No recent trade • Downloaded: ${stampGst}`;
+      } else {
+        const pPrefix = pDate ? `Price date: ${pDate} • Downloaded: ` : "";
+        lutEl.textContent = isDelayed ? `Prices delayed • ${pPrefix}${stampGst}` : `${pPrefix}${stampGst}`;
+      }
       lutEl.className = isDelayed
         ? "text-[11px] font-mono px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/35"
         : "text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25";

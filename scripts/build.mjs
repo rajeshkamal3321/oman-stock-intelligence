@@ -136,6 +136,17 @@ for (const c of indexJson.companies) {
       throw new Error(`Publish check failed: ${c.ticker} price/BVPS=${implPb.toFixed(2)}x disagrees with displayed P/B=${pagePb.toFixed(2)}x (price=${d.price}, BVPS=${pageBvps}).`);
     }
   }
+  if (!d.dormant && d.price > 0 && d.low52w > 0 && d.high52w > 0) {
+    if (d.price < d.low52w - 0.001 || d.price > d.high52w + 0.001) {
+      throw new Error(`Publish check failed: ${c.ticker} price=${d.price} outside 52W range [${d.low52w}, ${d.high52w}].`);
+    }
+  }
+  if (!d.dormant && d.evNumeric != null && d.marketCapOmr > 0 && d.netDebtNumeric != null) {
+    const expEv = d.marketCapOmr + d.netDebtNumeric + (d.minorityInterestNumeric || 0);
+    if (Math.abs(expEv - d.evNumeric) > Math.max(1000, 0.01 * Math.abs(expEv))) {
+      throw new Error(`Publish check failed: ${c.ticker} EV=${d.evNumeric} != mcap+netDebt+NCI=${expEv}.`);
+    }
+  }
 }
 
 // Self-hosted vendor JS libraries and WOFF2 fonts
