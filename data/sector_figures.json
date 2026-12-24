@@ -1,0 +1,562 @@
+{
+ "_readme": "Figures typed in from company filings that the MSX statement data does not contain: bank capital adequacy and bad-loan ratios, and power and water contract expiry dates. A full sync does not touch this file. Shown on the company page and in the comparison; checked by build.mjs and daily_price_refresh.py. Update it when new filings are published.",
+ "banks": {
+  "BKMB": {
+   "car": {
+    "FY2024": {
+     "value": 20.02,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital",
+     "pdf": "6_BKMB_Notes_02032026_6_U.pdf",
+     "page": 85,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 19.66,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital",
+     "pdf": "6_BKMB_Notes_02032026_6_U.pdf",
+     "page": 85,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 18.27,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital",
+     "pdf": "6_BKMB_Notes_27102026_46.pdf",
+     "page": 22,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   },
+   "npl": {
+    "FY2024": {
+     "value": 3.86,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKMB_Notes_02032026_6_U.pdf",
+     "page": 74,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 3.62,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKMB_Notes_02032026_6_U.pdf",
+     "page": 74,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 3.59,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKMB_Notes_27102026_46.pdf",
+     "page": 26,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "BKSB": {
+   "car": {
+    "FY2024": {
+     "value": 17.32,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total regulatory capital expressed as a percentage of total risk weighted assets",
+     "pdf": "6_BKSB_Notes_17032026_27.pdf",
+     "page": 76,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 17.25,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total regulatory capital expressed as a percentage of total risk weighted assets",
+     "pdf": "6_BKSB_Notes_17032026_27.pdf",
+     "page": 76,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 18.86,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total regulatory capital expressed as a percentage of total risk weighted assets",
+     "pdf": "6_BKSB_Notes_29102026_53.pdf",
+     "page": 32,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   },
+   "npl": {
+    "FY2024": {
+     "value": 4.74,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKSB_Notes_17032026_27.pdf",
+     "page": 45,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 4.6,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKSB_Notes_17032026_27.pdf",
+     "page": 45,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 4.44,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKSB_Notes_29102026_53.pdf",
+     "page": 24,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "NBOB": {
+   "car": {
+    "FY2024": {
+     "value": 17.1,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Risk asset ratio (Basel II norms)",
+     "pdf": "6_NBOB_Notes_08032026_48.pdf",
+     "page": 49,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 20.4,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Risk asset ratio (Basel II norms)",
+     "pdf": "6_NBOB_Notes_08032026_48.pdf",
+     "page": 49,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 17.2,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Risk asset ratio (Basel II norms)",
+     "pdf": "6_NBOB_Notes_01112026_50_U.pdf",
+     "page": 23,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   },
+   "npl": {
+    "FY2024": {
+     "value": 4.7,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross non-performing loan ratio (percentage)",
+     "pdf": "6_NBOB_Notes_08032026_48.pdf",
+     "page": 39,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 4.5,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross non-performing loan ratio (percentage)",
+     "pdf": "6_NBOB_Notes_08032026_48.pdf",
+     "page": 38,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 4.5,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross non-performing loan ratio (percentage)",
+     "pdf": "6_NBOB_Notes_01112026_50_U.pdf",
+     "page": 11,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "BKDB": {
+   "car": {
+    "FY2024": {
+     "value": 16.51,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital ratio",
+     "pdf": "6_BKDB_Notes_04032026_22_U.pdf",
+     "page": 112,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 18.64,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital ratio",
+     "pdf": "6_BKDB_Notes_04032026_22_U.pdf",
+     "page": 112,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 16.34,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital ratio",
+     "pdf": "6_BKDB_Notes_26102026_55.pdf",
+     "page": 52,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   },
+   "npl": {
+    "FY2024": {
+     "value": 4.67,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKDB_Notes_04032026_22_U.pdf",
+     "page": 39,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 4.8,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKDB_Notes_04032026_22_U.pdf",
+     "page": 38,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 5.1,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKDB_Notes_26102026_55.pdf",
+     "page": 22,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "ABOB": {
+   "car": {
+    "FY2024": {
+     "value": 15.38,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total regulatory capital expressed as a percentage of total risk-weighted assets",
+     "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+     "page": 70,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 16.52,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total regulatory capital expressed as a percentage of total risk-weighted assets",
+     "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+     "page": 70,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 15.43,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total regulatory capital expressed as a percentage of total risk-weighted assets",
+     "pdf": "6_ABOB_Notes_29102026_35.pdf",
+     "page": 18,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   },
+   "npl": {
+    "FY2024": {
+     "value": 4.14,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio (percentage)",
+     "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+     "page": 26,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 4.11,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio (percentage)",
+     "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+     "page": 24,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 3.97,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio (percentage)",
+     "pdf": "6_ABOB_Notes_29102026_35.pdf",
+     "page": 6,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "OAB": {
+   "car": {
+    "FY2024": {
+     "value": 16.77,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Capital adequacy ratio % (Consolidated)",
+     "pdf": "6_OAB_Notes_08032026_44.pdf",
+     "page": 96,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 18.02,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Capital adequacy ratio % (Consolidated)",
+     "pdf": "6_OAB_Notes_08032026_44.pdf",
+     "page": 96,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 18.66,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Capital adequacy ratio % (Consolidated)",
+     "pdf": "6_OAB_Notes_09112026_42.pdf",
+     "page": 27,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   },
+   "npl": {
+    "FY2024": {
+     "value": 5.63,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio (Consolidated)",
+     "pdf": "6_OAB_Notes_08032026_44.pdf",
+     "page": 70,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 5.46,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio (Consolidated)",
+     "pdf": "6_OAB_Notes_08032026_44.pdf",
+     "page": 70,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 5.37,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio (Consolidated)",
+     "pdf": "6_OAB_Notes_09112026_42.pdf",
+     "page": 20,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "BKNZ": {
+   "car": {
+    "FY2024": {
+     "value": 15.36,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital ratio",
+     "pdf": "6_BKNZ_Notes_11032026_44_U.pdf",
+     "page": 70,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 15.18,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital ratio",
+     "pdf": "6_BKNZ_Notes_11032026_44_U.pdf",
+     "page": 70,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 14.05,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Total capital ratio",
+     "pdf": "6_BKNZ_Notes_29102026_33.pdf",
+     "page": 11,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   },
+   "npl": {
+    "FY2024": {
+     "value": 2.38,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPA ratio %",
+     "pdf": "6_BKNZ_Notes_11032026_44_U.pdf",
+     "page": 75,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "value": 3.21,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPA ratio %",
+     "pdf": "6_BKNZ_Notes_11032026_44_U.pdf",
+     "page": 75,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "value": 5.6,
+     "unit": "%",
+     "basis": "Reported",
+     "line": "Gross NPL ratio",
+     "pdf": "6_BKNZ_Notes_29102026_33.pdf",
+     "page": 15,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  }
+ },
+ "contracts": {
+  "SSPW": {
+   "until": "2037-04",
+   "value": "Apr 2037",
+   "basis": "Reported",
+   "period": "Q26_CUR",
+   "asOf": "9M 2026 filing",
+   "pdf": "1_SSPW_CompanyReport_21102026_4.pdf",
+   "page": 2,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/SSPW_2026_Q3%20%28Un-Audited%29_e.zip",
+   "note": "The new contract starts in April 2027, when the current one ends."
+  },
+  "SUWP": {
+   "until": "2043-03-31",
+   "value": "31 Mar 2043",
+   "basis": "Reported",
+   "period": "Q26_CUR",
+   "asOf": "9M 2026 filing",
+   "pdf": "1_SUWP_CompanyReport_28102026_56.pdf",
+   "page": 2,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/SUWP_2026_Q3%20%28Un-Audited%29_e.zip",
+   "note": "New 15-year contract signed on 7 April 2026. It starts on 1 April 2028, when the current one ends."
+  },
+  "BATP": {
+   "until": "2043-03-31",
+   "value": "31 Mar 2043",
+   "basis": "Reported",
+   "period": "Q26_CUR",
+   "asOf": "9M 2026 filing",
+   "pdf": "1_BATP_CompanyReport_28102026_25.pdf",
+   "page": 2,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/BATP_2026_Q3%20%28Un-Audited%29_e.zip",
+   "note": "New 15-year contract signed on 7 April 2026. It starts on 1 April 2028, when the current one ends."
+  },
+  "PHPC": {
+   "until": "2044-03-31",
+   "value": "31 Mar 2044",
+   "basis": "Reported",
+   "period": "Q26_CUR",
+   "asOf": "9M 2026 filing",
+   "pdf": "6_PHPC_Notes_26102026_25.pdf",
+   "page": 1,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/PHPC_2026_Q3%20%28Un-Audited%29_e.zip",
+   "note": "A 15-year extension from April 2029 was signed in April 2026."
+  },
+  "SMNP": {
+   "until": "2033-03",
+   "value": "Mar 2033 / Jan 2030",
+   "basis": "Reported",
+   "period": "FY2025",
+   "asOf": "FY2025 annual filing",
+   "pdf": "1_SMNP_CompanyReport_01032026_49_U.pdf",
+   "page": 2,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/SMNP_2025_Yearly%20%28Audited%29_e.zip",
+   "note": "Two plants: SMN Barka (power and water) expires in March 2033, Al Rusail (power) in January 2030."
+  },
+  "MSPW": {
+   "until": "2032-01-23",
+   "value": "23 Jan 2032",
+   "basis": "Reported",
+   "period": "FY2025",
+   "asOf": "FY2025 annual filing",
+   "pdf": "6_MSPW_Notes_09022026_45.pdf",
+   "page": 1,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/MSPW_2025_Yearly%20%28Audited%29_e.zip"
+  },
+  "DGEN": {
+   "until": "2033-01-01",
+   "value": "1 Jan 2033",
+   "basis": "Reported",
+   "period": "Q26_CUR",
+   "asOf": "9M 2026 filing",
+   "pdf": "1_DGEN_CompanyReport_20102026_31.pdf",
+   "page": 3,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/DGEN_2026_Q3%20%28Un-Audited%29_e.zip"
+  },
+  "SHRQ": {
+   "until": "2036-03",
+   "value": "Mar 2036",
+   "basis": "Reported",
+   "period": "Q26_CUR",
+   "asOf": "9M 2026 filing",
+   "pdf": "6_SHRQ_Notes_26102026_28.pdf",
+   "page": 1,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/SHRQ_2026_Q3%20%28Un-Audited%29_e.zip",
+   "note": "Expiry of the extended contract that covers the enlarged plant."
+  },
+  "BRDE": {
+   "until": "2038-04",
+   "value": "Apr 2038",
+   "basis": "Reported",
+   "period": "FY2025",
+   "asOf": "FY2025 annual filing",
+   "pdf": "9_BRDE_ManagementDicussion_24022026_55.pdf",
+   "page": 1,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/BRDE_2025_Yearly%20%28Audited%29_e.zip"
+  },
+  "MCDE": {
+   "until": "2034-10",
+   "value": "Oct 2034",
+   "basis": "Calculated",
+   "period": "FY2025",
+   "asOf": "FY2025 annual filing",
+   "pdf": "6_MCDE_Notes_19022026_9.pdf",
+   "page": 1,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/MCDE_2025_Yearly%20%28Audited%29_e.zip",
+   "formula": "Scheduled operation date (12 October 2014) + 20 years"
+  },
+  "SHPS": {
+   "until": "2034-03",
+   "value": "Mar 2034",
+   "basis": "Calculated",
+   "period": "FY2025",
+   "asOf": "FY2025 annual filing",
+   "pdf": "6_SHPS_Notes_18022026_49.pdf",
+   "page": 18,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/SHPS_2025_Yearly%20%28Audited%29_e.zip",
+   "formula": "Start of the new contract (1 April 2025) + 9 years"
+  },
+  "BWPC": {
+   "until": null,
+   "value": "N/A",
+   "basis": null,
+   "period": "Q26_CUR",
+   "asOf": "9M 2026 filing",
+   "pdf": "6_BWPC_Notes_21102026_17.pdf",
+   "page": 1,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/BWPC_2026_Q3%20%28Un-Audited%29_e.zip",
+   "reason": "The filings give the term (8 years 9 months for power, from a contract signed on 30 May 2024) but not the start or end date"
+  },
+  "KPCS": {
+   "until": null,
+   "value": "N/A",
+   "basis": null,
+   "reason": "The company is in liquidation"
+  }
+ }
+}

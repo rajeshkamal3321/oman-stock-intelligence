@@ -140,3 +140,62 @@ def check_bank_ratios(d):
         if mt and cir.get(f"FY20{mt.group(1)}") != float(mt.group(2)):
             fails.append(f"card cost-to-income {mt.group(2)}% differs from the statements")
     return fails
+
+
+def check_sector_figures(figures, details):
+    """Problems with data/sector_figures.json: every figure needs a unit, basis, filing link and page, or a reason."""
+    out = []
+    power = [t for t, d in details.items() if d.get("sector") in ("Services • Energy", "Energy & Utilities • Power Generation (IPP)")]
+    banks = [t for t, d in details.items() if d.get("sectorGroup") == "Banking"]
+
+    def sourced(name, x, period):
+        src = ((details[name].get("statements") or {}).get("periodSources") or {}).get(period) or {}
+        if not str(x.get("url") or "").startswith("https://www.msx.om/") or x["url"] != src.get("url"):
+            out.append((name, f"{period} link is not that period's MSX filing"))
+        if not x.get("pdf") or not isinstance(x.get("page"), int):
+            out.append((name, f"{period} has no PDF page"))
+
+    for t in banks:
+        for key, low, high in (("car", 8, 40), ("npl", 0, 30)):
+            vals = ((figures.get("banks") or {}).get(t) or {}).get(key) or {}
+            for p in ("FY2025", "Q26_CUR"):
+                if p not in vals:
+                    out.append((t, f"{key} {p} is missing"))
+            for p, x in vals.items():
+                if not isinstance(x.get("value"), (int, float)) or not low < x["value"] < high:
+                    out.append((t, f"{key} {p} is implausible: {x.get('value')}"))
+                if x.get("unit") != "%" or x.get("basis") != "Reported" or not x.get("line"):
+                    out.append((t, f"{key} {p} has no unit, basis or filing line"))
+                sourced(t, x, p)
+    for t in power:
+        x = (figures.get("contracts") or {}).get(t)
+        if not x:
+            out.append((t, "contract expiry is missing"))
+        elif not x.get("until"):
+            if not x.get("reason") or x.get("value") != "N/A":
+                out.append((t, "contract expiry is empty without a reason"))
+        else:
+            if x.get("basis") not in ("Reported", "Calculated") or (x["basis"] == "Calculated" and not x.get("formula")):
+                out.append((t, "contract expiry has no basis or formula"))
+            sourced(t, x, x.get("period"))
+    return out
+
+
+def check_compared_cards(d, screener):
+    """The comparison reads the overview cards, so the cards must equal the screener, including which ones are empty."""
+    out = []
+    for prefix, key in (("P/E Ratio", "pe"), ("Return on Equity", "roePct"), ("EV / EBITDA", "evToEbitda"), ("Cash Dividend Yield", "divYieldPct")):
+        card = next((m for m in d.get("valuation", []) if m["label"].startswith(prefix)), None)
+        if card is None:
+            continue
+        num = None
+        try:
+            num = float(card["value"].replace(",", "").rstrip("x%"))
+        except ValueError:
+            pass
+        shown = screener.get(key)
+        if key == "divYieldPct":
+            num, shown = num or 0, shown or 0
+        if (num is None) != (shown is None) or (num is not None and abs(num - shown) > 0.0501):
+            out.append(f"{prefix} is {card['value']} on the page but {shown} in the screener")
+    return out

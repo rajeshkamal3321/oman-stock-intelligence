@@ -28,7 +28,9 @@ DATA_DIR = os.path.join(ROOT, "data")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS_DIR)
 import sync_all_msx as s  # noqa: E402
-from shared_calc import calendar_returns, check_bank_ratios, check_returns  # noqa: E402
+from shared_calc import (  # noqa: E402
+    calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures,
+)
 
 EXPECTED_MIN_COMPANIES = 113
 DORMANT_KNOWN = {"ABHS", "OMCI", "GSCI"}
@@ -256,6 +258,7 @@ def run_publish_checks(idx):
                 fails.append((c["ticker"], "EV mismatch", d["evNumeric"], exp_ev))
         fails += [(c["ticker"], "returns", x) for x in check_returns(d, sc)]
         fails += [(c["ticker"], "bank ratio", x) for x in check_bank_ratios(d)]
+        fails += [(c["ticker"], "comparison", x) for x in check_compared_cards(d, sc)]
         for card in d.get("valuation", []):
             missing = d.get("dormant") and card["label"] in ("Market Cap", "Enterprise Value") and not card.get("reason")
             if missing or (card.get("reason") and not d.get("dormant")):
@@ -266,6 +269,8 @@ def run_publish_checks(idx):
             if abs(exp_dc - (d.get("dayChange") or 0.0)) > 0.002:
                 fails.append((c["ticker"], "dayChange mismatch", d.get("dayChange"), exp_dc))
     fails += check_manual_corrections(idx["companies"], details)
+    with open(os.path.join(ROOT, "data", "sector_figures.json"), encoding="utf-8") as f:
+        fails += check_sector_figures(json.load(f), details)
     if fails:
         for f in fails[:25]:
             print("PUBLISH CHECK FAIL:", f)

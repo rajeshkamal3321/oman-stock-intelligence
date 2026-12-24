@@ -9,6 +9,7 @@ Guidance for coding agents working in this repository.
 
 Features:
 - Google-style landing page with company search and full-page **Screener**
+- **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button on company pages
 - Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
 - Source inspection modal for financial cells & Overview KPI cards (links to period-specific `msx.om` filings; raw XBRL vs. calculated formula breakdowns)
 - Light & Dark mode, 1-page PDF export, CSV/JSON exports (all carrying the short disclaimer), About & Full Disclaimer modal, and `Report an error` mailto link
@@ -34,6 +35,7 @@ Features:
 ├── data/
 │   ├── index.json                    # Master 113-company index + `screener` block
 │   ├── <TICKER>.json                 # Per-company JSON (113 active SAOGs + legacy files)
+│   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
 ├── .github/workflows/
@@ -53,6 +55,7 @@ Features:
 - Data is stored in OMR. USD is converted in the browser at the fixed peg, 1 OMR = 2.6008 USD.
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
 - `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
+- Comparison: the code between `// compare:start` and `// compare:end` reads the company page's own cards and rows and never recalculates. `withSectorFigures` adds `data/sector_figures.json` to a company when it loads. Peers are active ordinary shares in the same sub-sector, closest in market cap; `PEER_GROUPS` puts `PHPC` with the power companies and `LIVA` with the insurers.
 - `./assets/` (CSS, Chart.js, Lucide, jsPDF, fonts) exists only after `npm run build`, so previews need Node.
 
 ---
@@ -66,6 +69,11 @@ Features:
   - Market: `price`, `dayChange`, `dayChangePct`, `marketCapOmr`, `marketCapFmt`, `lastTradeDate` (`YYYY-MM-DD` from `series.fullDates[-1]`), `oldFinancials` (`bool`)
   - `screener` *(single source of truth synced strictly from `data/<TICKER>.json` `valuation` cards)*:
     - `pe`, `pb`, `evToEbitda`, `divYieldPct`, `perf1yPct` (with `perf1yReason` when `null`), `roePct`, `roaPct`, `netMarginPct`, `revGrowthPct`, `npGrowthPct`, `revenueOmr`, `netProfitOmr`, `totalDebtOmr`, `netDebtOmr`, `debtToEbitda`, `debtToEquity`, `interestCoverage`, `hasBonds`, `omaniPct`, `foreignPct`, `majorTotalPct`, `shareholderCount`, `topHolders`, `topHolderLabel`, `boardOnWeb`, `paidAboveEarnings`, `pbUnverified`
+
+### `data/sector_figures.json`
+A full sync does not touch it. **Update it when new filings are published.**
+- `banks.<TICKER>.car|npl.<period>`: `value`, `unit`, `basis`, `line`, `pdf`, `page`, `url` (group-level total capital ratio and gross non-performing loan ratio)
+- `contracts.<TICKER>`: `until`, `value` (shown), `basis`, `formula` (if Calculated), `period`, `asOf`, `note`, `pdf`, `page`, `url`; or `until: null` with a `reason`
 
 ### `data/<TICKER>.json`
 - Core: `ticker`, `name`, `isin`, `sector`, `sectorGroup`, `market`, `securityType`, `ceo`, `website`, `msxUrl`, `auditor`, `faceValue`, `highlights[]`
@@ -119,6 +127,8 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 10. **Manual corrections present:** every correction listed in `scripts/manual_corrections.json` must be in the data (blocks a full sync that dropped them). Edit that file when retiring a correction.
 11. **Bank ratios:** cost-to-income = (total operating expenses − impairment) ÷ operating income for all seven banks and every period; operating income − total operating expenses = profit before tax.
 12. **Dormant shares:** Market Cap and Enterprise Value cards say when the share last traded.
+13. **Sector figures:** all seven banks have both ratios for FY2025 and the latest interim period, and every power and water company has a contract expiry or a reason. Each figure has a unit, basis, PDF page and that period's MSX link.
+14. **Comparison:** every compared figure equals the company page and the screener and has a period; every gap has a reason.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -131,6 +141,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Preference shares (`securityType: "preference"`):** `GECP`, `AJSP`, `OOMP`, `SOMP`. **Liquidation (`securityType: "liquidation"`):** `ABHS`, `ABMI`, `HECI`, `KPCS`, `OMCI`, `OSCI`.
 - **`AJSS`, `GECS`, `OMVS` book value:** `totalEquity` includes preference shares (`AJSS`/`GECS`) or perpetual Tier-1 securities (`OMVS`, `OMR 110.72M`). Displayed BVPS uses ordinary-shareholder equity (`0.196`, `0.095`, `0.225`).
 - **`OQGN` CapEx:** property purchases plus "Purchase of other long-term assets" (`FY2025` `OMR 109.42M`), never net investing cash flow. The filed lines are in `capexParts` in `generate_data.py`.
+- **Contract expiries:** `SUWP`, `BATP` (31 Mar 2043) and `PHPC` (31 Mar 2044) use the contracts signed in April 2026, not the older dates in their FY2025 reports. `BWPC` is `N/A`: its filings give the term but no start or end date.
 - **`OQIC`:** Corrupt `Q26_CUR.nav` (held P/B `0.76`) cleared to `null`; uses FY2025 BVPS (`0.2525`).
 - **`FINC` / `SHPS`:** `Q26_CUR.nav` corrected from attributable equity / shares (`0.084` / `0.298`). Never hardcode `SHPS` `0.298` — read from `statements.balanceSheet` `nav`.
 - **`SHPS` & `OFCI` outliers:** `SHPS` (`P/E 0.31x`, `ROE 520%`, extraordinary profit) and `OFCI` (`ROE -400.1%`, near-zero/eroded equity) display **`Not meaningful`** and are `null` in `screener`.
@@ -151,6 +162,8 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 ## 7. Known Problems
 - **No market index line:** the old "MSX 30" chart line was home-made and has been removed. Add one only from official index data.
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
+- **`OFCI` P/B** (7.00x) uses FY2025 book value (`0.003`); its 9M 2026 book value is negative (`-0.005`). Not changed; for the owner to decide.
+- **Capital adequacy and bad-loan ratios** start at FY2024. Ahli Bank's notes are page images, so read them by eye.
 - **Chart range buttons** (1M/3M/6M) show a number of trading days, while the returns use calendar dates.
 - **Prior-year impairment notes:** `BKDB` and `BKSB` FY2024 impairment differs slightly between the income statement (used) and its note.
 - **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.

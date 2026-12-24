@@ -8,7 +8,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 |---|---|---|
 | Step 0: understand and document | `docs/roadmap` | Done 2026-12-24 |
 | Data fixes found in Step 0 | `fix/data-basis` | Done 2026-12-24 |
-| Phase 1: Peer comparison | `feature/peer-comparison` | Not started |
+| Phase 1: Peer comparison | `feature/peer-comparison` | Done 2026-12-24 |
 | Phase 2: Corporate actions and dividend history | — | Not started |
 | Phase 3: IPO tracker | — | Not started |
 | Phase 4: Market home page | — | Not started |
@@ -26,7 +26,7 @@ Fixed in `fix/data-basis` (see CLAUDE.md for the rules now in force):
 5. Source popups label every overview card "Calculated Formula", including reported figures.
 
 Gaps by phase:
-- Phase 1: no stored fields for capital adequacy, non-performing loans or contract expiry; sub-sector names are inconsistent.
+- Phase 1: no stored fields for capital adequacy, non-performing loans or contract expiry; sub-sector names are inconsistent. (Resolved in Phase 1: `data/sector_figures.json` and `PEER_GROUPS`.)
 - Phase 2: VOES prices and EPS are already split-adjusted. Do not adjust them again.
 - Phase 3: about one year of prices is stored. The official MSX 30 history still has to be sourced.
 - Phase 4: the official MSX 30 level and change still have to be sourced.

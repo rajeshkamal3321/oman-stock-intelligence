@@ -125,6 +125,33 @@ class OqgnCapex(unittest.TestCase):
             self.assertEqual(entered[period]["capex"], sum(lines), period)  # so a full sync keeps the correction
 
 
+class SectorFigures(unittest.TestCase):
+    def setUp(self):
+        self.figures = load("sector_figures")
+        self.details = {c["ticker"]: load(c["ticker"]) for c in load("index")["companies"]}
+
+    def test_stored_figures_pass(self):
+        self.assertEqual(calc.check_sector_figures(self.figures, self.details), [])
+
+    def test_rejects_missing_or_unsourced_figures(self):
+        def drop_period(f): del f["banks"]["BKMB"]["car"]["Q26_CUR"]
+        def wrong_link(f): f["banks"]["NBOB"]["npl"]["FY2025"]["url"] = f["banks"]["NBOB"]["npl"]["Q26_CUR"]["url"]
+        def no_page(f): f["contracts"]["PHPC"]["page"] = None
+        def no_reason(f): f["contracts"]["BWPC"]["reason"] = ""
+        def no_formula(f): f["contracts"]["MCDE"]["formula"] = ""
+        def silly_value(f): f["banks"]["OAB"]["car"]["FY2025"]["value"] = 1802
+        for breaks in (drop_period, wrong_link, no_page, no_reason, no_formula, silly_value):
+            f = copy.deepcopy(self.figures)
+            breaks(f)
+            self.assertEqual(len(calc.check_sector_figures(f, self.details)), 1, breaks.__name__)
+
+    def test_rejects_a_card_that_differs_from_the_screener(self):
+        d, sc = self.details["VOES"], next(c for c in load("index")["companies"] if c["ticker"] == "VOES")["screener"]
+        self.assertEqual(calc.check_compared_cards(d, sc), [])
+        self.assertEqual(len(calc.check_compared_cards(d, {**sc, "evToEbitda": 5.0})), 1)
+        self.assertEqual(len(calc.check_compared_cards(d, {**sc, "pe": None})), 1)
+
+
 class ShareCounts(unittest.TestCase):
     PAGE = '<script>var x = [{"ISINCode":"OM1","SecuritySymbol":"BKMB","TotalNoOfShares":1000},{"ISINCode":"OM2","SecuritySymbol":"ABC ","TotalNoOfShares":"2,500"}];</script>'
 

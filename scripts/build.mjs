@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -243,6 +244,56 @@ for (const [tk, text] of Object.entries(mc.cardText)) {
 if (missing.length) {
   throw new Error(`Publish check failed: manual corrections missing for ${missing.join(", ")}.`);
 }
+
+// Peer comparison: every compared figure must equal the company page and carry a period, and every gap a reason
+const sectorFigures = JSON.parse(fs.readFileSync(path.join(dataDir, "sector_figures.json"), "utf-8"));
+const compareBlock = htmlSource.match(/\/\/ compare:start[^\n]*\n([\s\S]*?)\/\/ compare:end/)?.[1];
+if (!compareBlock) throw new Error("Publish check failed: the comparison code block is missing from index.html.");
+const cmp = vm.runInNewContext(`${compareBlock}; ({ COMPARE_ROWS, compareFigure, withSectorFigures })`);
+let comparedCount = 0;
+for (const c of indexJson.companies) {
+  const raw = details[c.ticker];
+  const sc = c.screener || {};
+  const cardVal = (prefix) => parseCardNum((raw.valuation || []).find((m) => m.label.startsWith(prefix))?.value);
+  const stat = (key, ...order) => {
+    const v = (raw.statements?.keyStats || []).find((r) => r.key === key)?.values || {};
+    return order.map((p) => v[p]).find((x) => x != null) ?? null;
+  };
+  const annualFirst = ["FY2025", "Q26_CUR", "FY2024", "FY2023"];
+  const filed = (key) => sectorFigures.banks[c.ticker]?.[key]?.Q26_CUR?.value ?? sectorFigures.banks[c.ticker]?.[key]?.FY2025?.value ?? null;
+  const live = !raw.dormant && raw.price > 0;
+  const pageValue = {
+    price: live ? raw.price : null, mcap: live ? raw.marketCapOmr : null, pe: cardVal("P/E Ratio"), roe: cardVal("Return on Equity"),
+    divYield: cardVal("Cash Dividend Yield"), evEbitda: cardVal("EV / EBITDA"), pb: sc.pb ?? null,
+    revGrowth: sc.revGrowthPct ?? stat("opincGrowth", "FY2025") ?? stat("finIncGrowth", "FY2025"), npGrowth: sc.npGrowthPct ?? null,
+    return1y: raw.returns?.["1y"]?.pct ?? null, loansGrowth: stat("loansGrowth", "FY2025"), depGrowth: stat("depGrowth", "FY2025"),
+    ldr: cardVal("Loan-to-Deposit"), cir: stat("cir", "FY2025"), car: filed("car"), npl: filed("npl"),
+    ebitdaMargin: stat("ebitdaMargin", ...annualFirst), netDebtToEbitda: stat("netDebtToEbitda", ...annualFirst), intCov: stat("intCov", ...annualFirst),
+  };
+  const screenerValue = { pe: sc.pe, roe: sc.roePct, evEbitda: sc.evToEbitda, divYield: sc.divYieldPct || null };
+  const merged = cmp.withSectorFigures(structuredClone(raw), sectorFigures);
+  for (const { key } of cmp.COMPARE_ROWS) {
+    const f = cmp.compareFigure(merged, key);
+    const bad = (why) => { throw new Error(`Publish check failed: comparison ${c.ticker} ${key}: ${why}.`); };
+    if (key === "contract") {
+      if (f.period ? f.text !== sectorFigures.contracts[c.ticker].value : !f.reason) bad("differs from the sourced contract date");
+      continue;
+    }
+    if (key in screenerValue && f.text !== "—") {
+      const s = screenerValue[key] ?? null;
+      if ((s == null) !== (f.value == null) || (s != null && Math.abs(s - f.value) > 0.0501)) bad(`shows ${f.text} but the screener has ${s}`);
+    }
+    if (f.value == null) {
+      if (!f.reason) bad("empty without a reason");
+      if (f.text !== "—" && pageValue[key] != null) bad(`N/A although the company page shows ${pageValue[key]}`);
+      continue;
+    }
+    if (!f.period) bad("has no period");
+    if (pageValue[key] == null || Math.abs(f.value - pageValue[key]) > (key === "pb" ? 0.0501 : 1e-9)) bad(`shows ${f.value} but the company page has ${pageValue[key]}`);
+    comparedCount += 1;
+  }
+}
+if (comparedCount < 700) throw new Error(`Publish check failed: only ${comparedCount} comparison figures could be checked.`);
 
 // Self-hosted vendor JS libraries and WOFF2 fonts
 const vendorFiles = [
