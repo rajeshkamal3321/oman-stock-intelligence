@@ -1804,12 +1804,12 @@
     function renderDirectorySectorPills() {
       const container = document.getElementById("dir-sector-pills");
       if (!container) return;
-      const counts = { All: watchlistData.length, "Flagship 8": watchlistData.filter(c => c.isFlagship).length };
+      const counts = { All: watchlistData.length };
       watchlistData.forEach(c => {
         const g = c.sectorGroup || "Other";
         counts[g] = (counts[g] || 0) + 1;
       });
-      const order = ["All", "Flagship 8", "Banking", "Energy & Utilities", "Financials", "Industrials", "Services"];
+      const order = ["All", "Banking", "Energy & Utilities", "Financials", "Industrials", "Services"];
       const sectors = order.filter(s => counts[s] > 0);
       Object.keys(counts).forEach(k => { if (!sectors.includes(k)) sectors.push(k); });
 
@@ -1846,8 +1846,7 @@
       if (mcapCol) mcapCol.textContent = `Market Cap (${cCode})`;
 
       let list = watchlistData.filter(c => {
-        if (dirSectorFilter === "Flagship 8" && !c.isFlagship) return false;
-        else if (dirSectorFilter !== "All" && dirSectorFilter !== "Flagship 8" && c.sectorGroup !== dirSectorFilter) return false;
+        if (dirSectorFilter !== "All" && c.sectorGroup !== dirSectorFilter) return false;
         if (!q) return true;
         return (
           c.ticker.includes(q) ||
@@ -1882,7 +1881,6 @@
               <div class="flex items-center gap-2">
                 <span class="font-mono font-bold text-indigo-400 w-12 shrink-0">${safeTicker}</span>
                 <span class="text-slate-100 font-medium truncate max-w-[260px] sm:max-w-[340px]" title="${safeName}">${safeName}</span>
-                ${c.isFlagship ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">Flagship</span>' : ''}
               </div>
             </td>
             <td class="py-2.5 px-3 text-slate-400 hidden md:table-cell">${escapeHtml(c.sectorGroup || c.sector || '—')}</td>
@@ -4125,7 +4123,7 @@
       const prevMkt = mktSel.value;
       const secs = Array.from(new Set(watchlistData.map(c => c.sectorGroup).filter(Boolean))).sort();
       const mkts = Array.from(new Set(watchlistData.map(c => c.market).filter(Boolean))).sort();
-      secSel.innerHTML = `<option value="All">All Sectors</option><option value="Flagship 8">Flagship 8</option>` + secs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      secSel.innerHTML = `<option value="All">All Sectors</option>` + secs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
       mktSel.innerHTML = `<option value="All">All Markets</option>` + mkts.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
       if ([...secSel.options].some(o => o.value === prevSec)) secSel.value = prevSec;
       if ([...mktSel.options].some(o => o.value === prevMkt)) mktSel.value = prevMkt;
@@ -4160,8 +4158,7 @@
 
       return watchlistData.filter(c => {
         const sc = c.screener || {};
-        if (sec === "Flagship 8" && !c.isFlagship) return false;
-        else if (sec !== "All" && sec !== "Flagship 8" && c.sectorGroup !== sec) return false;
+        if (sec !== "All" && c.sectorGroup !== sec) return false;
         if (mkt !== "All" && c.market !== mkt) return false;
         if (scrBondOnly && !sc.hasBonds) return false;
         if (q && !(c.ticker.includes(q) || (c.name || "").toUpperCase().includes(q) || (c.sector || "").toUpperCase().includes(q) || (c.isin || "").toUpperCase().includes(q))) return false;
