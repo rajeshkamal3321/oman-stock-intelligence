@@ -60,6 +60,12 @@ test("calculated cards add up from the parts shown in the popup", () => {
   }
 });
 
+test("OQGN CapEx shows the two filing lines it adds up", () => {
+  const b = card("OQGN", "CapEx");
+  assert.equal(b.basis, "Calculated");
+  assert.deepEqual([...b.parts], [215322, 109205911]);
+});
+
 test("the unofficial MSX 30 line is gone", () => {
   assert.ok(!/MSX 30|toggle-benchmark|benchmarkIndexed/.test(html));
   for (const d of companies) assert.ok(!("benchmarkIndexed" in d.series), d.ticker);

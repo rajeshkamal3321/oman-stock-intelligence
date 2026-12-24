@@ -34,7 +34,7 @@ Gaps by phase:
 
 Node is now installed on the owner's Mac, and `npm test` runs the automated tests.
 
-For the owner to decide: OQGN's FY2025 "CapEx" is the filing's net investing cash flow (CLAUDE.md section 7).
+OQGN CapEx corrected in `fix/oqgn-capex` at the owner's request (CLAUDE.md section 6).
 
 ---
 

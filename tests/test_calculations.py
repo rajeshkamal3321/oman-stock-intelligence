@@ -108,6 +108,23 @@ class BankRatios(unittest.TestCase):
         self.assertEqual(sync.parse_xbrl_statement_text(text, sync.IS_PATTERNS)["impairment"], (20000.0, -5000.0))
 
 
+class OqgnCapex(unittest.TestCase):
+    # Filed cash flow lines (OMR): property purchases + purchases of other long-term assets
+    FILED = {
+        "FY2022": (0, 49880881), "FY2023": (0, 72465988), "FY2024": (940337, 33634716),
+        "FY2025": (215322, 109205911), "Q26_CUR": (12365057, 59834995),
+    }
+
+    def test_counts_both_purchase_lines_and_not_net_investing_cash(self):
+        rows = {r["key"]: r for r in load("OQGN")["statements"]["cashFlow"]}
+        verified = sync.FLAGSHIP_VERIFIED["OQGN"]
+        entered = {**{a["year"]: a for a in verified["annuals"]}, "Q26_CUR": verified["q3_2026"]}
+        for period, lines in self.FILED.items():
+            self.assertEqual(rows["capex"]["values"][period], -sum(lines), period)
+            self.assertEqual(rows["fcf"]["values"][period], rows["ocf"]["values"][period] - sum(lines), period)
+            self.assertEqual(entered[period]["capex"], sum(lines), period)  # so a full sync keeps the correction
+
+
 class ShareCounts(unittest.TestCase):
     PAGE = '<script>var x = [{"ISINCode":"OM1","SecuritySymbol":"BKMB","TotalNoOfShares":1000},{"ISINCode":"OM2","SecuritySymbol":"ABC ","TotalNoOfShares":"2,500"}];</script>'
 

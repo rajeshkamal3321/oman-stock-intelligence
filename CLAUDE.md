@@ -130,6 +130,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`OTEL` (Omantel) minority interest:** Consolidated FY2025 net profit (`OMR 371M`) includes ~`OMR 282.6M` belonging to minorities. **P/E** uses `price / Basic EPS` (`0.118`), **ROE** uses `EPS × shares / attributable equity`, **EV** includes Minority Interest (~`OMR 2.27B`), and the Net Profit card is labeled **`Net Profit — Group (FY2025)`**.
 - **Preference shares (`securityType: "preference"`):** `GECP`, `AJSP`, `OOMP`, `SOMP`. **Liquidation (`securityType: "liquidation"`):** `ABHS`, `ABMI`, `HECI`, `KPCS`, `OMCI`, `OSCI`.
 - **`AJSS`, `GECS`, `OMVS` book value:** `totalEquity` includes preference shares (`AJSS`/`GECS`) or perpetual Tier-1 securities (`OMVS`, `OMR 110.72M`). Displayed BVPS uses ordinary-shareholder equity (`0.196`, `0.095`, `0.225`).
+- **`OQGN` CapEx:** property purchases plus "Purchase of other long-term assets" (`FY2025` `OMR 109.42M`), never net investing cash flow. The filed lines are in `capexParts` in `generate_data.py`.
 - **`OQIC`:** Corrupt `Q26_CUR.nav` (held P/B `0.76`) cleared to `null`; uses FY2025 BVPS (`0.2525`).
 - **`FINC` / `SHPS`:** `Q26_CUR.nav` corrected from attributable equity / shares (`0.084` / `0.298`). Never hardcode `SHPS` `0.298` — read from `statements.balanceSheet` `nav`.
 - **`SHPS` & `OFCI` outliers:** `SHPS` (`P/E 0.31x`, `ROE 520%`, extraordinary profit) and `OFCI` (`ROE -400.1%`, near-zero/eroded equity) display **`Not meaningful`** and are `null` in `screener`.
@@ -149,7 +150,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 
 ## 7. Known Problems
 - **No market index line:** the old "MSX 30" chart line was home-made and has been removed. Add one only from official index data.
-- **`OQGN` FY2025 CapEx (`OMR 110.92M`)** is the filing's net investing cash flow, not capital expenditure (purchases were `OMR 0.22M` of property plus `OMR 109.21M` of other long-term assets). Not changed yet; its free cash flow is affected.
+- **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
 - **Chart range buttons** (1M/3M/6M) show a number of trading days, while the returns use calendar dates.
 - **Prior-year impairment notes:** `BKDB` and `BKSB` FY2024 impairment differs slightly between the income statement (used) and its note.
 - **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.

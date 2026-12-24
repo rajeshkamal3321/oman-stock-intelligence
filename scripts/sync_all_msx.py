@@ -1504,6 +1504,13 @@ def fetch_one_company(sym, mcd_info, majors_raw, xsrf, mcd_cookies, msx_row, fin
     }
 
 
+def capex_source(parts, pdf):
+    """Source of a CapEx figure entered from its cash flow lines, given as [(line, OMR amount), ...]."""
+    if len(parts) == 1:
+        return {"t": "pdf", "pdf": pdf, "line": parts[0][0], "raw": float(parts[0][1]), "mult": 1}
+    return {"t": "calc", "f": " + ".join(p[0] for p in parts), "pdf": pdf, "parts": [float(p[1]) for p in parts]}
+
+
 def normalize_ytd_label(raw_name):
     """Map MSX interim filing names (e.g. 'Third Quarter', 'First Quarter') to ('9M 2026', 4/3) etc."""
     s = (raw_name or "").lower()
@@ -1719,6 +1726,8 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
                     d_src = (d.get("_src") or {}).get(fkey)
                     if fkey == "dps" and ((dps_by_period and pk in dps_by_period) or (pk == "Q26_CUR" and q26_dps is not None)):
                         srcs[pk] = {"t": "div", "f": "MSX Dividends Registry (Jan–Apr AGM -> FY(T-1), May–Dec -> FY(T))"}
+                    elif fkey == "capex" and d.get("capexParts"):
+                        srcs[pk] = capex_source(d["capexParts"], ((d.get("_src") or {}).get("ocf") or {}).get("pdf"))
                     elif d_src:
                         srcs[pk] = d_src
                     else:

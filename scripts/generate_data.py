@@ -316,17 +316,17 @@ COMPANY_VERIFIED = {
         "dps": 0.0105,
         "dpsNote": "FY2025 Cash Dividends Paid: OMR 45.56M (H2 approved 5.6 baisa/sh)",
         "annuals": [
-            {"year": "FY2022", "revenue": 149816076, "grossProfit": 77419186, "opProfit": 70466976, "ebitda": 71336770, "netProfit": 45596224, "ocf": 109706204, "capex": 15249630, "assets": 1121536649, "equity": 608592564, "debt": 388395485, "cash": 67377590, "eps": 0.011, "dps": None},
-            {"year": "FY2023", "revenue": 161643345, "grossProfit": 83758693, "opProfit": 73794445, "ebitda": 74807616, "netProfit": 55511788, "ocf": 90655392, "capex": 53865988, "assets": 1101684159, "equity": 646980227, "debt": 329468355, "cash": 23770963, "eps": 0.013, "dps": 0.0076},
-            {"year": "FY2024", "revenue": 146861867, "grossProfit": 88273586, "opProfit": 80842344, "ebitda": 81827815, "netProfit": 47795425, "ocf": 71030046, "capex": 34575053, "assets": 1110828122, "equity": 625829861, "debt": 354937734, "cash": 15816311, "eps": 0.01104, "dps": 0.0103},
-            {"year": "FY2025", "revenue": 206996690, "grossProfit": 94617302, "opProfit": 81477190, "ebitda": 82407261, "netProfit": 51243854, "ocf": 137915615, "capex": 110915537, "assets": 1224571918, "equity": 631178778, "debt": 381214462, "cash": 23480811, "eps": 0.01184, "nav": 0.146, "dps": 0.0105},
+            {"year": "FY2022", "revenue": 149816076, "grossProfit": 77419186, "opProfit": 70466976, "ebitda": 71336770, "netProfit": 45596224, "ocf": 109706204, "capex": 49880881, "capexParts": [("Purchase of other long-term assets", 49880881)], "assets": 1121536649, "equity": 608592564, "debt": 388395485, "cash": 67377590, "eps": 0.011, "dps": None},
+            {"year": "FY2023", "revenue": 161643345, "grossProfit": 83758693, "opProfit": 73794445, "ebitda": 74807616, "netProfit": 55511788, "ocf": 90655392, "capex": 72465988, "capexParts": [("Purchase of other long-term assets", 72465988)], "assets": 1101684159, "equity": 646980227, "debt": 329468355, "cash": 23770963, "eps": 0.013, "dps": 0.0076},
+            {"year": "FY2024", "revenue": 146861867, "grossProfit": 88273586, "opProfit": 80842344, "ebitda": 81827815, "netProfit": 47795425, "ocf": 71030046, "capex": 34575053, "capexParts": [("Purchase of property, plant and equipment", 940337), ("Purchase of other long-term assets", 33634716)], "assets": 1110828122, "equity": 625829861, "debt": 354937734, "cash": 15816311, "eps": 0.01104, "dps": 0.0103},
+            {"year": "FY2025", "revenue": 206996690, "grossProfit": 94617302, "opProfit": 81477190, "ebitda": 82407261, "netProfit": 51243854, "ocf": 137915615, "capex": 109421233, "capexParts": [("Purchase of property, plant and equipment", 215322), ("Purchase of other long-term assets", 109205911)], "assets": 1224571918, "equity": 631178778, "debt": 381214462, "cash": 23480811, "eps": 0.01184, "nav": 0.146, "dps": 0.0105},
         ],
         "q3_2026": {
             "period": "9M 2026 (Ended 30 Sep 2026)",
             "revenue": 140525981, "revenuePrior": 146526244,
             "ebitda": 65246410, "ebitdaPrior": 62201890,
             "netProfit": 39742554, "netProfitPrior": 39130576,
-            "ocf": 42001916, "capex": 71000052,
+            "ocf": 42001916, "capex": 72200052, "capexParts": [("Purchase of property, plant and equipment", 12365057), ("Purchase of other long-term assets", 59834995)],
             "assets": 1294316804, "equity": 646983857, "debt": 442840018, "cash": 27121364, "nav": 0.149, "eps9m": 0.009, "dps": 0.0056,
         },
         "governance": {

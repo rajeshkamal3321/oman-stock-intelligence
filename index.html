@@ -2761,6 +2761,8 @@
           }
         }
       }
+      const srcParts = ((row.sources || {})[periodKey] || {}).parts;
+      if (!calc && Array.isArray(srcParts)) calc = `${srcParts.map(fCur).join(" + ")} = ${fCur(Math.abs(rawVal))}`;
       return { formula: formula || "Derived from MSX XBRL filing", calc };
     }
 
@@ -2803,13 +2805,14 @@
       const key = spec[1].find(k => getV(k) != null);
       if (!period || !key) return { basis: null, period };
       const row = allRows.find(x => x.key === key);
-      const value = row.values[period.key];
+      const value = key === "capex" ? Math.abs(row.values[period.key]) : row.values[period.key]; // stored as an outflow, shown as an amount
       const src = (row.sources || {})[period.key] || {};
       const out = { key, period, value, src, rowLabel: row.label };
       const printed = src.raw != null ? Math.abs(src.raw) * (src.mult || 1) : null;
       if (key === "assets") return { ...out, basis: "Reported", line: src.line || "Total assets" };
       if (src.t === "prosp" && !DERIVED_ROWS[key]) return { ...out, basis: "Reported", line: src.line || row.label };
       if (src.t === "pdf" && printed != null && Math.abs(printed - Math.abs(value)) <= 1) return { ...out, basis: "Reported", line: src.line };
+      if (Array.isArray(src.parts)) return { ...out, basis: "Calculated", formula: src.f, parts: src.parts, sign: "+" };
       if (DERIVED_ROWS[key]) {
         const [formula, parts, sign] = DERIVED_ROWS[key];
         return { ...out, basis: "Calculated", formula, parts: parts.map((k, i) => { const v = getV(k); return v != null && i > 0 ? Math.abs(v) : v; }), sign };
