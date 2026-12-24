@@ -82,14 +82,17 @@ for (const cdn of forbiddenCdns) {
 
 // Validate JSON integrity before emitting static bundle
 const indexJson = JSON.parse(fs.readFileSync(path.join(dataDir, "index.json"), "utf-8"));
-if (!Array.isArray(indexJson.companies) || indexJson.companies.length < 90) {
+const EXPECTED_MIN_COMPANIES = 113;
+if (!Array.isArray(indexJson.companies) || indexJson.companies.length < EXPECTED_MIN_COMPANIES) {
   throw new Error(
-    `Refusing to build: data/index.json has only ${indexJson.companies?.length ?? 0} companies (expected >= 90).`
+    `Refusing to build: data/index.json has only ${indexJson.companies?.length ?? 0} companies (expected >= ${EXPECTED_MIN_COMPANIES}).`
   );
 }
 const parseCardNum = (s) => {
-  if (s == null || s === "N/A") return null;
-  const m = String(s).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+  if (s == null) return null;
+  const ss = String(s).trim();
+  if (!ss || ss === "N/A" || ss === "Not meaningful") return null;
+  const m = ss.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
   return m ? Number(m[0]) : null;
 };
 
@@ -101,13 +104,19 @@ for (const c of indexJson.companies) {
   if (sc.pb != null && sc.pb > 50) {
     throw new Error(`Publish check failed: ${c.ticker} has implausible P/B ${sc.pb}x (> 50x).`);
   }
-  let pagePe = null, pageRoe = null, pagePb = null;
+  let pagePe = null, pageRoe = null, pagePb = null, pageBvps = null;
   for (const card of (d.valuation || [])) {
     const lbl = (card.label || "").toLowerCase();
     if (lbl.startsWith("p/e ratio")) pagePe = parseCardNum(card.value);
-    else if (lbl.startsWith("return on equity")) pageRoe = parseCardNum(card.value);
-    else if (lbl.startsWith("price / book")) pagePb = parseCardNum(card.value);
-    else if (lbl.startsWith("ev / ebitda")) {
+    else if (lbl.startsWith("return on equity")) {
+      pageRoe = parseCardNum(card.value);
+      const mb = String(card.sub || "").match(/Book Value\/Sh:\s*OMR\s*([-\d.]+)/);
+      if (mb && pageBvps == null) pageBvps = Number(mb[1]);
+    } else if (lbl.startsWith("price / book")) {
+      pagePb = parseCardNum(card.value);
+      const mb = String(card.sub || "").match(/Book Value\/Sh:\s*OMR\s*([-\d.]+)/);
+      if (mb) pageBvps = Number(mb[1]);
+    } else if (lbl.startsWith("ev / ebitda")) {
       const m = String(card.sub || "").match(/P\/B:\s*([\d.]+)x/);
       if (m) pagePb = Number(m[1]);
     }
@@ -120,6 +129,12 @@ for (const c of indexJson.companies) {
   }
   if (pagePb != null && sc.pb != null && Math.abs(pagePb - sc.pb) > 0.05) {
     throw new Error(`Publish check failed: ${c.ticker} P/B mismatch (page=${pagePb}, screener=${sc.pb}).`);
+  }
+  if (d.price > 0 && pageBvps != null && pageBvps > 0 && pagePb != null) {
+    const implPb = d.price / pageBvps;
+    if (Math.abs(implPb - pagePb) > Math.max(0.05, 0.04 * pagePb)) {
+      throw new Error(`Publish check failed: ${c.ticker} price/BVPS=${implPb.toFixed(2)}x disagrees with displayed P/B=${pagePb.toFixed(2)}x (price=${d.price}, BVPS=${pageBvps}).`);
+    }
   }
 }
 

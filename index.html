@@ -1319,17 +1319,14 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-slate-900 bg-slate-950 py-4 px-6 text-center text-xs text-slate-500">
-    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div class="disclaimer-trigger" tabindex="0">
-        <span class="underline decoration-dotted underline-offset-4 hover:text-slate-300 transition-colors">Oman Stock Intelligence — Informational only; no warranty as to data authenticity or accuracy. Independently verify against primary msx.om / mcd.om filings.</span>
-        <div id="footer-disclaimer-popover" class="disclaimer-popover" role="tooltip">
-          <span class="font-semibold text-amber-400 font-mono uppercase tracking-wider">Data &amp; Authenticity Disclaimer:</span>
-          Oman Stock Intelligence is an independent analytics dashboard compiled from publicly available Muscat Stock Exchange (<span class="font-mono">msx.om</span>), Muscat Clearing &amp; Depository (<span class="font-mono">mcd.om</span>), and corporate filings via automated extraction. <strong class="font-medium">No representation, warranty, or guarantee is made as to the authenticity, completeness, timeliness, or accuracy/correctness of any financial, ownership, debt, governance, or market data displayed.</strong> Automated extraction may contain parsing errors or omissions; all figures should be independently verified against original primary filings before making any financial or investment decision. Not financial advice and not affiliated with or endorsed by MSX or MCD.
-        </div>
+  <footer class="border-t border-slate-900 bg-slate-950 py-4 px-6 text-xs text-slate-400">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-center sm:text-left leading-relaxed max-w-4xl">
+        <span>Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.</span>
+        <button type="button" id="open-disclaimer-btn" class="ml-2 underline decoration-dotted underline-offset-4 text-indigo-400 hover:text-indigo-300 font-medium whitespace-nowrap">About &amp; Full Disclaimer</button>
       </div>
-      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
-        <span id="footer-status">msx.om • mcd.om</span>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 shrink-0">
+        <span id="footer-status" class="text-slate-500">msx.om • mcd.om</span>
         <span id="visitor-counter" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/80 border border-slate-800 text-[11px] font-mono text-slate-400" title="Total visits">
           <i data-lucide="eye" class="w-3 h-3 text-indigo-400"></i>
           <span id="visitor-count-val">—</span>
@@ -1338,6 +1335,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- ABOUT & FULL DISCLAIMER MODAL -->
+  <div id="disclaimer-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="disclaimer-modal-title">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400">About &amp; Legal Notice</span>
+          <h2 id="disclaimer-modal-title" class="text-lg font-bold text-white mt-0.5">About Oman Stock Intelligence &amp; Disclaimer</h2>
+        </div>
+        <button type="button" id="close-disclaimer-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close disclaimer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="text-sm leading-relaxed text-slate-300 space-y-3">
+        <p>This website is a personal, non-commercial project for information and learning only. It is not an official source and is not affiliated with, endorsed by or approved by the Muscat Stock Exchange, Muscat Clearing and Depository, any regulator or any listed company.</p>
+        <p>Information is collected automatically from public filings and websites. Some figures are calculated by this site, and some summaries and transcripts are machine-generated. Any of it may contain errors, omissions or delays, and prices are not live.</p>
+        <p>Nothing here is investment, legal, tax or accounting advice, a recommendation, or an offer or invitation to buy or sell any security. Do not rely on this website for any decision; check the original filings and consult a licensed adviser.</p>
+        <p>The site is provided as is, without warranties of any kind. To the fullest extent permitted by law, its owner accepts no liability for any loss arising from its use. Company names, trademarks and source documents belong to their respective owners. To report an error or request removal of content, use the contact link on this page.</p>
+      </div>
+      <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span id="disclaimer-contact-wrap">Contact: <span class="font-mono text-slate-300">(pending owner contact address)</span></span>
+        <button type="button" id="close-disclaimer-btn-2" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">Close</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ALL MSX STOCKS DIRECTORY MODAL -->
   <div id="directory-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
@@ -1961,12 +1983,23 @@
         corpPillEl.classList.add("hidden");
       }
 
+      const parseMsxTimestampMs = (raw) => {
+        const s = String(raw || "").trim();
+        if (!s) return NaN;
+        const m = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::(\d{2}))?\s*(GST|UTC|Z)?$/i);
+        if (m) {
+          const tz = (m[4] || "Z").toUpperCase();
+          const off = tz === "GST" ? "+04:00" : "Z";
+          return Date.parse(`${m[1]}T${m[2]}:${m[3] || "00"}${off}`);
+        }
+        return Date.parse(s.replace(/\s+GST$/i, " +04:00").replace(/\s+UTC$/i, "Z"));
+      };
       const stampGst = formatTimestampGst(company.lastUpdated);
-      const updMs = Date.parse(String(company.lastUpdated || "").replace(" UTC", "Z"));
-      const ageDays = Number.isFinite(updMs) ? (Date.now() - updMs) / 86400000 : 0;
-      const isDelayed = ageDays > 3;
+      const updMs = parseMsxTimestampMs(company.lastUpdated);
+      const isDelayed = !Number.isFinite(updMs) || ((Date.now() - updMs) / 86400000) > 3;
       document.getElementById("company-msx-link").href = company.msxUrl;
-      document.getElementById("exchange-badge").textContent = company.dataSource || `msx.om (${company.ticker})`;
+      const oldFinBadge = company.oldFinancials ? " • Old financials" : "";
+      document.getElementById("exchange-badge").textContent = (company.dataSource || `msx.om (${company.ticker})`) + oldFinBadge;
       const lutEl = document.getElementById("last-updated-tag");
       lutEl.textContent = isDelayed ? `Prices delayed • ${stampGst}` : stampGst;
       lutEl.className = isDelayed
@@ -2794,10 +2827,39 @@
         `<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Formula</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(formula)}</div></div>`,
         `<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Calculation (${cCode})</div><div class="font-mono text-emerald-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(calc)}</div></div>`,
       ].join("");
-      const filingUrl = (currentCompanyData.filings && currentCompanyData.filings[0] && currentCompanyData.filings[0].sourceUrl) || currentCompanyData.msxUrl;
-      document.getElementById("fin-src-actions").innerHTML = filingUrl
-        ? `<a href="${escapeHtml(filingUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition" style="color:#fff !important"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open MSX Source Filing</a>`
-        : "";
+      const pSrcMap = stmts.periodSources || {};
+      const srcFor = (p) => {
+        if (!p) return null;
+        const o = pSrcMap[p.key];
+        const u = (o && typeof o === "object") ? o.url : o;
+        return (u && /^https?:\/\//i.test(u)) ? { label: p.label || p.key, url: u } : null;
+      };
+      const kpiLinks = [];
+      const addLink = (entry) => {
+        if (entry && !kpiLinks.some(x => x.url === entry.url)) kpiLinks.push(entry);
+      };
+      if (lbl.includes("p/e") || lbl.includes("return on equity") || lbl.includes("dividend yield")) {
+        addLink(srcFor(annP));
+      } else if (lbl.includes("price / book") || lbl.includes("loan-to-deposit")) {
+        addLink(srcFor(latP) || srcFor(annP));
+      } else if (lbl.includes("ev / ebitda")) {
+        addLink(srcFor(annP));
+        addLink(srcFor(latP));
+      } else {
+        addLink(srcFor(annP));
+      }
+      if (!kpiLinks.length) {
+        const fallbackUrl = (currentCompanyData.filings && currentCompanyData.filings[0] && currentCompanyData.filings[0].sourceUrl) || currentCompanyData.msxUrl;
+        if (fallbackUrl) kpiLinks.push({ label: "MSX Source Filing", url: fallbackUrl });
+      }
+      document.getElementById("fin-src-actions").innerHTML = kpiLinks.map((lk, i) => {
+        const isZip = /\.zip(\?|$)/i.test(lk.url);
+        const kind = isZip ? "ZIP" : "Filing";
+        const cls = i === 0
+          ? "bg-indigo-600 hover:bg-indigo-500 text-white"
+          : "bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700";
+        return `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold ${cls} transition" style="color:#fff !important"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open ${escapeHtml(lk.label)} ${kind}</a>`;
+      }).join("");
       document.getElementById("fin-source-modal").classList.remove("hidden");
       lucide.createIcons();
     }
@@ -3157,6 +3219,7 @@
         (dp.byCurrency || []).forEach(c => lines.push(`"Currency","${c.currency}","${fmtLarge(c.amountOmr)} (${Number(c.pct || 0).toFixed(1)}%)"`));
         (dp.loans || []).forEach(l => lines.push(`"Loan","${String(l.facility || "").replace(/"/g, '""')}","${fmtLarge(l.outstandingOmr)} | ${l.interestRate || ""} | ${l.lender || "Undisclosed"}"`));
         (dp.bonds || []).forEach(b => lines.push(`"Bond","${String(b.symbol || b.name || "").replace(/"/g, '""')}","ISIN ${b.isin || "-"} | ${fmtLarge(b.outstandingOmr ?? b.issueSizeOmr)} | Coupon ${b.couponRatePct ?? "-"}% | YTM ${b.ytmPct ?? "-"}% | Mat ${b.maturityDate || "-"}"`));
+        lines.push(`"Disclaimer","Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.",""`);
         const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -3188,6 +3251,7 @@
         });
         lines.push([lbl, ...cells].map(x => `"${String(x).replace(/"/g, '""')}"`).join(","));
       });
+      lines.push(`"Disclaimer: Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing."${periods.map(() => ',""').join("")}`);
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -5272,7 +5336,7 @@
       doc.setFontSize(5.7);
       doc.setTextColor(100, 116, 139);
       doc.text(
-        "Oman Stock Intelligence - Independent equity analytics sourced exclusively from public disclosures. Not affiliated with or endorsed by MSX or MCD. Informational purposes only.",
+        "Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.",
         10,
         289.2
       );
@@ -5283,7 +5347,11 @@
 
     function downloadCompanyJson() {
       if (!currentCompanyData) return;
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(currentCompanyData, null, 2));
+      const wrapped = {
+        disclaimer: "Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.",
+        data: currentCompanyData,
+      };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(wrapped, null, 2));
       const a = document.createElement("a");
       a.setAttribute("href", dataStr);
       a.setAttribute("download", `${currentCompanyData.ticker}_MSX_OMR_summary.json`);
@@ -5291,6 +5359,17 @@
       a.click();
       a.remove();
     }
+
+    (function wireDisclaimerModal() {
+      const m = document.getElementById("disclaimer-modal");
+      const openBtn = document.getElementById("open-disclaimer-btn");
+      const c1 = document.getElementById("close-disclaimer-btn");
+      const c2 = document.getElementById("close-disclaimer-btn-2");
+      if (openBtn && m) openBtn.addEventListener("click", () => { m.classList.remove("hidden"); if (window.lucide) lucide.createIcons(); });
+      if (c1 && m) c1.addEventListener("click", () => m.classList.add("hidden"));
+      if (c2 && m) c2.addEventListener("click", () => m.classList.add("hidden"));
+      if (m) m.addEventListener("click", (e) => { if (e.target === m) m.classList.add("hidden"); });
+    })();
 
     document.getElementById("export-json-btn").addEventListener("click", downloadCompanyJson);
     document.getElementById("export-fin-csv-btn").addEventListener("click", downloadFinancialsCsv);

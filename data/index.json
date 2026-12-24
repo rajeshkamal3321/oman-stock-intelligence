@@ -74,7 +74,8 @@
       },
       "dataFile": "data/BKMB.json",
       "securityType": "ordinary",
-      "pe": 13.48
+      "pe": 13.48,
+      "oldFinancials": false
     },
     {
       "ticker": "BKSB",
@@ -140,7 +141,8 @@
       },
       "dataFile": "data/BKSB.json",
       "securityType": "ordinary",
-      "pe": 12.07
+      "pe": 12.07,
+      "oldFinancials": false
     },
     {
       "ticker": "NBOB",
@@ -202,7 +204,8 @@
       },
       "dataFile": "data/NBOB.json",
       "securityType": "ordinary",
-      "pe": 15.73
+      "pe": 15.73,
+      "oldFinancials": false
     },
     {
       "ticker": "BKDB",
@@ -272,7 +275,8 @@
       },
       "dataFile": "data/BKDB.json",
       "securityType": "ordinary",
-      "pe": 17.15
+      "pe": 17.15,
+      "oldFinancials": false
     },
     {
       "ticker": "OQGN",
@@ -322,7 +326,8 @@
       },
       "dataFile": "data/OQGN.json",
       "securityType": "ordinary",
-      "pe": 17.88
+      "pe": 17.88,
+      "oldFinancials": false
     },
     {
       "ticker": "OQEP",
@@ -372,7 +377,8 @@
       },
       "dataFile": "data/OQEP.json",
       "securityType": "ordinary",
-      "pe": 12.91
+      "pe": 12.91,
+      "oldFinancials": false
     },
     {
       "ticker": "ABRJ",
@@ -430,7 +436,8 @@
       },
       "dataFile": "data/ABRJ.json",
       "securityType": "ordinary",
-      "pe": 19.17
+      "pe": 19.17,
+      "oldFinancials": false
     },
     {
       "ticker": "PHPC",
@@ -492,7 +499,8 @@
       },
       "dataFile": "data/PHPC.json",
       "securityType": "ordinary",
-      "pe": 11.22
+      "pe": 11.22,
+      "oldFinancials": false
     },
     {
       "ticker": "OMIF",
@@ -550,7 +558,8 @@
       },
       "dataFile": "data/OMIF.json",
       "securityType": "ordinary",
-      "pe": 11.19
+      "pe": 11.19,
+      "oldFinancials": false
     },
     {
       "ticker": "ASCO",
@@ -600,7 +609,8 @@
       },
       "dataFile": "data/ASCO.json",
       "securityType": "ordinary",
-      "pe": 19.91
+      "pe": 19.91,
+      "oldFinancials": false
     },
     {
       "ticker": "OTEL",
@@ -655,7 +665,8 @@
       "dataFile": "data/OTEL.json",
       "securityType": "ordinary",
       "pe": 11.47,
-      "evEbitda": 5.11
+      "evEbitda": 5.11,
+      "oldFinancials": false
     },
     {
       "ticker": "OQBI",
@@ -709,7 +720,8 @@
       },
       "dataFile": "data/OQBI.json",
       "securityType": "ordinary",
-      "pe": 17.0
+      "pe": 17.0,
+      "oldFinancials": false
     },
     {
       "ticker": "ABOB",
@@ -775,7 +787,8 @@
       },
       "dataFile": "data/ABOB.json",
       "securityType": "ordinary",
-      "pe": 11.76
+      "pe": 11.76,
+      "oldFinancials": false
     },
     {
       "ticker": "OAB",
@@ -829,7 +842,8 @@
       },
       "dataFile": "data/OAB.json",
       "securityType": "ordinary",
-      "pe": 15.53
+      "pe": 15.53,
+      "oldFinancials": false
     },
     {
       "ticker": "OMVS",
@@ -847,7 +861,7 @@
       "isFlagship": false,
       "screener": {
         "pe": 10.84,
-        "pb": 1.24,
+        "pb": 1.78,
         "evToEbitda": 34.45,
         "divYieldPct": 4.99,
         "perf1yPct": 20.42,
@@ -883,7 +897,8 @@
       },
       "dataFile": "data/OMVS.json",
       "securityType": "ordinary",
-      "pe": 10.84
+      "pe": 10.84,
+      "oldFinancials": false
     },
     {
       "ticker": "BKNZ",
@@ -937,7 +952,8 @@
       },
       "dataFile": "data/BKNZ.json",
       "securityType": "ordinary",
-      "pe": 18.0
+      "pe": 18.0,
+      "oldFinancials": false
     },
     {
       "ticker": "OCAI",
@@ -995,7 +1011,8 @@
       },
       "dataFile": "data/OCAI.json",
       "securityType": "ordinary",
-      "pe": 11.88
+      "pe": 11.88,
+      "oldFinancials": false
     },
     {
       "ticker": "SSPW",
@@ -1053,7 +1070,8 @@
       },
       "dataFile": "data/SSPW.json",
       "securityType": "ordinary",
-      "pe": 10.79
+      "pe": 10.79,
+      "oldFinancials": false
     },
     {
       "ticker": "OCOI",
@@ -1107,7 +1125,8 @@
       },
       "dataFile": "data/OCOI.json",
       "securityType": "ordinary",
-      "pe": 29.0
+      "pe": 29.0,
+      "oldFinancials": false
     },
     {
       "ticker": "ORDS",
@@ -1165,7 +1184,8 @@
       },
       "dataFile": "data/ORDS.json",
       "securityType": "ordinary",
-      "pe": 348.0
+      "pe": 348.0,
+      "oldFinancials": false
     },
     {
       "ticker": "VOES",
@@ -1227,7 +1247,8 @@
       },
       "dataFile": "data/VOES.json",
       "securityType": "ordinary",
-      "pe": 11.83
+      "pe": 11.83,
+      "oldFinancials": false
     },
     {
       "ticker": "SUWP",
@@ -1293,7 +1314,8 @@
       },
       "dataFile": "data/SUWP.json",
       "securityType": "ordinary",
-      "pe": 10.13
+      "pe": 10.13,
+      "oldFinancials": false
     },
     {
       "ticker": "BATP",
@@ -1359,7 +1381,8 @@
       },
       "dataFile": "data/BATP.json",
       "securityType": "ordinary",
-      "pe": 10.22
+      "pe": 10.22,
+      "oldFinancials": false
     },
     {
       "ticker": "NFCI",
@@ -1413,7 +1436,8 @@
       },
       "dataFile": "data/NFCI.json",
       "securityType": "ordinary",
-      "pe": 8.8
+      "pe": 8.8,
+      "oldFinancials": false
     },
     {
       "ticker": "DIDI",
@@ -1476,7 +1500,8 @@
       "dataFile": "data/DIDI.json",
       "securityType": "ordinary",
       "pe": 6.36,
-      "evEbitda": 40.01
+      "evEbitda": 40.01,
+      "oldFinancials": false
     },
     {
       "ticker": "LIVA",
@@ -1538,7 +1563,8 @@
       },
       "dataFile": "data/LIVA.json",
       "securityType": "ordinary",
-      "pe": 9.97
+      "pe": 9.97,
+      "oldFinancials": false
     },
     {
       "ticker": "OETI",
@@ -1592,7 +1618,8 @@
       },
       "dataFile": "data/OETI.json",
       "securityType": "ordinary",
-      "pe": 12.16
+      "pe": 12.16,
+      "oldFinancials": false
     },
     {
       "ticker": "ATMI",
@@ -1654,7 +1681,8 @@
       },
       "dataFile": "data/ATMI.json",
       "securityType": "ordinary",
-      "pe": 11.65
+      "pe": 11.65,
+      "oldFinancials": false
     },
     {
       "ticker": "PRFD",
@@ -1716,7 +1744,8 @@
       },
       "dataFile": "data/PRFD.json",
       "securityType": "ordinary",
-      "pe": 13.38
+      "pe": 13.38,
+      "oldFinancials": false
     },
     {
       "ticker": "OFMI",
@@ -1774,7 +1803,8 @@
       },
       "dataFile": "data/OFMI.json",
       "securityType": "ordinary",
-      "pe": 12.83
+      "pe": 12.83,
+      "oldFinancials": false
     },
     {
       "ticker": "OMRF",
@@ -1824,7 +1854,8 @@
       },
       "dataFile": "data/OMRF.json",
       "securityType": "ordinary",
-      "pe": 14.71
+      "pe": 14.71,
+      "oldFinancials": false
     },
     {
       "ticker": "MHAS",
@@ -1882,7 +1913,8 @@
       },
       "dataFile": "data/MHAS.json",
       "securityType": "ordinary",
-      "pe": 15.73
+      "pe": 15.73,
+      "oldFinancials": false
     },
     {
       "ticker": "OOMS",
@@ -1940,7 +1972,8 @@
       },
       "dataFile": "data/OOMS.json",
       "securityType": "ordinary",
-      "pe": 12.5
+      "pe": 12.5,
+      "oldFinancials": false
     },
     {
       "ticker": "SPFI",
@@ -2006,7 +2039,8 @@
       },
       "dataFile": "data/SPFI.json",
       "securityType": "ordinary",
-      "pe": 11.33
+      "pe": 11.33,
+      "oldFinancials": false
     },
     {
       "ticker": "SOMS",
@@ -2076,7 +2110,8 @@
       },
       "dataFile": "data/SOMS.json",
       "securityType": "ordinary",
-      "pe": 14.75
+      "pe": 14.75,
+      "oldFinancials": false
     },
     {
       "ticker": "GFIC",
@@ -2130,7 +2165,8 @@
       },
       "dataFile": "data/GFIC.json",
       "securityType": "ordinary",
-      "pe": 4.53
+      "pe": 4.53,
+      "oldFinancials": false
     },
     {
       "ticker": "SPSI",
@@ -2196,7 +2232,8 @@
       },
       "dataFile": "data/SPSI.json",
       "securityType": "ordinary",
-      "pe": 9.76
+      "pe": 9.76,
+      "oldFinancials": false
     },
     {
       "ticker": "RNSS",
@@ -2267,7 +2304,8 @@
       "dataFile": "data/RNSS.json",
       "securityType": "ordinary",
       "pe": 9.55,
-      "evEbitda": 7.51
+      "evEbitda": 7.51,
+      "oldFinancials": false
     },
     {
       "ticker": "RCCI",
@@ -2337,7 +2375,8 @@
       },
       "dataFile": "data/RCCI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "AAIC",
@@ -2387,7 +2426,8 @@
       },
       "dataFile": "data/AAIC.json",
       "securityType": "ordinary",
-      "pe": 18.55
+      "pe": 18.55,
+      "oldFinancials": false
     },
     {
       "ticker": "DFIN",
@@ -2449,7 +2489,8 @@
       },
       "dataFile": "data/DFIN.json",
       "securityType": "ordinary",
-      "pe": 32.11
+      "pe": 32.11,
+      "oldFinancials": false
     },
     {
       "ticker": "AOFS",
@@ -2519,7 +2560,8 @@
       },
       "dataFile": "data/AOFS.json",
       "securityType": "ordinary",
-      "pe": 13.46
+      "pe": 13.46,
+      "oldFinancials": false
     },
     {
       "ticker": "ORCI",
@@ -2581,7 +2623,8 @@
       },
       "dataFile": "data/ORCI.json",
       "securityType": "ordinary",
-      "pe": 13.77
+      "pe": 13.77,
+      "oldFinancials": false
     },
     {
       "ticker": "GECP",
@@ -2647,7 +2690,8 @@
       },
       "dataFile": "data/GECP.json",
       "securityType": "preference",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "SFMI",
@@ -2717,7 +2761,8 @@
       },
       "dataFile": "data/SFMI.json",
       "securityType": "ordinary",
-      "pe": 16.64
+      "pe": 16.64,
+      "oldFinancials": false
     },
     {
       "ticker": "DICS",
@@ -2779,7 +2824,8 @@
       },
       "dataFile": "data/DICS.json",
       "securityType": "ordinary",
-      "pe": 7.23
+      "pe": 7.23,
+      "oldFinancials": false
     },
     {
       "ticker": "SMNP",
@@ -2837,7 +2883,8 @@
       },
       "dataFile": "data/SMNP.json",
       "securityType": "ordinary",
-      "pe": 26.29
+      "pe": 26.29,
+      "oldFinancials": false
     },
     {
       "ticker": "GECS",
@@ -2855,7 +2902,7 @@
       "isFlagship": false,
       "screener": {
         "pe": 8.89,
-        "pb": 1.17,
+        "pb": 1.68,
         "evToEbitda": 4.89,
         "divYieldPct": 0.0,
         "perf1yPct": 150.0,
@@ -2907,7 +2954,8 @@
       },
       "dataFile": "data/GECS.json",
       "securityType": "ordinary",
-      "pe": 8.89
+      "pe": 8.89,
+      "oldFinancials": false
     },
     {
       "ticker": "UFCI",
@@ -2969,7 +3017,8 @@
       },
       "dataFile": "data/UFCI.json",
       "securityType": "ordinary",
-      "pe": 11.25
+      "pe": 11.25,
+      "oldFinancials": false
     },
     {
       "ticker": "AACT",
@@ -3031,7 +3080,8 @@
       },
       "dataFile": "data/AACT.json",
       "securityType": "ordinary",
-      "pe": 48.33
+      "pe": 48.33,
+      "oldFinancials": false
     },
     {
       "ticker": "OUIC",
@@ -3097,7 +3147,8 @@
       },
       "dataFile": "data/OUIC.json",
       "securityType": "ordinary",
-      "pe": 5.88
+      "pe": 5.88,
+      "oldFinancials": false
     },
     {
       "ticker": "TFCI",
@@ -3167,7 +3218,8 @@
       },
       "dataFile": "data/TFCI.json",
       "securityType": "ordinary",
-      "pe": 7.33
+      "pe": 7.33,
+      "oldFinancials": false
     },
     {
       "ticker": "OQIC",
@@ -3221,7 +3273,8 @@
       },
       "dataFile": "data/OQIC.json",
       "securityType": "ordinary",
-      "pe": 9.14
+      "pe": 9.14,
+      "oldFinancials": false
     },
     {
       "ticker": "ORIC",
@@ -3283,7 +3336,8 @@
       },
       "dataFile": "data/ORIC.json",
       "securityType": "ordinary",
-      "pe": 6.03
+      "pe": 6.03,
+      "oldFinancials": false
     },
     {
       "ticker": "GMPI",
@@ -3341,7 +3395,8 @@
       },
       "dataFile": "data/GMPI.json",
       "securityType": "ordinary",
-      "pe": 10.39
+      "pe": 10.39,
+      "oldFinancials": false
     },
     {
       "ticker": "BWPC",
@@ -3395,7 +3450,8 @@
       },
       "dataFile": "data/BWPC.json",
       "securityType": "ordinary",
-      "pe": 19.88
+      "pe": 19.88,
+      "oldFinancials": false
     },
     {
       "ticker": "AFAI",
@@ -3465,7 +3521,8 @@
       },
       "dataFile": "data/AFAI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "MSPW",
@@ -3527,7 +3584,8 @@
       },
       "dataFile": "data/MSPW.json",
       "securityType": "ordinary",
-      "pe": 9.74
+      "pe": 9.74,
+      "oldFinancials": false
     },
     {
       "ticker": "ONES",
@@ -3597,7 +3655,8 @@
       },
       "dataFile": "data/ONES.json",
       "securityType": "ordinary",
-      "pe": 8.33
+      "pe": 8.33,
+      "oldFinancials": false
     },
     {
       "ticker": "SAHS",
@@ -3667,7 +3726,8 @@
       },
       "dataFile": "data/SAHS.json",
       "securityType": "ordinary",
-      "pe": 8.14
+      "pe": 8.14,
+      "oldFinancials": false
     },
     {
       "ticker": "MFCI",
@@ -3733,7 +3793,8 @@
       },
       "dataFile": "data/MFCI.json",
       "securityType": "ordinary",
-      "pe": 22.33
+      "pe": 22.33,
+      "oldFinancials": false
     },
     {
       "ticker": "AJSP",
@@ -3791,7 +3852,8 @@
       },
       "dataFile": "data/AJSP.json",
       "securityType": "preference",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "DGEN",
@@ -3853,7 +3915,8 @@
       },
       "dataFile": "data/DGEN.json",
       "securityType": "ordinary",
-      "pe": 42.5
+      "pe": 42.5,
+      "oldFinancials": false
     },
     {
       "ticker": "AMAT",
@@ -3911,7 +3974,8 @@
       },
       "dataFile": "data/AMAT.json",
       "securityType": "ordinary",
-      "pe": 4.52
+      "pe": 4.52,
+      "oldFinancials": false
     },
     {
       "ticker": "OCCI",
@@ -3981,7 +4045,8 @@
       },
       "dataFile": "data/OCCI.json",
       "securityType": "ordinary",
-      "pe": 31.65
+      "pe": 31.65,
+      "oldFinancials": false
     },
     {
       "ticker": "KPCS",
@@ -4039,7 +4104,8 @@
       },
       "dataFile": "data/KPCS.json",
       "securityType": "liquidation",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "TAOI",
@@ -4101,7 +4167,8 @@
       },
       "dataFile": "data/TAOI.json",
       "securityType": "ordinary",
-      "pe": 32.5
+      "pe": 32.5,
+      "oldFinancials": false
     },
     {
       "ticker": "SHRQ",
@@ -4159,7 +4226,8 @@
       },
       "dataFile": "data/SHRQ.json",
       "securityType": "ordinary",
-      "pe": 32.4
+      "pe": 32.4,
+      "oldFinancials": false
     },
     {
       "ticker": "NGCI",
@@ -4226,7 +4294,8 @@
       "dataFile": "data/NGCI.json",
       "securityType": "ordinary",
       "evEbitda": 11.15,
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "AMCI",
@@ -4292,7 +4361,8 @@
       },
       "dataFile": "data/AMCI.json",
       "securityType": "ordinary",
-      "pe": 55.0
+      "pe": 55.0,
+      "oldFinancials": false
     },
     {
       "ticker": "BACS",
@@ -4346,7 +4416,8 @@
       },
       "dataFile": "data/BACS.json",
       "securityType": "ordinary",
-      "pe": 16.88
+      "pe": 16.88,
+      "oldFinancials": false
     },
     {
       "ticker": "AFIC",
@@ -4408,7 +4479,8 @@
       },
       "dataFile": "data/AFIC.json",
       "securityType": "ordinary",
-      "pe": 6.14
+      "pe": 6.14,
+      "oldFinancials": false
     },
     {
       "ticker": "MCDE",
@@ -4466,7 +4538,8 @@
       },
       "dataFile": "data/MCDE.json",
       "securityType": "ordinary",
-      "pe": 5.5
+      "pe": 5.5,
+      "oldFinancials": false
     },
     {
       "ticker": "OEIO",
@@ -4529,7 +4602,8 @@
       "dataFile": "data/OEIO.json",
       "securityType": "ordinary",
       "pe": 99.0,
-      "evEbitda": 155.64
+      "evEbitda": 155.64,
+      "oldFinancials": true
     },
     {
       "ticker": "BRDE",
@@ -4591,7 +4665,8 @@
       },
       "dataFile": "data/BRDE.json",
       "securityType": "ordinary",
-      "pe": 7.69
+      "pe": 7.69,
+      "oldFinancials": false
     },
     {
       "ticker": "DTCS",
@@ -4657,7 +4732,8 @@
       },
       "dataFile": "data/DTCS.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "GHOS",
@@ -4715,7 +4791,8 @@
       },
       "dataFile": "data/GHOS.json",
       "securityType": "ordinary",
-      "pe": 28.33
+      "pe": 28.33,
+      "oldFinancials": false
     },
     {
       "ticker": "OCHL",
@@ -4782,7 +4859,8 @@
       "dataFile": "data/OCHL.json",
       "securityType": "ordinary",
       "pe": 7.23,
-      "evEbitda": 8.14
+      "evEbitda": 8.14,
+      "oldFinancials": false
     },
     {
       "ticker": "AMAN",
@@ -4836,7 +4914,8 @@
       },
       "dataFile": "data/AMAN.json",
       "securityType": "ordinary",
-      "pe": 27.0
+      "pe": 27.0,
+      "oldFinancials": false
     },
     {
       "ticker": "AJSS",
@@ -4854,7 +4933,7 @@
       "isFlagship": false,
       "screener": {
         "pe": 22.64,
-        "pb": 0.7,
+        "pb": 1.27,
         "evToEbitda": 18.1,
         "divYieldPct": 8.03,
         "perf1yPct": 31.05,
@@ -4906,7 +4985,8 @@
       },
       "dataFile": "data/AJSS.json",
       "securityType": "ordinary",
-      "pe": 22.64
+      "pe": 22.64,
+      "oldFinancials": false
     },
     {
       "ticker": "NDTI",
@@ -4976,7 +5056,8 @@
       },
       "dataFile": "data/NDTI.json",
       "securityType": "ordinary",
-      "pe": 23.57
+      "pe": 23.57,
+      "oldFinancials": false
     },
     {
       "ticker": "UBAR",
@@ -4994,7 +5075,7 @@
       "isFlagship": false,
       "screener": {
         "pe": null,
-        "pb": 3.39,
+        "pb": 2.31,
         "evToEbitda": 104.81,
         "divYieldPct": 0.0,
         "perf1yPct": null,
@@ -5030,7 +5111,8 @@
       },
       "dataFile": "data/UBAR.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "SIHC",
@@ -5096,7 +5178,8 @@
       },
       "dataFile": "data/SIHC.json",
       "securityType": "ordinary",
-      "pe": 2.66
+      "pe": 2.66,
+      "oldFinancials": false
     },
     {
       "ticker": "NRED",
@@ -5166,7 +5249,8 @@
       },
       "dataFile": "data/NRED.json",
       "securityType": "ordinary",
-      "pe": 13.83
+      "pe": 13.83,
+      "oldFinancials": false
     },
     {
       "ticker": "OPCI",
@@ -5236,7 +5320,8 @@
       },
       "dataFile": "data/OPCI.json",
       "securityType": "ordinary",
-      "pe": 33.57
+      "pe": 33.57,
+      "oldFinancials": false
     },
     {
       "ticker": "MCTI",
@@ -5302,7 +5387,8 @@
       },
       "dataFile": "data/MCTI.json",
       "securityType": "ordinary",
-      "pe": 5.65
+      "pe": 5.65,
+      "oldFinancials": false
     },
     {
       "ticker": "NBII",
@@ -5360,7 +5446,8 @@
       },
       "dataFile": "data/NBII.json",
       "securityType": "ordinary",
-      "pe": 6.44
+      "pe": 6.44,
+      "oldFinancials": false
     },
     {
       "ticker": "FINC",
@@ -5422,7 +5509,8 @@
       },
       "dataFile": "data/FINC.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "SOMP",
@@ -5472,7 +5560,8 @@
       },
       "dataFile": "data/SOMP.json",
       "securityType": "preference",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "SHPS",
@@ -5489,7 +5578,7 @@
       "marketCapFmt": "OMR 5.16M",
       "isFlagship": false,
       "screener": {
-        "pe": 0.31,
+        "pe": null,
         "pb": 0.87,
         "evToEbitda": 0.5,
         "divYieldPct": 0.0,
@@ -5497,7 +5586,7 @@
         "revenueOmr": 14077000.0,
         "netProfitOmr": 16780000.0,
         "netMarginPct": 119.2,
-        "roePct": 520.0,
+        "roePct": null,
         "roaPct": 62.7,
         "revGrowthPct": 238.5,
         "npGrowthPct": -23.7,
@@ -5534,7 +5623,8 @@
       },
       "dataFile": "data/SHPS.json",
       "securityType": "ordinary",
-      "pe": 0.31
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "CMII",
@@ -5604,7 +5694,8 @@
       },
       "dataFile": "data/CMII.json",
       "securityType": "ordinary",
-      "pe": 549.32
+      "pe": 549.32,
+      "oldFinancials": false
     },
     {
       "ticker": "FSCI",
@@ -5662,7 +5753,8 @@
       },
       "dataFile": "data/FSCI.json",
       "securityType": "ordinary",
-      "pe": 47.2
+      "pe": 47.2,
+      "oldFinancials": false
     },
     {
       "ticker": "MTMI",
@@ -5732,7 +5824,8 @@
       },
       "dataFile": "data/MTMI.json",
       "securityType": "ordinary",
-      "pe": 11.14
+      "pe": 11.14,
+      "oldFinancials": false
     },
     {
       "ticker": "MGMC",
@@ -5786,7 +5879,8 @@
       },
       "dataFile": "data/MGMC.json",
       "securityType": "ordinary",
-      "pe": 2.94
+      "pe": 2.94,
+      "oldFinancials": false
     },
     {
       "ticker": "OFCI",
@@ -5811,7 +5905,7 @@
         "revenueOmr": 2191800.0,
         "netProfitOmr": -2366312.0,
         "netMarginPct": -108.0,
-        "roePct": -400.1,
+        "roePct": null,
         "roaPct": -38.1,
         "revGrowthPct": -54.9,
         "npGrowthPct": 30.9,
@@ -5840,7 +5934,8 @@
       },
       "dataFile": "data/OFCI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "HMCI",
@@ -5906,7 +6001,8 @@
       },
       "dataFile": "data/HMCI.json",
       "securityType": "ordinary",
-      "pe": 4.14
+      "pe": 4.14,
+      "oldFinancials": false
     },
     {
       "ticker": "DBCI",
@@ -5976,7 +6072,8 @@
       },
       "dataFile": "data/DBCI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "AMII",
@@ -6038,7 +6135,8 @@
       },
       "dataFile": "data/AMII.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "DBIH",
@@ -6100,7 +6198,8 @@
       },
       "dataFile": "data/DBIH.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "OEFI",
@@ -6154,7 +6253,8 @@
       },
       "dataFile": "data/OEFI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "GICI",
@@ -6212,7 +6312,8 @@
       },
       "dataFile": "data/GICI.json",
       "securityType": "ordinary",
-      "pe": 17.5
+      "pe": 17.5,
+      "oldFinancials": false
     },
     {
       "ticker": "NMWI",
@@ -6278,7 +6379,8 @@
       },
       "dataFile": "data/NMWI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "OOMP",
@@ -6328,7 +6430,8 @@
       },
       "dataFile": "data/OOMP.json",
       "securityType": "preference",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "NAPI",
@@ -6394,7 +6497,8 @@
       },
       "dataFile": "data/NAPI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "HECI",
@@ -6460,7 +6564,8 @@
       },
       "dataFile": "data/HECI.json",
       "securityType": "liquidation",
-      "pe": null
+      "pe": null,
+      "oldFinancials": true
     },
     {
       "ticker": "ABMI",
@@ -6530,7 +6635,8 @@
       },
       "dataFile": "data/ABMI.json",
       "securityType": "liquidation",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "OSCI",
@@ -6600,7 +6706,8 @@
       },
       "dataFile": "data/OSCI.json",
       "securityType": "liquidation",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "ABHS",
@@ -6658,7 +6765,8 @@
       },
       "dataFile": "data/ABHS.json",
       "securityType": "liquidation",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "CGPI",
@@ -6712,7 +6820,8 @@
       },
       "dataFile": "data/CGPI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "DVOD",
@@ -6774,7 +6883,8 @@
       },
       "dataFile": "data/DVOD.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "GSCI",
@@ -6828,7 +6938,8 @@
       },
       "dataFile": "data/GSCI.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "OFII",
@@ -6878,7 +6989,8 @@
       },
       "dataFile": "data/OFII.json",
       "securityType": "ordinary",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     },
     {
       "ticker": "OMCI",
@@ -6940,7 +7052,8 @@
       },
       "dataFile": "data/OMCI.json",
       "securityType": "liquidation",
-      "pe": null
+      "pe": null,
+      "oldFinancials": false
     }
   ]
 }
