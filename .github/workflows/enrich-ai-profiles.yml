@@ -92,6 +92,9 @@ jobs:
           git pull --rebase origin main
           git push
 
+      - name: Run calculation tests
+        run: npm test
+
       # Do not run sync_all_msx.py here: it rebuilds company JSONs without the manual corrections (CLAUDE.md section 6)
       - name: Build dist/ from committed data (runs build.mjs publish checks)
         run: npm run build

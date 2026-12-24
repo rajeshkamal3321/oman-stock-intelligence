@@ -44,6 +44,9 @@ jobs:
         if: github.event_name != 'push'
         run: python3 scripts/audit_financials.py --summary
 
+      - name: Run calculation tests
+        run: npm test
+
       - name: Build lightweight static dist/ bundle
         run: npm run build
 

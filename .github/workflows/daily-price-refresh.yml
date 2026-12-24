@@ -39,6 +39,9 @@ jobs:
       - name: Refresh all 113 live MSX quotes & run publish checks
         run: python3 scripts/daily_price_refresh.py
 
+      - name: Run calculation tests
+        run: npm test
+
       - name: Build static dist/ bundle (runs build.mjs publish checks)
         run: npm run build
 

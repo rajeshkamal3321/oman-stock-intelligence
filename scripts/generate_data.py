@@ -18,6 +18,8 @@ import os
 import re
 from datetime import datetime, timedelta
 
+from shared_calc import bank_cost_to_income
+
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(WORKSPACE, "data")
 RAW_DIR = "/Users/rajesh/.gemini/antigravity/brain/19e417e8-4296-4db5-a420-639a61d8dd0e/scratch/raw_msx_mcd"
@@ -64,7 +66,7 @@ COMPANY_VERIFIED = {
             {"year": "FY2022", "opInc": 480965000, "nii": 344855000, "netProfit": 200753000, "assets": 12775982000, "loans": 9416894000, "deposits": 8646821000, "equity": 1726804000, "totalEquity": 2232124000, "opEx": 244465000, "eps": 0.026, "dps": 0.0150},
             {"year": "FY2023", "opInc": 513271000, "nii": 374822000, "netProfit": 212446000, "assets": 13673371000, "loans": 9877110000, "deposits": 9437792000, "equity": 1849535000, "totalEquity": 2354855000, "opEx": 261051000, "eps": 0.025, "dps": 0.0155},
             {"year": "FY2024", "opInc": 543701000, "nii": 397701000, "netProfit": 225580000, "assets": 13911955000, "loans": 10237448000, "deposits": 9777068000, "equity": 1939513000, "totalEquity": 2444833000, "opEx": 273668000, "eps": 0.027, "dps": 0.0165},
-            {"year": "FY2025", "opInc": 588284000, "nii": 413005000, "netProfit": 255535000, "assets": 15129096000, "loans": 10742405000, "deposits": 10430281000, "equity": 2086806000, "totalEquity": 2592126000, "opEx": 223251000, "impairment": 60969000, "eps": 0.031, "nav": 0.278, "dps": 0.0180},
+            {"year": "FY2025", "opInc": 588284000, "nii": 413005000, "netProfit": 255535000, "assets": 15129096000, "loans": 10742405000, "deposits": 10430281000, "equity": 2086806000, "totalEquity": 2592126000, "opEx": 284220000, "impairment": 60969000, "eps": 0.031, "nav": 0.278, "dps": 0.0180},
         ],
         "q3_2026": {
             "period": "9M 2026 (Ended 30 Sep 2026)",
@@ -823,7 +825,7 @@ def main():
 
         if is_bank:
             ldr_q3 = (q3["loans"] / q3["deposits"] * 100) if q3["deposits"] > 0 else 0.0
-            cir_fy25 = (fy25["opEx"] / fy25["opInc"] * 100) if fy25["opInc"] > 0 else 0.0
+            cir_fy25 = bank_cost_to_income(fy25["opInc"], fy25["opEx"], fy25.get("impairment"))
             opinc_yoy_9m = ((q3["opInc"] - q3["opIncPrior"]) / q3["opIncPrior"] * 100) if q3["opIncPrior"] else 0.0
             valuation_cards = [
                 {"label": "Market Cap", "value": fmt_omr_large(mcap_omr), "sub": f"Shares: {fmt_shares(shares_out_raw)}", "status": "positive"},
@@ -835,7 +837,7 @@ def main():
                 {"label": "Net Loans & Financing", "value": fmt_omr_large(q3["loans"]), "sub": f"Q3 26 (FY25: {fmt_omr_large(fy25['loans'])})", "status": "positive"},
                 {"label": "Customer Deposits", "value": fmt_omr_large(q3["deposits"]), "sub": f"Q3 26 (FY25: {fmt_omr_large(fy25['deposits'])})", "status": "positive"},
                 {"label": "Total Assets (Q3 26)", "value": fmt_omr_large(q3["assets"]), "sub": f"Equity: {fmt_omr_large(q3['totalEquity'])}", "status": "positive"},
-                {"label": "Loan-to-Deposit Ratio", "value": f"{ldr_q3:.1f}%", "sub": f"Cost/Inc (FY25): {cir_fy25:.1f}%", "status": "neutral"},
+                {"label": "Loan-to-Deposit Ratio", "value": f"{ldr_q3:.1f}%", "sub": f"Cost/Inc (FY25): {cir_fy25:.1f}%" if cir_fy25 is not None else "Cost/Inc (FY25): N/A", "status": "neutral"},
                 {"label": "Return on Equity (FY25)", "value": f"{roe_fy25:.1f}%" if roe_fy25 else "N/A", "sub": f"ROA: {roa_fy25:.2f}% • CAR: {cfg.get('car','N/A')}", "status": "positive"},
                 {"label": "Cash Dividend Yield", "value": f"{div_yield_pct:.2f}%", "sub": f"DPS: OMR {dps:.4f}", "status": "positive"},
             ]

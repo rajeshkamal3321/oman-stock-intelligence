@@ -1,0 +1,140 @@
+"""Run with: npm test (or python3 -m unittest discover -s tests)."""
+
+import copy
+import datetime
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import daily_price_refresh as daily  # noqa: E402
+import shared_calc as calc  # noqa: E402
+import sync_all_msx as sync  # noqa: E402
+
+
+def load(name):
+    with open(os.path.join(ROOT, "data", f"{name}.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+class Returns(unittest.TestCase):
+    def test_same_calendar_day(self):
+        r = calc.calendar_returns(["2025-12-24", "2026-06-24", "2026-09-24", "2026-11-24", "2026-12-24"], [1.0, 2.0, 2.5, 4.0, 5.0])
+        self.assertEqual([r[k]["pct"] for k in ("1m", "3m", "6m", "1y")], [25.0, 100.0, 150.0, 400.0])
+        self.assertEqual(r["1y"]["baseDate"], "2025-12-24")
+
+    def test_uses_last_close_before_a_weekend(self):
+        r = calc.calendar_returns(["2026-11-19", "2026-11-25", "2026-12-21"], [2.0, 9.0, 3.0])
+        self.assertEqual((r["1m"]["targetDate"], r["1m"]["baseDate"], r["1m"]["pct"]), ("2026-11-21", "2026-11-19", 50.0))
+
+    def test_month_end_and_leap_year(self):
+        self.assertEqual(calc.months_before(datetime.date(2026, 3, 31), 1), datetime.date(2026, 2, 28))
+        self.assertEqual(calc.months_before(datetime.date(2028, 2, 29), 12), datetime.date(2027, 2, 28))
+        self.assertEqual(calc.months_before(datetime.date(2026, 1, 15), 1), datetime.date(2025, 12, 15))
+        self.assertEqual(calc.months_before(datetime.date(2026, 12, 24), 12), datetime.date(2025, 12, 24))
+
+    def test_new_listing_has_no_one_year_return(self):
+        r = calc.calendar_returns(["2026-07-08", "2026-12-24"], [0.192, 0.203])
+        self.assertIsNone(r["1y"]["pct"])
+        self.assertIn("history starts 2026-07-08", r["1y"]["reason"])
+
+    def test_stale_starting_price_is_not_used(self):
+        r = calc.calendar_returns(["2024-01-10", "2026-12-24"], [1.0, 2.0])
+        self.assertIsNone(r["1y"]["pct"])
+        self.assertIn("2024-01-10", r["1y"]["reason"])
+
+    def test_thirty_day_limit(self):
+        self.assertEqual(calc.calendar_returns(["2025-11-24", "2026-12-24"], [1.0, 2.0])["1y"]["pct"], 100.0)
+        self.assertIsNone(calc.calendar_returns(["2025-11-23", "2026-12-24"], [1.0, 2.0])["1y"]["pct"])
+
+    def test_dormant_and_empty(self):
+        r = calc.calendar_returns(["2010-07-11", "2011-07-11"], [1.0, 1.25], dormant=True)
+        self.assertEqual(r["1y"], {"pct": None, "reason": "No current price: last traded 2011-07-11"})
+        self.assertEqual(calc.calendar_returns([], [])["1m"], {"pct": None, "reason": "No price history on msx.om"})
+
+    def test_check_catches_errors(self):
+        good = {"series": {"fullDates": ["2025-12-24", "2026-12-24"], "prices": [1.0, 2.0]}}
+        good["returns"] = calc.calendar_returns(good["series"]["fullDates"], good["series"]["prices"])
+        sc = {}
+        daily.set_screener_1y(sc, good["returns"])
+        self.assertEqual(calc.check_returns(good, sc), [])
+        self.assertTrue(calc.check_returns(good, {"perf1yPct": 99.0}))
+        for change in ({"pct": 90.0}, {"baseDate": "2025-12-20"}, {"basePrice": 1.5}, {"pct": None}, {"pct": None, "reason": "x"}):
+            bad = copy.deepcopy(good)
+            bad["returns"]["1y"].update(change)
+            bad_sc = {}
+            daily.set_screener_1y(bad_sc, bad["returns"])
+            self.assertTrue(calc.check_returns(bad, bad_sc), change)
+
+
+class BankRatios(unittest.TestCase):
+    # Filed figures (OMR): operating income, total operating expenses, impairment -> cost-to-income
+    FILED_FY2025 = {
+        "BKMB": (588284000, 284220000, 60969000, 37.9),
+        "BKSB": (252477000, 137764000, 26232000, 44.2),
+        "NBOB": (163494000, 80931000, 14515000, 40.6),
+        "BKDB": (169784000, 111364000, 30204000, 47.8),
+        "ABOB": (117754000, 64434000, 15465000, 41.6),
+        "OAB": (138984000, 98149000, 22905000, 54.1),
+        "BKNZ": (62654000, 39403000, 8530000, 49.3),
+    }
+
+    def test_formula_against_filings(self):
+        for tk, (inc, ex, imp, want) in self.FILED_FY2025.items():
+            self.assertEqual(calc.bank_cost_to_income(inc, ex, imp), want, tk)
+            self.assertAlmostEqual(calc.bank_pre_provision_margin(inc, ex, imp), 100 - want, places=1)
+
+    def test_impairment_reversal_and_missing(self):
+        self.assertEqual(calc.bank_cost_to_income(100, 40, -5), 45.0)
+        self.assertIsNone(calc.bank_cost_to_income(100, 40, None))
+        self.assertIsNone(calc.bank_cost_to_income(0, 40, 5))
+
+    def test_stored_banks_match_filings(self):
+        for tk, (inc, ex, imp, want) in self.FILED_FY2025.items():
+            d = load(tk)
+            rows = {r["key"]: r.get("values") for s in ("incomeStatement", "keyStats") for r in d["statements"][s]}
+            self.assertEqual([rows[k]["FY2025"] for k in ("opInc", "opEx", "impairment", "cir")], [inc, ex, imp, want], tk)
+            self.assertEqual(calc.check_bank_ratios(d), [], tk)
+
+    def test_check_catches_costs_already_without_impairment(self):
+        d = load("BKMB")
+        next(r for r in d["statements"]["incomeStatement"] if r["key"] == "opEx")["values"]["FY2025"] = 223251000
+        self.assertTrue(calc.check_bank_ratios(d))
+
+    def test_sync_reads_the_impairment_line(self):
+        text = "Total operating income   200,000   100,000\nImpairment loss (reversal of impairment loss) recognised in profit or loss   20,000   (5,000)\nTotal operating expenses   90,000   60,000\n"
+        self.assertEqual(sync.parse_xbrl_statement_text(text, sync.IS_PATTERNS)["impairment"], (20000.0, -5000.0))
+
+
+class ShareCounts(unittest.TestCase):
+    PAGE = '<script>var x = [{"ISINCode":"OM1","SecuritySymbol":"BKMB","TotalNoOfShares":1000},{"ISINCode":"OM2","SecuritySymbol":"ABC ","TotalNoOfShares":"2,500"}];</script>'
+
+    def test_parses_the_mcd_page(self):
+        self.assertEqual(daily.parse_mcd_shares(self.PAGE), {"BKMB": ("OM1", 1000), "ABC": ("OM2", 2500)})
+
+    def test_flags_without_changing_anything(self):
+        d = {"sharesOutRaw": 900, "isin": "OM1", "marketCapOmr": 90.0}
+        before = copy.deepcopy(d)
+        self.assertEqual(daily.share_count_flag(d, ("OM1", 1000), "2026-12-24")["mcd"], 1000)
+        self.assertEqual(d, before)
+        self.assertIsNone(daily.share_count_flag(d, ("OM1", 900), "2026-12-24"))
+        self.assertIsNone(daily.share_count_flag(d, ("OTHER", 1000), "2026-12-24"))
+
+
+class DormantCards(unittest.TestCase):
+    def test_says_when_it_last_traded(self):
+        d = {"priceDate": "2011-07-11", "valuation": [{"label": "Market Cap", "value": "OMR 1M"}, {"label": "EV / EBITDA (FY2025)", "value": "Not meaningful", "sub": "P/B: 0.56x"}, {"label": "Revenue (FY2025)", "value": "OMR 9.51M"}]}
+        daily.blank_price_cards(d)
+        self.assertEqual([c.get("reason") for c in d["valuation"]], ["No current price: last traded 2011-07-11"] * 2 + [None])
+        self.assertEqual(d["valuation"][1]["value"], "N/A")
+
+
+class PublishedData(unittest.TestCase):
+    def test_every_company_passes_the_publish_checks(self):
+        daily.run_publish_checks(load("index"))
+
+
+if __name__ == "__main__":
+    unittest.main()

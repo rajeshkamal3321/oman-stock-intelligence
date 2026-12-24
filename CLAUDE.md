@@ -23,6 +23,7 @@ Features:
 ├── requirements.txt                  # Python deps for CI (requests, pypdf, etc.)
 ├── scripts/
 │   ├── build.mjs                     # Static bundle builder -> dist/ + strict publish checks
+│   ├── shared_calc.py                # Shared formulas: calendar returns, bank cost-to-income, and their checks
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
 │   ├── apply_enrichment.py           # Copies transcripts & AI enrichment into company JSONs (no full sync)
@@ -40,6 +41,7 @@ Features:
 │   ├── sync-msx.yml                  # Push/manual deploy (NO schedule; shares concurrency group)
 │   ├── transcribe-earnings.yml       # Weekly zero-credit transcription runner
 │   └── enrich-ai-profiles.yml        # Optional AI profile enrichment
+├── tests/                            # `npm test`: calculations, publish checks, overview card sources
 ├── docs/ROADMAP.md                   # Owner's brief, phase status and Step 0 findings
 ├── src/                              # Tailwind CSS source
 ├── wrangler.toml                     # Cloudflare Pages config
@@ -50,7 +52,7 @@ Features:
 - `index.html` reads `?ticker=<SYM>` and `?view=screener`; otherwise it shows the home page. Theme and currency are saved in `localStorage` (`cv-theme`, `cv-currency`).
 - Data is stored in OMR. USD is converted in the browser at the fixed peg, 1 OMR = 2.6008 USD.
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
-- `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows the formula for an overview card.
+- `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
 - `./assets/` (CSS, Chart.js, Lucide, jsPDF, fonts) exists only after `npm run build`, so previews need Node.
 
 ---
@@ -63,14 +65,16 @@ Features:
   - Identity: `ticker`, `name`, `exchange`, `market`, `isin`, `sectorGroup`, `sector`, `dataFile` (`"data/<TICKER>.json"`), `securityType` (`"ordinary"` | `"preference"` | `"liquidation"`), `isFlagship` *(internal sorting only; UI labels removed)*
   - Market: `price`, `dayChange`, `dayChangePct`, `marketCapOmr`, `marketCapFmt`, `lastTradeDate` (`YYYY-MM-DD` from `series.fullDates[-1]`), `oldFinancials` (`bool`)
   - `screener` *(single source of truth synced strictly from `data/<TICKER>.json` `valuation` cards)*:
-    - `pe`, `pb`, `evToEbitda`, `divYieldPct`, `perf1yPct`, `roePct`, `roaPct`, `netMarginPct`, `revGrowthPct`, `npGrowthPct`, `revenueOmr`, `netProfitOmr`, `totalDebtOmr`, `netDebtOmr`, `debtToEbitda`, `debtToEquity`, `interestCoverage`, `hasBonds`, `omaniPct`, `foreignPct`, `majorTotalPct`, `shareholderCount`, `topHolders`, `topHolderLabel`, `boardOnWeb`, `paidAboveEarnings`, `pbUnverified`
+    - `pe`, `pb`, `evToEbitda`, `divYieldPct`, `perf1yPct` (with `perf1yReason` when `null`), `roePct`, `roaPct`, `netMarginPct`, `revGrowthPct`, `npGrowthPct`, `revenueOmr`, `netProfitOmr`, `totalDebtOmr`, `netDebtOmr`, `debtToEbitda`, `debtToEquity`, `interestCoverage`, `hasBonds`, `omaniPct`, `foreignPct`, `majorTotalPct`, `shareholderCount`, `topHolders`, `topHolderLabel`, `boardOnWeb`, `paidAboveEarnings`, `pbUnverified`
 
 ### `data/<TICKER>.json`
 - Core: `ticker`, `name`, `isin`, `sector`, `sectorGroup`, `market`, `securityType`, `ceo`, `website`, `msxUrl`, `auditor`, `faceValue`, `highlights[]`
 - Quotes & dates: `price`, `prevClose`, `dayChange`, `dayChangePct`, `volume`, `volumeRaw`, `turnover`, `turnoverOmr`, `volatility` (annualized 1Y from `series.prices`), `marketCapOmr`, `marketCapFmt`, `low52w`, `high52w`, `dpsOmr`, `dividendYieldPct`, `priceDate` (MSX trading date from `series.fullDates[-1]`), `lastUpdated` (download time in `GST`), `dormant` (`bool`), `staleQuote` (`bool`, last trade > 30 days ago), `oldFinancials` (`bool`), `paidAboveEarnings` (`bool`), `pbUnverified` (`bool`)
 - Raw EV fields: `netDebtNumeric`, `minorityInterestNumeric`, `evNumeric`
-- `series`: `dates`, `fullDates` (**not** `rawDates`), `prices`, `volumes`, `sma50`, `sma200`, `benchmarkIndexed`, `benchmarkLabel`
-- `valuation[]`: overview KPI cards (`label`, `value`, `sub`, `status`)
+- `series`: `dates`, `fullDates` (**not** `rawDates`), `prices`, `volumes`, `sma50`, `sma200`
+- `returns`: `asOf` plus `1m`/`3m`/`6m`/`1y`, each `{pct, targetDate, baseDate, basePrice}` or `{pct: null, reason}`. Price only, split-adjusted. The start is the last close on or before the calendar date, at most 30 days older. Page, screener, PDF and CSV only display these values.
+- `shareCountFlag` (only when MCD's issued shares differ from `sharesOutRaw`): `stored`, `mcd`, `checked`, `sourceUrl`
+- `valuation[]`: overview KPI cards (`label`, `value`, `sub`, `status`, and `reason` when there is no current price)
 - `statements`: `periods[]`, `periodSources` (exact MSX filing URLs per period), `incomeStatement[]`, `balanceSheet[]`, `cashFlow[]`, `keyStats[]`
 - `governance`: `board[]`, `management[]`, `ownership`
 - `disclosures[]`, `filings[]`, `debtProfile`, `earningsDiscussions[]` (capped at 4 newest-first; includes `links[]`, `transcript`, `transcriptSource`, `transcriptLang`, `summary`, `summarySource`)
@@ -84,8 +88,8 @@ Features:
    - Runs `python3 scripts/daily_price_refresh.py` (`max_workers=4`, retries with backoff) against:
      - `https://www.msx.om/snapshot.aspx/company` (live quotes, volume, turnover)
      - `https://www.msx.om/company-chart-data.aspx?s=<SYM>` (rolling 1Y chart history; no invented days)
-     - Best-effort `mcd.om` `ListedInstrumentsInfo` share-count check
-   - Runs **all publish checks** in both `daily_price_refresh.py` and `scripts/build.mjs`.
+     - Best-effort `mcd.om` `ListedInstrumentsInfo` share-count check: a difference is only flagged on the company page. Market cap keeps the stored count until the owner reviews it.
+   - Runs `npm test` (every deploying workflow does) and **all publish checks** in both `daily_price_refresh.py` and `scripts/build.mjs`.
    - Commits updated `data/` back to `main` (`permissions: contents: write`) and deploys `dist/` to Cloudflare Pages.
    - Shares `concurrency: { group: msx-deploy, cancel-in-progress: false, queue: max }` with all other workflows (`queue: max` keeps every waiting run).
 
@@ -109,10 +113,12 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 4. **Price / BVPS consistency:** `|price / displayedBVPS - displayedPB| <= max(0.05, 0.04 * displayedPB)` (skipped when `pbUnverified`).
 5. **52-week range:** For active (`!dormant`) stocks with `price > 0`, `low52w <= price <= high52w`.
 6. **Enterprise Value formula:** For active stocks with raw EV fields, `EV == marketCap + netDebtNumeric + minorityInterestNumeric` (within `max(1000, 1%)`).
-7. **1Y return parity:** `|screener.perf1yPct - ((prices[-1] - prices[0]) / prices[0] * 100)| <= 0.15`.
+7. **Returns:** 1M/3M/6M/1Y start from the last close on or before the calendar date (at most 30 days older), match their prices within `0.15`, and equal the screener. Every N/A has a reason, and N/A is rejected when a usable price exists.
 8. **Daily change parity:** For active stocks with `volume > 0`, `price > 0`, `prevClose > 0`, `|round(price - prevClose, 3) - dayChange| <= 0.002`.
 9. **No third-party CDNs** in `index.html` (all vendor JS/fonts self-hosted).
 10. **Manual corrections present:** every correction listed in `scripts/manual_corrections.json` must be in the data (blocks a full sync that dropped them). Edit that file when retiring a correction.
+11. **Bank ratios:** cost-to-income = (total operating expenses − impairment) ÷ operating income for all seven banks and every period; operating income − total operating expenses = profit before tax.
+12. **Dormant shares:** Market Cap and Enterprise Value cards say when the share last traded.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -120,13 +126,14 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 
 ## 6. Manual Corrections & Special Cases
 - **`VOES` (Voltamp) share split:** 10:1 split (`faceValue OMR 0.010`). Overview EPS must match split-adjusted statement EPS (`OMR 0.0153`, never pre-split `0.153`).
+- **Bank cost-to-income:** filings include impairment in "Total operating expenses". Store the filed total in `opEx`, the impairment in `impairment`, and let `shared_calc.py` subtract it. Never store a cost total that already leaves it out (`BKMB` FY2025 used to).
 - **`OTEL` (Omantel) minority interest:** Consolidated FY2025 net profit (`OMR 371M`) includes ~`OMR 282.6M` belonging to minorities. **P/E** uses `price / Basic EPS` (`0.118`), **ROE** uses `EPS × shares / attributable equity`, **EV** includes Minority Interest (~`OMR 2.27B`), and the Net Profit card is labeled **`Net Profit — Group (FY2025)`**.
 - **Preference shares (`securityType: "preference"`):** `GECP`, `AJSP`, `OOMP`, `SOMP`. **Liquidation (`securityType: "liquidation"`):** `ABHS`, `ABMI`, `HECI`, `KPCS`, `OMCI`, `OSCI`.
 - **`AJSS`, `GECS`, `OMVS` book value:** `totalEquity` includes preference shares (`AJSS`/`GECS`) or perpetual Tier-1 securities (`OMVS`, `OMR 110.72M`). Displayed BVPS uses ordinary-shareholder equity (`0.196`, `0.095`, `0.225`).
 - **`OQIC`:** Corrupt `Q26_CUR.nav` (held P/B `0.76`) cleared to `null`; uses FY2025 BVPS (`0.2525`).
 - **`FINC` / `SHPS`:** `Q26_CUR.nav` corrected from attributable equity / shares (`0.084` / `0.298`). Never hardcode `SHPS` `0.298` — read from `statements.balanceSheet` `nav`.
 - **`SHPS` & `OFCI` outliers:** `SHPS` (`P/E 0.31x`, `ROE 520%`, extraordinary profit) and `OFCI` (`ROE -400.1%`, near-zero/eroded equity) display **`Not meaningful`** and are `null` in `screener`.
-- **`HMCI`:** its EV/EBITDA was `Not meaningful` (negative EV). While it is dormant, price-based cards show `N/A` because there is no current price. Proposed: show that reason on the card.
+- **`HMCI`:** its EV/EBITDA was `Not meaningful` (negative EV). While it is dormant, price-based cards show `N/A` with `No current price: last traded 2011-07-11` (all dormant shares work this way).
 - **`UBAR` unverified P/B:** `pbUnverified: true`; reported BVPS (`0.051`) implies ~54.5M shares vs. MSX's `80.02M`. Marked **`Unverified: share count differs from filing`** and `screener.pb = null` until Q3 2026 filing is verified.
 - **`OEIO` & `HECI` old financials:** Latest audited FY is `FY2023`; flagged `oldFinancials: true`, shown with `OLD` badge in Screener, and **excluded from the High Dividend preset**.
 - **`BKMB` (Bank Muscat) ROE:** Displays **`11.2% (Calc)`** (`Closing eq.`) alongside **`Bank reported: 13.57% (AR 2025)`** (average equity basis).
@@ -141,12 +148,10 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 ---
 
 ## 7. Known Problems
-- **`mcd.om` share-count check:** `daily_price_refresh.py` parses the `ListedInstrumentsInfo` HTML page as JSON, so it probably never works. It logs "unavailable" and uses stored share counts.
-- **"MSX 30 Index" chart line** is not the official index: it averages today's 30 largest companies and only a full sync updates it.
-- **Bank cost-to-income (`cir`)** is not comparable: `BKMB` FY2025 leaves out impairment, while other periods and banks appear to include it.
-- **`perf1yPct`** covers less than a year when the stored price history is shorter (e.g. `OMIF`, from July 2026).
-- **Overview source popups** say "Calculated Formula" even for reported figures.
-- **No automated test suite** exists yet.
+- **No market index line:** the old "MSX 30" chart line was home-made and has been removed. Add one only from official index data.
+- **`OQGN` FY2025 CapEx (`OMR 110.92M`)** is the filing's net investing cash flow, not capital expenditure (purchases were `OMR 0.22M` of property plus `OMR 109.21M` of other long-term assets). Not changed yet; its free cash flow is affected.
+- **Chart range buttons** (1M/3M/6M) show a number of trading days, while the returns use calendar dates.
+- **Prior-year impairment notes:** `BKDB` and `BKSB` FY2024 impairment differs slightly between the income statement (used) and its note.
 - **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.
 - **`mcd.om` HTTPS:** the server omits its intermediate certificate, so it is the only host in `sync_all_msx.py` whose certificate is not verified (`UNVERIFIED_TLS_HOSTS`).
 - **YouTube transcripts (`data/skipped_transcripts.json`):** holds only the recordings skipped in the most recent run, usually due to YouTube `HTTP 403` / SABR-only streaming, unavailable videos, truncated IDs in MSX PDFs, or unsupported webcast portals (`brrmedia`, `zoom`, `vimeo`).

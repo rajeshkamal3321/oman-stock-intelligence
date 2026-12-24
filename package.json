@@ -5,6 +5,7 @@
   "description": "Muscat Stock Exchange (MSX) Equity Intelligence Dashboard in OMR — Static Cloudflare Pages Build",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test": "python3 -m unittest discover -s tests && node --test tests/card_basis.test.mjs",
     "preview": "python3 -m http.server 8788 --directory dist"
   },
   "devDependencies": {

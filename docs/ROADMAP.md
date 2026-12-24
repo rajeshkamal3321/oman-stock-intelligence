@@ -7,7 +7,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Step | Branch | Status |
 |---|---|---|
 | Step 0: understand and document | `docs/roadmap` | Done 2026-12-24 |
-| Data fixes found in Step 0 (proposed) | `fix/data-basis` | Waiting for the owner's approval |
+| Data fixes found in Step 0 | `fix/data-basis` | Done 2026-12-24 |
 | Phase 1: Peer comparison | `feature/peer-comparison` | Not started |
 | Phase 2: Corporate actions and dividend history | — | Not started |
 | Phase 3: IPO tracker | — | Not started |
@@ -18,8 +18,8 @@ The owner's brief is saved in full below. Update the status table after every ph
 
 Coverage: 98 of 113 companies have FY2025 statements, 99 have 9M 2026, 13 have none.
 
-Proposed for `fix/data-basis`, before Phase 1:
-1. The "MSX 30 Index" chart line is not the official index. `sync_all_msx.py` averages today's 30 largest companies, the daily refresh does not update it, and its length differs from the price history for 40 companies. Relabel or remove it.
+Fixed in `fix/data-basis` (see CLAUDE.md for the rules now in force):
+1. The "MSX 30 Index" chart line is not the official index. `sync_all_msx.py` averages today's 30 largest companies, the daily refresh does not update it, and its length differs from the price history for 40 companies. Removed until official data is sourced.
 2. Bank cost-to-income is not on one basis: BKMB FY2025 (37.9%) leaves out impairment; BKMB's other periods and the other six banks appear to include it.
 3. "1Y" returns use the first stored price, which is less than 330 days old for 13 active companies.
 4. The daily MCD share-count check parses an HTML page as JSON, so it probably never works.
@@ -32,7 +32,9 @@ Gaps by phase:
 - Phase 4: the official MSX 30 level and change still have to be sourced.
 - Phase 5: Q1 and H1 results are not stored.
 
-Other blockers: Node is not installed on the owner's Mac, so local builds and previews are not possible yet. There is no automated test suite.
+Node is now installed on the owner's Mac, and `npm test` runs the automated tests.
+
+For the owner to decide: OQGN's FY2025 "CapEx" is the filing's net investing cash flow (CLAUDE.md section 7).
 
 ---
 

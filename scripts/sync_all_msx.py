@@ -60,6 +60,7 @@ ARABIC_HOLDER_ENGLISH = {
 
 # Import flagship 8 curated corporate-website overrides & verified narratives from generate_data.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shared_calc import bank_cost_to_income, bank_pre_provision_margin, calendar_returns  # noqa: E402
 try:
     from generate_data import COMPANY_VERIFIED as FLAGSHIP_VERIFIED
 except Exception as _flag_err:
@@ -712,7 +713,7 @@ IS_PATTERNS = {
     "financeCosts": [r"^Finance\s+costs?\b", r"^Finance\s+charges?\b", r"^Total\s+finance\s+costs?\b"],
     "netFinanceIncome": [r"^Net\s+finance\s+income\b"],
     "impairment": [
-        r"^(?:Net\s+)?[Ii]mpairment\s+(?:losses?|charges?)\b",
+        r"^(?:Net\s+)?[Ii]mpairment\s+(?:loss(?:es)?|charges?)\b",
         r"^Credit\s+loss\s+expense\b",
         r"^Allowance\s+for\s+credit\s+losses\b",
         r"^Expected\s+credit\s+loss",
@@ -1118,7 +1119,8 @@ def adjust_series_for_splits(all_days, all_prices, all_vols, sym=None):
     return [round(p, 3) for p in prices], vols
 
 
-def parse_hist_series(raw_pts, sym=None):
+def parse_full_history(raw_pts, sym=None):
+    """Every MSX trading day as (days, split-adjusted prices, volumes); nothing is invented for missing days."""
     by_day = {}
     for pt in raw_pts or []:
         d_raw = str(pt.get("Date") or "").strip()
@@ -1135,11 +1137,20 @@ def parse_hist_series(raw_pts, sym=None):
 
     all_days = sorted(by_day.keys())
     if not all_days:
-        return [], [], [], [], [], []
+        return [], [], []
 
     all_prices = [by_day[d][0] for d in all_days]
     all_vols = [by_day[d][1] for d in all_days]
     all_prices, all_vols = adjust_series_for_splits(all_days, all_prices, all_vols, sym=sym)
+    return all_days, all_prices, all_vols
+
+
+def parse_hist_series(raw_pts, sym=None):
+    """The last year of trading for the chart, with moving averages from the full history."""
+    all_days, all_prices, all_vols = parse_full_history(raw_pts, sym=sym)
+    if not all_days:
+        return [], [], [], [], [], []
+
     sma50_all, sma200_all = [], []
     for i in range(len(all_prices)):
         w50 = all_prices[max(0, i - 49):i + 1]
@@ -1747,8 +1758,8 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("__section__", "sec_exp", "Operating Expenses & Provisions"),
             ("staffExpenses", "Staff Costs", "currency", "normal"),
             ("da", "Depreciation & Amortisation", "currency", "normal"),
-            ("opEx", "Total Operating Expenses", "currency", "subtotal"),
-            ("impairment", "Net Impairment / Credit Loss Provisions", "currency", "normal"),
+            ("opEx", "Total Operating Expenses (incl. Impairment)", "currency", "subtotal"),
+            ("impairment", "Of Which: Net Impairment / Credit Losses", "currency", "normal"),
             ("__section__", "sec_bot", "Profitability & Per Share"),
             ("profitBeforeTax", "Profit Before Tax", "currency", "subtotal"),
             ("taxExpense", "Income Tax Expense", "currency", "normal"),
@@ -2005,10 +2016,10 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             ("loansGrowth", "Net Loans & Financing Growth (YoY)", "pct", "normal", False, lambda d, pri, af, y: None if y else pct_growth(d.get("loans"), pri.get("loans"))),
             ("depGrowth", "Customer Deposits Growth (YoY)", "pct", "normal", False, lambda d, pri, af, y: None if y else pct_growth(d.get("deposits"), pri.get("deposits"))),
             ("__section__", "ks_eff", "Efficiency & Margins"),
-            ("cir", "Cost-to-Income Ratio (CIR)", "pct", "subtotal", False, lambda d, pri, af, y: pct_ratio(abs(d["opEx"]) if d.get("opEx") is not None else None, d.get("opInc"))),
+            ("cir", "Cost-to-Income Ratio (CIR)", "pct", "subtotal", False, lambda d, pri, af, y: bank_cost_to_income(d.get("opInc"), d.get("opEx"), d.get("impairment"))),
             ("nimAssets", "Net Interest Margin (NII / Assets)", "pct", "normal", True, lambda d, pri, af, y: pct_ratio(d["nii"] * af if d.get("nii") is not None else None, d.get("assets"))),
             ("nonIntShare", "Non-Interest Income Share", "pct", "normal", False, lambda d, pri, af, y: pct_ratio((d["opInc"] - d["nii"]) if (d.get("opInc") is not None and d.get("nii") is not None) else None, d.get("opInc"))),
-            ("preProvMargin", "Pre-Provision Profit Margin", "pct", "normal", False, lambda d, pri, af, y: pct_ratio((d["opInc"] - abs(d["opEx"])) if (d.get("opInc") is not None and d.get("opEx") is not None) else None, d.get("opInc"))),
+            ("preProvMargin", "Pre-Provision Profit Margin", "pct", "normal", False, lambda d, pri, af, y: bank_pre_provision_margin(d.get("opInc"), d.get("opEx"), d.get("impairment"))),
             ("netMargin", "Net Profit Margin (Net Profit / Op. Inc)", "pct", "subtotal", False, lambda d, pri, af, y: pct_ratio(d.get("netProfit"), d.get("opInc"))),
             ("__section__", "ks_bs", "Balance Sheet & Capital"),
             ("ldr", "Loan-to-Deposit Ratio (LDR)", "pct", "subtotal", False, lambda d, pri, af, y: pct_ratio(d.get("loans"), d.get("deposits"))),
@@ -2622,7 +2633,7 @@ def extract_earnings_discussions(sym, news_raw):
                 media_links = extract_urls_from_discussion_pdf(pdf_bytes, pdf_link)
 
         media_links = [lk for lk in media_links if lk.get("url") != "http://www.iec.ch"]
-        if ticker == "BKMB":
+        if sym == "BKMB":
             _bkmb_yt = {
                 "H1 2026": "https://www.youtube.com/watch?v=V1k-yRGhd-A",
                 "FY 2025": "https://www.youtube.com/watch?v=M8JZwqwwXsw",
@@ -2675,7 +2686,7 @@ def extract_earnings_discussions(sym, news_raw):
     return (with_links or items)[:4]
 
 
-def build_company_json(rec, bench_map, synced_stamp):
+def build_company_json(rec, synced_stamp):
     sym = rec["sym"]
     mcd = rec["mcdInfo"]
     labels = rec["labels"]
@@ -2706,11 +2717,10 @@ def build_company_json(rec, bench_map, synced_stamp):
     low_52w = round(min(prices) if prices else price, 3)
     high_52w = round(max(prices) if prices else price, 3)
 
-    if full_dates and prices:
-        b0 = bench_map.get(full_dates[0], 1.0)
-        bench_indexed = [round(prices[0] * (bench_map.get(d, b0) / b0), 3) for d in full_dates]
-    else:
-        bench_indexed = []
+    hist_days, hist_prices, _ = parse_full_history(rec["histRaw"], sym=sym)
+    if hist_prices:
+        hist_prices[-1] = prices[-1]  # keep the live price set above
+    returns = calendar_returns(hist_days or full_dates, hist_prices or prices)
 
     daily_rets = [(prices[i] - prices[i - 1]) / prices[i - 1] for i in range(1, len(prices)) if prices[i - 1] > 0]
     if len(daily_rets) > 10:
@@ -3001,7 +3011,6 @@ def build_company_json(rec, bench_map, synced_stamp):
             nii_yoy_fy = ((fy25["nii"] - fy24["nii"]) / abs(fy24["nii"]) * 100) if fy24.get("nii") else None
             net_margin_fy = (fy25["netProfit"] / fy25["opInc"] * 100) if fy25.get("opInc") else None
             ldr_q3 = (q3["loans"] / q3["deposits"] * 100) if q3["deposits"] > 0 else 0.0
-            cir_fy25 = (fy25["opEx"] / fy25["opInc"] * 100) if fy25["opInc"] > 0 else 0.0
             opinc_yoy_9m = ((q3["opInc"] - q3["opIncPrior"]) / abs(q3["opIncPrior"]) * 100) if q3["opIncPrior"] else 0.0
             valuation_cards = [
                 {"label": "Market Cap", "value": fmt_omr_large(mcap_omr), "sub": f"Shares: {fmt_shares(shares_out_raw)}", "status": "positive"},
@@ -3013,7 +3022,7 @@ def build_company_json(rec, bench_map, synced_stamp):
                 {"label": "Net Loans & Financing", "value": fmt_omr_large(q3["loans"]), "sub": f"Q3 26 (FY25: {fmt_omr_large(fy25['loans'])})", "status": "positive"},
                 {"label": "Customer Deposits", "value": fmt_omr_large(q3["deposits"]), "sub": f"Q3 26 (FY25: {fmt_omr_large(fy25['deposits'])})", "status": "positive"},
                 {"label": "Total Assets (Q3 26)", "value": fmt_omr_large(q3["assets"]), "sub": f"Equity: {fmt_omr_large(q3['totalEquity'])}", "status": "positive"},
-                {"label": "Loan-to-Deposit Ratio", "value": f"{ldr_q3:.1f}%", "sub": f"Cost/Inc (FY25): {cir_fy25:.1f}%", "status": "neutral"},
+                {"label": "Loan-to-Deposit Ratio", "value": f"{ldr_q3:.1f}%", "sub": "Cost/Inc (FY25): N/A", "status": "neutral"},
                 {"label": "Return on Equity (FY25)", "value": f"{roe_fy25:.1f}%" if roe_fy25 else "N/A", "sub": f"Book Value/Sh: OMR {nav_latest:.3f} • ROA: {roa_fy25:.2f}%", "status": "positive"},
                 {"label": "Cash Dividend Yield", "value": f"{div_yield_pct:.2f}%", "sub": f"DPS: OMR {dps:.4f}", "status": "positive"},
             ]
@@ -3377,6 +3386,12 @@ def build_company_json(rec, bench_map, synced_stamp):
         dps_by_period=dps_by_period if not flag else None,
         q26_dps=q26_dps if not flag else None,
     )
+    for card in valuation_cards:
+        if card["sub"] == "Cost/Inc (FY25): N/A":  # filled in here because impairment comes from the parsed filing
+            fy = period_map.get("FY2025") or {}
+            cir = bank_cost_to_income(fy.get("opInc"), fy.get("opEx"), fy.get("impairment"))
+            if cir is not None:
+                card["sub"] = f"Cost/Inc (FY25): {cir:.1f}%"
     debt_profile = build_debt_profile(
         sym=sym,
         statements_payload=statements_payload,
@@ -3444,9 +3459,8 @@ def build_company_json(rec, bench_map, synced_stamp):
             "volumes": vols,
             "sma50": sma50,
             "sma200": sma200,
-            "benchmarkIndexed": bench_indexed,
-            "benchmarkLabel": "MSX 30 Index (Indexed)",
         },
+        "returns": returns,
         "valuation": valuation_cards,
         "ownership": {
             "breakdown": nationality_breakdown,
@@ -3508,7 +3522,6 @@ def build_screener_metrics(comp):
     val_cards = comp.get("valuation") or []
     dp = comp.get("debtProfile") or {}
     dp_kpis = dp.get("kpis") or {}
-    prices = (comp.get("series") or {}).get("prices") or []
 
     def _parse_card_num(prefix):
         for c in val_cards:
@@ -3555,7 +3568,7 @@ def build_screener_metrics(comp):
         if mcap + nd > 0:
             ev_eb = round((mcap + nd) / ebitda_fy, 2)
 
-    perf_1y = round((prices[-1] / prices[0] - 1.0) * 100.0, 2) if (len(prices) >= 2 and prices[0] and prices[0] > 0) else None
+    ret_1y = (comp.get("returns") or {}).get("1y") or {}
 
     roe = _pick_val(_row_vals("keyStats", "roe"), ("FY2025", "FY2024", "Q26_CUR"))
     roa = _pick_val(_row_vals("keyStats", "roa"), ("FY2025", "FY2024", "Q26_CUR"))
@@ -3581,7 +3594,8 @@ def build_screener_metrics(comp):
         "pb": pb,
         "evToEbitda": ev_eb,
         "divYieldPct": round(float(comp.get("dividendYieldPct")), 2) if comp.get("dividendYieldPct") is not None else None,
-        "perf1yPct": perf_1y,
+        "perf1yPct": ret_1y.get("pct"),
+        **({"perf1yReason": ret_1y["reason"]} if ret_1y.get("reason") else {}),
         "revenueOmr": rev_fy,
         "netProfitOmr": np_fy,
         "netMarginPct": net_margin,
@@ -3635,42 +3649,13 @@ def main():
             except Exception as e:
                 print(f"    [WARN] Worker exception: {e}")
 
-    # Build MSX 30 Index benchmark from the top 30 liquid MSX SAOG constituents by Market Cap
-    def get_mcap_est(s):
-        r = records.get(s)
-        if not r:
-            return 0.0
-        sh = parse_float(r["mcdInfo"].get("TotalNoOfShares"), 0.0)
-        p = parse_float(r["quote"].get("LTP") or r["labels"].get("LTPLabel"), 0.0)
-        return sh * p
-
-    top30_syms = sorted(records.keys(), key=get_mcap_est, reverse=True)[:30]
-    all_dates = set()
-    msx30_hist = {}
-    for s in top30_syms:
-        _, fd, pr, _, _, _ = parse_hist_series(records[s]["histRaw"])
-        if len(pr) >= 15:
-            msx30_hist[s] = (fd, pr)
-            all_dates.update(fd)
-    common_dates = sorted(all_dates)
-    norm_by_d = {d: [] for d in common_dates}
-    for s, (fd, pr) in msx30_hist.items():
-        p0 = pr[0]
-        pm = dict(zip(fd, pr))
-        last_p = p0
-        for d in common_dates:
-            if d in pm:
-                last_p = pm[d]
-            norm_by_d[d].append(last_p / p0)
-    bench_map = {d: (sum(v) / len(v)) for d, v in norm_by_d.items() if v}
-
     print(f"4/4 Generating structured JSON files in /data/ for {len(records)} companies...")
     index_companies = []
     company_objs = {}
     for sym in universe:
         if sym not in records:
             continue
-        comp_obj, idx_entry = build_company_json(records[sym], bench_map, synced_stamp)
+        comp_obj, idx_entry = build_company_json(records[sym], synced_stamp)
         company_objs[sym] = comp_obj
         index_companies.append(idx_entry)
 

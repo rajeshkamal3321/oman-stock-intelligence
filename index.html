@@ -710,7 +710,7 @@
                 <h3 id="price-chart-title" class="text-sm font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
                   <i data-lucide="trending-up" class="w-4 h-4 text-indigo-400"></i> Share Price Movement (Last 1 Year — OMR)
                 </h3>
-                <p id="chart-subtitle" class="text-xs text-slate-400 mt-0.5">Daily closing prices &amp; trading volume from msx.om with 50D / 200D SMA &amp; MSX 30 Index</p>
+                <p id="chart-subtitle" class="text-xs text-slate-400 mt-0.5">Daily closing prices &amp; trading volume from msx.om with 50D / 200D SMA</p>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
@@ -722,10 +722,6 @@
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg cursor-pointer hover:border-slate-700">
                   <input type="checkbox" id="toggle-sma200" checked class="accent-amber-500 rounded" />
                   <span>200D SMA</span>
-                </label>
-                <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg cursor-pointer hover:border-slate-700">
-                  <input type="checkbox" id="toggle-benchmark" class="accent-cyan-400 rounded" />
-                  <span>vs MSX 30 Index</span>
                 </label>
 
                 <!-- Timeframe Buttons -->
@@ -751,19 +747,19 @@
 
           <!-- 1-Year Return Summary Strip -->
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4 pt-4 border-t border-slate-800/80">
-            <div class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70">
+            <div role="button" tabindex="0" class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70 cursor-pointer">
               <div class="text-[11px] text-slate-400">1M Return</div>
               <div id="ret-1m" class="text-sm font-mono font-semibold mt-0.5">—</div>
             </div>
-            <div class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70">
+            <div role="button" tabindex="0" class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70 cursor-pointer">
               <div class="text-[11px] text-slate-400">3M Return</div>
               <div id="ret-3m" class="text-sm font-mono font-semibold mt-0.5">—</div>
             </div>
-            <div class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70">
+            <div role="button" tabindex="0" class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70 cursor-pointer">
               <div class="text-[11px] text-slate-400">6M Return</div>
               <div id="ret-6m" class="text-sm font-mono font-semibold mt-0.5">—</div>
             </div>
-            <div class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70">
+            <div role="button" tabindex="0" class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-800/70 cursor-pointer">
               <div class="text-[11px] text-slate-400">1Y Return</div>
               <div id="ret-1y" class="text-sm font-mono font-semibold mt-0.5">—</div>
             </div>
@@ -1643,7 +1639,6 @@
         tooltipBody: dark ? "#cbd5e1" : "#334155",
         tooltipBorder: dark ? "#334155" : "#cbd5e1",
         doughnutBorder: dark ? "#0b111d" : "#ffffff",
-        benchColor: dark ? "#22d3ee" : "#0284c7",
         smaColor: dark ? "#818cf8" : "#4f46e5",
         sma200Color: dark ? "#f59e0b" : "#d97706"
       };
@@ -1696,6 +1691,12 @@
       const handleOsChange = () => { if (themeMode === "system") applyTheme("system"); };
       if (mq.addEventListener) mq.addEventListener("change", handleOsChange);
       else if (mq.addListener) mq.addListener(handleOsChange);
+    }
+
+    // Calendar-date returns are calculated once in scripts/shared_calc.py and only displayed here
+    const RETURN_KEYS = ["1m", "3m", "6m", "1y"];
+    function getReturn(company, key) {
+      return (company.returns || {})[key] || { pct: null, reason: "Return not available" };
     }
 
     function formatPctBadge(pct) {
@@ -2023,17 +2024,7 @@
 
       // Price & Returns
       const prices = (company.series && company.series.prices) ? company.series.prices : [];
-      const pNow = prices.length ? prices[prices.length - 1] : Number(company.price || 0);
-      const p1Y = prices.length ? prices[0] : pNow;
-      const p6M = prices.length ? prices[Math.max(0, prices.length - 126)] : pNow;
-      const p3M = prices.length ? prices[Math.max(0, prices.length - 63)] : pNow;
-      const p1M = prices.length ? prices[Math.max(0, prices.length - 21)] : pNow;
-
-      const calcRet = (a, b) => (b && b > 0 ? ((a - b) / b) * 100 : 0);
-      const ret1Y = calcRet(pNow, p1Y);
-      const ret6M = calcRet(pNow, p6M);
-      const ret3M = calcRet(pNow, p3M);
-      const ret1M = calcRet(pNow, p1M);
+      const ret1Y = getReturn(company, "1y");
 
       document.getElementById("hero-price-label").textContent = currentCurrency === "USD" ? "MSX Share Price (USD • CBO Peg)" : "MSX Share Price (OMR)";
       document.getElementById("current-price").textContent = (company.price && Number(company.price) > 0) ? fmtPrice(company.price) : "No recent trade";
@@ -2043,13 +2034,17 @@
       if (!hasPrice) {
         badge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold border bg-slate-800/70 text-slate-400 border-slate-700/70";
         badge.textContent = "No recent trade";
+      } else if (ret1Y.pct == null) {
+        badge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold border bg-slate-800/70 text-slate-400 border-slate-700/70";
+        badge.textContent = "N/A (1Y)";
       } else {
-        const is1YPos = ret1Y >= 0;
+        const is1YPos = ret1Y.pct >= 0;
         badge.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold border ${
           is1YPos ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-rose-500/15 text-rose-400 border-rose-500/30"
         }`;
-        badge.textContent = `${is1YPos ? '+' : ''}${ret1Y.toFixed(2)}% (1Y)`;
+        badge.textContent = `${is1YPos ? '+' : ''}${ret1Y.pct.toFixed(2)}% (1Y)`;
       }
+      badge.title = ret1Y.reason || "";
 
       const dayChgNum = Number(company.dayChange || 0);
       const dayPctNum = Number(company.dayChangePct || 0);
@@ -2072,10 +2067,15 @@
           : `${fmtLarge(company.marketCapOmr)} • ${company.market || "MSX"}`;
 
       // Return Strip
-      document.getElementById("ret-1m").innerHTML = formatPctBadge(ret1M);
-      document.getElementById("ret-3m").innerHTML = formatPctBadge(ret3M);
-      document.getElementById("ret-6m").innerHTML = formatPctBadge(ret6M);
-      document.getElementById("ret-1y").innerHTML = formatPctBadge(ret1Y);
+      RETURN_KEYS.forEach(k => {
+        const r = getReturn(company, k);
+        const el = document.getElementById(`ret-${k}`);
+        el.innerHTML = r.pct == null ? '<span class="text-slate-400">N/A</span>' : formatPctBadge(r.pct);
+        const box = el.parentElement;
+        box.title = r.reason || "Click to view formula & prices used";
+        box.onclick = () => openReturnSourceModal(k);
+        box.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openReturnSourceModal(k); } };
+      });
       const turnoverDisp = company.turnoverOmr !== undefined ? fmtLarge(company.turnoverOmr) : localizeOmrText(company.turnover);
       document.getElementById("volatility-beta").textContent = `${company.volatility || "—"} / ${turnoverDisp}`;
 
@@ -2164,25 +2164,31 @@
         const dotColor = m.status === "positive" ? "bg-emerald-500" : m.status === "negative" ? "bg-rose-500" : "bg-indigo-500";
         const valText = localizeOmrText(m.value);
         const subText = localizeOmrText(m.sub);
-        const clickable = /p\/e|price \/ book|ev \/ ebitda|return on equity|dividend yield|loan-to-deposit|net debt|ebitda|cash flow|capex/i.test(m.label || "");
+        const basis = resolveCardBasis(company, m).basis;
+        const noteText = m.reason || subText;
         return `
-          <div ${clickable ? `data-kpi-idx="${idx}" title="Click to view formula &amp; underlying inputs"` : ""} class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-3.5 glass-card-hover flex flex-col justify-between ${clickable ? "cursor-pointer hover:border-indigo-500/50 transition" : ""}">
+          <div data-kpi-idx="${idx}" role="button" tabindex="0" title="${basis ? `${basis} figure: c` : "C"}lick to view source" class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-3.5 glass-card-hover flex flex-col justify-between cursor-pointer hover:border-indigo-500/50 transition">
             <div class="flex items-center justify-between text-xs text-slate-400 gap-1">
               <span class="truncate" title="${m.label}">${m.label}</span>
               <span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}"></span>
             </div>
             <div class="text-lg sm:text-xl font-bold font-mono text-white my-1.5 truncate" title="${valText}">${valText}</div>
-            <div class="text-[11px] text-slate-400 font-mono truncate" title="${subText}">${subText}</div>
+            <div class="text-[11px] text-slate-400 font-mono ${m.reason ? "leading-snug" : "truncate"}" title="${escapeHtml(noteText)}">${escapeHtml(noteText)}</div>
           </div>
         `;
       }).join("");
       document.querySelectorAll("#valuation-grid [data-kpi-idx]").forEach(card => {
-        card.addEventListener("click", () => openKpiSourceModal(Number(card.getAttribute("data-kpi-idx"))));
+        const open = () => openKpiSourceModal(Number(card.getAttribute("data-kpi-idx")));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       });
 
       // Ownership Summary on Overview Tab
       document.getElementById("holders-val-col").textContent = `Value (${currCode()})`;
-      document.getElementById("shares-outstanding").textContent = `Issued Shares: ${company.sharesOut} (${company.shareholderCount} holders)`;
+      const scf = company.shareCountFlag;
+      document.getElementById("shares-outstanding").textContent = `Issued Shares: ${company.sharesOut} (${company.shareholderCount} holders)`
+        + (scf ? ` • MCD now shows ${Number(scf.mcd).toLocaleString("en-US")} shares (checked ${scf.checked}); market cap still uses ${Number(scf.stored).toLocaleString("en-US")} until reviewed` : "");
+      document.getElementById("shares-outstanding").classList.toggle("text-amber-400", Boolean(scf));
       document.getElementById("inst-center-label").textContent = `${company.ownership.breakdown[0].pct.toFixed(1)}%`;
       document.getElementById("ownership-legend").innerHTML = company.ownership.breakdown.map(b => `
         <div class="flex items-center justify-between">
@@ -2716,10 +2722,10 @@
           ebitdaMargin: ["EBITDA ÷ Revenue × 100", "ebitda", "revenue", "pct"],
           ebitMargin: ["Operating Profit (EBIT) ÷ Revenue × 100", "opProfit", "revenue", "pct"],
           netMargin: ["Net Profit ÷ Top-Line Income × 100", "netProfit", () => getStmtVal("revenue", periodKey) ?? getStmtVal("opInc", periodKey) ?? getStmtVal("financeIncome", periodKey) ?? getStmtVal("investmentIncome", periodKey), "pct"],
-          cir: ["|Operating Expenses| ÷ Operating Income × 100", () => { const v = getStmtVal("opEx", periodKey); return v != null ? Math.abs(v) : null; }, "opInc", "pct"],
+          cir: ["(Operating Expenses − Impairment) ÷ Operating Income × 100", () => { const ox = getStmtVal("opEx", periodKey), im = getStmtVal("impairment", periodKey); return (ox != null && im != null) ? Math.abs(ox) - im : null; }, "opInc", "pct"],
           nimAssets: [`(NII${afTxt}) ÷ Total Assets × 100`, "nii", "assets", "pct"],
           nonIntShare: ["(Operating Income − NII) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), nii = getStmtVal("nii", periodKey); return (oi != null && nii != null) ? (oi - nii) : null; }, "opInc", "pct"],
-          preProvMargin: ["(Operating Income − |OpEx|) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), ox = getStmtVal("opEx", periodKey); return (oi != null && ox != null) ? (oi - Math.abs(ox)) : null; }, "opInc", "pct"],
+          preProvMargin: ["(Operating Income − Operating Expenses excl. Impairment) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), ox = getStmtVal("opEx", periodKey), im = getStmtVal("impairment", periodKey); return (oi != null && ox != null && im != null) ? (oi - Math.abs(ox) + im) : null; }, "opInc", "pct"],
           insMargin: ["Insurance Service Result ÷ Insurance Revenue × 100", "insuranceServiceResult", "revenue", "pct"],
           invIncShare: ["Net Investment Income ÷ Insurance Revenue × 100", "investmentIncome", "revenue", "pct"],
           roe: [`(Net Profit${afTxt}) ÷ Ending Shareholders' Equity × 100`, "netProfit", "equity", "pct"],
@@ -2758,6 +2764,105 @@
       return { formula: formula || "Derived from MSX XBRL filing", calc };
     }
 
+    // card-basis:start (tests/card_basis.test.mjs loads this block)
+    // Says whether an overview card shows a figure printed in a filing or a calculated one, and for which period.
+    const CARD_ROWS = [
+      [/^revenue/, ["revenue", "opInc", "financeIncome", "netFinanceIncome", "investmentIncome"]],
+      [/^ebitda/, ["ebitda", "opProfit"]],
+      [/^net profit/, ["netProfit"]],
+      [/^operating cash flow/, ["ocf"]],
+      [/^capex/, ["capex"]],
+      [/^free cash flow/, ["fcf"]],
+      [/^operating income/, ["opInc"]],
+      [/^net int/, ["nii"]],
+      [/^net loans/, ["loans"], "latest"],
+      [/^customer deposits/, ["deposits"], "latest"],
+      [/^total assets/, ["assets"], "latest"],
+    ];
+    const SUM_ROWS = {
+      nii: ["Net Interest Income + Net Income from Islamic Financing", "Net Islamic income"],
+      loans: ["Net Loans & Advances + Islamic Financing", "Islamic financing"],
+      deposits: ["Conventional Customer Deposits + Islamic Customer Deposits", "Islamic deposits"],
+    };
+    const DERIVED_ROWS = {
+      ebitda: ["Operating Profit (EBIT) + Depreciation & Amortisation", ["opProfit", "da"], "+"],
+      fcf: ["Operating Cash Flow − |CapEx|", ["ocf", "capex"], "−"],
+    };
+    function resolveCardBasis(company, card) {
+      const stmts = company.statements || {};
+      const periods = stmts.periods || [];
+      const lbl = String(card.label || "").toLowerCase();
+      const spec = CARD_ROWS.find(([rx]) => rx.test(lbl));
+      if (!spec) return { basis: "Calculated" };
+      const latest = periods[periods.length - 1];
+      const annual = [...periods].reverse().find(p => !p.isYtd) || latest;
+      const fy = lbl.match(/\(fy(?:20)?(\d\d)\)/);
+      const period = fy ? periods.find(p => p.key === `FY20${fy[1]}`) : (spec[2] === "latest" ? latest : annual);
+      const allRows = [...(stmts.incomeStatement || []), ...(stmts.balanceSheet || []), ...(stmts.cashFlow || [])];
+      const getV = (k) => { const r = allRows.find(x => x.key === k); return r && r.values && period ? r.values[period.key] : null; };
+      const key = spec[1].find(k => getV(k) != null);
+      if (!period || !key) return { basis: null, period };
+      const row = allRows.find(x => x.key === key);
+      const value = row.values[period.key];
+      const src = (row.sources || {})[period.key] || {};
+      const out = { key, period, value, src, rowLabel: row.label };
+      const printed = src.raw != null ? Math.abs(src.raw) * (src.mult || 1) : null;
+      if (key === "assets") return { ...out, basis: "Reported", line: src.line || "Total assets" };
+      if (src.t === "prosp" && !DERIVED_ROWS[key]) return { ...out, basis: "Reported", line: src.line || row.label };
+      if (src.t === "pdf" && printed != null && Math.abs(printed - Math.abs(value)) <= 1) return { ...out, basis: "Reported", line: src.line };
+      if (DERIVED_ROWS[key]) {
+        const [formula, parts, sign] = DERIVED_ROWS[key];
+        return { ...out, basis: "Calculated", formula, parts: parts.map((k, i) => { const v = getV(k); return v != null && i > 0 ? Math.abs(v) : v; }), sign };
+      }
+      if (SUM_ROWS[key]) {
+        return { ...out, basis: "Calculated", formula: SUM_ROWS[key][0], parts: printed != null ? [printed, value - printed] : null, sign: "+" };
+      }
+      return { ...out, basis: "Calculated", formula: `Total differs from the single filing line "${src.line || row.label}"; the lines added together are not recorded` };
+    }
+    // card-basis:end
+
+    function showSourceModal({ badge, reported, title, subtitle, blocks, links }) {
+      const badgeEl = document.getElementById("fin-src-badge");
+      badgeEl.textContent = badge;
+      badgeEl.className = `inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border mb-1.5 ${
+        reported == null ? "bg-slate-800/70 text-slate-400 border-slate-700/70"
+          : reported ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/35"
+            : "bg-indigo-500/15 text-indigo-300 border-indigo-500/35"}`;
+      document.getElementById("fin-src-title").textContent = title;
+      document.getElementById("fin-src-period").textContent = subtitle;
+      document.getElementById("fin-src-body").innerHTML = blocks.map(([head, text, cls]) =>
+        `<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">${escapeHtml(head)}</div><div class="font-mono ${cls || "text-slate-200"} bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2 break-words">${escapeHtml(text)}</div></div>`
+      ).join("");
+      document.getElementById("fin-src-actions").innerHTML = links.map((lk, i) => {
+        const cls = i === 0
+          ? "bg-indigo-600 hover:bg-indigo-500 text-white"
+          : "bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700";
+        return `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold ${cls} transition" style="color:#fff !important"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open ${escapeHtml(lk.label)}</a>`;
+      }).join("");
+      document.getElementById("fin-source-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function openReturnSourceModal(key) {
+      if (!currentCompanyData) return;
+      const c = currentCompanyData;
+      const r = getReturn(c, key);
+      const px = (v) => `${currCode()} ${(v * fxRate()).toFixed(3)}`;
+      const last = c.series && c.series.prices && c.series.prices.length ? c.series.prices[c.series.prices.length - 1] : null;
+      const blocks = [["Formula", "(Last close − Starting close) ÷ Starting close × 100", "text-indigo-300"]];
+      if (r.pct == null) blocks.push(["Why it is N/A", r.reason]);
+      else {
+        blocks.push([`Calculation (${currCode()})`, `(${px(last)} − ${px(r.basePrice)}) ÷ ${px(r.basePrice)} × 100 = ${r.pct >= 0 ? "+" : ""}${r.pct.toFixed(2)}%`, "text-emerald-300"]);
+        blocks.push(["Prices used", `${c.returns.asOf} and ${r.baseDate}${r.baseDate !== r.targetDate ? ` (last close on or before ${r.targetDate})` : ""}`]);
+      }
+      blocks.push(["Basis", "Share price only, adjusted for splits; dividends are not included"]);
+      showSourceModal({
+        badge: "Calculated", reported: false, title: `${key.toUpperCase()} Return`,
+        subtitle: `${c.ticker} • Displayed: ${r.pct == null ? "N/A" : `${r.pct >= 0 ? "+" : ""}${r.pct.toFixed(2)}%`}`,
+        blocks, links: c.msxUrl ? [{ label: "MSX Price History", url: c.msxUrl }] : [],
+      });
+    }
+
     function openKpiSourceModal(kpiIdx) {
       if (!currentCompanyData || !Array.isArray(currentCompanyData.valuation)) return;
       const m = currentCompanyData.valuation[kpiIdx];
@@ -2791,7 +2896,22 @@
       const teqAnn = getV("totalEquity", annP);
       const t1Ann = getV("tier1Securities", annP) || 0;
       const nciAnn = (teqAnn != null && eqAnn != null) ? Math.max(0, teqAnn - eqAnn - t1Ann) : 0;
-      if (lbl.includes("p/e")) {
+      const basis = resolveCardBasis(currentCompanyData, m);
+      const isNa = m.value === "N/A" || m.value === "Not meaningful";
+      if (basis.basis && basis.key) {
+        if (basis.basis === "Reported") calc = fCur(basis.value);
+        else {
+          formula = basis.formula;
+          calc = basis.parts && basis.parts.every(v => v != null) ? `${basis.parts.map(fCur).join(` ${basis.sign} `)} = ${fCur(basis.value)}` : fCur(basis.value);
+        }
+      } else if (lbl === "market cap") {
+        formula = "Share Price × Issued Shares";
+        if (mcap > 0) calc = `${cCode} ${(currentCompanyData.price * rate).toFixed(3)} × ${Math.round(sharesOut).toLocaleString("en-US")} = ${fCur(mcap)}`;
+      } else if (lbl === "enterprise value") {
+        const nd = currentCompanyData.netDebtNumeric, nci = currentCompanyData.minorityInterestNumeric || 0;
+        formula = nci > 0 ? "Market Capitalization + Net Debt + Minority Interest" : "Market Capitalization + Net Debt";
+        if (mcap > 0 && nd != null) calc = `${[mcap, nd, ...(nci > 0 ? [nci] : [])].map(fCur).join(" + ")} = ${fCur(currentCompanyData.evNumeric)}`;
+      } else if (lbl.includes("p/e")) {
         if (currentCompanyData.price > 0 && epsAnn > 0) {
           formula = `Share Price ÷ Basic EPS (${annP ? annP.label : "FY2025"})`;
           const epsDp = Math.abs(epsAnn) < 0.05 ? 4 : 3;
@@ -2827,27 +2947,25 @@
         formula = "Net Loans & Financing ÷ Customer Deposits × 100";
         if (l && dep) calc = `${fCur(l)} ÷ ${fCur(dep)} × 100 = ${m.value}`;
       }
-      const badgeEl = document.getElementById("fin-src-badge");
-      badgeEl.textContent = "Calculated Formula";
-      badgeEl.className = "inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border mb-1.5 bg-indigo-500/15 text-indigo-300 border-indigo-500/35";
-      document.getElementById("fin-src-title").textContent = localizeOmrText(m.label);
-      document.getElementById("fin-src-period").textContent = `${currentCompanyData.ticker} • Key Valuation Metric • Displayed: ${localizeOmrText(m.value)}`;
-      document.getElementById("fin-src-body").innerHTML = [
-        `<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Formula</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(formula)}</div></div>`,
-        `<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Calculation (${cCode})</div><div class="font-mono text-emerald-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(calc)}</div></div>`,
-      ].join("");
       const pSrcMap = stmts.periodSources || {};
       const srcFor = (p) => {
         if (!p) return null;
         const o = pSrcMap[p.key];
         const u = (o && typeof o === "object") ? o.url : o;
-        return (u && /^https?:\/\//i.test(u)) ? { label: p.label || p.key, url: u } : null;
+        return (u && /^https?:\/\//i.test(u)) ? { label: `${p.label || p.key} ${/\.zip(\?|$)/i.test(u) ? "ZIP" : "Filing"}`, url: u } : null;
       };
       const kpiLinks = [];
       const addLink = (entry) => {
         if (entry && !kpiLinks.some(x => x.url === entry.url)) kpiLinks.push(entry);
       };
-      if (lbl.includes("p/e") || lbl.includes("return on equity") || lbl.includes("dividend yield")) {
+      if (basis.period) {
+        addLink(srcFor(basis.period));
+      } else if (lbl === "market cap") {
+        addLink(currentCompanyData.msxUrl ? { label: "MSX Quote", url: currentCompanyData.msxUrl } : null);
+        addLink({ label: "MCD Issued Shares", url: "https://www.mcd.om/en/Default/Statistic/ListedInstrumentsInfo" });
+      } else if (lbl === "enterprise value") {
+        addLink(srcFor(latP) || srcFor(annP));
+      } else if (lbl.includes("p/e") || lbl.includes("return on equity") || lbl.includes("dividend yield")) {
         addLink(srcFor(annP));
       } else if (lbl.includes("price / book") || lbl.includes("loan-to-deposit")) {
         addLink(srcFor(latP) || srcFor(annP));
@@ -2861,16 +2979,28 @@
         const fallbackUrl = (currentCompanyData.filings && currentCompanyData.filings[0] && currentCompanyData.filings[0].sourceUrl) || currentCompanyData.msxUrl;
         if (fallbackUrl) kpiLinks.push({ label: "MSX Source Filing", url: fallbackUrl });
       }
-      document.getElementById("fin-src-actions").innerHTML = kpiLinks.map((lk, i) => {
-        const isZip = /\.zip(\?|$)/i.test(lk.url);
-        const kind = isZip ? "ZIP" : "Filing";
-        const cls = i === 0
-          ? "bg-indigo-600 hover:bg-indigo-500 text-white"
-          : "bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700";
-        return `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold ${cls} transition" style="color:#fff !important"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open ${escapeHtml(lk.label)} ${kind}</a>`;
-      }).join("");
-      document.getElementById("fin-source-modal").classList.remove("hidden");
-      lucide.createIcons();
+      const reported = basis.basis === "Reported";
+      const blocks = [];
+      if (isNa) {
+        blocks.push(["Why there is no figure", m.reason || (m.value === "Not meaningful"
+          ? "The result would be misleading (for example a negative enterprise value or near-zero equity)"
+          : "The figure is not available in the filings held for this company")]);
+        if (!reported && basis.basis) blocks.push(["Formula", formula, "text-indigo-300"]);
+      } else if (reported) {
+        blocks.push(["Filing line", basis.line || basis.rowLabel, "text-emerald-300"]);
+        blocks.push([`Reported value (${cCode})`, calc]);
+      } else {
+        blocks.push(["Formula", formula, "text-indigo-300"]);
+        blocks.push([`Calculation (${cCode})`, calc, "text-emerald-300"]);
+      }
+      const pLbl = basis.period ? (basis.period.label || basis.period.key) : "Key Valuation Metric";
+      showSourceModal({
+        badge: basis.basis === "Reported" ? "Reported" : basis.basis === "Calculated" ? "Calculated" : "Not available",
+        reported: basis.basis ? reported : null,
+        title: localizeOmrText(m.label),
+        subtitle: `${currentCompanyData.ticker} • ${pLbl} • Displayed: ${localizeOmrText(m.value)}`,
+        blocks, links: kpiLinks,
+      });
     }
 
     function openFinSourceModal(rowKey, periodKey) {
@@ -3523,7 +3653,7 @@
     // 6. CHARTS (Exact Chart.js Types & Styling — Currency in OMR)
     // ============================================================================
     function renderPriceChart(company) {
-      const series = company.series || { dates: [], prices: [], sma50: [], sma200: [], benchmarkIndexed: [] };
+      const series = company.series || { dates: [], prices: [], sma50: [], sma200: [] };
       const canvas = document.getElementById("priceChart");
       const emptyEl = document.getElementById("price-chart-empty");
       const emptyTxt = document.getElementById("price-chart-empty-text");
@@ -3543,7 +3673,6 @@
       const ctx = canvas.getContext("2d");
       const showSMA = document.getElementById("toggle-sma").checked;
       const showSMA200 = document.getElementById("toggle-sma200").checked;
-      const showBench = document.getElementById("toggle-benchmark").checked;
       const palette = getChartPalette();
 
       const rate = fxRate();
@@ -3554,7 +3683,6 @@
       const volumes = (series.volumes || []).slice(sliceIdx).map(v => Number(v || 0));
       const sma = (series.sma50 || []).slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
       const sma200 = (series.sma200 || []).slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
-      const bench = (series.benchmarkIndexed || []).slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
 
       const isPositiveRange = prices[prices.length - 1] >= prices[0];
       const mainColor = isPositiveRange ? "#10b981" : "#f43f5e";
@@ -3637,21 +3765,6 @@
         });
       }
 
-      if (showBench && bench.length > 0) {
-        datasets.push({
-          type: "line",
-          label: `MSX 30 Index (Indexed ${cCode})`,
-          data: bench,
-          yAxisID: "y",
-          borderColor: palette.benchColor,
-          borderWidth: 1.6,
-          borderDash: [2, 3],
-          pointRadius: 0,
-          fill: false,
-          tension: 0.25,
-          order: 4
-        });
-      }
 
       if (priceChartInstance) priceChartInstance.destroy();
       const maxVol = Math.max(1, ...volumes);
@@ -3937,7 +4050,7 @@
       });
     });
 
-    ["toggle-sma", "toggle-sma200", "toggle-benchmark"].forEach(id => {
+    ["toggle-sma", "toggle-sma200"].forEach(id => {
       document.getElementById(id).addEventListener("change", () => {
         if (currentCompanyData) renderPriceChart(currentCompanyData);
       });
@@ -4255,7 +4368,7 @@
             <td class="py-2.5 px-2.5 text-slate-400">${escapeHtml(c.sectorGroup || "—")}</td>
             <td class="py-2.5 px-2.5 text-right font-mono text-white font-semibold">${fmtPrice(c.price)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono ${d1 >= 0 ? "text-emerald-400" : "text-rose-400"}">${d1 >= 0 ? "+" : ""}${d1.toFixed(2)}%</td>
-            <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.perf1yPct, true)}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono">${sc.perf1yPct == null ? `<span class="text-slate-500" title="${escapeHtml(sc.perf1yReason || "")}">N/A</span>` : fmtPctCell(sc.perf1yPct, true)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtLarge(c.marketCapOmr)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pe)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono text-slate-200">${fmtMultCell(sc.pb)}</td>
@@ -4347,7 +4460,7 @@
           c.ticker, c.name, c.sectorGroup || "", c.market || "",
           c.price != null ? (Number(c.price) * fx).toFixed(3) : "",
           c.dayChangePct != null ? Number(c.dayChangePct).toFixed(2) : "",
-          sc.perf1yPct != null ? sc.perf1yPct.toFixed(2) : "",
+          sc.perf1yPct != null ? sc.perf1yPct.toFixed(2) : `N/A - ${sc.perf1yReason || "not available"}`,
           c.marketCapOmr != null ? Math.round(Number(c.marketCapOmr) * fx) : "",
           sc.pe ?? "", sc.pb ?? "", sc.evToEbitda ?? "", sc.divYieldPct ?? "",
           sc.roePct ?? "", sc.netMarginPct ?? "", sc.npGrowthPct ?? "",
@@ -4808,17 +4921,8 @@
 
       // Header Right Price Block
       const pricesAll = (company.series && company.series.prices) ? company.series.prices : [];
-      const pNow = pricesAll.length ? pricesAll[pricesAll.length - 1] : Number(company.price || 0);
-      const p1Y = pricesAll.length ? pricesAll[0] : pNow;
-      const p6M = pricesAll.length ? pricesAll[Math.max(0, pricesAll.length - 126)] : pNow;
-      const p3M = pricesAll.length ? pricesAll[Math.max(0, pricesAll.length - 63)] : pNow;
-      const p1M = pricesAll.length ? pricesAll[Math.max(0, pricesAll.length - 21)] : pNow;
-      const calcRet = (a, b) => (b && b > 0 ? ((a - b) / b) * 100 : 0);
-      const ret1Y = calcRet(pNow, p1Y);
-      const ret6M = calcRet(pNow, p6M);
-      const ret3M = calcRet(pNow, p3M);
-      const ret1M = calcRet(pNow, p1M);
-      const is1YPos = ret1Y >= 0;
+      const ret1Y = getReturn(company, "1y").pct;
+      const is1YPos = ret1Y != null && ret1Y >= 0;
 
       doc.setFont("helvetica", "bold");
       doc.setFontSize(6.8);
@@ -4829,10 +4933,11 @@
       doc.setTextColor(255, 255, 255);
       doc.text(pdfSafeText(fmtPrice(company.price)), 200, 12.2, { align: "right" });
 
-      const ret1YPill = `${is1YPos ? "+" : ""}${ret1Y.toFixed(2)}% (1Y)`;
+      const ret1YPill = ret1Y == null ? "N/A (1Y)" : `${is1YPos ? "+" : ""}${ret1Y.toFixed(2)}% (1Y)`;
       doc.setFontSize(7.2);
       const pillW = doc.getTextWidth(ret1YPill) + 5;
-      doc.setFillColor(is1YPos ? 16 : 244, is1YPos ? 185 : 63, is1YPos ? 129 : 94);
+      if (ret1Y == null) doc.setFillColor(100, 116, 139);
+      else doc.setFillColor(is1YPos ? 16 : 244, is1YPos ? 185 : 63, is1YPos ? 129 : 94);
       doc.roundedRect(200 - pillW, 13.7, pillW, 4.4, 1.2, 1.2, "F");
       doc.setTextColor(255, 255, 255);
       doc.text(ret1YPill, 200 - pillW / 2, 16.8, { align: "center" });
@@ -5028,10 +5133,10 @@
       // Return Summary Mini-Strip (y = 95.5..107)
       const turnoverDisp = company.turnoverOmr !== undefined ? fmtLarge(company.turnoverOmr) : localizeOmrText(company.turnover || "-");
       const retCells = [
-        { lbl: "1M RETURN", val: `${ret1M >= 0 ? "+" : ""}${ret1M.toFixed(2)}%`, pos: pricesAll.length >= 2 ? ret1M >= 0 : null },
-        { lbl: "3M RETURN", val: `${ret3M >= 0 ? "+" : ""}${ret3M.toFixed(2)}%`, pos: pricesAll.length >= 2 ? ret3M >= 0 : null },
-        { lbl: "6M RETURN", val: `${ret6M >= 0 ? "+" : ""}${ret6M.toFixed(2)}%`, pos: pricesAll.length >= 2 ? ret6M >= 0 : null },
-        { lbl: "1Y RETURN", val: `${ret1Y >= 0 ? "+" : ""}${ret1Y.toFixed(2)}%`, pos: pricesAll.length >= 2 ? ret1Y >= 0 : null },
+        ...RETURN_KEYS.map(k => {
+          const pct = getReturn(company, k).pct;
+          return { lbl: `${k.toUpperCase()} RETURN`, val: pct == null ? "N/A" : `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`, pos: pct == null ? null : pct >= 0 };
+        }),
         { lbl: "VOL / TURNOVER", val: `${company.volatility || "-"} | ${turnoverDisp}`, pos: null }
       ];
       retCells.forEach((rc, i) => {
@@ -5048,7 +5153,7 @@
         if (rc.pos === true) doc.setTextColor(5, 150, 105);
         else if (rc.pos === false) doc.setTextColor(225, 29, 72);
         else doc.setTextColor(15, 23, 42);
-        doc.text(truncText(doc, pricesAll.length >= 2 || i === 4 ? rc.val : "-", bw - 2.0), bx + 1.2, 104.2);
+        doc.text(truncText(doc, rc.val, bw - 2.0), bx + 1.2, 104.2);
       });
 
       // ------------------------------------------------------------------------
@@ -5093,7 +5198,7 @@
         doc.setFont("helvetica", "normal");
         doc.setFontSize(5.6);
         doc.setTextColor(100, 116, 139);
-        doc.text(truncText(doc, localizeOmrText(m.sub), 41.5), cx + 2.2, cyBox + 10.5);
+        doc.text(truncText(doc, m.reason || localizeOmrText(m.sub), 41.5), cx + 2.2, cyBox + 10.5);
       }
 
       // ------------------------------------------------------------------------

@@ -9,7 +9,8 @@ Fixes:
 - Sets `priceDate` from actual MSX trading data (`fullDates[-1]`), never from today's run date.
 - Marks shares with last trade > 30 days ago as `staleQuote: true` (`Last traded: <date>`).
 - Reads `nav` directly from `balanceSheet` (no hardcoded ticker BVPS values).
-- Checks issued share count against `mcd.om` `ListedInstrumentsInfo` and alerts on >1% changes.
+- Compares issued share counts with `mcd.om` `ListedInstrumentsInfo` and flags differences on the
+  company page. It never changes the share count or market cap: the owner reviews each flag.
 - Logs missing quote/history tickers and leaves their `lastUpdated` unchanged so they show delayed.
 - Runs ALL publish checks before returning 0.
 """
@@ -27,6 +28,7 @@ DATA_DIR = os.path.join(ROOT, "data")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS_DIR)
 import sync_all_msx as s  # noqa: E402
+from shared_calc import calendar_returns, check_bank_ratios, check_returns  # noqa: E402
 
 EXPECTED_MIN_COMPANIES = 113
 DORMANT_KNOWN = {"ABHS", "OMCI", "GSCI"}
@@ -116,32 +118,54 @@ def fetch_quote_and_hist(tk):
     return tk, quote, hist
 
 
+def parse_mcd_shares(html):
+    """Issued shares by ticker, as {ticker: (isin, shares)}, from the array embedded in MCD's ListedInstrumentsInfo page."""
+    out = {}
+    for row in s.extract_json_array(html, '"SecuritySymbol":"BKMB"') or []:
+        tk = str(row.get("SecuritySymbol") or "").strip().upper()
+        sh = pf(row.get("TotalNoOfShares"))
+        if tk and sh and sh > 0:
+            out[tk] = (str(row.get("ISINCode") or "").strip().upper(), int(round(sh)))
+    return out
+
+
 def fetch_mcd_shares():
-    """Best-effort fetch of issued shares by ISIN from mcd.om ListedInstrumentsInfo."""
+    """Best-effort: an unavailable MCD page must not stop the price refresh."""
     try:
-        raw = s.http_get(s.MCD_URLS["listed"], timeout=20, retries=1)
-        data = json.loads(raw.decode("utf-8-sig", errors="ignore"))
-        rows = data if isinstance(data, list) else (data.get("data") or data.get("items") or [])
-        out = {}
-        for row in rows:
-            isin = str(row.get("ISIN") or row.get("isin") or "").strip().upper()
-            sh = pf(row.get("IssuedShares") or row.get("TotalShares") or row.get("issuedShares"))
-            if isin and sh and sh > 0:
-                out[isin] = sh
-        return out
-    except Exception:
+        return parse_mcd_shares(s.http_get(s.MCD_URLS["listed"], timeout=30, retries=1).decode("utf-8", errors="ignore"))
+    except Exception as e:
+        print(f"MCD share-count page could not be read: {type(e).__name__}")
         return {}
+
+
+def share_count_flag(d, mcd_row, checked):
+    """Describe a difference between MCD's share count and the stored one, or None when they agree."""
+    stored = int(d.get("sharesOutRaw") or 0)
+    isin, shares = mcd_row
+    if not stored or shares == stored or (isin and d.get("isin") and isin != d["isin"].strip().upper()):
+        return None
+    return {"stored": stored, "mcd": shares, "checked": checked, "sourceUrl": s.MCD_URLS["listed"]}
 
 
 def blank_price_cards(d):
     """A dormant share has no current price, so price-based cards must not show old values."""
     d["evNumeric"] = None
+    reason = f"No current price: last traded {d.get('priceDate')}" if d.get("priceDate") else "No current price"
     for c in d.get("valuation", []):
         lbl = c.get("label") or ""
         if lbl in ("Market Cap", "Enterprise Value") or lbl.startswith(("P/E Ratio", "Price / Book", "EV / EBITDA")) or "dividend yield" in lbl.lower():
             c["value"] = "N/A"
+            c["reason"] = reason
         if lbl.startswith("EV / EBITDA"):
             c["sub"] = re.sub(r"P/B:\s*[\d.]+x", "P/B: N/A", c.get("sub") or "")
+
+
+def set_screener_1y(sc, returns):
+    """Copy the page's 1Y return (or the reason it is missing) into the screener."""
+    sc["perf1yPct"] = returns["1y"]["pct"]
+    sc.pop("perf1yReason", None)
+    if returns["1y"].get("reason"):
+        sc["perf1yReason"] = returns["1y"]["reason"]
 
 
 def check_manual_corrections(companies, details):
@@ -183,7 +207,8 @@ def run_publish_checks(idx):
     fails += [("index.html", "third-party CDN", cdn) for cdn in FORBIDDEN_CDNS if cdn in html]
     details = {}
     for c in idx["companies"]:
-        d = json.load(open(os.path.join(ROOT, c["dataFile"]), encoding="utf-8"))
+        with open(os.path.join(ROOT, c["dataFile"]), encoding="utf-8") as f:
+            d = json.load(f)
         details[c["ticker"]] = d
         sc = c.get("screener") or {}
         if sc.get("pb") is not None and sc["pb"] > 50:
@@ -229,11 +254,12 @@ def run_publish_checks(idx):
             exp_ev = d["marketCapOmr"] + d["netDebtNumeric"] + (d.get("minorityInterestNumeric") or 0)
             if abs(exp_ev - d["evNumeric"]) > max(1000, 0.01 * abs(exp_ev)):
                 fails.append((c["ticker"], "EV mismatch", d["evNumeric"], exp_ev))
-        ser_p = (d.get("series") or {}).get("prices") or []
-        if not d.get("dormant") and len(ser_p) >= 2 and ser_p[0] > 0 and sc.get("perf1yPct") is not None:
-            exp_1y = ((ser_p[-1] - ser_p[0]) / ser_p[0]) * 100
-            if abs(exp_1y - sc["perf1yPct"]) > 0.15:
-                fails.append((c["ticker"], "1Y mismatch", round(exp_1y, 2), sc["perf1yPct"]))
+        fails += [(c["ticker"], "returns", x) for x in check_returns(d, sc)]
+        fails += [(c["ticker"], "bank ratio", x) for x in check_bank_ratios(d)]
+        for card in d.get("valuation", []):
+            missing = d.get("dormant") and card["label"] in ("Market Cap", "Enterprise Value") and not card.get("reason")
+            if missing or (card.get("reason") and not d.get("dormant")):
+                fails.append((c["ticker"], "no-price reason", card["label"]))
         vol_chk = parse_vol(d.get("volume"))
         if not d.get("dormant") and vol_chk > 0 and d.get("price", 0) > 0 and d.get("prevClose", 0) > 0:
             exp_dc = round(d["price"] - d["prevClose"], 3)
@@ -328,6 +354,7 @@ def refresh():
                 ser["sma50"] = s50
                 ser["sma200"] = s200
                 d["series"] = ser
+        hist_days, hist_prices, _ = s.parse_full_history(raw_h, sym=tk)
 
         full_dates = ser.get("fullDates") or []
         ser_prices = [float(x) for x in (ser.get("prices") or []) if isinstance(x, (int, float)) and x > 0]
@@ -360,17 +387,22 @@ def refresh():
                     if m:
                         shares = float(m.group(1)) * {"B": 1e9, "M": 1e6, "K": 1e3}[m.group(2)]
                         break
-        isin = (d.get("isin") or "").strip().upper()
-        if isin and isin in mcd_shares and shares > 0:
-            new_sh = mcd_shares[isin]
-            if abs(new_sh - shares) / shares > 0.01:
-                print(f"SHARE COUNT ALERT: {tk} stored={shares:,.0f} vs mcd.om={new_sh:,.0f} (>1% change!)")
-                shares = new_sh
+        if tk in mcd_shares:
+            flag = share_count_flag(d, mcd_shares[tk], today_date.isoformat())
+            d.pop("shareCountFlag", None)
+            if flag:
+                d["shareCountFlag"] = flag
+                print(f"SHARE COUNT ALERT: {tk} stored={flag['stored']:,} vs mcd.om={flag['mcd']:,} (flagged only; market cap unchanged)")
 
         vol_num = parse_vol(q.get("Volume")) if q else 0.0
         is_dormant = vol_num == 0 and (tk in DORMANT_KNOWN or (days_since_trade is not None and days_since_trade > 365))
         is_stale_quote = bool(days_since_trade is not None and days_since_trade > 30)
         d["staleQuote"] = is_stale_quote
+
+        # Calendar-date returns: page, screener, PDF and CSV all read these values
+        if raw_h or d.get("returns") is None or is_dormant or d.get("dormant"):
+            d["returns"] = calendar_returns(hist_days or full_dates, hist_prices or ser_prices, dormant=is_dormant)
+        set_screener_1y(sc, d["returns"])
 
         if is_dormant:
             d["dormant"] = True
@@ -393,6 +425,8 @@ def refresh():
         if d.get("dormant"):
             print(f"NOTE: {tk} traded again; no longer dormant.")
             d["dormant"] = False
+            for c in d.get("valuation", []):
+                c.pop("reason", None)
 
         if q:
             new_p = pf(q.get("LTP"))
@@ -435,8 +469,6 @@ def refresh():
             if new_p > 0:
                 d["low52w"] = round(min(d["low52w"], new_p), 3)
                 d["high52w"] = round(max(d["high52w"], new_p), 3)
-            if len(ser_prices) >= 2 and ser_prices[0] > 0:
-                sc["perf1yPct"] = round(((ser_prices[-1] - ser_prices[0]) / ser_prices[0]) * 100, 2)
             if len(ser_prices) >= 20:
                 import math
                 rets = [(ser_prices[i] - ser_prices[i - 1]) / ser_prices[i - 1] for i in range(1, len(ser_prices)) if ser_prices[i - 1] > 0]

@@ -96,6 +96,63 @@ const parseCardNum = (s) => {
   return m ? Number(m[0]) : null;
 };
 
+// Independent re-check of scripts/shared_calc.py: returns run on calendar dates, and every N/A gives a reason
+const isoMonthsBefore = (iso, months) => {
+  const [y, m, day] = iso.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(y, m - months, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 - months, Math.min(day, lastDay))).toISOString().slice(0, 10);
+};
+const MAX_BASE_AGE_DAYS = 30;
+function returnProblems(d, sc) {
+  const days = (d.series?.fullDates || []).map((x) => x.slice(0, 10));
+  const prices = d.series?.prices || [];
+  const last = days[days.length - 1] ?? null;
+  const ret = d.returns || {};
+  const out = [];
+  if ((ret.asOf ?? null) !== last) out.push("returns are not measured from the last trading day");
+  for (const [key, months] of [["1m", 1], ["3m", 3], ["6m", 6], ["1y", 12]]) {
+    const r = ret[key] || {};
+    const target = last && isoMonthsBefore(last, months);
+    const oldest = target && new Date(Date.parse(target) - MAX_BASE_AGE_DAYS * 86400000).toISOString().slice(0, 10);
+    const i = target ? days.findLastIndex((x) => x <= target && x >= oldest) : -1;
+    if (r.pct == null) {
+      if (!r.reason) out.push(`${key} return is empty without a reason`);
+      else if (!d.dormant && i >= 0) out.push(`${key} return is N/A although a price exists`);
+    } else if (d.dormant || !target) out.push(`${key} return shown without a current price`);
+    else {
+      if (r.targetDate !== target || !(r.baseDate <= target && r.baseDate >= oldest)) out.push(`${key} return uses the wrong start date`);
+      if (i >= 0 ? days[i] !== r.baseDate || prices[i] !== r.basePrice : r.baseDate >= days[0]) out.push(`${key} return does not start from the last close on or before ${target}`);
+      if (!(r.basePrice > 0) || Math.abs((prices[prices.length - 1] / r.basePrice - 1) * 100 - r.pct) > 0.15) out.push(`${key} return does not match its prices`);
+    }
+  }
+  if ((sc.perf1yPct ?? null) !== (ret["1y"]?.pct ?? null) || (sc.perf1yReason ?? null) !== (ret["1y"]?.reason ?? null)) out.push("1Y return differs between page and screener");
+  return out;
+}
+// Bank cost-to-income excludes impairment, and the stored cost total must be the filed one that includes it
+function bankRatioProblems(d) {
+  if (d.sectorGroup !== "Banking") return [];
+  const st = d.statements || {};
+  const vals = (sec, key) => (st[sec] || []).find((r) => r.key === key)?.values || {};
+  const [inc, ex, imp, pbt] = ["opInc", "opEx", "impairment", "profitBeforeTax"].map((k) => vals("incomeStatement", k));
+  const [cir, ppm] = [vals("keyStats", "cir"), vals("keyStats", "preProvMargin")];
+  const out = [];
+  const differs = (shown, exact) => (exact == null ? shown != null : shown == null || Math.abs(shown - exact) > 0.0501);
+  for (const { key: p } of st.periods || []) {
+    const known = inc[p] > 0 && ex[p] != null && imp[p] != null;
+    const cost = known ? Math.abs(ex[p]) - imp[p] : null;
+    if (differs(cir[p], known ? (cost / inc[p]) * 100 : null)) out.push(`${p} cost-to-income ${cir[p]} is not (costs - impairment) / income`);
+    if (differs(ppm[p], known ? ((inc[p] - cost) / inc[p]) * 100 : null)) out.push(`${p} pre-provision margin ${ppm[p]} is wrong`);
+    if (inc[p] != null && ex[p] != null && pbt[p] != null && Math.abs(inc[p] - Math.abs(ex[p]) - pbt[p]) > Math.max(2000, 0.001 * Math.abs(inc[p]))) {
+      out.push(`${p} income - costs does not equal profit before tax`);
+    }
+  }
+  for (const m of d.valuation || []) {
+    const mt = String(m.sub || "").match(/Cost\/Inc \(FY(\d\d)\): ([\d.]+)%/);
+    if (mt && cir[`FY20${mt[1]}`] !== Number(mt[2])) out.push(`card cost-to-income ${mt[2]}% differs from the statements`);
+  }
+  return out;
+}
+
 const details = {};
 for (const c of indexJson.companies) {
   const cPath = path.join(rootDir, c.dataFile);
@@ -149,12 +206,11 @@ for (const c of indexJson.companies) {
       throw new Error(`Publish check failed: ${c.ticker} EV=${d.evNumeric} != mcap+netDebt+NCI=${expEv}.`);
     }
   }
-  const serP = (d.series && Array.isArray(d.series.prices)) ? d.series.prices : [];
-  if (!d.dormant && serP.length >= 2 && serP[0] > 0 && sc.perf1yPct != null) {
-    const exp1y = ((serP[serP.length - 1] - serP[0]) / serP[0]) * 100;
-    if (Math.abs(exp1y - sc.perf1yPct) > 0.15) {
-      throw new Error(`Publish check failed: ${c.ticker} 1Y return mismatch (series=${exp1y.toFixed(2)}%, screener=${sc.perf1yPct}%).`);
-    }
+  for (const problem of [...returnProblems(d, sc), ...bankRatioProblems(d)]) {
+    throw new Error(`Publish check failed: ${c.ticker} ${problem}.`);
+  }
+  if (d.dormant && (d.valuation || []).some((m) => /^(Market Cap|Enterprise Value)$/.test(m.label) && !m.reason)) {
+    throw new Error(`Publish check failed: ${c.ticker} has no current price but its cards do not say why.`);
   }
   const volNum = Number(String(d.volume || "0").replace(/[^\d.]/g, "")) || 0;
   if (!d.dormant && volNum > 0 && d.price > 0 && d.prevClose > 0) {
