@@ -2,6 +2,8 @@
 
 Guidance for coding agents working in this repository.
 
+**Read `docs/ROADMAP.md` first.** It holds the owner's full brief, the phase plan and the current status. Update both files after every phase.
+
 ## 1. What This Project Does
 **Oman Stock Intelligence** (`https://oman-stock-intelligence.pages.dev`) is a personal, non-commercial, static equity intelligence dashboard covering **113 Muscat Stock Exchange (MSX) listed SAOG companies** in OMR (with an OMR | USD toggle).
 
@@ -38,10 +40,18 @@ Features:
 │   ├── sync-msx.yml                  # Push/manual deploy (NO schedule; shares concurrency group)
 │   ├── transcribe-earnings.yml       # Weekly zero-credit transcription runner
 │   └── enrich-ai-profiles.yml        # Optional AI profile enrichment
+├── docs/ROADMAP.md                   # Owner's brief, phase status and Step 0 findings
 ├── src/                              # Tailwind CSS source
 ├── wrangler.toml                     # Cloudflare Pages config
 └── CLAUDE.md                         # This file
 ```
+
+### How the page works
+- `index.html` reads `?ticker=<SYM>` and `?view=screener`; otherwise it shows the home page. Theme and currency are saved in `localStorage` (`cv-theme`, `cv-currency`).
+- Data is stored in OMR. USD is converted in the browser at the fixed peg, 1 OMR = 2.6008 USD.
+- Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
+- `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows the formula for an overview card.
+- `./assets/` (CSS, Chart.js, Lucide, jsPDF, fonts) exists only after `npm run build`, so previews need Node.
 
 ---
 
@@ -116,6 +126,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`OQIC`:** Corrupt `Q26_CUR.nav` (held P/B `0.76`) cleared to `null`; uses FY2025 BVPS (`0.2525`).
 - **`FINC` / `SHPS`:** `Q26_CUR.nav` corrected from attributable equity / shares (`0.084` / `0.298`). Never hardcode `SHPS` `0.298` — read from `statements.balanceSheet` `nav`.
 - **`SHPS` & `OFCI` outliers:** `SHPS` (`P/E 0.31x`, `ROE 520%`, extraordinary profit) and `OFCI` (`ROE -400.1%`, near-zero/eroded equity) display **`Not meaningful`** and are `null` in `screener`.
+- **`HMCI`:** its EV/EBITDA was `Not meaningful` (negative EV). While it is dormant, price-based cards show `N/A` because there is no current price. Proposed: show that reason on the card.
 - **`UBAR` unverified P/B:** `pbUnverified: true`; reported BVPS (`0.051`) implies ~54.5M shares vs. MSX's `80.02M`. Marked **`Unverified: share count differs from filing`** and `screener.pb = null` until Q3 2026 filing is verified.
 - **`OEIO` & `HECI` old financials:** Latest audited FY is `FY2023`; flagged `oldFinancials: true`, shown with `OLD` badge in Screener, and **excluded from the High Dividend preset**.
 - **`BKMB` (Bank Muscat) ROE:** Displays **`11.2% (Calc)`** (`Closing eq.`) alongside **`Bank reported: 13.57% (AR 2025)`** (average equity basis).
@@ -130,7 +141,12 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 ---
 
 ## 7. Known Problems
-- **`mcd.om` share-count registry** (`ListedInstrumentsInfo`) occasionally returns unavailable during automated runs; `daily_price_refresh.py` logs a note and falls back to stored share counts.
+- **`mcd.om` share-count check:** `daily_price_refresh.py` parses the `ListedInstrumentsInfo` HTML page as JSON, so it probably never works. It logs "unavailable" and uses stored share counts.
+- **"MSX 30 Index" chart line** is not the official index: it averages today's 30 largest companies and only a full sync updates it.
+- **Bank cost-to-income (`cir`)** is not comparable: `BKMB` FY2025 leaves out impairment, while other periods and banks appear to include it.
+- **`perf1yPct`** covers less than a year when the stored price history is shorter (e.g. `OMIF`, from July 2026).
+- **Overview source popups** say "Calculated Formula" even for reported figures.
+- **No automated test suite** exists yet.
 - **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.
 - **`mcd.om` HTTPS:** the server omits its intermediate certificate, so it is the only host in `sync_all_msx.py` whose certificate is not verified (`UNVERIFIED_TLS_HOSTS`).
 - **YouTube transcripts (`data/skipped_transcripts.json`):** holds only the recordings skipped in the most recent run, usually due to YouTube `HTTP 403` / SABR-only streaming, unavailable videos, truncated IDs in MSX PDFs, or unsupported webcast portals (`brrmedia`, `zoom`, `vimeo`).
@@ -147,3 +163,10 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 4. **Always run publish checks** before deploying. Do not deploy or push if any check fails.
 5. **Never commit passwords, tokens, API keys, or secrets.**
 6. **Keep disclaimers & contact links intact:** Short disclaimer visible in footer & all PDF/CSV/JSON exports; full disclaimer in About modal; contact `omanstockintelligence@gmail.com`.
+7. **One phase at a time.** Show a plan and wait for the owner's approval before coding. Use one branch per phase, never commit directly to `main`, and never merge without explicit approval.
+8. **Never run `sync_all_msx.py` against the real `data/` folder.** Test on a copy.
+9. **Label every new figure:** value, unit, period or date, source URL, and "Reported" or "Calculated" (with a formula popup). Show `N/A` with the reason when a figure is missing.
+10. **One shared calculation** for page, screener and comparison. Add tests and publish checks for each feature, and never weaken a check to make a build pass.
+11. **Request MSX and MCD pages slowly** and cache downloads. If access is limited, stop and tell the owner.
+12. **No ratings, price targets, forecasts or sentiment.**
+13. **Ask before changing** GitHub permissions, secrets, schedules or Cloudflare settings.
