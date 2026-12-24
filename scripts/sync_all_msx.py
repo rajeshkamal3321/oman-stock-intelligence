@@ -157,6 +157,8 @@ BOND_SYMBOL_TO_SAOG = {
     "UFBD": "UFCI", "UFCB": "UFCI",
 }
 
+EXPECTED_MIN_COMPANIES = 113
+
 FLAGSHIP_ORDER = ["BKMB", "BKSB", "NBOB", "BKDB", "OQGN", "OQEP", "ABRJ", "PHPC"]
 
 MARKET_NAMES = {
@@ -171,18 +173,25 @@ MARKET_NAMES = {
 _tls = threading.local()
 
 
-def get_opener():
-    if not hasattr(_tls, "opener"):
+# www.mcd.om does not send its intermediate certificate, so it cannot be verified. Every other host must verify.
+UNVERIFIED_TLS_HOSTS = {"www.mcd.om"}
+
+
+def get_opener(url):
+    if not hasattr(_tls, "cj"):
+        _tls.cj = http.cookiejar.CookieJar()
+        _tls.openers = {}
+    verify = urllib.parse.urlparse(url).hostname not in UNVERIFIED_TLS_HOSTS
+    if verify not in _tls.openers:
         ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
-        cj = http.cookiejar.CookieJar()
-        _tls.cj = cj
-        _tls.opener = urllib.request.build_opener(
-            urllib.request.HTTPCookieProcessor(cj),
+        if not verify:
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+        _tls.openers[verify] = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(_tls.cj),
             urllib.request.HTTPSHandler(context=ctx),
         )
-    return _tls.opener
+    return _tls.openers[verify]
 
 
 def http_get(url, headers=None, timeout=25, retries=2):
@@ -192,7 +201,7 @@ def http_get(url, headers=None, timeout=25, retries=2):
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers=hdrs)
-            with get_opener().open(req, timeout=timeout) as r:
+            with get_opener(url).open(req, timeout=timeout) as r:
                 return r.read()
         except Exception:
             if attempt == retries:
@@ -213,7 +222,7 @@ def http_post_json(url, payload, referer=None, timeout=25, retries=2):
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, data=data, headers=hdrs, method="POST")
-            with get_opener().open(req, timeout=timeout) as r:
+            with get_opener(url).open(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8-sig", errors="ignore"))
         except Exception:
             if attempt == retries:
@@ -2369,6 +2378,8 @@ def build_debt_profile(sym, statements_payload, period_map, msx_bonds, is_bank, 
             "source": "msx.om/bonds",
         })
 
+    # Two bonds in the same note are separate issues even when coupon and maturity match (e.g. NBOB Tier 1)
+    n_msx_bonds = len(bonds)
     for nb in note_dp.get("bonds") or []:
         if not isinstance(nb, dict):
             continue
@@ -2384,7 +2395,7 @@ def build_debt_profile(sym, statements_payload, period_map, msx_bonds, is_bank, 
         nmat = str(nb.get("maturityDate") or "").strip() or None
         # Check fuzzy match against already-added MSX bonds (e.g. Perpetual Tier 1 / Subordinated Sukuk matching coupon+currency)
         dup_idx = None
-        for idx, eb in enumerate(bonds):
+        for idx, eb in enumerate(bonds[:n_msx_bonds]):
             same_coup = ncoup is not None and eb.get("couponRatePct") is not None and abs(ncoup - eb["couponRatePct"]) <= 0.35
             same_perp = (nmat and "perp" in nmat.lower() and eb.get("maturityDate") == "Perpetual")
             same_yr = bool(nmat and eb.get("maturityDate") and re.search(r"20\d{2}", nmat) and re.search(r"20\d{2}", eb["maturityDate"]) and re.search(r"20\d{2}", nmat).group(0) == re.search(r"20\d{2}", eb["maturityDate"]).group(0))
@@ -2626,6 +2637,8 @@ def extract_earnings_discussions(sym, news_raw):
             if "me-qr.com" in u.lower() or "me-gr.com" in u.lower():
                 try:
                     ru = u.replace("gr.me-gr.com", "qr.me-qr.com")
+                    import requests
+
                     r = requests.get(ru, allow_redirects=True, timeout=8, headers={"User-Agent": "Mozilla/5.0"})
                     if r.url and ("youtube.com" in r.url or "youtu.be" in r.url):
                         clean_yt = r.url.split("&feature=")[0]
@@ -3653,13 +3666,20 @@ def main():
 
     print(f"4/4 Generating structured JSON files in /data/ for {len(records)} companies...")
     index_companies = []
+    company_objs = {}
     for sym in universe:
         if sym not in records:
             continue
         comp_obj, idx_entry = build_company_json(records[sym], bench_map, synced_stamp)
-        with open(os.path.join(DATA_DIR, f"{sym}.json"), "w", encoding="utf-8") as f:
-            json.dump(comp_obj, f, ensure_ascii=False, separators=(",", ":"))
+        company_objs[sym] = comp_obj
         index_companies.append(idx_entry)
+
+    # Check before writing anything, so a partial MSX response leaves data/ untouched
+    if len(index_companies) < EXPECTED_MIN_COMPANIES:
+        raise SystemExit(
+            f"ABORTING: only {len(index_companies)} companies synced (expected >= {EXPECTED_MIN_COMPANIES}). "
+            "Likely partial MSX API response; no files were written."
+        )
 
     # Sort index: flagship 8 first (in flagship order), then remaining companies by Market Cap descending
     def sort_key(item):
@@ -3682,17 +3702,9 @@ def main():
         "companies": index_companies,
     }
     index_path = os.path.join(DATA_DIR, "index.json")
-    prev_count = 0
-    if os.path.exists(index_path):
-        try:
-            prev_count = len(json.load(open(index_path, encoding="utf-8")).get("companies") or [])
-        except Exception:
-            prev_count = 0
-    if len(index_companies) < 90 or (prev_count >= 90 and len(index_companies) < int(prev_count * 0.9)):
-        raise SystemExit(
-            f"ABORTING: refusing to overwrite data/index.json with only {len(index_companies)} companies "
-            f"(previous={prev_count}). Likely partial MSX API response."
-        )
+    for sym, comp_obj in company_objs.items():
+        with open(os.path.join(DATA_DIR, f"{sym}.json"), "w", encoding="utf-8") as f:
+            json.dump(comp_obj, f, ensure_ascii=False, separators=(",", ":"))
     with open(index_path, "w", encoding="utf-8") as f:
         json.dump(index_payload, f, indent=2, ensure_ascii=False)
 

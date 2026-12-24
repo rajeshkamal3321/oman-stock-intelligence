@@ -18,6 +18,7 @@ on:
 concurrency:
   group: msx-deploy
   cancel-in-progress: false
+  queue: max # keep every waiting run; the default cancels all but the newest
 
 permissions:
   contents: write

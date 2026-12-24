@@ -24,6 +24,7 @@ Features:
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
 │   ├── apply_enrichment.py           # Copies transcripts & AI enrichment into company JSONs (no full sync)
+│   ├── manual_corrections.json       # Section 6 corrections the publish checks require
 │   ├── sync_all_msx.py               # Full MSX/MCD/PDF scraper (manual / heavy sync)
 │   ├── transcribe_earnings_calls.py  # Zero-credit YouTube captions / faster-whisper transcriber
 │   └── summarize_transcripts.py      # Local LM Studio (Gemma 4) + CI extractive summarizer
@@ -76,12 +77,12 @@ Features:
      - Best-effort `mcd.om` `ListedInstrumentsInfo` share-count check
    - Runs **all publish checks** in both `daily_price_refresh.py` and `scripts/build.mjs`.
    - Commits updated `data/` back to `main` (`permissions: contents: write`) and deploys `dist/` to Cloudflare Pages.
-   - Shares `concurrency: { group: msx-deploy, cancel-in-progress: false }` with `sync-msx.yml`.
+   - Shares `concurrency: { group: msx-deploy, cancel-in-progress: false, queue: max }` with all other workflows (`queue: max` keeps every waiting run).
 
 2. **Push / manual deploy (`.github/workflows/sync-msx.yml`):**
    - `schedule:` has been **removed** so it cannot race with `daily-price-refresh.yml`.
    - On `push` to `main`, skips `sync_all_msx.py`, runs `npm run build` (including all publish checks), and deploys `dist/` to Cloudflare Pages.
-   - Only run `sync-msx.yml` via `workflow_dispatch` when doing a full filing/governance/statement resync.
+   - Only run `sync-msx.yml` via `workflow_dispatch` when doing a full filing/governance/statement resync. The full sync does not reproduce the section 6 corrections, so check 10 blocks its deploy until they are re-applied.
 
 3. **Transcripts & AI enrichment (`transcribe-earnings.yml` weekly, `enrich-ai-profiles.yml` quarterly):**
    - Never run `sync_all_msx.py`: it drops the manual corrections in section 6. They run `python3 scripts/apply_enrichment.py`, which edits only transcripts/summaries, overview text, governance and debt-note fields, then runs the publish checks (`--dry-run` previews).
@@ -101,6 +102,9 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 7. **1Y return parity:** `|screener.perf1yPct - ((prices[-1] - prices[0]) / prices[0] * 100)| <= 0.15`.
 8. **Daily change parity:** For active stocks with `volume > 0`, `price > 0`, `prevClose > 0`, `|round(price - prevClose, 3) - dayChange| <= 0.002`.
 9. **No third-party CDNs** in `index.html` (all vendor JS/fonts self-hosted).
+10. **Manual corrections present:** every correction listed in `scripts/manual_corrections.json` must be in the data (blocks a full sync that dropped them). Edit that file when retiring a correction.
+
+`daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
 ---
 
@@ -115,21 +119,23 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`UBAR` unverified P/B:** `pbUnverified: true`; reported BVPS (`0.051`) implies ~54.5M shares vs. MSX's `80.02M`. Marked **`Unverified: share count differs from filing`** and `screener.pb = null` until Q3 2026 filing is verified.
 - **`OEIO` & `HECI` old financials:** Latest audited FY is `FY2023`; flagged `oldFinancials: true`, shown with `OLD` badge in Screener, and **excluded from the High Dividend preset**.
 - **`BKMB` (Bank Muscat) ROE:** Displays **`11.2% (Calc)`** (`Closing eq.`) alongside **`Bank reported: 13.57% (AR 2025)`** (average equity basis).
-- **Net-cash Enterprise Value (24 companies, e.g. `OMIF`, `OCAI`, `SPSI`, `AJSS`, `HMCI`):** Always compute EV from raw numeric `netDebtNumeric` (never regex-parsing `"-OMR ..."` text). Negative EV (`HMCI` ≈ `-OMR 136.5K`) displays **`EV/EBITDA: Not meaningful`**.
-- **Dormant & stale shares:** Detection uses `series.fullDates[-1]` (NOT `rawDates`). `ABHS` (`2007-10-02`), `OMCI` (`2017-11-19`), `GSCI` (`2020-09-09`), `HMCI` (`2011-07-11`), `UBAR` (`2022-03-30`), `ORIC` (`2024-05-09`) show **`Last traded: <date>`** / **`No recent trade`**, `price = 0.0`, `marketCap = —`. Zero-volume sessions show `dayChange = 0.0`.
+- **Net-cash Enterprise Value (24 companies, e.g. `OMIF`, `OCAI`, `SPSI`, `AJSS`, `HMCI`):** Always compute EV from raw numeric `netDebtNumeric` (never regex-parsing `"-OMR ..."` text). Negative EV displays **`EV/EBITDA: Not meaningful`**.
+- **Dormant & stale shares:** Detection uses `series.fullDates[-1]` (NOT `rawDates`). `ABHS` (`2007-10-02`), `OMCI` (`2017-11-19`), `GSCI` (`2020-09-09`), `HMCI` (`2011-07-11`), `UBAR` (`2022-03-30`), `ORIC` (`2024-05-09`), `CGPI` (`2010-08-15`), `OFII` (`2014-06-12`) show **`Last traded: <date>`** / **`No recent trade`**, `price = 0.0`, `marketCap = —`, and price-based cards (EV, P/E, P/B, EV/EBITDA, yield) show `N/A`. A share that trades again stops being dormant automatically. Zero-volume sessions show `dayChange = 0.0`.
 - **CEO corrections (10 tickers):** Cleared `ceo` to `""` (`"Not disclosed"`) for `DBCI`, `GHOS`, `GICI`, `HECI`, `NRED`, `OEFI`, `OFCI`, `OMRF`, `PRFD`, `SAHS` where the person listed was Board Secretary, CFO, or Interim Management Committee.
 - **Disclosures & labels:** No `"Bullish"` tags (all neutral), `"Public Float"` renamed **`"Holders Under 5%"`**, no `"Flagship"` / `"Flagship 8"` UI labels, **`Paid above earnings`** flag only when `DPS > EPS * 1.05` (excludes rounding cases like `ASCO`).
 - **Pre-open `dayChange`:** When `volume > 0` and MSX returns `PrevClose == LTP`, compute `prevClose`, `dayChange`, and `dayChangePct` from `series.prices[-2]` → `new_p`.
+- **`NBOB` Tier 1 bonds:** the FY2025 note lists four issues. April 2021 (`OMR 115.5M`) is shown with zero outstanding because the Q3 2026 filing shows it was repaid; the other three match the `OMR 282.8M` Tier 1 balance.
 - **Bank Muscat & BKSB & OQEP discussion links:** `BKMB` links live on `bankmuscat.om/.../presentation.aspx`; `BKSB` uses `me-qr.com` shortlinks resolved in `sync_all_msx.py`; `OQEP` PDFs embed YouTube URLs inside QR codes.
 
 ---
 
 ## 7. Known Problems
 - **`mcd.om` share-count registry** (`ListedInstrumentsInfo`) occasionally returns unavailable during automated runs; `daily_price_refresh.py` logs a note and falls back to stored share counts.
-- **Missing chart histories (3 tickers):** `DVOD`, `OOMP`, `SOMP` return no chart data from `company-chart-data.aspx`.
-- **YouTube transcripts (`data/skipped_transcripts.json`):** 47 recordings were skipped due to YouTube `HTTP 403` / SABR-only streaming, unavailable videos, truncated IDs in MSX PDFs, or unsupported webcast portals (`brrmedia`, `zoom`, `vimeo`).
+- **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.
+- **`mcd.om` HTTPS:** the server omits its intermediate certificate, so it is the only host in `sync_all_msx.py` whose certificate is not verified (`UNVERIFIED_TLS_HOSTS`).
+- **YouTube transcripts (`data/skipped_transcripts.json`):** holds only the recordings skipped in the most recent run, usually due to YouTube `HTTP 403` / SABR-only streaming, unavailable videos, truncated IDs in MSX PDFs, or unsupported webcast portals (`brrmedia`, `zoom`, `vimeo`).
 - **Auto-captions / Whisper transcripts** may contain garbled Arabic/English text; keep the machine-generated disclaimer prominent.
-- **`sync_all_msx.py` (full sync)** can receive partial responses from GitHub Actions datacenter IPs; keep it manual-only and protected by the `>= 113` guard.
+- **`sync_all_msx.py` (full sync)** can receive partial responses from GitHub Actions datacenter IPs; keep it manual-only. It writes nothing if fewer than 113 companies sync.
 - **Do not run `git pull --rebase -X ours`** when resolving conflicts with bot commits — in `git rebase`, `ours` is `origin/main` and will silently revert local `data/` changes.
 
 ---

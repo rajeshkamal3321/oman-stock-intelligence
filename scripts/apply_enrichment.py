@@ -155,7 +155,7 @@ def apply_debt(d, sym, note):
             dp[k] = new[k]
     old_bonds = dp.get("bonds") or []
     if new["bonds"]:
-        msx = [b for b in old_bonds if str(b.get("source") or "").startswith("msx.om/bonds")]
+        msx = [b for b in old_bonds if b.get("symbol") and str(b.get("source") or "").startswith("msx.om/bonds")]
         bonds = msx + [b for b in new["bonds"] if not any(same_bond(b, m) for m in msx)]
         if len(bonds) != len(old_bonds) or any(b not in old_bonds for b in bonds):  # ignore pure reordering
             dp["bonds"] = bonds

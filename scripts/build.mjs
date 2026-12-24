@@ -96,10 +96,12 @@ const parseCardNum = (s) => {
   return m ? Number(m[0]) : null;
 };
 
+const details = {};
 for (const c of indexJson.companies) {
   const cPath = path.join(rootDir, c.dataFile);
   if (!fs.existsSync(cPath)) throw new Error(`Missing company JSON: ${c.dataFile}`);
   const d = JSON.parse(fs.readFileSync(cPath, "utf-8"));
+  details[c.ticker] = d;
   const sc = c.screener || {};
   if (sc.pb != null && sc.pb > 50) {
     throw new Error(`Publish check failed: ${c.ticker} has implausible P/B ${sc.pb}x (> 50x).`);
@@ -161,6 +163,29 @@ for (const c of indexJson.companies) {
       throw new Error(`Publish check failed: ${c.ticker} dayChange mismatch (actual=${d.dayChange}, expected=${expDc}).`);
     }
   }
+}
+
+// Manual corrections (CLAUDE.md section 6) must survive any rebuild, e.g. by sync_all_msx.py
+const mc = JSON.parse(fs.readFileSync(path.join(rootDir, "scripts", "manual_corrections.json"), "utf-8"));
+const entries = Object.fromEntries(indexJson.companies.map((c) => [c.ticker, c]));
+const missing = [];
+const need = (tk, test, what) => {
+  if (!entries[tk] || !test(entries[tk], details[tk])) missing.push(`${tk} (${what})`);
+};
+for (const [kind, tks] of Object.entries(mc.securityType)) {
+  for (const tk of tks) need(tk, (e, d) => e.securityType === kind && d.securityType === kind, `securityType=${kind}`);
+}
+for (const tk of mc.flags.oldFinancials) need(tk, (e, d) => e.oldFinancials === true && d.oldFinancials === true, "oldFinancials");
+for (const tk of mc.flags.pbUnverified) need(tk, (e, d) => e.screener?.pbUnverified === true && d.pbUnverified === true, "pbUnverified");
+for (const tk of mc.blankCeo) need(tk, (e, d) => d.ceo === "", "blank ceo");
+for (const [tk, keys] of Object.entries(mc.nullScreener)) {
+  for (const k of keys) need(tk, (e) => e.screener?.[k] == null, `screener.${k}=null`);
+}
+for (const [tk, text] of Object.entries(mc.cardText)) {
+  need(tk, (e, d) => (d.valuation || []).some((c) => `${c.label} ${c.sub}`.includes(text)), `card text "${text}"`);
+}
+if (missing.length) {
+  throw new Error(`Publish check failed: manual corrections missing for ${missing.join(", ")}.`);
 }
 
 // Self-hosted vendor JS libraries and WOFF2 fonts

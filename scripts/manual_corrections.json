@@ -1,0 +1,24 @@
+{
+  "_readme": "Manual corrections (CLAUDE.md section 6) that must be present before publishing. Checked by build.mjs and daily_price_refresh.py. Edit this file when a correction is deliberately retired.",
+  "securityType": {
+    "preference": ["GECP", "AJSP", "OOMP", "SOMP"],
+    "liquidation": ["ABHS", "ABMI", "HECI", "KPCS", "OMCI", "OSCI"]
+  },
+  "flags": {
+    "oldFinancials": ["OEIO", "HECI"],
+    "pbUnverified": ["UBAR"]
+  },
+  "blankCeo": ["DBCI", "GHOS", "GICI", "HECI", "NRED", "OEFI", "OFCI", "OMRF", "PRFD", "SAHS"],
+  "nullScreener": {
+    "SHPS": ["pe", "roePct"],
+    "OFCI": ["roePct"],
+    "UBAR": ["pb"]
+  },
+  "cardText": {
+    "BKMB": "Bank reported:",
+    "OTEL": "Net Profit — Group",
+    "AJSS": "excl. pref shares",
+    "GECS": "excl. pref shares",
+    "OMVS": "excl. perpetuals"
+  }
+}

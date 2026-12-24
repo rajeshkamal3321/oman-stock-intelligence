@@ -3443,7 +3443,7 @@
       },
       "dataFile": "data/ORIC.json",
       "securityType": "ordinary",
-      "pe": 6.03,
+      "pe": null,
       "oldFinancials": false,
       "lastTradeDate": "2024-05-09"
     },
@@ -6193,7 +6193,7 @@
       },
       "dataFile": "data/HMCI.json",
       "securityType": "ordinary",
-      "pe": 4.14,
+      "pe": null,
       "oldFinancials": false,
       "lastTradeDate": "2011-07-11"
     },

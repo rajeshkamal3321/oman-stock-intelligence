@@ -1806,11 +1806,11 @@
         "instrumentType": "Perpetual Tier 1 Bond",
         "currency": "USD",
         "issueSizeOmr": 115500000.0,
-        "outstandingOmr": 115500000.0,
+        "outstandingOmr": 0.0,
         "couponRatePct": 8.0,
         "ytmPct": null,
         "maturityDate": "Perpetual",
-        "terms": "USD 300M (OMR 115.5M); listed on Euronext Dublin; 5-year rate reset (2026); direct, unconditional, subordinated, unsecured; discretionary interest & CBO-approved non-viability write-down; Basel III & CBO BM 1114 compliant; classified as equity (IAS 32)."
+        "terms": "Repaid by 30 Sep 2026: the Q3 2026 filing shows an OMR 115.5M Tier 1 outflow and a Tier 1 balance of OMR 282.8M (OMR 398.3M at Dec 2025). Original terms: USD 300M (OMR 115.5M); listed on Euronext Dublin; 5-year rate reset (2026); direct, unconditional, subordinated, unsecured; discretionary interest & CBO-approved non-viability write-down; Basel III & CBO BM 1114 compliant; classified as equity (IAS 32)."
       },
       {
         "symbol": null,

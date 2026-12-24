@@ -30,6 +30,14 @@ import sync_all_msx as s  # noqa: E402
 
 EXPECTED_MIN_COMPANIES = 113
 DORMANT_KNOWN = {"ABHS", "OMCI", "GSCI"}
+FORBIDDEN_CDNS = (
+    "cdn.tailwindcss.com",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "unpkg.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+)
 
 
 def fmt_omr_large(v):
@@ -125,14 +133,58 @@ def fetch_mcd_shares():
         return {}
 
 
+def blank_price_cards(d):
+    """A dormant share has no current price, so price-based cards must not show old values."""
+    d["evNumeric"] = None
+    for c in d.get("valuation", []):
+        lbl = c.get("label") or ""
+        if lbl in ("Market Cap", "Enterprise Value") or lbl.startswith(("P/E Ratio", "Price / Book", "EV / EBITDA")) or "dividend yield" in lbl.lower():
+            c["value"] = "N/A"
+        if lbl.startswith("EV / EBITDA"):
+            c["sub"] = re.sub(r"P/B:\s*[\d.]+x", "P/B: N/A", c.get("sub") or "")
+
+
+def check_manual_corrections(companies, details):
+    """Return failures for CLAUDE.md section 6 corrections that a rebuild (e.g. sync_all_msx.py) has dropped."""
+    with open(os.path.join(SCRIPTS_DIR, "manual_corrections.json"), encoding="utf-8") as f:
+        mc = json.load(f)
+    entries = {c["ticker"]: c for c in companies}
+    fails = []
+
+    def need(tk, ok, what):
+        if not ok:
+            fails.append((tk, "manual correction missing", what))
+
+    for kind, tks in mc["securityType"].items():
+        for tk in tks:
+            need(tk, tk in entries and entries[tk].get("securityType") == kind and details[tk].get("securityType") == kind, f"securityType={kind}")
+    for tk in mc["flags"]["oldFinancials"]:
+        need(tk, tk in entries and entries[tk].get("oldFinancials") is True and details[tk].get("oldFinancials") is True, "oldFinancials")
+    for tk in mc["flags"]["pbUnverified"]:
+        need(tk, tk in entries and (entries[tk].get("screener") or {}).get("pbUnverified") is True and details[tk].get("pbUnverified") is True, "pbUnverified")
+    for tk in mc["blankCeo"]:
+        need(tk, tk in entries and details[tk].get("ceo") == "", "blank ceo")
+    for tk, keys in mc["nullScreener"].items():
+        for k in keys:
+            need(tk, tk in entries and (entries[tk].get("screener") or {}).get(k) is None, f"screener.{k}=null")
+    for tk, text in mc["cardText"].items():
+        need(tk, tk in entries and any(text in f"{c.get('label')} {c.get('sub')}" for c in details[tk].get("valuation", [])), f"card text '{text}'")
+    return fails
+
+
 def run_publish_checks(idx):
     if len(idx.get("companies") or []) < EXPECTED_MIN_COMPANIES:
         raise SystemExit(
             f"ABORT: index.json has {len(idx.get('companies') or [])} companies (expected >= {EXPECTED_MIN_COMPANIES})."
         )
     fails = []
+    with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
+        html = f.read()
+    fails += [("index.html", "third-party CDN", cdn) for cdn in FORBIDDEN_CDNS if cdn in html]
+    details = {}
     for c in idx["companies"]:
         d = json.load(open(os.path.join(ROOT, c["dataFile"]), encoding="utf-8"))
+        details[c["ticker"]] = d
         sc = c.get("screener") or {}
         if sc.get("pb") is not None and sc["pb"] > 50:
             fails.append((c["ticker"], "PB>50", sc["pb"]))
@@ -187,6 +239,7 @@ def run_publish_checks(idx):
             exp_dc = round(d["price"] - d["prevClose"], 3)
             if abs(exp_dc - (d.get("dayChange") or 0.0)) > 0.002:
                 fails.append((c["ticker"], "dayChange mismatch", d.get("dayChange"), exp_dc))
+    fails += check_manual_corrections(idx["companies"], details)
     if fails:
         for f in fails[:25]:
             print("PUBLISH CHECK FAIL:", f)
@@ -194,6 +247,25 @@ def run_publish_checks(idx):
 
 
 def main():
+    """Refresh in place, but restore every file if the refresh or a publish check fails."""
+    idx_path = os.path.join(DATA_DIR, "index.json")
+    with open(idx_path, encoding="utf-8") as f:
+        originals = {idx_path: f.read()}
+    for c in json.loads(originals[idx_path])["companies"]:
+        path = os.path.join(ROOT, c["dataFile"])
+        with open(path, encoding="utf-8") as f:
+            originals[path] = f.read()
+    try:
+        refresh()
+    except BaseException:
+        for path, text in originals.items():
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+        print("Refresh failed: restored all data files.")
+        raise
+
+
+def refresh():
     idx_path = os.path.join(DATA_DIR, "index.json")
     idx = json.load(open(idx_path, encoding="utf-8"))
     tickers = [c["ticker"] for c in idx["companies"]]
@@ -280,6 +352,8 @@ def main():
         old_mcap = d.get("marketCapOmr") or 0.0
         shares = (old_mcap / old_p) if (old_p > 0 and old_mcap > 0) else 0.0
         if shares == 0:
+            shares = float(d.get("sharesOutRaw") or 0)  # exact count; needed when a dormant share trades again
+        if shares == 0:
             for c in d.get("valuation", []):
                 if c.get("label") == "Market Cap" and c.get("sub"):
                     m = re.search(r"([\d.]+)\s*([BMK])", c["sub"])
@@ -294,7 +368,7 @@ def main():
                 shares = new_sh
 
         vol_num = parse_vol(q.get("Volume")) if q else 0.0
-        is_dormant = bool(tk in DORMANT_KNOWN) or (days_since_trade is not None and days_since_trade > 365 and vol_num == 0)
+        is_dormant = vol_num == 0 and (tk in DORMANT_KNOWN or (days_since_trade is not None and days_since_trade > 365))
         is_stale_quote = bool(days_since_trade is not None and days_since_trade > 30)
         d["staleQuote"] = is_stale_quote
 
@@ -311,9 +385,14 @@ def main():
             entry["marketCapOmr"] = 0.0
             entry["marketCapFmt"] = "—"
             sc["pe"] = sc["pb"] = sc["evToEbitda"] = None
+            entry["pe"] = None
+            blank_price_cards(d)
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
             continue
+        if d.get("dormant"):
+            print(f"NOTE: {tk} traded again; no longer dormant.")
+            d["dormant"] = False
 
         if q:
             new_p = pf(q.get("LTP"))
