@@ -27,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS_DIR)
+import corporate_actions  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
     calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures,
@@ -138,6 +139,26 @@ def fetch_mcd_shares():
     except Exception as e:
         print(f"MCD share-count page could not be read: {type(e).__name__}")
         return {}
+
+
+def update_action_store(tickers, today):
+    """Add new dividends and bonus issues from the MSX registry (best effort), and use them for every price."""
+    store = corporate_actions.load_store()
+    rows = []
+    for year in (today.year, today.year + 1):
+        try:
+            r = s.http_post_json(corporate_actions.REGISTRY_URL + "/MasterList", {"Year": str(year)}, corporate_actions.REGISTRY_URL, timeout=25, retries=1)
+            rows += r.get("d") or []
+        except Exception as e:
+            print(f"Note: MSX dividends registry for {year} unavailable ({type(e).__name__}); using stored corporate actions.")
+        time.sleep(1)
+    before = json.dumps(store)
+    for a in corporate_actions.merge_registry(store, rows, set(tickers)):
+        print(f"NEW CORPORATE ACTION from the MSX registry: {a}")
+    if json.dumps(store) != before:
+        corporate_actions.save_store(store)
+    s._ACTION_STORE = store
+    return store
 
 
 def share_count_flag(d, mcd_row, checked):
@@ -271,6 +292,7 @@ def run_publish_checks(idx):
     fails += check_manual_corrections(idx["companies"], details)
     with open(os.path.join(ROOT, "data", "sector_figures.json"), encoding="utf-8") as f:
         fails += check_sector_figures(json.load(f), details)
+    fails += corporate_actions.check(corporate_actions.load_store(), details)
     if fails:
         for f in fails[:25]:
             print("PUBLISH CHECK FAIL:", f)
@@ -282,6 +304,8 @@ def main():
     idx_path = os.path.join(DATA_DIR, "index.json")
     with open(idx_path, encoding="utf-8") as f:
         originals = {idx_path: f.read()}
+    with open(corporate_actions.STORE_PATH, encoding="utf-8") as f:
+        originals[corporate_actions.STORE_PATH] = f.read()
     for c in json.loads(originals[idx_path])["companies"]:
         path = os.path.join(ROOT, c["dataFile"])
         with open(path, encoding="utf-8") as f:
@@ -331,13 +355,16 @@ def refresh():
     now_gst_dt = now_utc + datetime.timedelta(hours=4)
     now_gst = now_gst_dt.strftime("%Y-%m-%d %H:%M GST")
     today_date = now_gst_dt.date()
+    store = update_action_store(tickers, today_date)
 
+    market_days = set()
     for entry in idx["companies"]:
         tk = entry["ticker"]
         q = quotes.get(tk)
         raw_h = hists.get(tk)
         path = os.path.join(ROOT, entry["dataFile"])
         d = json.load(open(path, encoding="utf-8"))
+        corporate_actions.apply(d, store)
         sc = entry.setdefault("screener", {})
         st = d.get("statements") or {}
         ps = st.get("periods") or []
@@ -361,6 +388,7 @@ def refresh():
                 d["series"] = ser
         hist_days, hist_prices, _ = s.parse_full_history(raw_h, sym=tk)
 
+        market_days.update(hist_days)
         full_dates = ser.get("fullDates") or []
         ser_prices = [float(x) for x in (ser.get("prices") or []) if isinstance(x, (int, float)) and x > 0]
         last_trade_str = full_dates[-1] if full_dates else ""
@@ -598,9 +626,23 @@ def refresh():
         sc["roePct"] = round(roe_v, 1) if roe_v is not None else None
         sc["pb"] = None if d.get("pbUnverified") else (round(pb_v, 2) if pb_v is not None else None)
         sc["evToEbitda"] = round(eveb_v, 2) if eveb_v is not None else None
-        if dy_v is not None:
-            sc["divYieldPct"] = round(dy_v, 2)
+        if dy_v is not None or sc.get("divYieldPct"):
+            sc["divYieldPct"] = round(dy_v, 2) if dy_v is not None else None
         entry["pe"] = sc["pe"]
+
+    # Ex-dates need the market's trading days, known once every chart history has been read
+    before = json.dumps(store)
+    corporate_actions.fill_ex_dates(store, market_days)
+    if json.dumps(store) != before:
+        corporate_actions.save_store(store)
+        for entry in idx["companies"]:
+            acts = store["companies"].get(entry["ticker"])
+            path = os.path.join(ROOT, entry["dataFile"])
+            d = json.load(open(path, encoding="utf-8"))
+            if acts and d.get("corporateActions") != acts:
+                d["corporateActions"] = acts
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 
     idx["generatedAt"] = now_gst
     with open(idx_path, "w", encoding="utf-8") as f:

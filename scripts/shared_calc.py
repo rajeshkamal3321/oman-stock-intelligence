@@ -40,7 +40,7 @@ def calendar_returns(days, prices, dormant=False):
     """1M/3M/6M/1Y price returns on calendar dates, measured from the last trading day.
 
     The starting price is the last MSX close on or before the target date, and at most
-    MAX_BASE_AGE_DAYS older than it (prices are split-adjusted; dividends are not included). `days` are ascending ISO dates; pass the
+    MAX_BASE_AGE_DAYS older than it (prices are adjusted for splits and bonus shares; dividends are not included). `days` are ascending ISO dates; pass the
     full MSX history, since the last close before the target can be older than one year.
     """
     if not days or not prices:

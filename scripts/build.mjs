@@ -295,6 +295,41 @@ for (const c of indexJson.companies) {
 }
 if (comparedCount < 700) throw new Error(`Publish check failed: only ${comparedCount} comparison figures could be checked.`);
 
+// Corporate actions: yearly dividends equal the DPS shown, nothing proposed is counted, and nothing is adjusted twice
+const actionStore = JSON.parse(fs.readFileSync(path.join(dataDir, "corporate_actions.json"), "utf-8"));
+let adjustedCount = 0;
+for (const c of indexJson.companies) {
+  const d = details[c.ticker];
+  const bad = (why) => { throw new Error(`Publish check failed: corporate actions ${c.ticker}: ${why}.`); };
+  const acts = actionStore.companies[c.ticker] || [];
+  const done = acts.filter((a) => ["Approved", "Paid", "Completed"].includes(a.status));
+  const steps = done.filter((a) => a.factor).map((a) => ({ ...a, recordDate: a.recordDate || a.effectiveDate })).filter((a) => a.recordDate);
+  if (JSON.stringify(d.corporateActions || []) !== JSON.stringify(acts)) bad("the company page differs from data/corporate_actions.json");
+  const byYear = {};
+  for (const a of done.filter((x) => x.type === "cash")) {
+    const f = steps.filter((s) => a.recordDate && s.recordDate >= a.recordDate).reduce((m, s) => m * s.factor, 1);
+    byYear[a.fy] = (byYear[a.fy] || 0) + a.cash / f;
+  }
+  for (const y of d.dividendHistory || []) {
+    if (Math.abs((byYear[y.fy] || 0) - y.adjusted) > 6e-5) bad(`${y.fy} dividends add up to ${byYear[y.fy]} but the chart shows ${y.adjusted}`);
+  }
+  const rows = ["incomeStatement", "balanceSheet"].flatMap((s) => d.statements?.[s] || []);
+  for (const [p, v] of Object.entries(rows.find((r) => r.key === "dps")?.values || {})) {
+    const y = byYear[p === "Q26_CUR" ? "FY2026" : p];
+    if (y != null && Math.abs(y - (v ?? 0)) > 6e-5) bad(`${p} dividends add up to ${y} but DPS shows ${v}`);
+  }
+  for (const r of rows.filter((x) => ["eps", "epsCont", "epsDiluted", "nav"].includes(x.key))) {
+    for (const [p, src] of Object.entries(r.sources || {})) {
+      if (!src?.adj) continue;
+      const products = steps.slice().sort((a, b) => (a.recordDate < b.recordDate ? 1 : -1)).reduce((m, s) => [...m, m[m.length - 1] * s.factor], [1]);
+      if (!products.some((f) => Math.abs(f - src.adj.factor) < 1e-4)) bad(`${r.key} ${p} uses a factor that its bonus issues and splits do not give`);
+      if (Math.abs(src.adj.filed / src.adj.factor - r.values[p]) > 6e-5) bad(`${r.key} ${p} is not the filed figure adjusted once`);
+      adjustedCount += 1;
+    }
+  }
+}
+if (adjustedCount < 80) throw new Error(`Publish check failed: only ${adjustedCount} adjusted figures were found.`);
+
 // Self-hosted vendor JS libraries and WOFF2 fonts
 const vendorFiles = [
   {
