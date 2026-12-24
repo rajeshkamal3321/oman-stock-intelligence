@@ -599,6 +599,10 @@
           <i data-lucide="table-2" class="w-4 h-4"></i>
           <span>Financials</span>
         </button>
+        <button data-tab="dividends" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-2">
+          <i data-lucide="coins" class="w-4 h-4"></i>
+          <span>Dividends &amp; Actions</span>
+        </button>
         <button data-tab="governance" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-2">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
           <span>Governance &amp; Ownership</span>
@@ -1151,6 +1155,32 @@
     <!-- ================================================================== -->
     <!-- TAB 3: GOVERNANCE & OWNERSHIP (MCD + CORPORATE WEBSITES)           -->
     <!-- ================================================================== -->
+    <div id="tab-dividends" class="hidden space-y-6">
+      <section class="glass-card rounded-2xl p-6">
+        <h3 class="text-base font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+          <i data-lucide="coins" class="w-4 h-4 text-indigo-400"></i> Dividend History
+        </h3>
+        <p id="div-chart-note" class="text-xs text-slate-400 mt-0.5 mb-4"></p>
+        <div class="relative h-64 w-full min-w-0 overflow-hidden">
+          <canvas id="dividendChart"></canvas>
+          <p id="div-chart-empty" class="hidden absolute inset-0 flex items-center justify-center text-center px-5 rounded-xl bg-slate-900/50 border border-dashed border-slate-800 text-xs text-slate-300"></p>
+        </div>
+      </section>
+      <section class="glass-card rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+              <i data-lucide="git-branch" class="w-4 h-4 text-indigo-400"></i> Corporate Actions Since 2021
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Dividends, bonus shares, splits, rights issues, capital reductions and mergers disclosed on msx.om</p>
+          </div>
+          <span id="actions-count" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300"></span>
+        </div>
+        <div id="actions-alert"></div>
+        <div id="actions-list"></div>
+      </section>
+    </div>
+
     <div id="tab-governance" class="hidden space-y-6">
 
       <!-- SECTION A: SHAREHOLDERS & NATIONALITY OWNERSHIP (MCD.OM) -->
@@ -1716,6 +1746,7 @@
         renderOwnershipChart(currentCompanyData);
         renderGovOwnershipChart(currentCompanyData);
         renderFinancialsChart(currentCompanyData);
+        renderDividendChart(currentCompanyData);
         if (currentTab === "financials" && currentFinSubTab === "debt") {
           renderDebtSubTab(currentCompanyData);
         }
@@ -1747,7 +1778,7 @@
     // ============================================================================
     window.switchTab = function(tabName) {
       currentTab = tabName;
-      ["overview", "financials", "governance", "filings"].forEach(t => {
+      ["overview", "financials", "dividends", "governance", "filings"].forEach(t => {
         const panel = document.getElementById(`tab-${t}`);
         if (panel) panel.classList.toggle("hidden", t !== tabName);
       });
@@ -1760,6 +1791,7 @@
       if (currentCompanyData && tabName === "financials") {
         renderFinancialsTab(currentCompanyData);
       }
+      if (currentCompanyData && tabName === "dividends") renderDividendChart(currentCompanyData);
       safeCreateIcons();
     };
 
@@ -2323,6 +2355,7 @@
 
       // Render Financials Tab, Governance & Ownership Tab, and Filings Tab
       renderFinancialsTab(company);
+      renderDividendsTab(company);
       renderGovernanceTab(company);
       renderFilingsTab(company);
 
@@ -2664,9 +2697,11 @@
                 const ytdCls = p.isYtd ? "fin-ytd-cell bg-indigo-500/5 border-l border-indigo-500/20" : "";
                 const clickableAttrs = text !== "—"
                   ? `data-fin-row="${escapeHtml(r.key)}" data-fin-period="${escapeHtml(p.key)}" title="Click to inspect data source"`
-                  : "";
+                  : (((r.sources || {})[p.key] || {}).f && rawVal == null ? `title="${escapeHtml(r.sources[p.key].f)}"` : "");
                 const clickCls = text !== "—" ? "cursor-pointer hover:underline decoration-dotted underline-offset-4" : "";
-                return `<td ${clickableAttrs} class="py-2.5 px-4 text-right font-mono tabular-nums whitespace-nowrap ${ytdCls} ${valColor} ${clickCls}">${text}</td>`;
+                const adjMark = ((r.sources || {})[p.key] || {}).adj ? '<div class="text-[10px] font-normal text-indigo-300">Adjusted</div>' : "";
+                const unverified = ((r.sources || {})[p.key] || {}).t === "unverified";
+                return `<td ${clickableAttrs} class="py-2.5 px-4 text-right font-mono tabular-nums whitespace-nowrap ${ytdCls} ${valColor} ${clickCls}">${unverified ? '<span class="text-amber-400">Unverified</span>' : text}${adjMark}</td>`;
               }).join("")}
             </tr>
           `;
@@ -3085,7 +3120,7 @@
         blocks.push([`Calculation (${currCode()})`, `(${px(last)} − ${px(r.basePrice)}) ÷ ${px(r.basePrice)} × 100 = ${r.pct >= 0 ? "+" : ""}${r.pct.toFixed(2)}%`, "text-emerald-300"]);
         blocks.push(["Prices used", `${c.returns.asOf} and ${r.baseDate}${r.baseDate !== r.targetDate ? ` (last close on or before ${r.targetDate})` : ""}`]);
       }
-      blocks.push(["Basis", "Share price only, adjusted for splits; dividends are not included"]);
+      blocks.push(["Basis", "Share price only, adjusted for splits, bonus shares and share-cancelling capital reductions; dividends are not included"]);
       showSourceModal({
         badge: "Calculated", reported: false, title: `${key.toUpperCase()} Return`,
         subtitle: `${c.ticker} • Displayed: ${r.pct == null ? "N/A" : `${r.pct >= 0 ? "+" : ""}${r.pct.toFixed(2)}%`}`,
@@ -3305,6 +3340,9 @@
         if (src.f) {
           detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Derivation / Rule</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(src.f)}</div></div>`);
         }
+      }
+      if (src.adj) {
+        detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Adjusted for later changes in the share count (${cCode})</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(`Filed ${cCode} ${(src.adj.filed * fxRate()).toFixed(4)} ÷ ${src.adj.factor} = ${text}`)}<div class="text-slate-400 mt-1">${escapeHtml(src.adj.for.join(", "))}</div></div></div>`);
       }
       if (pSrc.filingType) {
         detailRows.push(`<div class="flex justify-between gap-4 py-1.5"><span class="text-slate-400">MSX Filing</span><span class="font-mono text-slate-300">${escapeHtml(pSrc.filingType)}</span></div>`);
@@ -3653,6 +3691,139 @@
     // ============================================================================
     // 4. GOVERNANCE & OWNERSHIP TAB RENDERER
     // ============================================================================
+    // ---- Dividends & corporate actions: displays data written by scripts/corporate_actions.py, never recalculates ----
+    const ACTION_LABELS = { cash: "Cash dividend", bonus: "Bonus shares", split: "Share split", rights: "Rights issue", conversion: "Bond conversion", reduction: "Capital reduction", merger: "Merger", issue: "Share issue" };
+    const ACTION_STATUS = {
+      Proposed: "text-amber-300 bg-amber-500/10 border-amber-500/30", Upcoming: "text-cyan-400 bg-cyan-500/10 border-cyan-500/30",
+      Approved: "text-indigo-300 bg-indigo-500/10 border-indigo-500/30", Paid: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30",
+      Completed: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30", Cancelled: "text-rose-400 bg-rose-500/10 border-rose-500/30",
+    };
+    let dividendChartInstance = null;
+    let showAllActions = false;
+
+    function perShareText(omr) {
+      return `${currCode()} ${Number((omr * fxRate()).toFixed(5)).toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 5 })}`;
+    }
+
+    // Deal terms such as "300,000,000 shares at OMR 0.101", in the chosen currency
+    function dealText(text) {
+      return text.replace(/OMR ([\d,]+(?:\.\d+)?)/g, (m, n) => {
+        const v = Number(n.replace(/,/g, "")) * fxRate();
+        return `${currCode()} ${v < 1000 ? v.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) : Math.round(v).toLocaleString("en-US")}`;
+      });
+    }
+
+    function renderDividendsTab(company) {
+      showAllActions = false;
+      renderActionsList(company);
+      renderDividendChart(company);
+    }
+
+    function renderActionsList(company) {
+      const acts = company.corporateActions || [];
+      const adjusted = {};
+      (company.dividendHistory || []).forEach(y => y.parts.forEach(x => { adjusted[x.id] = x; }));
+      document.getElementById("actions-count").textContent = `${acts.length} ${acts.length === 1 ? "Action" : "Actions"}`;
+
+      const open = (company.shareChanges || []).filter(c => !c.actions.length);
+      const pLabel = k => ((company.statements.periods || []).find(p => p.key === k) || {}).label || k;
+      document.getElementById("actions-alert").innerHTML = open.map(c => `
+        <div class="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-xs text-amber-300 leading-relaxed">
+          Share capital changed from ${fmtLarge(c.oldCapital)} (${escapeHtml(pLabel(c.from))}) to ${fmtLarge(c.newCapital)} (${escapeHtml(pLabel(c.to))}), and no matching action has been found on msx.om.
+        </div>`).join("");
+
+      const listEl = document.getElementById("actions-list");
+      if (!acts.length) {
+        listEl.innerHTML = `<p class="py-8 text-center text-xs text-slate-400">No dividends or corporate actions found on msx.om for ${escapeHtml(company.ticker)} since January 2021.</p>`;
+        return;
+      }
+      const dash = (v, why) => v ? escapeHtml(v) : `<span class="text-slate-500" title="${escapeHtml(why)}">N/A</span>`;
+      const shown = showAllActions ? acts : acts.slice(0, 12);
+      const th = "py-2.5 px-2 sm:px-3 font-semibold whitespace-nowrap";
+      listEl.innerHTML = `
+        <div class="overflow-x-auto rounded-xl border border-slate-800/80">
+          <table class="w-full text-xs">
+            <thead><tr class="text-left text-slate-400 border-b border-slate-800">
+              <th class="${th}">Action</th><th class="${th} text-right">Amount or ratio</th><th class="${th}">Status</th><th class="${th}">Announced</th><th class="${th}">Approved</th>
+              <th class="${th}">Ex-date<br><span class="font-normal">(calculated)</span></th><th class="${th}">Record date</th><th class="${th}">Paid or completed</th><th class="${th}">Sources</th>
+            </tr></thead>
+            <tbody>${shown.map(a => {
+              const cash = a.type === "cash";
+              const adj = adjusted[a.id];
+              const showAdj = adj && Math.abs(adj.adjusted - adj.filed) > 0.000005;
+              const kind = cash ? [a.kind || "Interim or final not stated", a.fy].filter(Boolean).join(" • ") : (a.kind || "");
+              const amount = cash ? `${a.upTo ? "Up to " : ""}${perShareText(a.cash)}` : (a.ratio ? escapeHtml(a.ratio) : (a.amountText ? escapeHtml(dealText(a.amountText)) : dash("", "Terms are not in the disclosure")));
+              const links = [...(a.links || []).map(l => ({ ...l, tip: `${l.label} (${l.date})` })), ...(cash || a.type === "bonus" ? [{ label: "Registry", url: "https://www.msx.om/dividends.aspx", tip: "MSX dividends registry" }] : [])];
+              const td = "py-2.5 px-2 sm:px-3 align-top";
+              return `<tr class="border-b border-slate-800/60">
+                <td class="${td} min-w-[112px] sm:min-w-[170px]"><div class="font-semibold text-slate-200">${escapeHtml(ACTION_LABELS[a.type] || a.type)}</div>
+                  ${kind ? `<div class="text-[11px] text-slate-400">${escapeHtml(kind)}</div>` : ""}${a.note ? `<div class="text-[11px] text-slate-500 mt-0.5 max-w-xs">${escapeHtml(dealText(a.note))}</div>` : ""}</td>
+                <td class="${td} text-right font-mono ${cash ? "whitespace-nowrap" : "min-w-[130px] sm:min-w-[150px]"}"><div class="text-slate-100">${amount}</div>${showAdj ? `<div class="text-[11px] text-indigo-300">${perShareText(adj.adjusted)} Adjusted</div>` : ""}</td>
+                <td class="${td}"><span class="inline-block px-2 py-0.5 rounded border text-[11px] ${ACTION_STATUS[a.status] || ""}">${escapeHtml(a.status)}</span></td>
+                <td class="${td} font-mono whitespace-nowrap">${dash(a.announced, "No matching announcement found on msx.om")}</td>
+                <td class="${td} font-mono whitespace-nowrap">${dash(a.approved, "No matching approval found on msx.om")}</td>
+                <td class="${td} font-mono whitespace-nowrap">${dash(a.exDate, "The first trading day after the record date is not known")}</td>
+                <td class="${td} font-mono whitespace-nowrap">${dash(a.recordDate, a.recordNote || "Not given in the disclosure")}</td>
+                <td class="${td} font-mono whitespace-nowrap">${a.payDate || a.effectiveDate ? escapeHtml(a.payDate || a.effectiveDate) : `<span class="text-slate-500" title="${escapeHtml(a.payNote || "MSX does not publish the payment date")}">${a.status === "Paid" ? (a.paySource ? `<a href="${escapeHtml(a.paySource)}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 underline decoration-dotted underline-offset-2">Date not given</a>` : "Date not given") : "N/A"}</span>`}</td>
+                <td class="${td} min-w-[120px]">${links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(l.tip)}" class="block text-indigo-400 hover:text-indigo-300 underline decoration-dotted underline-offset-2">${escapeHtml(l.label)}</a>`).join("")}</td>
+              </tr>`;
+            }).join("")}</tbody>
+          </table>
+        </div>
+        ${acts.length > 12 ? `<button id="actions-more" class="mt-3 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">${showAllActions ? "Show the latest 12" : `Show all ${acts.length}`}</button>` : ""}
+        <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">"Adjusted" restates an amount to today's share count for later splits, bonus shares and capital reductions that cancelled shares without paying cash. Rights issues and reductions that paid cash back are listed, but prices and per-share figures are not adjusted for them. The ex-date is calculated as the first trading day after the record date, because MSX does not publish it. "Paid" appears only when a company filing confirms it.</p>`;
+      const more = document.getElementById("actions-more");
+      if (more) more.addEventListener("click", () => { showAllActions = !showAllActions; renderActionsList(company); });
+    }
+
+    function renderDividendChart(company) {
+      const canvas = document.getElementById("dividendChart");
+      const emptyEl = document.getElementById("div-chart-empty");
+      if (dividendChartInstance) { dividendChartInstance.destroy(); dividendChartInstance = null; }
+      const byYear = Object.fromEntries((company.dividendHistory || []).map(y => [y.fy, y]));
+      const span = Object.keys(byYear).map(k => Number(k.slice(2)));
+      const last = Math.max(...span, ...(company.statements.periods || []).filter(p => !p.isYtd).map(p => Number(p.key.slice(2))));
+      const years = [];
+      if (span.length) for (let y = Math.min(...span); y <= last; y++) years.push(byYear[`FY${y}`] || { fy: `FY${y}`, filed: 0, adjusted: 0, payout: null, parts: [], none: true });
+      canvas.classList.toggle("invisible", !years.length);
+      emptyEl.classList.toggle("hidden", Boolean(years.length));
+      emptyEl.textContent = `No approved cash dividends in the MSX dividends registry for ${company.ticker} since 2021.`;
+      document.getElementById("div-chart-note").textContent = `Approved cash dividends per share by financial year (${currCode()}), adjusted for later changes in the share count. Payout ratio = dividends ÷ net profit.`;
+      if (!years.length || typeof Chart === "undefined") return;
+      const palette = getChartPalette();
+      const mono = "'JetBrains Mono', Consolas, monospace";
+      const kinds = [["Final", "#6366f1"], ["Interim", "#06b6d4"], ["Special", "#f59e0b"], ["Not stated", "#64748b"]]
+        .filter(([k]) => years.some(y => y.parts.some(x => x.kind === k)));
+      dividendChartInstance = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: years.map(y => [y.fy, y.none ? "None listed" : y.payout != null ? `Payout ${y.payout}%` : "Payout N/A"]),
+          datasets: kinds.map(([k, color]) => ({
+            label: k === "Not stated" ? "Interim or final not stated" : k, backgroundColor: color, borderRadius: 4, maxBarThickness: 64,
+            data: years.map(y => y.parts.filter(x => x.kind === k).reduce((s, x) => s + x.adjusted, 0) * fxRate()),
+          })),
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", align: "end", labels: { color: palette.textMuted, usePointStyle: true, boxWidth: 8, font: { family: mono, size: 10 } } },
+            tooltip: {
+              backgroundColor: palette.tooltipBg, titleColor: palette.tooltipTitle, bodyColor: palette.tooltipBody, borderColor: palette.tooltipBorder, borderWidth: 1,
+              filter: item => item.parsed.y > 0,
+              callbacks: {
+                label: c => `${c.dataset.label}: ${currCode()} ${c.parsed.y.toFixed(5)}`,
+                footer: items => { const y = years[items[0].dataIndex]; return [`Total: ${perShareText(y.adjusted)}`, ...(Math.abs(y.filed - y.adjusted) > 0.00005 ? [`As filed: ${perShareText(y.filed)}`] : [])]; },
+              },
+            },
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: palette.textMuted, font: { family: mono, size: 10 } } },
+            y: { stacked: true, beginAtZero: true, grid: { color: palette.gridColor }, ticks: { color: palette.textSubtle, font: { family: mono, size: 10 }, callback: v => Number(v).toFixed(3) } },
+          },
+        },
+      });
+    }
+
     function renderGovernanceTab(company) {
       const own = company.ownership;
       const gov = company.governance;

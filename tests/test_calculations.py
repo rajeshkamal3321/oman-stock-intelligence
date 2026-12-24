@@ -9,6 +9,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import corporate_actions as ca  # noqa: E402
 import daily_price_refresh as daily  # noqa: E402
 import shared_calc as calc  # noqa: E402
 import sync_all_msx as sync  # noqa: E402
@@ -178,6 +179,92 @@ class DormantCards(unittest.TestCase):
 class PublishedData(unittest.TestCase):
     def test_every_company_passes_the_publish_checks(self):
         daily.run_publish_checks(load("index"))
+
+
+class CorporateActions(unittest.TestCase):
+    ACTS = [
+        {"id": "s", "type": "split", "status": "Approved", "ratio": "10-for-1", "factor": 10, "recordDate": "2026-06-07"},
+        {"id": "b", "type": "bonus", "status": "Approved", "ratio": "6.82%", "factor": 1.0682, "recordDate": "2026-03-30"},
+        {"id": "c", "type": "cash", "status": "Paid", "cash": 0.07, "fy": "FY2025", "recordDate": "2026-03-30"},
+        {"id": "p", "type": "cash", "status": "Proposed", "cash": 0.5, "fy": "FY2025", "recordDate": "2026-12-01"},
+        {"id": "x", "type": "bonus", "status": "Cancelled", "ratio": "50%", "factor": 1.5, "recordDate": "2026-12-01"},
+    ]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.store = ca.load_store()
+
+    def test_voltamp_is_adjusted_once_for_the_split_and_the_bonus(self):
+        d = load("VOES")
+        eps = ca.row(d, "incomeStatement", "eps")
+        self.assertEqual(eps["sources"]["FY2025"]["raw"], 0.153)
+        self.assertEqual(eps["values"]["FY2025"], round(0.153 / 10 / 1.0682, 4))
+        self.assertEqual(eps["values"]["FY2024"], round(0.075 / 10 / 1.0682 / 1.15, 4))
+        self.assertEqual(eps["values"]["Q26_CUR"], 0.01)  # filed after the split
+        self.assertAlmostEqual(d["dpsOmr"], 0.07 / 10.682, places=4)
+        before = copy.deepcopy(d)
+        self.assertEqual(ca.apply(ca.apply(d, self.store), self.store), before)  # running it again changes nothing
+
+    def test_same_day_bonus_applies_to_the_dividend(self):
+        self.assertEqual(ca.dividends_by_year(self.ACTS), {"FY2025": {"filed": 0.07, "adjusted": 0.0066, "count": 1}})
+
+    def test_proposed_and_cancelled_actions_change_nothing(self):
+        self.assertEqual([s[1] for s in ca.share_steps(self.ACTS)], [1.0682, 10.0])
+
+    def test_price_moves_the_day_after_the_cut_off(self):
+        p, v = ca.adjust_prices(["2026-03-30", "2026-03-31", "2026-06-08"], [2.0, 1.9, 0.194], [10, 10, 10], ca.share_steps(self.ACTS))
+        self.assertEqual((p, v), ([0.1872, 0.19, 0.194], [107, 100, 10]))
+
+    def test_book_value_times_shares_is_equity(self):
+        for tk in ("VOES", "GMPI", "MTMI", "OCCI", "BACS", "TFCI"):  # no rights issues or perpetual bonds in these years
+            d = load(tk)
+            nav, eq = ca.row(d, "balanceSheet", "nav"), ca.row(d, "balanceSheet", "equity")["values"]
+            for p, v in nav["values"].items():
+                if (nav["sources"].get(p) or {}).get("adj"):
+                    self.assertAlmostEqual(eq[p] / v / d["sharesOutRaw"], 1, delta=0.02, msg=f"{tk} {p}")
+
+    def test_never_borrows_another_years_dividend(self):
+        d = load("SUWP")
+        v, src = ca.dividend_for_period(d, "FY2023", self.store["companies"]["SUWP"], 0.0)
+        self.assertEqual((v, src), (None, None))
+
+    def test_share_cancelling_reduction_works_like_a_reverse_split(self):
+        d = load("AMII")  # 8.50M to 4.31M capital in July 2026, no cash paid; the price rose from 0.033 to 0.063
+        eps, profit = ca.row(d, "incomeStatement", "eps")["values"]["FY2025"], ca.row(d, "incomeStatement", "netProfit")["values"]["FY2025"]
+        self.assertAlmostEqual(eps, profit / d["sharesOutRaw"], delta=0.001)
+        days = [x[:10] for x in d["series"]["fullDates"]]
+        i = next(i for i, x in enumerate(days) if x > "2026-07-30")
+        self.assertAlmostEqual(d["series"]["prices"][i] / d["series"]["prices"][i - 1], 1, delta=0.05)
+
+    def test_cash_paying_reduction_is_listed_but_not_adjusted(self):
+        self.assertTrue(any(a["type"] == "reduction" for a in self.store["companies"]["AJSS"]))
+        self.assertEqual(ca.share_steps(self.store["companies"]["AJSS"]), [])
+
+    def test_duplicate_registry_row_stays_out(self):
+        r = [{"Symbol": "SMNP", "CutoffDate1": "2025 **", "CashRO1": " 0.025"}]
+        self.assertEqual(ca.merge_registry(copy.deepcopy(self.store), r, {"SMNP"}), [])
+        self.assertEqual(ca.dividends_by_year(self.store["companies"]["SMNP"])["FY2025"]["filed"], 0.025)
+
+    def test_unexplained_capital_change_is_reported(self):
+        d = load("RCCI")
+        cap = ca.row(d, "balanceSheet", "shareCapital")["values"]
+        cap["Q26_CUR"] = cap["FY2025"] * 2
+        self.assertEqual([c["actions"] for c in ca.share_changes(d, [])][-1], [])
+
+    def test_registry_rows_are_added_once(self):
+        store = {"companies": {}}
+        r = [{"Symbol": "AAA", "CutoffDate1": "Mar 30, 2026", "CashRO1": " 0.07", "BonusShare1": "5%"}]
+        self.assertEqual(len(ca.merge_registry(store, r, {"AAA"})), 2)
+        self.assertEqual(ca.merge_registry(store, r, {"AAA"}), [])
+
+    def test_published_data_passes_every_corporate_action_check(self):
+        details = {c["ticker"]: load(c["ticker"]) for c in load("index")["companies"]}
+        self.assertEqual(ca.check(self.store, details), [])
+
+    def test_check_finds_double_adjustment(self):
+        d = load("OMVS")
+        ca.row(d, "incomeStatement", "eps")["values"]["FY2025"] /= 1.2
+        self.assertTrue(any("adjusted once" in f[2] for f in ca.check({**self.store, "companies": {"OMVS": self.store["companies"]["OMVS"]}}, {"OMVS": d})))
 
 
 if __name__ == "__main__":

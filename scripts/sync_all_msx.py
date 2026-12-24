@@ -60,6 +60,7 @@ ARABIC_HOLDER_ENGLISH = {
 
 # Import flagship 8 curated corporate-website overrides & verified narratives from generate_data.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import corporate_actions  # noqa: E402
 from shared_calc import bank_cost_to_income, bank_pre_provision_margin, calendar_returns  # noqa: E402
 try:
     from generate_data import COMPANY_VERIFIED as FLAGSHIP_VERIFIED
@@ -1066,38 +1067,30 @@ def parse_upload_date(dstr):
         return ""
 
 
-# Known MSX stock splits (effectiveDate = first trading day at post-split price, factor = new shares / old shares)
-STOCK_SPLITS = {
-    "VOES": [{"effectiveDate": "2026-06-08", "factor": 10.0}],
-}
+# Splits and bonus shares come from data/corporate_actions.json (scripts/corporate_actions.py)
+def load_action_steps(sym):
+    global _ACTION_STORE
+    if _ACTION_STORE is None:
+        _ACTION_STORE = corporate_actions.load_store()
+    return corporate_actions.share_steps(_ACTION_STORE["companies"].get(sym or "") or [])
+
+
+_ACTION_STORE = None
 
 
 def adjust_series_for_splits(all_days, all_prices, all_vols, sym=None):
-    """Backward-adjust historical prices (divide) and volumes (multiply) for known and persistent-step MSX stock splits."""
-    prices = list(all_prices)
-    vols = list(all_vols)
+    """Restate past prices and volumes for splits and bonus shares, so every close is per today's share."""
+    # 1. Splits and bonus shares on record since 2021
+    steps = load_action_steps(sym)
+    prices, vols = corporate_actions.adjust_prices(all_days, all_prices, all_vols, steps)
 
-    # 1. Apply explicit known splits (most recent to oldest)
-    applied_dates = set()
-    for sp in sorted(STOCK_SPLITS.get(sym or "", []), key=lambda x: x["effectiveDate"], reverse=True):
-        eff = sp["effectiveDate"]
-        fac = float(sp["factor"])
-        if fac <= 0 or fac == 1.0:
-            continue
-        applied_dates.add(eff)
-        for i, d in enumerate(all_days):
-            if d < eff:
-                prices[i] = round(prices[i] / fac, 4)
-                vols[i] = int(round(vols[i] * fac))
-
-    # 2. Automatic persistent-step split detector for future unlisted MSX splits (2x, 3x, 4x, 5x, 10x)
+    # 2. Splits that are not on record (2x, 3x, 4x, 5x, 10x, mostly before 2021), found from a lasting price step.
+    #    Recorded ones no longer show a step here, so nothing is adjusted twice.
     #    Requires 5 stable sessions before & after so illiquid single-print ticks are never falsely adjusted.
     n = len(prices)
     if n >= 12:
         std_factors = (2.0, 3.0, 4.0, 5.0, 10.0)
         for i in range(5, n - 5):
-            if all_days[i] in applied_dates:
-                continue
             pre_win = sorted(prices[i - 5:i])
             post_win = sorted(prices[i:i + 5])
             pre_med = pre_win[2]
@@ -1116,7 +1109,7 @@ def adjust_series_for_splits(all_days, all_prices, all_vols, sym=None):
                     prices[j] = round(prices[j] / matched_fac, 4)
                     vols[j] = int(round(vols[j] * matched_fac))
 
-    return [round(p, 3) for p in prices], vols
+    return [round(p, 4 if steps and d[:10] <= steps[-1][0] else 3) for d, p in zip(all_days, prices)], vols
 
 
 def parse_full_history(raw_pts, sym=None):
@@ -1313,14 +1306,6 @@ def fetch_global_registries():
                         cutoff_dt = datetime.datetime.strptime(cutoff_str, "%b %d, %Y")
                     except Exception:
                         cutoff_dt = None
-                # Adjust pre-split Cash DPS by any subsequent stock split factor (e.g. VOES 10:1 on 2026-06-08)
-                for sp in STOCK_SPLITS.get(dsym, []):
-                    try:
-                        sp_dt = datetime.datetime.strptime(sp["effectiveDate"], "%Y-%m-%d")
-                        if cutoff_dt and cutoff_dt < sp_dt and sp.get("factor", 1.0) > 1.0:
-                            cash_ro = cash_ro / float(sp["factor"])
-                    except Exception:
-                        pass
                 cm_yr = re.search(r"\b(20\d{2})\b", comment_en)
                 if cm_yr:
                     fy = int(cm_yr.group(1))
@@ -1627,22 +1612,6 @@ def build_statements_payload(sym, sector_label, is_bank, flag, parsed_fin, prosp
             d["nav"] = round(d["equity"] / shares_out_raw, 4)
         if d.get("eps") is None and d.get("netProfit") is not None and shares_out_raw and shares_out_raw > 0:
             d["eps"] = round(d["netProfit"] / shares_out_raw, 4)
-        # Adjust pre-split per-share EPS & NAV for known stock splits (only when XBRL value is on pre-split share count)
-        if sym in STOCK_SPLITS and k.startswith("FY") and shares_out_raw and shares_out_raw > 0:
-            yr_num = int(k[2:])
-            cum_fac = 1.0
-            for sp in STOCK_SPLITS[sym]:
-                if yr_num < int(sp["effectiveDate"][:4]):
-                    cum_fac *= float(sp["factor"])
-            if cum_fac > 1.0:
-                if d.get("eps") is not None and d.get("netProfit"):
-                    exp_eps = d["netProfit"] / shares_out_raw
-                    if exp_eps != 0 and abs((d["eps"] / exp_eps) - cum_fac) / cum_fac < 0.35:
-                        d["eps"] = round(d["eps"] / cum_fac, 4)
-                if d.get("nav") is not None and d.get("equity"):
-                    exp_nav = d["equity"] / shares_out_raw
-                    if exp_nav != 0 and abs((d["nav"] / exp_nav) - cum_fac) / cum_fac < 0.35:
-                        d["nav"] = round(d["nav"] / cum_fac, 4)
 
     # 2. Select last 4 audited fiscal years + latest YTD interim period
     all_yrs = [
@@ -3665,6 +3634,7 @@ def main():
         if sym not in records:
             continue
         comp_obj, idx_entry = build_company_json(records[sym], synced_stamp)
+        corporate_actions.apply(comp_obj, corporate_actions.load_store())  # then run daily_price_refresh.py for the cards
         company_objs[sym] = comp_obj
         index_companies.append(idx_entry)
 

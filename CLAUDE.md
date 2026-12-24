@@ -10,7 +10,7 @@ Guidance for coding agents working in this repository.
 Features:
 - Google-style landing page with company search and full-page **Screener**
 - **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button on company pages
-- Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
+- Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
 - Source inspection modal for financial cells & Overview KPI cards (links to period-specific `msx.om` filings; raw XBRL vs. calculated formula breakdowns)
 - Light & Dark mode, 1-page PDF export, CSV/JSON exports (all carrying the short disclaimer), About & Full Disclaimer modal, and `Report an error` mailto link
 
@@ -25,6 +25,7 @@ Features:
 ├── scripts/
 │   ├── build.mjs                     # Static bundle builder -> dist/ + strict publish checks
 │   ├── shared_calc.py                # Shared formulas: calendar returns, bank cost-to-income, and their checks
+│   ├── corporate_actions.py          # Splits, bonus shares and dividends: the only place figures are adjusted
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
 │   ├── apply_enrichment.py           # Copies transcripts & AI enrichment into company JSONs (no full sync)
@@ -38,6 +39,7 @@ Features:
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
+│   ├── corporate_actions.json        # Every dividend, bonus, split, rights issue, reduction and merger since 2021
 ├── .github/workflows/
 │   ├── daily-price-refresh.yml       # Scheduled Mon-Thu+Sun 11:45 UTC (15:45 GST) price refresh
 │   ├── sync-msx.yml                  # Push/manual deploy (NO schedule; shares concurrency group)
@@ -75,6 +77,12 @@ A full sync does not touch it. **Update it when new filings are published.**
 - `banks.<TICKER>.car|npl.<period>`: `value`, `unit`, `basis`, `line`, `pdf`, `page`, `url` (group-level total capital ratio and gross non-performing loan ratio)
 - `contracts.<TICKER>`: `until`, `value` (shown), `basis`, `formula` (if Calculated), `period`, `asOf`, `note`, `pdf`, `page`, `url`; or `until: null` with a `reason`
 
+### `data/corporate_actions.json`
+The source of truth for corporate actions; a full sync does not touch it. The daily refresh adds new dividends and bonus shares from the MSX dividends registry (best effort). **Add rights issues, reductions, mergers, splits, notice links and payment confirmations by hand from msx.om disclosures.**
+- `companies.<TICKER>[]`: `id`, `type` (`cash` | `bonus` | `split` | `rights` | `conversion` | `reduction` | `merger` | `issue`), `status` (`Proposed` | `Upcoming` | `Approved` | `Paid` | `Completed` | `Cancelled`), `cash` or `ratio`/`factor` or `amountText`, `kind` (Final / Interim / Special, only when the filing says so), `fy`, `announced`, `approved`, `recordDate`, `effectiveDate`, `exDate` (calculated: first trading day after the record date), `payDate`, `payNote`, `note`, `links[]`
+- `factor` = new shares per old share. It is set only for bonus shares, splits and reductions that cancel shares without paying cash, and it is what adjusts older figures. Rights issues and reductions that pay cash have no factor.
+- `basis`: figures whose filing used a different share count than its date suggests, each with the reason. `unverified`: filed figures hidden as "Unverified". `periodEnds`: financial years that do not end in December.
+
 ### `data/<TICKER>.json`
 - Core: `ticker`, `name`, `isin`, `sector`, `sectorGroup`, `market`, `securityType`, `ceo`, `website`, `msxUrl`, `auditor`, `faceValue`, `highlights[]`
 - Quotes & dates: `price`, `prevClose`, `dayChange`, `dayChangePct`, `volume`, `volumeRaw`, `turnover`, `turnoverOmr`, `volatility` (annualized 1Y from `series.prices`), `marketCapOmr`, `marketCapFmt`, `low52w`, `high52w`, `dpsOmr`, `dividendYieldPct`, `priceDate` (MSX trading date from `series.fullDates[-1]`), `lastUpdated` (download time in `GST`), `dormant` (`bool`), `staleQuote` (`bool`, last trade > 30 days ago), `oldFinancials` (`bool`), `paidAboveEarnings` (`bool`), `pbUnverified` (`bool`)
@@ -84,6 +92,7 @@ A full sync does not touch it. **Update it when new filings are published.**
 - `shareCountFlag` (only when MCD's issued shares differ from `sharesOutRaw`): `stored`, `mcd`, `checked`, `sourceUrl`
 - `valuation[]`: overview KPI cards (`label`, `value`, `sub`, `status`, and `reason` when there is no current price)
 - `statements`: `periods[]`, `periodSources` (exact MSX filing URLs per period), `incomeStatement[]`, `balanceSheet[]`, `cashFlow[]`, `keyStats[]`
+- `corporateActions[]` (a copy of the store), `dividendHistory[]` (per financial year: `filed`, `adjusted`, `payout`, `parts[]`), `shareChanges[]` (share capital changes and the actions that explain them; the page warns when `actions` is empty). Adjusted EPS, BVPS and DPS keep the filed figure in `sources[period].adj` (`filed`, `factor`, `for[]`)
 - `governance`: `board[]`, `management[]`, `ownership`
 - `disclosures[]`, `filings[]`, `debtProfile`, `earningsDiscussions[]` (capped at 4 newest-first; includes `links[]`, `transcript`, `transcriptSource`, `transcriptLang`, `summary`, `summarySource`)
 
@@ -104,7 +113,7 @@ A full sync does not touch it. **Update it when new filings are published.**
 2. **Push / manual deploy (`.github/workflows/sync-msx.yml`):**
    - `schedule:` has been **removed** so it cannot race with `daily-price-refresh.yml`.
    - On `push` to `main`, skips `sync_all_msx.py`, runs `npm run build` (including all publish checks), and deploys `dist/` to Cloudflare Pages.
-   - Only run `sync-msx.yml` via `workflow_dispatch` when doing a full filing/governance/statement resync. The full sync does not reproduce the section 6 corrections, so check 10 blocks its deploy until they are re-applied.
+   - Only run `sync-msx.yml` via `workflow_dispatch` when doing a full filing/governance/statement resync. Run `daily_price_refresh.py` straight afterwards, so cards and the screener use the adjusted figures. The full sync does not reproduce the section 6 corrections, so check 10 blocks its deploy until they are re-applied.
 
 3. **Transcripts & AI enrichment (`transcribe-earnings.yml` weekly, `enrich-ai-profiles.yml` quarterly):**
    - Never run `sync_all_msx.py`: it drops the manual corrections in section 6. They run `python3 scripts/apply_enrichment.py`, which edits only transcripts/summaries, overview text, governance and debt-note fields, then runs the publish checks (`--dry-run` previews).
@@ -128,14 +137,19 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 11. **Bank ratios:** cost-to-income = (total operating expenses − impairment) ÷ operating income for all seven banks and every period; operating income − total operating expenses = profit before tax.
 12. **Dormant shares:** Market Cap and Enterprise Value cards say when the share last traded.
 13. **Sector figures:** all seven banks have both ratios for FY2025 and the latest interim period, and every power and water company has a contract expiry or a reason. Each figure has a unit, basis, PDF page and that period's MSX link.
-14. **Comparison:** every compared figure equals the company page and the screener and has a period; every gap has a reason.
+14. **Corporate actions:** yearly dividends equal the DPS shown or the gap has a reason; proposed and cancelled actions are never counted; every adjusted figure equals the filed figure ÷ factor once; prices do not jump at an adjusted date; `Paid` needs a filing; every action other than a registry dividend or bonus has a dated msx.om link.
+15. **Comparison:** every compared figure equals the company page and the screener and has a period; every gap has a reason.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
 ---
 
 ## 6. Manual Corrections & Special Cases
-- **`VOES` (Voltamp) share split:** 10:1 split (`faceValue OMR 0.010`). Overview EPS must match split-adjusted statement EPS (`OMR 0.0153`, never pre-split `0.153`).
+- **`VOES` (Voltamp):** 10-for-1 split (last day on the old basis 7 June 2026) and bonus shares of 15% (2025) and 6.82% (2026). FY2025 EPS is filed as `0.153` and shown as `0.0143` (÷ 10 ÷ 1.0682). Statement values are stored as filed ÷ factor by `corporate_actions.py`; never divide them by hand.
+- **`AMII` capital reduction:** capital was cut from OMR 8.50M to 4.31M on 30 July 2026 to cancel losses, with no cash paid. It works like a reverse split, so older prices and per-share figures are divided by `0.507059`. Reductions that pay cash back (`AJSS`, `AACT`) are listed only.
+- **Unverified EPS:** `BACS` 9M 2026 (the filing prints `0.108`; profit ÷ shares is about `0.011`) and `SHPS` FY2022/FY2023 (the EPS line holds net assets per share). Listed under `unverified` in `corporate_actions.json`.
+- **Registry errors:** `SMNP` lists its FY2025 dividend twice (see `ignored`); `AMAN` December 2024 is `0.00367`, not `0.00387`; the second `OQEP` row dated 28 August 2025 is the Q3 2025 dividend; `PHPC`'s "January 2027" dividend was cancelled by the meeting of 7 October 2026.
+- **Dividend years:** a record date in January to April belongs to the previous financial year. `AMAN` (2023, 2026) and `GICI` (2024) held late annual meetings, so their `fy` is set by hand.
 - **Bank cost-to-income:** filings include impairment in "Total operating expenses". Store the filed total in `opEx`, the impairment in `impairment`, and let `shared_calc.py` subtract it. Never store a cost total that already leaves it out (`BKMB` FY2025 used to).
 - **`OTEL` (Omantel) minority interest:** Consolidated FY2025 net profit (`OMR 371M`) includes ~`OMR 282.6M` belonging to minorities. **P/E** uses `price / Basic EPS` (`0.118`), **ROE** uses `EPS × shares / attributable equity`, **EV** includes Minority Interest (~`OMR 2.27B`), and the Net Profit card is labeled **`Net Profit — Group (FY2025)`**.
 - **Preference shares (`securityType: "preference"`):** `GECP`, `AJSP`, `OOMP`, `SOMP`. **Liquidation (`securityType: "liquidation"`):** `ABHS`, `ABMI`, `HECI`, `KPCS`, `OMCI`, `OSCI`.
@@ -160,6 +174,9 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 ---
 
 ## 7. Known Problems
+- **Unexplained capital changes:** `DIDI` (2026), `OMRF` (2023, 2024), `AOFS` (2023, 2024), `DICS` (2023 to 2025) and `AMII` (2023) have no matching msx.om notice. The company page says so.
+- **Corporate action dates:** MSX does not publish payment dates, so `Paid` means the year's cash flow statement shows the same total. Not every dividend has a matching notice (coverage is weakest for 2021 to 2023).
+- **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.
 - **No market index line:** the old "MSX 30" chart line was home-made and has been removed. Add one only from official index data.
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
 - **`OFCI` P/B** (7.00x) uses FY2025 book value (`0.003`); its 9M 2026 book value is negative (`-0.005`). Not changed; for the owner to decide.
