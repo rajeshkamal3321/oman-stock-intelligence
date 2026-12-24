@@ -28,6 +28,7 @@ DATA_DIR = os.path.join(ROOT, "data")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS_DIR)
 import corporate_actions  # noqa: E402
+import ipo_tracker  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
     calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures,
@@ -141,7 +142,7 @@ def fetch_mcd_shares():
         return {}
 
 
-def update_action_store(tickers, today):
+def update_action_store(tickers, today, ipo_store):
     """Add new dividends and bonus issues from the MSX registry (best effort), and use them for every price."""
     store = corporate_actions.load_store()
     rows = []
@@ -157,8 +158,37 @@ def update_action_store(tickers, today):
         print(f"NEW CORPORATE ACTION from the MSX registry: {a}")
     if json.dumps(store) != before:
         corporate_actions.save_store(store)
+    for ipo in ipo_store["ipos"]:  # listings without a company page keep their own dividends
+        if "actions" in ipo:
+            corporate_actions.merge_registry({"companies": {ipo["ticker"]: ipo["actions"]}}, rows, {ipo["ticker"]})
     s._ACTION_STORE = store
     return store
+
+
+def update_ipos(ipo_store, action_store, hists, last_days, market_days, today, hour):
+    """IPO returns and the official MSX 30 history (best effort: a failed download keeps the stored values)."""
+    raw, own = {}, {}
+    for name in ipo_tracker.INDICES:
+        try:
+            r = s.http_get(ipo_tracker.INDEX_URL + name, headers={"Referer": "https://www.msx.om/"}, timeout=25, retries=1)
+            raw[name] = json.loads(r.decode("utf-8-sig", errors="ignore"))
+        except Exception as e:
+            print(f"Note: {name} history unavailable ({type(e).__name__}); using stored values.")
+        time.sleep(1)
+    for ipo in ipo_store["ipos"]:
+        if "actions" in ipo:
+            own[ipo["ticker"]] = fetch_quote_and_hist(ipo["ticker"])[2]
+            corporate_actions.fill_ex_dates({"companies": {ipo["ticker"]: ipo["actions"]}}, market_days)
+    # Before the market closes, today's values are not closes yet
+    as_of = max([d for d in last_days.values() if d] or [""])
+    closed = today if hour >= 15 else today - datetime.timedelta(days=1)
+    for ipo in ipo_store["ipos"]:
+        if "actions" in ipo:
+            last_days[ipo["ticker"]] = min(as_of, closed.isoformat())
+    indices = ipo_tracker.load(ipo_tracker.INDEX_PATH)
+    ipo_tracker.update(ipo_store, indices, action_store, {**hists, **own}, last_days, raw, as_of)
+    ipo_tracker.save(ipo_store, ipo_tracker.IPO_PATH)
+    ipo_tracker.save(indices, ipo_tracker.INDEX_PATH)
 
 
 def share_count_flag(d, mcd_row, checked):
@@ -292,7 +322,9 @@ def run_publish_checks(idx):
     fails += check_manual_corrections(idx["companies"], details)
     with open(os.path.join(ROOT, "data", "sector_figures.json"), encoding="utf-8") as f:
         fails += check_sector_figures(json.load(f), details)
-    fails += corporate_actions.check(corporate_actions.load_store(), details)
+    actions = corporate_actions.load_store()
+    fails += corporate_actions.check(actions, details)
+    fails += ipo_tracker.check(ipo_tracker.load(ipo_tracker.IPO_PATH), ipo_tracker.load(ipo_tracker.INDEX_PATH), actions, details)
     if fails:
         for f in fails[:25]:
             print("PUBLISH CHECK FAIL:", f)
@@ -304,8 +336,9 @@ def main():
     idx_path = os.path.join(DATA_DIR, "index.json")
     with open(idx_path, encoding="utf-8") as f:
         originals = {idx_path: f.read()}
-    with open(corporate_actions.STORE_PATH, encoding="utf-8") as f:
-        originals[corporate_actions.STORE_PATH] = f.read()
+    for path in (corporate_actions.STORE_PATH, ipo_tracker.IPO_PATH, ipo_tracker.INDEX_PATH):
+        with open(path, encoding="utf-8") as f:
+            originals[path] = f.read()
     for c in json.loads(originals[idx_path])["companies"]:
         path = os.path.join(ROOT, c["dataFile"])
         with open(path, encoding="utf-8") as f:
@@ -355,7 +388,8 @@ def refresh():
     now_gst_dt = now_utc + datetime.timedelta(hours=4)
     now_gst = now_gst_dt.strftime("%Y-%m-%d %H:%M GST")
     today_date = now_gst_dt.date()
-    store = update_action_store(tickers, today_date)
+    ipo_store = ipo_tracker.load(ipo_tracker.IPO_PATH)
+    store = update_action_store(tickers, today_date, ipo_store)
 
     market_days = set()
     for entry in idx["companies"]:
@@ -643,6 +677,8 @@ def refresh():
                 d["corporateActions"] = acts
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+
+    update_ipos(ipo_store, store, hists, {c["ticker"]: (c.get("lastTradeDate") or "")[:10] for c in idx["companies"]}, market_days, today_date, now_gst_dt.hour)
 
     idx["generatedAt"] = now_gst
     with open(idx_path, "w", encoding="utf-8") as f:

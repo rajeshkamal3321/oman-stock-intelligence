@@ -10,7 +10,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Data fixes found in Step 0 | `fix/data-basis` | Done 2026-12-24 |
 | Phase 1: Peer comparison | `feature/peer-comparison` | Done 2026-12-24 |
 | Phase 2: Corporate actions and dividend history | `feature/corporate-actions` | Built and approved |
-| Phase 3: IPO tracker | — | Not started |
+| Phase 3: IPO tracker | `feature/ipo-tracker` | Done, 24 December 2026. Nine offers. Oman Re (`ORIC`) was dropped: it listed on 2 November 2021 |
 | Phase 4: Market home page | — | Not started |
 | Phase 5: Standalone quarterly results | — | Not started |
 
@@ -28,8 +28,8 @@ Fixed in `fix/data-basis` (see CLAUDE.md for the rules now in force):
 Gaps by phase:
 - Phase 1: no stored fields for capital adequacy, non-performing loans or contract expiry; sub-sector names are inconsistent. (Resolved in Phase 1: `data/sector_figures.json` and `PEER_GROUPS`.)
 - Phase 2: VOES prices and EPS were already split-adjusted. (Resolved in Phase 2: filed figures are kept, and `scripts/corporate_actions.py` adjusts them once.)
-- Phase 3: about one year of prices is stored. The official MSX 30 history still has to be sourced.
-- Phase 4: the official MSX 30 level and change still have to be sourced.
+- Phase 3: solved. MSX publishes daily MSX 30 and total return closes; they are stored in `data/indices.json`.
+- Phase 4: use the MSX 30 closes in `data/indices.json`. MSX can add a day's close to its history a day or more late.
 - Phase 5: Q1 and H1 results are not stored.
 
 Node is now installed on the owner's Mac, and `npm test` runs the automated tests.

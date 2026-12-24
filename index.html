@@ -329,6 +329,11 @@
           <span>Screener</span>
         </button>
 
+        <button id="open-ipos-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 flex items-center gap-1.5 transition shrink-0" title="Open the IPO Tracker">
+          <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+          <span>IPOs</span>
+        </button>
+
         <div id="header-search-wrap" class="hidden relative w-44 sm:w-64 md:w-72">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
           <input
@@ -583,6 +588,44 @@
         <p>Median: the middle value of the companies shown. It leaves out N/A and "Not meaningful", and needs at least two figures.</p>
         <p>"Revenue growth" uses operating income for banks and finance income for finance companies. Returns are price only.</p>
       </div>
+    </section>
+
+    <!-- IPO TRACKER VIEW -->
+    <section id="ipos-view" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 shrink-0">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-white">IPO Tracker</h2>
+              <p class="text-xs text-slate-400">Public offers listed on the MSX since January 2022. Click a figure to see its source.</p>
+            </div>
+          </div>
+          <button id="ipo-csv-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> <span>CSV</span>
+          </button>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+        <div class="p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Return since the offer</h3>
+            <p id="ipo-asof" class="text-[11px] text-slate-400"></p>
+          </div>
+          <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-700/80 text-xs" role="group" aria-label="Return type">
+            <button type="button" data-ipo-mode="price" class="px-3 py-1.5 rounded-md font-medium transition">Price only</button>
+            <button type="button" data-ipo-mode="total" class="px-3 py-1.5 rounded-md font-medium transition">With dividends</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto"><table id="ipo-returns" class="w-full text-left border-collapse text-xs"></table></div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+        <h3 class="p-3 sm:p-4 text-sm font-semibold text-white border-b border-slate-800">Offer terms</h3>
+        <div class="overflow-x-auto"><table id="ipo-terms" class="w-full text-left border-collapse text-xs"></table></div>
+      </div>
+      <div id="ipo-notes" class="text-[11px] text-slate-500 space-y-1"></div>
     </section>
 
     <!-- VIEW 3: COMPANY DASHBOARD VIEW -->
@@ -1657,6 +1700,7 @@
         renderScreenerTable();
       }
       if (currentAppView === "compare") renderCompareTable();
+      if (currentAppView === "ipos") renderIpos();
       if (currentCompanyData) {
         renderDashboard(currentCompanyData);
       }
@@ -4503,6 +4547,7 @@
       if (scrEl) scrEl.classList.toggle("hidden", view !== "screener");
       if (compEl) compEl.classList.toggle("hidden", view !== "company");
       document.getElementById("compare-view")?.classList.toggle("hidden", view !== "compare");
+      document.getElementById("ipos-view")?.classList.toggle("hidden", view !== "ipos");
       // Company pages add their own website in renderDashboard; other views must not keep the last one
       if (view !== "company") document.getElementById("footer-status").textContent = "Sources: msx.om • mcd.om";
 
@@ -4517,11 +4562,13 @@
         scrBtn.classList.toggle("ring-2", view === "screener");
         scrBtn.classList.toggle("ring-emerald-400/60", view === "screener");
       }
+      document.getElementById("open-ipos-btn")?.classList.toggle("border-indigo-500", view === "ipos");
+      if (view === "ipos") loadIpos();
 
       if (updateUrl) {
         try {
           if (view === "home") history.replaceState(null, "", window.location.pathname);
-          else if (view === "screener") history.replaceState(null, "", "?view=screener");
+          else if (view === "screener" || view === "ipos") history.replaceState(null, "", `?view=${view}`);
         } catch (_) {}
       }
 
@@ -4532,6 +4579,189 @@
       window.scrollTo({ top: 0, behavior: "instant" });
       safeCreateIcons();
     }
+
+    // ============================================================================
+    // IPO TRACKER VIEW: displays the results stored by scripts/ipo_tracker.py and never recalculates them
+    // ============================================================================
+    const EXPORT_DISCLAIMER = "Disclaimer: Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.";
+    let ipoStore = null;
+    let ipoMode = "price"; // "price" | "total"
+    const IPO_PERIODS = [["first", "First day"], ["1m", "1 month"], ["6m", "6 months"], ["1y", "1 year"], ["latest", "Since listing"]];
+    const IPO_TERMS = [
+      ["listingDate", "Listing date"], ["offerPrice", "Offer price"], ["sharesOffered", "Shares offered"], ["pctSold", "Sold"], ["amountRaised", "Amount raised"],
+      ["offerType", "Type"], ["sellers", "Selling shareholders"], ["subscription", "Subscribed"],
+    ];
+    const ipoPct = (v) => v == null ? "N/A" : `${v > 0 ? "+" : ""}${v.toFixed(2)}%`;
+    const ipoCount = (v) => v.toLocaleString("en-US");
+    // Every IPO here has either no page on this site (it carries its own dividends) or a company page
+    const ipoHasPage = (o) => !("actions" in o);
+
+    async function loadIpos() {
+      try {
+        if (!ipoStore) {
+          const resp = await fetch("./data/ipos.json");
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          ipoStore = await resp.json();
+        }
+        renderIpos();
+      } catch (e) {
+        console.error("Failed to load IPOs:", e);
+        document.getElementById("ipo-returns").innerHTML = `<tbody><tr><td class="p-8 text-center text-slate-400">The IPO data could not be loaded. Reload the page to try again.</td></tr></tbody>`;
+      }
+    }
+
+    function ipoTermText(o, key) {
+      const v = o.facts[key].value;
+      if (v == null) return key === "sellers" ? "None" : "N/A";
+      if (key === "offerPrice" || key === "retailPrice") return fmtPrice(v);
+      if (key === "sharesOffered") return ipoCount(v);
+      if (key === "pctSold") return `${v}%`;
+      if (key === "amountRaised") return fmtLarge(v);
+      if (key === "subscription") return `${v}x`;
+      if (key === "sellers") return v.length > 1 ? `${v[0].name} +${v.length - 1} more` : v[0].name;
+      return v;
+    }
+
+    function renderIpos() {
+      if (!ipoStore) return;
+      const sticky = "fin-sticky-col border-r border-slate-800/60";
+      const src = (o, key, text, cls = "text-slate-100") => `<button type="button" data-ipo="${escapeHtml(o.ticker)}" data-ipo-key="${key}" title="Show the source" class="font-semibold text-left ${cls} hover:underline decoration-dotted underline-offset-4">${escapeHtml(text)}</button>`;
+      const under = (text) => text ? `<div class="text-[10px] text-slate-500 leading-snug mt-0.5 font-sans">${escapeHtml(text)}</div>` : "";
+      const nameCell = (o) => `<th scope="row" class="${sticky} py-2.5 px-3 font-medium text-left align-top w-32 sm:w-52">
+          ${ipoHasPage(o) ? `<button type="button" data-ipo-open="${escapeHtml(o.ticker)}" title="Open ${escapeHtml(o.name)}" class="font-mono font-bold text-indigo-400 hover:text-white">${escapeHtml(o.ticker)}</button>` : `<span class="font-mono font-bold text-slate-200">${escapeHtml(o.ticker)}</span>`}
+          <div class="text-[11px] font-normal text-slate-400 leading-snug mt-0.5">${escapeHtml(o.name)}</div></th>`;
+      const num = "py-2.5 px-3 text-right align-top font-mono tabular-nums whitespace-nowrap";
+      const th = (label, right = true) => `<th scope="col" class="py-3 px-3 font-medium align-bottom whitespace-nowrap ${right ? "text-right" : "text-left"}">${label}</th>`;
+      const indexKey = ipoMode === "price" ? "msx30" : "msxtr";
+
+      document.querySelectorAll("[data-ipo-mode]").forEach(b => {
+        const on = b.dataset.ipoMode === ipoMode;
+        b.setAttribute("aria-pressed", String(on));
+        ["bg-indigo-500/20", "text-indigo-400"].forEach(c => b.classList.toggle(c, on));
+        b.classList.toggle("text-slate-400", !on);
+      });
+      document.getElementById("ipo-asof").textContent = `Closing prices to ${ipoStore.asOf}. The small figure is the MSX 30${ipoMode === "total" ? " with dividends" : ""} over the same period.`;
+
+      document.getElementById("ipo-returns").innerHTML = `<thead class="border-b border-slate-800 text-slate-400"><tr>
+          <th scope="col" class="${sticky} py-3 px-3 font-medium align-bottom">Company</th>${th("Price paid")}${th("First-day close")}${th("Current price")}${IPO_PERIODS.map(p => th(p[1])).join("")}</tr></thead>
+        <tbody class="divide-y divide-slate-800/60">${ipoStore.ipos.map(o => {
+          const first = o.results.first, last = o.results.latest;
+          const differs = o.facts.retailPrice.value !== o.facts.offerPrice.value;
+          const close = (r, key, note) => `<td class="${num}">${r.close == null ? src(o, key, "N/A", "text-slate-500") : src(o, key, fmtPrice(r.close)) + under(note)}</td>`;
+          return `<tr>${nameCell(o)}
+            <td class="${num}">${src(o, "retailPrice", ipoTermText(o, "retailPrice"))}${under(differs ? "individuals" : "")}</td>
+            ${close(first, "close:first", first.date)}${close(last, "close:latest", last.date)}
+            ${IPO_PERIODS.map(([k]) => {
+              const r = o.results[k], v = (r[ipoMode] || r.price).pct;
+              if (v == null) {
+                const due = /^Not due until (.*)$/.exec((r[ipoMode] || r.price).reason);
+                return `<td class="${num}">${src(o, `return:${k}`, "N/A", "text-slate-500")}${under(due ? `due ${due[1]}` : "see reason")}</td>`;
+              }
+              return `<td class="${num}">${src(o, `return:${k}`, ipoPct(v), v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-slate-200")}${under(`MSX 30 ${ipoPct(r[indexKey].pct)}`)}</td>`;
+            }).join("")}</tr>`;
+        }).join("")}</tbody>`;
+
+      document.getElementById("ipo-terms").innerHTML = `<thead class="border-b border-slate-800 text-slate-400"><tr>
+          <th scope="col" class="${sticky} py-3 px-3 font-medium align-bottom">Company</th>${th("Sector", false)}${IPO_TERMS.map(([k, label]) => th(label, !["sellers", "offerType"].includes(k))).join("")}</tr></thead>
+        <tbody class="divide-y divide-slate-800/60">${ipoStore.ipos.map(o => `<tr>${nameCell(o)}
+          <td class="py-2.5 px-3 align-top text-slate-300 min-w-[9rem]">${escapeHtml(o.sector)}</td>
+          ${IPO_TERMS.map(([k]) => {
+            const text = ["sellers", "offerType"].includes(k), f = o.facts[k];
+            return `<td class="${text ? `py-2.5 px-3 text-left align-top ${k === "sellers" ? "min-w-[11rem]" : ""}` : num}">${src(o, k, ipoTermText(o, k), f.value == null ? "text-slate-500" : "text-slate-100")}</td>`;
+          }).join("")}</tr>`).join("")}</tbody>`;
+
+      document.getElementById("ipo-notes").innerHTML = [
+        "Returns start from the price individual investors paid. They are adjusted for splits and bonus shares, and dividends are added without being reinvested.",
+        "The MSX 30 starts from its last close before the listing day. With dividends, the index reinvests them while the company returns do not.",
+        ...ipoStore.ipos.filter(o => o.note).map(o => `${o.ticker}: ${o.note}`),
+        ...ipoStore.excluded.map(x => `Not included: ${x.name}. ${x.reason}`),
+      ].map(x => `<p>${escapeHtml(x)}</p>`).join("");
+    }
+
+    function openIpoSource(o, key) {
+      const [kind, period] = key.split(":");
+      const px = (v) => `${currCode()} ${(v * fxRate()).toFixed(4).replace(/0$/, "")}`;
+      const history = { label: "MSX Price History", url: `https://www.msx.om/snapshot.aspx?s=${encodeURIComponent(o.ticker)}` };
+      const doc = (d) => ({ label: d.label, url: d.url });
+      if (kind === "return" || kind === "close") {
+        const r = o.results[period], c = o.closes[period], label = IPO_PERIODS.find(p => p[0] === period)[1];
+        const target = c.date && c.date !== c.target ? ` (last close on or before ${c.target})` : "";
+        if (kind === "close") {
+          showSourceModal({
+            badge: r.close == null ? "N/A" : "Reported", reported: r.close == null ? null : true, title: period === "first" ? "First-day close" : "Current price", subtitle: `${o.ticker} • Displayed: ${r.close == null ? "N/A" : fmtPrice(r.close)}`,
+            blocks: r.close == null ? [["Why it is N/A", c.reason]] : [["MSX closing price", `${px(c.close)} on ${c.date}${target}`], ...(Math.abs(c.close - r.close) > 1e-6 ? [["Adjusted", `${px(r.close)} after later splits and bonus shares`]] : [])], links: [history],
+          });
+          return;
+        }
+        const x = r[ipoMode] || r.price, total = ipoMode === "total";
+        const blocks = [["Formula", total ? "(Close + dividends per share − Price paid) ÷ Price paid × 100" : "(Close − Price paid) ÷ Price paid × 100", "text-indigo-300"]];
+        if (x.pct == null) blocks.push(["Why it is N/A", x.reason]);
+        else {
+          blocks.push([`Calculation (${currCode()})`, `(${px(r.close)}${total ? ` + ${px(x.dividends)}` : ""} − ${px(r.base)}) ÷ ${px(r.base)} × 100 = ${ipoPct(x.pct)}`, "text-emerald-300"]);
+          blocks.push(["Dates", `Listed ${o.listingDate}, close of ${r.date}${target}`]);
+          if (total) blocks.push(["Dividends counted", x.count ? `${x.count} with an ex-date after listing and up to ${r.date}` : "None in this period"]);
+        }
+        const m = r[total ? "msxtr" : "msx30"];
+        if (m) blocks.push([total ? "MSX 30 with dividends reinvested" : "MSX 30", m.pct == null ? `N/A: ${m.reason}` : `${m.start} on ${m.startDate} to ${m.end} on ${m.endDate} = ${ipoPct(m.pct)}`]);
+        blocks.push(["Price paid", `${px(o.facts.retailPrice.value)}${o.facts.retailPrice.note ? `. ${o.facts.retailPrice.note}` : ""}`]);
+        showSourceModal({
+          badge: "Calculated", reported: false, title: `${label} return${total ? " with dividends" : ""}`, subtitle: `${o.ticker} • Displayed: ${ipoPct(x.pct)}`, blocks,
+          links: [doc(o.docs[o.facts.retailPrice.doc]), history, { label: total ? "MSX 30 TR History" : "MSX 30 History", url: `https://www.msx.om/performance-chart-data.aspx?i=${total ? "MSXTR" : "MSX30"}` }],
+        });
+        return;
+      }
+      const f = o.facts[key], d = o.docs[f.doc], reported = f.basis === "Reported";
+      const title = key === "retailPrice" ? "Price paid by individual investors" : IPO_TERMS.find(x => x[0] === key)[1];
+      const omr = (v) => `${currCode()} ${Math.round(v * fxRate()).toLocaleString("en-US")}`;
+      const blocks = [];
+      if (f.value == null) blocks.push([key === "sellers" ? "Why there are none" : "Why it is N/A", dealText(f.reason)]);
+      if (f.formula) blocks.push(["Formula", f.formula, "text-indigo-300"], [`Calculation (${currCode()})`, `${px(o.facts.offerPrice.value)} × ${ipoCount(o.facts.sharesOffered.value)} = ${omr(f.value)}`, "text-emerald-300"]);
+      if (reported && key === "amountRaised") blocks.push(["Amount", omr(f.value)]);
+      if (key === "amountRaised" && f.value != null) (o.tranches || []).forEach(g => blocks.push([g.name, `${ipoCount(g.shares)} × ${px(g.price)} = ${omr(g.shares * g.price)}`]));
+      if (key === "sellers" && f.value) f.value.forEach(s => blocks.push([s.name, `${ipoCount(s.shares)} shares`]));
+      if (key === "pctSold") blocks.push(["Shares", `${ipoCount(o.facts.sharesOffered.value)} of ${ipoCount(o.facts.totalShares.value)}`]);
+      if (key === "offerPrice" && o.facts.priceRange) blocks.push(["Price range offered", o.facts.priceRange.value.map(px).join(" to ")]);
+      if (f.note) blocks.push(["Note", f.note]);
+      if (reported) blocks.push(["Source", `${d.label}, ${d.date}, PDF page ${f.page}`]);
+      showSourceModal({
+        badge: f.value == null ? ipoTermText(o, key) : f.basis, reported: f.value == null ? null : reported, title, subtitle: `${o.ticker} • Displayed: ${ipoTermText(o, key)}`, blocks,
+        links: reported ? [doc(d)] : f.formula ? [doc(o.docs[o.facts.offerPrice.doc]), doc(o.docs.prospectus)] : [doc(o.docs.prospectus)],
+      });
+    }
+
+    function exportIposCsv() {
+      const csvEsc = (v) => /[",\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+      const money = (v) => (v * fxRate()).toFixed(4);
+      const val = (o, k) => o.facts[k].value;
+      const orWhy = (x) => x.pct == null ? `N/A - ${x.reason}` : x.pct.toFixed(2);
+      const cc = currCode();
+      const head = ["Ticker", "Company", "Sector", "Listing date", `Offer price (${cc})`, `Price paid by individuals (${cc})`, "Shares offered", "Sold %", `Amount raised (${cc})`, "Type", "Selling shareholders", "Subscribed (times)",
+        `First-day close (${cc})`, `Current price (${cc})`, "Price date", ...IPO_PERIODS.flatMap(([, l]) => [`${l} return %`, `${l} MSX 30 %`, `${l} return with dividends %`, `${l} MSX 30 with dividends %`]), "Prospectus", "Listing notice"];
+      const rows = ipoStore.ipos.map(o => [
+        o.ticker, o.name, o.sector, o.listingDate, money(val(o, "offerPrice")), money(val(o, "retailPrice")), val(o, "sharesOffered"), val(o, "pctSold"),
+        val(o, "amountRaised") == null ? `N/A - ${o.facts.amountRaised.reason}` : Math.round(val(o, "amountRaised") * fxRate()), val(o, "offerType"),
+        val(o, "sellers") ? val(o, "sellers").map(s => `${s.name} (${s.shares})`).join("; ") : o.facts.sellers.reason, val(o, "subscription") ?? `N/A - ${o.facts.subscription.reason}`,
+        ...["first", "latest"].map(k => o.results[k].close == null ? `N/A - ${o.closes[k].reason}` : money(o.results[k].close)), o.results.latest.date || "",
+        ...IPO_PERIODS.flatMap(([k]) => { const r = o.results[k]; return [r.price, r.msx30 || r.price, r.total || r.price, r.msxtr || r.price].map(orWhy); }),
+        o.docs.prospectus.url, o.docs.listing.url,
+      ]);
+      const lines = [head, ...rows, [], [EXPORT_DISCLAIMER]].map(r => r.map(csvEsc).join(","));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+      a.download = `MSX_IPOs_${cc}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById("open-ipos-btn").addEventListener("click", () => switchAppView("ipos"));
+    document.getElementById("ipo-csv-btn").addEventListener("click", () => ipoStore && exportIposCsv());
+    document.getElementById("ipos-view").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.ipoMode) { ipoMode = b.dataset.ipoMode; renderIpos(); }
+      else if (b.dataset.ipoOpen) selectCompany(b.dataset.ipoOpen);
+      else if (b.dataset.ipoKey) openIpoSource(ipoStore.ipos.find(o => o.ticker === b.dataset.ipo), b.dataset.ipoKey);
+    });
 
     // ============================================================================
     // PEER COMPARISON VIEW
@@ -6182,8 +6412,8 @@
     } else if (initialCompare !== null) {
       switchAppView("compare", false);
       watchlistReady.then(() => startCompareFromUrl(initialCompare));
-    } else if (initialView === "screener") {
-      switchAppView("screener", false);
+    } else if (initialView === "screener" || initialView === "ipos") {
+      switchAppView(initialView, false);
     } else {
       switchAppView("home", false);
     }

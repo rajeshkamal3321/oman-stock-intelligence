@@ -1,0 +1,2441 @@
+{
+ "from": "2022-01-01",
+ "asOf": "2026-12-23",
+ "excluded": [
+  {
+   "name": "Oman Reinsurance (ORIC)",
+   "reason": "Its shares were listed on 2 November 2021, before this list starts. The first trade was in February 2022."
+  }
+ ],
+ "ipos": [
+  {
+   "ticker": "OMIF",
+   "name": "Omifco (Oman India Fertiliser)",
+   "sector": "Services • Chemicals",
+   "listingDate": "2026-07-08",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2026-06-12",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1781432968028_omifco-prospectus-en.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2026-07-07",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-93-2026.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2026-07-08",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.156,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.156,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "sharesOffered": {
+     "value": 1672343750,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 40
+    },
+    "totalShares": {
+     "value": 6689375000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 40
+    },
+    "pctSold": {
+     "value": 25,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 40
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 40,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "OQ SAOC",
+       "shares": 836171875
+      },
+      {
+       "name": "Indian Farmers Fertiliser Cooperative Limited",
+       "shares": 418085938
+      },
+      {
+       "name": "Krishak Bharati Cooperative Limited",
+       "shares": 418085937
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 40
+    },
+    "amountRaised": {
+     "value": 260885625.0,
+     "basis": "Calculated",
+     "formula": "Offer price × shares offered"
+    },
+    "subscription": {
+     "value": null,
+     "reason": "No official subscription result was found on msx.om"
+    },
+    "priceRange": {
+     "value": [
+      0.146,
+      0.156
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 40
+    }
+   },
+   "closes": {
+    "first": {
+     "target": "2026-07-08",
+     "date": "2026-07-08",
+     "close": 0.192
+    },
+    "1m": {
+     "target": "2026-08-08",
+     "date": "2026-08-06",
+     "close": 0.195
+    },
+    "6m": {
+     "target": "2027-01-08",
+     "reason": "Not due until 2027-01-08"
+    },
+    "1y": {
+     "target": "2027-07-08",
+     "reason": "Not due until 2027-07-08"
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.203
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2026-07-08",
+     "base": 0.156,
+     "close": 0.192,
+     "price": {
+      "pct": 23.08
+     },
+     "msx30": {
+      "pct": 0.91,
+      "startDate": "2026-07-07",
+      "start": 7568.853,
+      "endDate": "2026-07-08",
+      "end": 7637.531
+     },
+     "total": {
+      "pct": 23.08,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": 0.91,
+      "startDate": "2026-07-07",
+      "start": 11709.163,
+      "endDate": "2026-07-08",
+      "end": 11816.144
+     }
+    },
+    "1m": {
+     "date": "2026-08-06",
+     "base": 0.156,
+     "close": 0.195,
+     "price": {
+      "pct": 25.0
+     },
+     "msx30": {
+      "pct": -2.65,
+      "startDate": "2026-07-07",
+      "start": 7568.853,
+      "endDate": "2026-08-06",
+      "end": 7367.935
+     },
+     "total": {
+      "pct": 25.0,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -2.65,
+      "startDate": "2026-07-07",
+      "start": 11709.163,
+      "endDate": "2026-08-06",
+      "end": 11399.047
+     }
+    },
+    "6m": {
+     "price": {
+      "pct": null,
+      "reason": "Not due until 2027-01-08"
+     }
+    },
+    "1y": {
+     "price": {
+      "pct": null,
+      "reason": "Not due until 2027-07-08"
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.156,
+     "close": 0.203,
+     "price": {
+      "pct": 30.13
+     },
+     "msx30": {
+      "pct": -1.87,
+      "startDate": "2026-07-07",
+      "start": 7568.853,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 34.46,
+      "dividends": 0.006763,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": -0.44,
+      "startDate": "2026-07-07",
+      "start": 11709.163,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "ASCO",
+   "name": "Asyad Shipping",
+   "sector": "Services • Logistics",
+   "listingDate": "2025-03-12",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2025-02-18",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1739876562094_Asyad_IPO%20Prospectus_Eng.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2025-03-11",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-36-2025.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2025-03-12",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.123,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.123,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "sharesOffered": {
+     "value": 1041748856,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 38
+    },
+    "totalShares": {
+     "value": 5208744280,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 38
+    },
+    "pctSold": {
+     "value": 20,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 38
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 38,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "Asyad Group SAOC",
+       "shares": 1041748856
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 38
+    },
+    "amountRaised": {
+     "value": 128135109.288,
+     "basis": "Calculated",
+     "formula": "Offer price × shares offered"
+    },
+    "subscription": {
+     "value": null,
+     "reason": "No official subscription result was found on msx.om"
+    },
+    "priceRange": {
+     "value": [
+      0.117,
+      0.123
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 38
+    }
+   },
+   "note": "Asyad Group sold more shares in a follow-on offer in October and November 2026. That offer is not part of these figures.",
+   "closes": {
+    "first": {
+     "target": "2025-03-12",
+     "date": "2025-03-12",
+     "close": 0.123
+    },
+    "1m": {
+     "target": "2025-04-12",
+     "date": "2025-04-10",
+     "close": 0.118
+    },
+    "6m": {
+     "target": "2025-09-12",
+     "date": "2025-09-11",
+     "close": 0.127
+    },
+    "1y": {
+     "target": "2026-03-12",
+     "date": "2026-03-12",
+     "close": 0.281
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.228
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2025-03-12",
+     "base": 0.123,
+     "close": 0.123,
+     "price": {
+      "pct": 0.0
+     },
+     "msx30": {
+      "pct": -0.94,
+      "startDate": "2025-03-11",
+      "start": 4405.422,
+      "endDate": "2025-03-12",
+      "end": 4364.08
+     },
+     "total": {
+      "pct": 0.0,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.94,
+      "startDate": "2025-03-11",
+      "start": 6171.945,
+      "endDate": "2025-03-12",
+      "end": 6114.026
+     }
+    },
+    "1m": {
+     "date": "2025-04-10",
+     "base": 0.123,
+     "close": 0.118,
+     "price": {
+      "pct": -4.07
+     },
+     "msx30": {
+      "pct": -3.07,
+      "startDate": "2025-03-11",
+      "start": 4405.422,
+      "endDate": "2025-04-10",
+      "end": 4270.387
+     },
+     "total": {
+      "pct": -0.58,
+      "dividends": 0.004287,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": 2.27,
+      "startDate": "2025-03-11",
+      "start": 6171.945,
+      "endDate": "2025-04-10",
+      "end": 6312.268
+     }
+    },
+    "6m": {
+     "date": "2025-09-11",
+     "base": 0.123,
+     "close": 0.127,
+     "price": {
+      "pct": 3.25
+     },
+     "msx30": {
+      "pct": 15.35,
+      "startDate": "2025-03-11",
+      "start": 4405.422,
+      "endDate": "2025-09-11",
+      "end": 5081.817
+     },
+     "total": {
+      "pct": 11.26,
+      "dividends": 0.009847,
+      "count": 2
+     },
+     "msxtr": {
+      "pct": 22.69,
+      "startDate": "2025-03-11",
+      "start": 6171.945,
+      "endDate": "2025-09-11",
+      "end": 7572.616
+     }
+    },
+    "1y": {
+     "date": "2026-03-12",
+     "base": 0.123,
+     "close": 0.281,
+     "price": {
+      "pct": 128.46
+     },
+     "msx30": {
+      "pct": 75.68,
+      "startDate": "2025-03-11",
+      "start": 4405.422,
+      "endDate": "2026-03-12",
+      "end": 7739.433
+     },
+     "total": {
+      "pct": 136.46,
+      "dividends": 0.009847,
+      "count": 2
+     },
+     "msxtr": {
+      "pct": 88.48,
+      "startDate": "2025-03-11",
+      "start": 6171.945,
+      "endDate": "2026-03-12",
+      "end": 11632.797
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.123,
+     "close": 0.228,
+     "price": {
+      "pct": 85.37
+     },
+     "msx30": {
+      "pct": 68.59,
+      "startDate": "2025-03-11",
+      "start": 4405.422,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 102.38,
+      "dividends": 0.020927,
+      "count": 4
+     },
+     "msxtr": {
+      "pct": 88.88,
+      "startDate": "2025-03-11",
+      "start": 6171.945,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "OQBI",
+   "name": "OQ Base Industries (SFZ)",
+   "sector": "Services • Petrochemicals",
+   "listingDate": "2024-12-15",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2024-11-18",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1731945198529_OQBi-IPO-English-Prospectus-.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2024-12-12",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-2024.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2024-12-15",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.111,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.111,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "sharesOffered": {
+     "value": 1695150517,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 35
+    },
+    "totalShares": {
+     "value": 3459490850,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 35
+    },
+    "pctSold": {
+     "value": 49,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 35
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 35,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "OQ SAOC",
+       "shares": 1598875517
+      },
+      {
+       "name": "Takamul Investment Company LLC",
+       "shares": 96274975
+      },
+      {
+       "name": "OQ Salalah Industries Company SAOC",
+       "shares": 25
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 35
+    },
+    "amountRaised": {
+     "value": 188161707.387,
+     "basis": "Calculated",
+     "formula": "Offer price × shares offered"
+    },
+    "subscription": {
+     "value": null,
+     "reason": "No official subscription result was found on msx.om"
+    },
+    "priceRange": {
+     "value": [
+      0.106,
+      0.111
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 35
+    }
+   },
+   "closes": {
+    "first": {
+     "target": "2024-12-15",
+     "date": "2024-12-15",
+     "close": 0.107
+    },
+    "1m": {
+     "target": "2025-01-15",
+     "date": "2025-01-15",
+     "close": 0.114
+    },
+    "6m": {
+     "target": "2025-06-15",
+     "date": "2025-06-15",
+     "close": 0.121
+    },
+    "1y": {
+     "target": "2025-12-15",
+     "date": "2025-12-15",
+     "close": 0.188
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.228
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2024-12-15",
+     "base": 0.111,
+     "close": 0.107,
+     "price": {
+      "pct": -3.6
+     },
+     "msx30": {
+      "pct": -0.69,
+      "startDate": "2024-12-12",
+      "start": 4545.923,
+      "endDate": "2024-12-15",
+      "end": 4514.663
+     },
+     "total": {
+      "pct": -3.6,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.69,
+      "startDate": "2024-12-12",
+      "start": 6361.545,
+      "endDate": "2024-12-15",
+      "end": 6317.8
+     }
+    },
+    "1m": {
+     "date": "2025-01-15",
+     "base": 0.111,
+     "close": 0.114,
+     "price": {
+      "pct": 2.7
+     },
+     "msx30": {
+      "pct": 1.3,
+      "startDate": "2024-12-12",
+      "start": 4545.923,
+      "endDate": "2025-01-15",
+      "end": 4604.924
+     },
+     "total": {
+      "pct": 2.7,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": 1.38,
+      "startDate": "2024-12-12",
+      "start": 6361.545,
+      "endDate": "2025-01-15",
+      "end": 6449.191
+     }
+    },
+    "6m": {
+     "date": "2025-06-15",
+     "base": 0.111,
+     "close": 0.121,
+     "price": {
+      "pct": 9.01
+     },
+     "msx30": {
+      "pct": -0.93,
+      "startDate": "2024-12-12",
+      "start": 4545.923,
+      "endDate": "2025-06-15",
+      "end": 4503.744
+     },
+     "total": {
+      "pct": 17.52,
+      "dividends": 0.00945,
+      "count": 2
+     },
+     "msxtr": {
+      "pct": 4.69,
+      "startDate": "2024-12-12",
+      "start": 6361.545,
+      "endDate": "2025-06-15",
+      "end": 6659.926
+     }
+    },
+    "1y": {
+     "date": "2025-12-15",
+     "base": 0.111,
+     "close": 0.188,
+     "price": {
+      "pct": 69.37
+     },
+     "msx30": {
+      "pct": 31.67,
+      "startDate": "2024-12-12",
+      "start": 4545.923,
+      "endDate": "2025-12-15",
+      "end": 5985.662
+     },
+     "total": {
+      "pct": 82.39,
+      "dividends": 0.01445,
+      "count": 3
+     },
+     "msxtr": {
+      "pct": 41.42,
+      "startDate": "2024-12-12",
+      "start": 6361.545,
+      "endDate": "2025-12-15",
+      "end": 8996.782
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.111,
+     "close": 0.228,
+     "price": {
+      "pct": 105.41
+     },
+     "msx30": {
+      "pct": 63.38,
+      "startDate": "2024-12-12",
+      "start": 4545.923,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 129.89,
+      "dividends": 0.02718,
+      "count": 5
+     },
+     "msxtr": {
+      "pct": 83.25,
+      "startDate": "2024-12-12",
+      "start": 6361.545,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "OQEP",
+   "name": "OQ Exploration & Production",
+   "sector": "Energy & Utilities • Upstream Oil & Gas",
+   "listingDate": "2024-10-28",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2024-09-22",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1727324988992_OQEP%20Prospectus%20Eng%202.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2024-10-27",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/27102024-53-D-116-2024.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2024-10-28",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.39,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.351,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 42,
+     "note": "Omani individuals paid 10% less than the offer price. Non-Omani individuals paid the full price"
+    },
+    "sharesOffered": {
+     "value": 2000000000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 42
+    },
+    "totalShares": {
+     "value": 8000000000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 42
+    },
+    "pctSold": {
+     "value": 25,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 42
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 42,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "OQ SAOC",
+       "shares": 2000000000
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 42
+    },
+    "amountRaised": {
+     "value": null,
+     "reason": "The final split between investor groups was not found on msx.om. At the full offer price the shares were worth OMR 780,000,000. Omani individuals paid 10% less"
+    },
+    "subscription": {
+     "value": null,
+     "reason": "No official subscription result was found on msx.om"
+    },
+    "priceRange": {
+     "value": [
+      0.37,
+      0.39
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 42
+    }
+   },
+   "undatedDividends": [
+    {
+     "id": "OQEP-2025-Q3-cash-0.00721",
+     "from": "2025-08-28",
+     "until": "2025-11-25",
+     "reason": "The Q3 2025 dividend has no clear ex-date: MSX lists 28 August 2025, but it was payable by 25 November 2025"
+    }
+   ],
+   "closes": {
+    "first": {
+     "target": "2024-10-28",
+     "date": "2024-10-28",
+     "close": 0.358
+    },
+    "1m": {
+     "target": "2024-11-28",
+     "date": "2024-11-28",
+     "close": 0.352
+    },
+    "6m": {
+     "target": "2025-04-28",
+     "date": "2025-04-28",
+     "close": 0.271
+    },
+    "1y": {
+     "target": "2025-10-28",
+     "date": "2025-10-28",
+     "close": 0.35
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.458
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2024-10-28",
+     "base": 0.351,
+     "close": 0.358,
+     "price": {
+      "pct": 1.99
+     },
+     "msx30": {
+      "pct": -0.33,
+      "startDate": "2024-10-27",
+      "start": 4810.962,
+      "endDate": "2024-10-28",
+      "end": 4794.991
+     },
+     "total": {
+      "pct": 1.99,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.33,
+      "startDate": "2024-10-27",
+      "start": 6712.542,
+      "endDate": "2024-10-28",
+      "end": 6690.258
+     }
+    },
+    "1m": {
+     "date": "2024-11-28",
+     "base": 0.351,
+     "close": 0.352,
+     "price": {
+      "pct": 0.28
+     },
+     "msx30": {
+      "pct": -5.15,
+      "startDate": "2024-10-27",
+      "start": 4810.962,
+      "endDate": "2024-11-28",
+      "end": 4563.049
+     },
+     "total": {
+      "pct": 0.28,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -5.04,
+      "startDate": "2024-10-27",
+      "start": 6712.542,
+      "endDate": "2024-11-28",
+      "end": 6374.293
+     }
+    },
+    "6m": {
+     "date": "2025-04-28",
+     "base": 0.351,
+     "close": 0.271,
+     "price": {
+      "pct": -22.79
+     },
+     "msx30": {
+      "pct": -10.79,
+      "startDate": "2024-10-27",
+      "start": 4810.962,
+      "endDate": "2025-04-28",
+      "end": 4292.009
+     },
+     "total": {
+      "pct": -18.68,
+      "dividends": 0.01442,
+      "count": 2
+     },
+     "msxtr": {
+      "pct": -5.49,
+      "startDate": "2024-10-27",
+      "start": 6712.542,
+      "endDate": "2025-04-28",
+      "end": 6344.229
+     }
+    },
+    "1y": {
+     "date": "2025-10-28",
+     "base": 0.351,
+     "close": 0.35,
+     "price": {
+      "pct": -0.28
+     },
+     "msx30": {
+      "pct": 14.87,
+      "startDate": "2024-10-27",
+      "start": 4810.962,
+      "endDate": "2025-10-28",
+      "end": 5526.473
+     },
+     "total": {
+      "pct": null,
+      "reason": "The Q3 2025 dividend has no clear ex-date: MSX lists 28 August 2025, but it was payable by 25 November 2025"
+     },
+     "msxtr": {
+      "pct": 23.46,
+      "startDate": "2024-10-27",
+      "start": 6712.542,
+      "endDate": "2025-10-28",
+      "end": 8287.59
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.351,
+     "close": 0.458,
+     "price": {
+      "pct": 30.48
+     },
+     "msx30": {
+      "pct": 54.38,
+      "startDate": "2024-10-27",
+      "start": 4810.962,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 51.93,
+      "dividends": 0.07529,
+      "count": 11
+     },
+     "msxtr": {
+      "pct": 73.67,
+      "startDate": "2024-10-27",
+      "start": 6712.542,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "JREF",
+   "name": "Jabal REIF",
+   "sector": "Financials • Real Estate",
+   "listingDate": "2024-07-10",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2024-06-11",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1718090678968_English%20Prospectus%20-%20Jabal%20REIF.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2024-07-09",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/09072024-30-D-80-2024.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2024-07-10",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.102,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.102,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "sharesOffered": {
+     "value": 174000000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 108
+    },
+    "totalShares": {
+     "value": 174000000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 108
+    },
+    "pctSold": {
+     "value": 100,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 108
+    },
+    "offerType": {
+     "value": "Primary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 108,
+     "note": "The fund issued new units and received the money"
+    },
+    "sellers": {
+     "value": null,
+     "reason": "The fund issued new units, so no holder sold any"
+    },
+    "amountRaised": {
+     "value": 17748000.0,
+     "basis": "Calculated",
+     "formula": "Offer price × shares offered"
+    },
+    "subscription": {
+     "value": null,
+     "reason": "No official subscription result was found on msx.om"
+    }
+   },
+   "note": "A property fund that is not one of the 113 companies on this site: figures are per unit. The offer price includes 2 baisas of issue expenses.",
+   "actions": [
+    {
+     "id": "JREF-2026-11-22-cash-0.001825",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2026-11-22",
+     "cash": 0.001825,
+     "fy": "FY2026",
+     "exDate": "2026-11-23"
+    },
+    {
+     "id": "JREF-2026-09-03-cash-0.001825",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2026-09-03",
+     "cash": 0.001825,
+     "fy": "FY2026",
+     "exDate": "2026-09-06"
+    },
+    {
+     "id": "JREF-2026-06-04-cash-0.00175",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2026-06-04",
+     "cash": 0.00175,
+     "fy": "FY2026",
+     "exDate": "2026-06-07"
+    },
+    {
+     "id": "JREF-2026-02-23-cash-0.001625",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2026-02-23",
+     "cash": 0.001625,
+     "fy": "FY2025",
+     "exDate": "2026-02-24"
+    },
+    {
+     "id": "JREF-2025-11-25-cash-0.0015",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2025-11-25",
+     "cash": 0.0015,
+     "fy": "FY2025",
+     "exDate": "2025-11-30"
+    },
+    {
+     "id": "JREF-2025-08-28-cash-0.0015",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2025-08-28",
+     "cash": 0.0015,
+     "fy": "FY2025",
+     "exDate": "2025-08-31"
+    },
+    {
+     "id": "JREF-2025-05-28-cash-0.0015",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2025-05-28",
+     "cash": 0.0015,
+     "fy": "FY2025",
+     "exDate": "2025-05-29"
+    },
+    {
+     "id": "JREF-2025-03-20-cash-0.00152",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2025-03-20",
+     "cash": 0.00152,
+     "fy": "FY2024",
+     "exDate": "2025-03-23"
+    },
+    {
+     "id": "JREF-2024-11-26-cash-0.0012",
+     "type": "cash",
+     "status": "Approved",
+     "recordDate": "2024-11-26",
+     "cash": 0.0012,
+     "fy": "FY2024",
+     "exDate": "2024-11-27"
+    }
+   ],
+   "closes": {
+    "first": {
+     "target": "2024-07-10",
+     "date": "2024-07-10",
+     "close": 0.101
+    },
+    "1m": {
+     "target": "2024-08-10",
+     "date": "2024-07-29",
+     "close": 0.1
+    },
+    "6m": {
+     "target": "2025-01-10",
+     "date": "2024-12-30",
+     "close": 0.101
+    },
+    "1y": {
+     "target": "2025-07-10",
+     "date": "2025-07-10",
+     "close": 0.1
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.105
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2024-07-10",
+     "base": 0.102,
+     "close": 0.101,
+     "price": {
+      "pct": -0.98
+     },
+     "msx30": {
+      "pct": 0.11,
+      "startDate": "2024-07-09",
+      "start": 4690.588,
+      "endDate": "2024-07-10",
+      "end": 4695.581
+     },
+     "total": {
+      "pct": -0.98,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": 0.11,
+      "startDate": "2024-07-09",
+      "start": 6515.699,
+      "endDate": "2024-07-10",
+      "end": 6522.635
+     }
+    },
+    "1m": {
+     "date": "2024-07-29",
+     "base": 0.102,
+     "close": 0.1,
+     "price": {
+      "pct": -1.96
+     },
+     "msx30": {
+      "pct": -0.82,
+      "startDate": "2024-07-09",
+      "start": 4690.588,
+      "endDate": "2024-07-29",
+      "end": 4652.08
+     },
+     "total": {
+      "pct": -1.96,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.77,
+      "startDate": "2024-07-09",
+      "start": 6515.699,
+      "endDate": "2024-07-29",
+      "end": 6465.657
+     }
+    },
+    "6m": {
+     "date": "2024-12-30",
+     "base": 0.102,
+     "close": 0.101,
+     "price": {
+      "pct": -0.98
+     },
+     "msx30": {
+      "pct": -3.1,
+      "startDate": "2024-07-09",
+      "start": 4690.588,
+      "endDate": "2024-12-30",
+      "end": 4544.958
+     },
+     "total": {
+      "pct": 0.2,
+      "dividends": 0.0012,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": -2.31,
+      "startDate": "2024-07-09",
+      "start": 6515.699,
+      "endDate": "2024-12-30",
+      "end": 6365.209
+     }
+    },
+    "1y": {
+     "date": "2025-07-10",
+     "base": 0.102,
+     "close": 0.1,
+     "price": {
+      "pct": -1.96
+     },
+     "msx30": {
+      "pct": -1.88,
+      "startDate": "2024-07-09",
+      "start": 4690.588,
+      "endDate": "2025-07-10",
+      "end": 4602.542
+     },
+     "total": {
+      "pct": 2.18,
+      "dividends": 0.00422,
+      "count": 3
+     },
+     "msxtr": {
+      "pct": 4.49,
+      "startDate": "2024-07-09",
+      "start": 6515.699,
+      "endDate": "2025-07-10",
+      "end": 6808.225
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.102,
+     "close": 0.105,
+     "price": {
+      "pct": 2.94
+     },
+     "msx30": {
+      "pct": 58.34,
+      "startDate": "2024-07-09",
+      "start": 4690.588,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 16.91,
+      "dividends": 0.014245,
+      "count": 9
+     },
+     "msxtr": {
+      "pct": 78.92,
+      "startDate": "2024-07-09",
+      "start": 6515.699,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "OQGN",
+   "name": "OQ Gas Networks",
+   "sector": "Energy & Utilities • Gas Transmission",
+   "listingDate": "2023-10-24",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2023-09-18",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1695710468747_en_1695709596420_OQGN%20Prospectus%20Eng-web%20version.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2023-10-23",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%20113.pdf"
+    },
+    "pricing": {
+     "label": "Offer price and subscription results",
+     "date": "2023-10-15",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/scan.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2023-10-24",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.14,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.126,
+     "basis": "Reported",
+     "doc": "pricing",
+     "page": 2,
+     "note": "Category II investors paid 10% less than the offer price"
+    },
+    "sharesOffered": {
+     "value": 2122005720,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 46
+    },
+    "totalShares": {
+     "value": 4330623920,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 46
+    },
+    "pctSold": {
+     "value": 49,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 46
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 46,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "OQ SAOC",
+       "shares": 2109449800
+      },
+      {
+       "name": "Oman Energy Trading Company Limited",
+       "shares": 6277960
+      },
+      {
+       "name": "Oman Oil Services Limited",
+       "shares": 6277960
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 46
+    },
+    "amountRaised": {
+     "value": 288168377,
+     "basis": "Reported",
+     "doc": "pricing",
+     "page": 2
+    },
+    "subscription": {
+     "value": 13.7,
+     "basis": "Reported",
+     "doc": "pricing",
+     "page": 2
+    },
+    "priceRange": {
+     "value": [
+      0.131,
+      0.14
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 46
+    }
+   },
+   "tranches": [
+    {
+     "name": "Category I, local",
+     "shares": 424401144,
+     "price": 0.14
+    },
+    {
+     "name": "Category I, non-local",
+     "shares": 424401144,
+     "price": 0.14
+    },
+    {
+     "name": "Anchor investors",
+     "shares": 636601716,
+     "price": 0.14
+    },
+    {
+     "name": "Category II",
+     "shares": 636601716,
+     "price": 0.126
+    }
+   ],
+   "closes": {
+    "first": {
+     "target": "2023-10-24",
+     "date": "2023-10-24",
+     "close": 0.15
+    },
+    "1m": {
+     "target": "2023-11-24",
+     "date": "2023-11-21",
+     "close": 0.15
+    },
+    "6m": {
+     "target": "2024-04-24",
+     "date": "2024-04-24",
+     "close": 0.146
+    },
+    "1y": {
+     "target": "2024-10-24",
+     "date": "2024-10-24",
+     "close": 0.141
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.211
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2023-10-24",
+     "base": 0.126,
+     "close": 0.15,
+     "price": {
+      "pct": 19.05
+     },
+     "msx30": {
+      "pct": -0.37,
+      "startDate": "2023-10-23",
+      "start": 4641.604,
+      "endDate": "2023-10-24",
+      "end": 4624.512
+     },
+     "total": {
+      "pct": 19.05,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.37,
+      "startDate": "2023-10-23",
+      "start": 6111.23,
+      "endDate": "2023-10-24",
+      "end": 6088.725
+     }
+    },
+    "1m": {
+     "date": "2023-11-21",
+     "base": 0.126,
+     "close": 0.15,
+     "price": {
+      "pct": 19.05
+     },
+     "msx30": {
+      "pct": -0.45,
+      "startDate": "2023-10-23",
+      "start": 4641.604,
+      "endDate": "2023-11-21",
+      "end": 4620.638
+     },
+     "total": {
+      "pct": 19.05,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.34,
+      "startDate": "2023-10-23",
+      "start": 6111.23,
+      "endDate": "2023-11-21",
+      "end": 6090.555
+     }
+    },
+    "6m": {
+     "date": "2024-04-24",
+     "base": 0.126,
+     "close": 0.146,
+     "price": {
+      "pct": 15.87
+     },
+     "msx30": {
+      "pct": 1.41,
+      "startDate": "2023-10-23",
+      "start": 4641.604,
+      "endDate": "2024-04-24",
+      "end": 4707.096
+     },
+     "total": {
+      "pct": 23.94,
+      "dividends": 0.01016,
+      "count": 2
+     },
+     "msxtr": {
+      "pct": 6.51,
+      "startDate": "2023-10-23",
+      "start": 6111.23,
+      "endDate": "2024-04-24",
+      "end": 6508.881
+     }
+    },
+    "1y": {
+     "date": "2024-10-24",
+     "base": 0.126,
+     "close": 0.141,
+     "price": {
+      "pct": 11.9
+     },
+     "msx30": {
+      "pct": 3.96,
+      "startDate": "2023-10-23",
+      "start": 4641.604,
+      "endDate": "2024-10-24",
+      "end": 4825.641
+     },
+     "total": {
+      "pct": 24.53,
+      "dividends": 0.01591,
+      "count": 3
+     },
+     "msxtr": {
+      "pct": 10.17,
+      "startDate": "2023-10-23",
+      "start": 6111.23,
+      "endDate": "2024-10-24",
+      "end": 6733.023
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.126,
+     "close": 0.211,
+     "price": {
+      "pct": 67.46
+     },
+     "msx30": {
+      "pct": 60.01,
+      "startDate": "2023-10-23",
+      "start": 4641.604,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 92.88,
+      "dividends": 0.03203,
+      "count": 6
+     },
+     "msxtr": {
+      "pct": 90.76,
+      "startDate": "2023-10-23",
+      "start": 6111.23,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "ABRJ",
+   "name": "Abraj Energy Services",
+   "sector": "Energy & Utilities • Oilfield & Drilling Services",
+   "listingDate": "2023-03-14",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2023-02-13",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1676302518561_Final%20Abraj%20Prospectus_2023_Eng13-02-4.20pm%20%281%29.pdf"
+    },
+    "listing": {
+     "label": "Offer price, subscription and listing date",
+     "date": "2023-03-07",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/abraj.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2023-03-14",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 3
+    },
+    "offerPrice": {
+     "value": 0.249,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 3
+    },
+    "retailPrice": {
+     "value": 0.224,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 3,
+     "note": "Small investors (Category II) paid 10% less than the offer price"
+    },
+    "sharesOffered": {
+     "value": 377398000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 25
+    },
+    "totalShares": {
+     "value": 770200000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 25
+    },
+    "pctSold": {
+     "value": 49,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 25
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 25,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "OQ Exploration and Production",
+       "shares": 300377400
+      },
+      {
+       "name": "OOCEP Holdings Limited",
+       "shares": 77019590
+      },
+      {
+       "name": "Musandam Gas Plant LLC",
+       "shares": 1010
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 25
+    },
+    "amountRaised": {
+     "value": 90669869.5,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 3
+    },
+    "subscription": {
+     "value": 8.7,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 3
+    },
+    "priceRange": {
+     "value": [
+      0.242,
+      0.249
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 25
+    }
+   },
+   "tranches": [
+    {
+     "name": "Anchor investors",
+     "shares": 150959200,
+     "price": 0.249
+    },
+    {
+     "name": "Large investors (Category I)",
+     "shares": 94349500,
+     "price": 0.249
+    },
+    {
+     "name": "Small investors (Category II)",
+     "shares": 132089300,
+     "price": 0.224
+    }
+   ],
+   "closes": {
+    "first": {
+     "target": "2023-03-14",
+     "date": "2023-03-14",
+     "close": 0.291
+    },
+    "1m": {
+     "target": "2023-04-14",
+     "date": "2023-04-13",
+     "close": 0.286
+    },
+    "6m": {
+     "target": "2023-09-14",
+     "date": "2023-09-14",
+     "close": 0.293
+    },
+    "1y": {
+     "target": "2024-03-14",
+     "date": "2024-03-14",
+     "close": 0.316
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.449
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2023-03-14",
+     "base": 0.224,
+     "close": 0.291,
+     "price": {
+      "pct": 29.91
+     },
+     "msx30": {
+      "pct": 0.71,
+      "startDate": "2023-03-13",
+      "start": 4894.006,
+      "endDate": "2023-03-14",
+      "end": 4928.862
+     },
+     "total": {
+      "pct": 29.91,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": 1.03,
+      "startDate": "2023-03-13",
+      "start": 6179.511,
+      "endDate": "2023-03-14",
+      "end": 6243.382
+     }
+    },
+    "1m": {
+     "date": "2023-04-13",
+     "base": 0.224,
+     "close": 0.286,
+     "price": {
+      "pct": 27.68
+     },
+     "msx30": {
+      "pct": -1.69,
+      "startDate": "2023-03-13",
+      "start": 4894.006,
+      "endDate": "2023-04-13",
+      "end": 4811.173
+     },
+     "total": {
+      "pct": 36.61,
+      "dividends": 0.02,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": 2.36,
+      "startDate": "2023-03-13",
+      "start": 6179.511,
+      "endDate": "2023-04-13",
+      "end": 6325.258
+     }
+    },
+    "6m": {
+     "date": "2023-09-14",
+     "base": 0.224,
+     "close": 0.293,
+     "price": {
+      "pct": 30.8
+     },
+     "msx30": {
+      "pct": -3.43,
+      "startDate": "2023-03-13",
+      "start": 4894.006,
+      "endDate": "2023-09-14",
+      "end": 4725.904
+     },
+     "total": {
+      "pct": 39.73,
+      "dividends": 0.02,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": 0.69,
+      "startDate": "2023-03-13",
+      "start": 6179.511,
+      "endDate": "2023-09-14",
+      "end": 6222.221
+     }
+    },
+    "1y": {
+     "date": "2024-03-14",
+     "base": 0.224,
+     "close": 0.316,
+     "price": {
+      "pct": 41.07
+     },
+     "msx30": {
+      "pct": -2.22,
+      "startDate": "2023-03-13",
+      "start": 4894.006,
+      "endDate": "2024-03-14",
+      "end": 4785.517
+     },
+     "total": {
+      "pct": 50.0,
+      "dividends": 0.02,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": 2.12,
+      "startDate": "2023-03-13",
+      "start": 6179.511,
+      "endDate": "2024-03-14",
+      "end": 6310.482
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.224,
+     "close": 0.449,
+     "price": {
+      "pct": 100.45
+     },
+     "msx30": {
+      "pct": 51.76,
+      "startDate": "2023-03-13",
+      "start": 4894.006,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 136.41,
+      "dividends": 0.08055,
+      "count": 4
+     },
+     "msxtr": {
+      "pct": 88.65,
+      "startDate": "2023-03-13",
+      "start": 6179.511,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "PRFD",
+   "name": "The Pearl REIF",
+   "sector": "Financials • Real Estate",
+   "listingDate": "2022-11-14",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2022-10-13",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1665646374529_The%20Pearl_Prospectus_English.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2022-11-14",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-137.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2022-11-14",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.112,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.112,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "sharesOffered": {
+     "value": 208137400,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 23
+    },
+    "totalShares": {
+     "value": 424770212,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 23
+    },
+    "pctSold": {
+     "value": 49,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 23
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 23,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "Oman Investment Authority",
+       "shares": 71384837
+      },
+      {
+       "name": "Omantel",
+       "shares": 136752563
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 23
+    },
+    "amountRaised": {
+     "value": 23311388.8,
+     "basis": "Calculated",
+     "formula": "Offer price × shares offered"
+    },
+    "subscription": {
+     "value": null,
+     "reason": "No official subscription result was found on msx.om"
+    }
+   },
+   "note": "A property fund: figures are per unit. The offer price includes 2 baisas of offer expenses. Its units were first registered on the Third Market on 25 April 2022, before the public offer.",
+   "closes": {
+    "first": {
+     "target": "2022-11-14",
+     "date": "2022-11-14",
+     "close": 0.117
+    },
+    "1m": {
+     "target": "2022-12-14",
+     "date": "2022-12-14",
+     "close": 0.117
+    },
+    "6m": {
+     "target": "2023-05-14",
+     "date": "2023-05-14",
+     "close": 0.12
+    },
+    "1y": {
+     "target": "2023-11-14",
+     "date": "2023-11-14",
+     "close": 0.122
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.17
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2022-11-14",
+     "base": 0.112,
+     "close": 0.117,
+     "price": {
+      "pct": 4.46
+     },
+     "msx30": {
+      "pct": -0.25,
+      "startDate": "2022-11-13",
+      "start": 4471.871,
+      "endDate": "2022-11-14",
+      "end": 4460.593
+     },
+     "total": {
+      "pct": 4.46,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.25,
+      "startDate": "2022-11-13",
+      "start": 5640.071,
+      "endDate": "2022-11-14",
+      "end": 5625.847
+     }
+    },
+    "1m": {
+     "date": "2022-12-14",
+     "base": 0.112,
+     "close": 0.117,
+     "price": {
+      "pct": 4.46
+     },
+     "msx30": {
+      "pct": 8.82,
+      "startDate": "2022-11-13",
+      "start": 4471.871,
+      "endDate": "2022-12-14",
+      "end": 4866.482
+     },
+     "total": {
+      "pct": 4.46,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": 8.91,
+      "startDate": "2022-11-13",
+      "start": 5640.071,
+      "endDate": "2022-12-14",
+      "end": 6142.388
+     }
+    },
+    "6m": {
+     "date": "2023-05-14",
+     "base": 0.112,
+     "close": 0.12,
+     "price": {
+      "pct": 7.14
+     },
+     "msx30": {
+      "pct": 5.21,
+      "startDate": "2022-11-13",
+      "start": 4471.871,
+      "endDate": "2023-05-14",
+      "end": 4704.787
+     },
+     "total": {
+      "pct": 10.27,
+      "dividends": 0.0035,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": 9.67,
+      "startDate": "2022-11-13",
+      "start": 5640.071,
+      "endDate": "2023-05-14",
+      "end": 6185.393
+     }
+    },
+    "1y": {
+     "date": "2023-11-14",
+     "base": 0.112,
+     "close": 0.122,
+     "price": {
+      "pct": 8.93
+     },
+     "msx30": {
+      "pct": 2.33,
+      "startDate": "2022-11-13",
+      "start": 4471.871,
+      "endDate": "2023-11-14",
+      "end": 4576.221
+     },
+     "total": {
+      "pct": 12.05,
+      "dividends": 0.0035,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": 6.95,
+      "startDate": "2022-11-13",
+      "start": 5640.071,
+      "endDate": "2023-11-14",
+      "end": 6032.009
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.112,
+     "close": 0.17,
+     "price": {
+      "pct": 51.79
+     },
+     "msx30": {
+      "pct": 66.09,
+      "startDate": "2022-11-13",
+      "start": 4471.871,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 87.3,
+      "dividends": 0.03978,
+      "count": 8
+     },
+     "msxtr": {
+      "pct": 106.69,
+      "startDate": "2022-11-13",
+      "start": 5640.071,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  },
+  {
+   "ticker": "BRDE",
+   "name": "Barka Desalination",
+   "sector": "Services • Energy",
+   "listingDate": "2022-02-27",
+   "docs": {
+    "prospectus": {
+     "label": "Prospectus",
+     "date": "2022-01-11",
+     "url": "https://www.msx.om/MSMDOCS/downloads/en_1641880558737_BDC_Prospectus_ENG%20%282%29.pdf"
+    },
+    "listing": {
+     "label": "MSX listing decision",
+     "date": "2022-02-24",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%2030.pdf"
+    }
+   },
+   "facts": {
+    "listingDate": {
+     "value": "2022-02-27",
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "offerPrice": {
+     "value": 0.145,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "retailPrice": {
+     "value": 0.145,
+     "basis": "Reported",
+     "doc": "listing",
+     "page": 1
+    },
+    "sharesOffered": {
+     "value": 30208800,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 27
+    },
+    "totalShares": {
+     "value": 75522000,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 27
+    },
+    "pctSold": {
+     "value": 40,
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 27
+    },
+    "offerType": {
+     "value": "Secondary",
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 27,
+     "note": "Existing holders sold their shares, so the company received no new money"
+    },
+    "sellers": {
+     "value": [
+      {
+       "name": "IEI ME (I-Environment Investments Middle East)",
+       "shares": 10875168
+      },
+      {
+       "name": "SUEZ Groupe",
+       "shares": 8156376
+      },
+      {
+       "name": "Kahrabel FZE",
+       "shares": 8156376
+      },
+      {
+       "name": "W.J. Towell & Co. LLC",
+       "shares": 3020880
+      }
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 27
+    },
+    "amountRaised": {
+     "value": 4380276.0,
+     "basis": "Calculated",
+     "formula": "Offer price × shares offered"
+    },
+    "subscription": {
+     "value": null,
+     "reason": "No official subscription result was found on msx.om"
+    },
+    "priceRange": {
+     "value": [
+      0.115,
+      0.145
+     ],
+     "basis": "Reported",
+     "doc": "prospectus",
+     "page": 27
+    }
+   },
+   "note": "The offer price includes 2 baisas of offer expenses.",
+   "closes": {
+    "first": {
+     "target": "2022-02-27",
+     "date": "2022-02-27",
+     "close": 0.147
+    },
+    "1m": {
+     "target": "2022-03-27",
+     "date": "2022-03-27",
+     "close": 0.149
+    },
+    "6m": {
+     "target": "2022-08-27",
+     "date": "2022-08-24",
+     "close": 0.137
+    },
+    "1y": {
+     "target": "2023-02-27",
+     "date": "2023-02-27",
+     "close": 0.132
+    },
+    "latest": {
+     "target": "2026-12-23",
+     "date": "2026-12-23",
+     "close": 0.162
+    }
+   },
+   "results": {
+    "first": {
+     "date": "2022-02-27",
+     "base": 0.145,
+     "close": 0.147,
+     "price": {
+      "pct": 1.38
+     },
+     "msx30": {
+      "pct": -0.02,
+      "startDate": "2022-02-24",
+      "start": 4036.701,
+      "endDate": "2022-02-27",
+      "end": 4035.956
+     },
+     "total": {
+      "pct": 1.38,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": -0.02,
+      "startDate": "2022-02-24",
+      "start": 4859.167,
+      "endDate": "2022-02-27",
+      "end": 4858.271
+     }
+    },
+    "1m": {
+     "date": "2022-03-27",
+     "base": 0.145,
+     "close": 0.149,
+     "price": {
+      "pct": 2.76
+     },
+     "msx30": {
+      "pct": 5.95,
+      "startDate": "2022-02-24",
+      "start": 4036.701,
+      "endDate": "2022-03-27",
+      "end": 4276.824
+     },
+     "total": {
+      "pct": 2.76,
+      "dividends": 0.0,
+      "count": 0
+     },
+     "msxtr": {
+      "pct": 7.68,
+      "startDate": "2022-02-24",
+      "start": 4859.167,
+      "endDate": "2022-03-27",
+      "end": 5232.133
+     }
+    },
+    "6m": {
+     "date": "2022-08-24",
+     "base": 0.145,
+     "close": 0.137,
+     "price": {
+      "pct": -5.52
+     },
+     "msx30": {
+      "pct": 12.76,
+      "startDate": "2022-02-24",
+      "start": 4036.701,
+      "endDate": "2022-08-24",
+      "end": 4551.889
+     },
+     "total": {
+      "pct": -1.38,
+      "dividends": 0.006,
+      "count": 1
+     },
+     "msxtr": {
+      "pct": 18.15,
+      "startDate": "2022-02-24",
+      "start": 4859.167,
+      "endDate": "2022-08-24",
+      "end": 5740.989
+     }
+    },
+    "1y": {
+     "date": "2023-02-27",
+     "base": 0.145,
+     "close": 0.132,
+     "price": {
+      "pct": -8.97
+     },
+     "msx30": {
+      "pct": 15.56,
+      "startDate": "2022-02-24",
+      "start": 4036.701,
+      "endDate": "2023-02-27",
+      "end": 4664.65
+     },
+     "total": {
+      "pct": -0.69,
+      "dividends": 0.012,
+      "count": 2
+     },
+     "msxtr": {
+      "pct": 21.21,
+      "startDate": "2022-02-24",
+      "start": 4859.167,
+      "endDate": "2023-02-27",
+      "end": 5889.909
+     }
+    },
+    "latest": {
+     "date": "2026-12-23",
+     "base": 0.145,
+     "close": 0.162,
+     "price": {
+      "pct": 11.72
+     },
+     "msx30": {
+      "pct": 83.99,
+      "startDate": "2022-02-24",
+      "start": 4036.701,
+      "endDate": "2026-12-22",
+      "end": 7427.21
+     },
+     "total": {
+      "pct": 53.1,
+      "dividends": 0.06,
+      "count": 10
+     },
+     "msxtr": {
+      "pct": 139.91,
+      "startDate": "2022-02-24",
+      "start": 4859.167,
+      "endDate": "2026-12-22",
+      "end": 11657.685
+     }
+    }
+   }
+  }
+ ]
+}

@@ -6991,13 +6991,21 @@
   ],
   "BRDE": [
    {
-    "id": "BRDE-NOV2026-cash-0.012",
+    "id": "BRDE-2026-11-05-cash-0.006",
     "type": "cash",
-    "status": "Upcoming",
-    "recordDate": null,
-    "recordNote": "MSX shows \"NOV 2026\" without a day",
-    "upTo": true,
-    "cash": 0.012
+    "status": "Approved",
+    "recordDate": "2026-11-05",
+    "cash": 0.006,
+    "fy": "FY2026",
+    "announced": "2026-10-28",
+    "links": [
+     {
+      "label": "Dividend announcement",
+      "date": "2026-10-28",
+      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/Copy%20of%20BRDE-28102026-15.pdf"
+     }
+    ],
+    "exDate": "2026-11-08"
    },
    {
     "id": "BRDE-2026-05-07-cash-0.006",
@@ -10412,6 +10420,7 @@
   "OMIF": "2026-07-08"
  },
  "ignored": {
-  "SMNP-2025-cash-0.025": "Same dividend as the row dated 30 March 2026: cash paid was OMR 14.6M in 2025 (73 baisas) and OMR 5.0M in 2026 (25 baisas)"
+  "SMNP-2025-cash-0.025": "Same dividend as the row dated 30 March 2026: cash paid was OMR 14.6M in 2025 (73 baisas) and OMR 5.0M in 2026 (25 baisas)",
+  "BRDE-NOV2026-cash-0.012": "The registry still shows \"up to 12 baisas, Nov 2026\"; the board set 6 baisas with a record date of 5 November 2026 (notice of 28 October 2026)"
  }
 }

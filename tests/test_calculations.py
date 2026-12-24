@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import corporate_actions as ca  # noqa: E402
 import daily_price_refresh as daily  # noqa: E402
+import ipo_tracker as ipo  # noqa: E402
 import shared_calc as calc  # noqa: E402
 import sync_all_msx as sync  # noqa: E402
 
@@ -265,6 +266,74 @@ class CorporateActions(unittest.TestCase):
         d = load("OMVS")
         ca.row(d, "incomeStatement", "eps")["values"]["FY2025"] /= 1.2
         self.assertTrue(any("adjusted once" in f[2] for f in ca.check({**self.store, "companies": {"OMVS": self.store["companies"]["OMVS"]}}, {"OMVS": d})))
+
+
+class IpoTracker(unittest.TestCase):
+    INDEX = {"MSX30": {"dates": ["2025-01-01", "2025-01-02", "2025-02-02"], "values": [100.0, 101.0, 110.0]},
+             "MSXTR": {"dates": ["2025-01-01", "2025-01-02", "2025-02-02"], "values": [100.0, 101.0, 112.0]}}
+
+    def listing(self, closes, as_of, **extra):
+        o = {"ticker": "T", "listingDate": "2025-01-02", "facts": {"retailPrice": {"value": 0.1}}, "actions": [], **extra}
+        o["closes"] = ipo.pick_closes(o["listingDate"], closes, as_of)
+        return o
+
+    def real(self):
+        return load("ipos"), load("indices"), ca.load_store()
+
+    def fails(self, store):
+        details = {o["ticker"]: load(o["ticker"]) for o in store["ipos"] if "actions" not in o}
+        return ipo.check(store, load("indices"), ca.load_store(), details)
+
+    def test_returns_and_index_start_before_listing(self):
+        r = ipo.results(self.listing({"2025-01-02": 0.12, "2025-02-02": 0.15}, "2025-02-10"), [], self.INDEX)
+        self.assertEqual((r["first"]["price"]["pct"], r["1m"]["price"]["pct"]), (20.0, 50.0))
+        self.assertEqual((r["1m"]["msx30"]["pct"], r["1m"]["msx30"]["startDate"]), (10.0, "2025-01-01"))
+        self.assertEqual(r["1m"]["msxtr"]["pct"], 12.0)
+
+    def test_period_that_has_not_passed_is_not_due(self):
+        c = self.listing({"2025-01-02": 0.12, "2025-06-30": 0.2}, "2025-06-30")["closes"]
+        self.assertEqual(c["6m"]["reason"], "Not due until 2025-07-02")
+        self.assertNotIn("close", c["6m"])
+
+    def test_old_close_and_missing_first_day(self):
+        c = self.listing({"2025-01-05": 0.12, "2025-08-01": 0.2}, "2025-08-01")["closes"]
+        self.assertIn("No trade on the listing day", c["first"]["reason"])
+        self.assertIn("No trade in the 30 days", c["6m"]["reason"])
+
+    def test_bonus_adjusts_offer_price_closes_and_dividends_once(self):
+        acts = [{"id": "c", "type": "cash", "status": "Paid", "cash": 0.01, "recordDate": "2025-01-10", "exDate": "2025-01-12"},
+                {"id": "b", "type": "bonus", "status": "Approved", "ratio": "100%", "factor": 2.0, "recordDate": "2025-01-20"}]
+        r = ipo.results(self.listing({"2025-01-02": 0.12, "2025-02-02": 0.06}, "2025-02-10"), acts, self.INDEX)
+        self.assertEqual((r["first"]["price"]["pct"], r["1m"]["price"]["pct"]), (20.0, 20.0))
+        self.assertEqual((r["1m"]["total"]["dividends"], r["1m"]["total"]["pct"]), (0.005, 30.0))
+
+    def test_unclear_dividend_blocks_only_the_return_with_dividends(self):
+        acts = [{"id": "x", "type": "cash", "status": "Approved", "cash": 0.01, "recordDate": None}]
+        r = ipo.results(self.listing({"2025-01-02": 0.12, "2025-02-02": 0.15}, "2025-02-10"), acts, self.INDEX)
+        self.assertEqual(r["1m"]["price"]["pct"], 50.0)
+        self.assertIsNone(r["1m"]["total"]["pct"])
+
+    def test_dividends_before_listing_or_cancelled_are_not_counted(self):
+        acts = [{"id": "a", "type": "cash", "status": "Paid", "cash": 0.01, "recordDate": "2024-12-30", "exDate": "2025-01-02"},
+                {"id": "b", "type": "cash", "status": "Cancelled", "cash": 0.02, "recordDate": None}]
+        r = ipo.results(self.listing({"2025-01-02": 0.12, "2025-02-02": 0.15}, "2025-02-10"), acts, self.INDEX)
+        self.assertEqual(r["1m"]["total"], {"pct": 50.0, "dividends": 0.0, "count": 0})
+
+    def test_published_list_passes_and_matches_sources(self):
+        store, _, _ = self.real()
+        self.assertEqual(self.fails(store), [])
+        f = {o["ticker"]: o["facts"] for o in store["ipos"]}
+        self.assertEqual((f["ABRJ"]["offerPrice"]["value"], f["ABRJ"]["retailPrice"]["value"], f["ABRJ"]["amountRaised"]["value"]), (0.249, 0.224, 90669869.5))
+        self.assertEqual((f["OQEP"]["retailPrice"]["value"], f["OQEP"]["amountRaised"]["value"]), (0.351, None))
+        self.assertNotIn("ORIC", f)
+
+    def test_check_finds_wrong_terms_and_returns(self):
+        for change in (lambda o: o["facts"]["amountRaised"].update(value=1.0), lambda o: o["facts"]["pctSold"].update(value=30),
+                       lambda o: o["facts"]["offerPrice"].pop("page"), lambda o: o["results"]["first"]["price"].update(pct=99.0),
+                       lambda o: o["docs"]["prospectus"].update(url="https://example.com/a.pdf"), lambda o: o["closes"]["latest"].update(close=9.0)):
+            store, _, _ = self.real()
+            change(next(o for o in store["ipos"] if o["ticker"] == "OMIF"))
+            self.assertTrue(self.fails(store))
 
 
 if __name__ == "__main__":
