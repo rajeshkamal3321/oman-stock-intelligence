@@ -154,6 +154,13 @@ for (const c of indexJson.companies) {
       throw new Error(`Publish check failed: ${c.ticker} 1Y return mismatch (series=${exp1y.toFixed(2)}%, screener=${sc.perf1yPct}%).`);
     }
   }
+  const volNum = Number(String(d.volume || "0").replace(/[^\d.]/g, "")) || 0;
+  if (!d.dormant && volNum > 0 && d.price > 0 && d.prevClose > 0) {
+    const expDc = Math.round((d.price - d.prevClose) * 1000) / 1000;
+    if (Math.abs(expDc - (d.dayChange || 0)) > 0.002) {
+      throw new Error(`Publish check failed: ${c.ticker} dayChange mismatch (actual=${d.dayChange}, expected=${expDc}).`);
+    }
+  }
 }
 
 // Self-hosted vendor JS libraries and WOFF2 fonts

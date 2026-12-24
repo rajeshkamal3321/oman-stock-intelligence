@@ -182,6 +182,11 @@ def run_publish_checks(idx):
             exp_1y = ((ser_p[-1] - ser_p[0]) / ser_p[0]) * 100
             if abs(exp_1y - sc["perf1yPct"]) > 0.15:
                 fails.append((c["ticker"], "1Y mismatch", round(exp_1y, 2), sc["perf1yPct"]))
+        vol_chk = parse_vol(d.get("volume"))
+        if not d.get("dormant") and vol_chk > 0 and d.get("price", 0) > 0 and d.get("prevClose", 0) > 0:
+            exp_dc = round(d["price"] - d["prevClose"], 3)
+            if abs(exp_dc - (d.get("dayChange") or 0.0)) > 0.002:
+                fails.append((c["ticker"], "dayChange mismatch", d.get("dayChange"), exp_dc))
     if fails:
         for f in fails[:25]:
             print("PUBLISH CHECK FAIL:", f)
@@ -315,6 +320,11 @@ def main():
             if new_p is None or new_p == 0:
                 new_p = pf(q.get("ClosePrice")) or 0.0
             new_pc = pf(q.get("PrevClose")) or 0.0
+            # Before market open, MSX sets PrevClose == LTP; use last two closes from history when traded
+            if new_p > 0 and vol_num > 0 and len(ser_prices) >= 2 and (new_pc == 0 or abs(new_p - new_pc) < 1e-6):
+                hist_prev = ser_prices[-2]
+                if hist_prev > 0 and abs(ser_prices[-1] - new_p) <= 0.002:
+                    new_pc = hist_prev
             if new_p > 0 and new_pc > 0 and vol_num > 0:
                 dc = round(new_p - new_pc, 3)
                 dcp = round((dc / new_pc) * 100, 2)
@@ -326,12 +336,20 @@ def main():
             d["dayChange"] = dc
             d["dayChangePct"] = dcp
             d["volume"] = str(q.get("Volume") or "0")
+            d["volumeRaw"] = int(vol_num)
+            to_raw = pf(q.get("Turnover"))
+            if to_raw is not None and to_raw > 0:
+                d["turnoverOmr"] = round(to_raw, 2)
+                d["turnover"] = fmt_omr_large(to_raw)
+            else:
+                d["turnoverOmr"] = None
+                d["turnover"] = "N/A"
         else:
             new_p = d.get("price") or 0.0
             dc = d.get("dayChange") or 0.0
             dcp = d.get("dayChangePct") or 0.0
 
-        # Ensure single source of truth for 52W & 1Y return from series.prices
+        # Ensure single source of truth for 52W, 1Y return & annualized 1Y volatility from series.prices
         if ser_prices:
             d["low52w"] = round(min(ser_prices), 3)
             d["high52w"] = round(max(ser_prices), 3)
@@ -340,6 +358,13 @@ def main():
                 d["high52w"] = round(max(d["high52w"], new_p), 3)
             if len(ser_prices) >= 2 and ser_prices[0] > 0:
                 sc["perf1yPct"] = round(((ser_prices[-1] - ser_prices[0]) / ser_prices[0]) * 100, 2)
+            if len(ser_prices) >= 20:
+                import math
+                rets = [(ser_prices[i] - ser_prices[i - 1]) / ser_prices[i - 1] for i in range(1, len(ser_prices)) if ser_prices[i - 1] > 0]
+                if len(rets) >= 15:
+                    mean_r = sum(rets) / len(rets)
+                    var_r = sum((r - mean_r) ** 2 for r in rets) / (len(rets) - 1)
+                    d["volatility"] = f"{math.sqrt(var_r * 252) * 100:.1f}%"
 
         new_mcap = (new_p * shares) if (new_p > 0 and shares > 0) else 0.0
         d["marketCapOmr"] = new_mcap
