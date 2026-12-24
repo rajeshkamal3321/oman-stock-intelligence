@@ -1,7 +1,7 @@
 {
   "exchange": "Muscat Stock Exchange (MSX)",
   "currency": "OMR",
-  "generatedAt": "2026-12-24 09:32 GST",
+  "generatedAt": "2026-12-24 09:33 GST",
   "totalCompanies": 113,
   "sources": [
     {
@@ -37,7 +37,7 @@
         "pb": 1.4,
         "evToEbitda": null,
         "divYieldPct": 4.42,
-        "perf1yPct": 19.01,
+        "perf1yPct": 20.77,
         "revenueOmr": 588284000.0,
         "netProfitOmr": 255535000.0,
         "netMarginPct": 43.4,
@@ -77,7 +77,7 @@
       "securityType": "ordinary",
       "pe": 13.13,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "BKSB",
@@ -98,7 +98,7 @@
         "pb": 1.25,
         "evToEbitda": null,
         "divYieldPct": 2.17,
-        "perf1yPct": 10.84,
+        "perf1yPct": 12.2,
         "revenueOmr": 252477000.0,
         "netProfitOmr": 100467000.0,
         "netMarginPct": 39.8,
@@ -146,7 +146,7 @@
       "securityType": "ordinary",
       "pe": 12.27,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "NBOB",
@@ -167,7 +167,7 @@
         "pb": 1.31,
         "evToEbitda": null,
         "divYieldPct": 2.02,
-        "perf1yPct": 39.89,
+        "perf1yPct": 38.4,
         "revenueOmr": 163494000.0,
         "netProfitOmr": 70207000.0,
         "netMarginPct": 42.9,
@@ -211,7 +211,7 @@
       "securityType": "ordinary",
       "pe": 15.73,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "BKDB",
@@ -232,7 +232,7 @@
         "pb": 1.07,
         "evToEbitda": null,
         "divYieldPct": 3.35,
-        "perf1yPct": 49.33,
+        "perf1yPct": 50.34,
         "revenueOmr": 169784000.0,
         "netProfitOmr": 51051000.0,
         "netMarginPct": 30.1,
@@ -284,7 +284,7 @@
       "securityType": "ordinary",
       "pe": 17.23,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OQGN",
@@ -337,7 +337,7 @@
       "securityType": "ordinary",
       "pe": 17.88,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OQEP",
@@ -358,7 +358,7 @@
         "pb": 3.69,
         "evToEbitda": 4.13,
         "divYieldPct": 7.51,
-        "perf1yPct": 20.53,
+        "perf1yPct": 23.45,
         "revenueOmr": 1179466000.0,
         "netProfitOmr": 278036000.0,
         "netMarginPct": 23.6,
@@ -390,7 +390,7 @@
       "securityType": "ordinary",
       "pe": 13.09,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "ABRJ",
@@ -411,7 +411,7 @@
         "pb": 2.33,
         "evToEbitda": 9.48,
         "divYieldPct": 3.76,
-        "perf1yPct": 29.77,
+        "perf1yPct": 29.39,
         "revenueOmr": 147188000.0,
         "netProfitOmr": 17670000.0,
         "netMarginPct": 12.0,
@@ -451,7 +451,7 @@
       "securityType": "ordinary",
       "pe": 19.52,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "PHPC",
@@ -472,7 +472,7 @@
         "pb": 0.88,
         "evToEbitda": 6.44,
         "divYieldPct": 2.81,
-        "perf1yPct": 26.45,
+        "perf1yPct": 28.1,
         "revenueOmr": 174061000.0,
         "netProfitOmr": 26022000.0,
         "netMarginPct": 14.9,
@@ -516,7 +516,7 @@
       "securityType": "ordinary",
       "pe": 10.89,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OMIF",
@@ -577,7 +577,7 @@
       "securityType": "ordinary",
       "pe": 10.97,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "ASCO",
@@ -598,7 +598,7 @@
         "pb": 2.51,
         "evToEbitda": 9.35,
         "divYieldPct": 4.87,
-        "perf1yPct": 21.93,
+        "perf1yPct": 22.58,
         "revenueOmr": 336390000.0,
         "netProfitOmr": 56435000.0,
         "netMarginPct": 16.8,
@@ -630,7 +630,7 @@
       "securityType": "ordinary",
       "pe": 20.73,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OTEL",
@@ -651,7 +651,7 @@
         "pb": 1.36,
         "evToEbitda": 5.12,
         "divYieldPct": 4.04,
-        "perf1yPct": 26.16,
+        "perf1yPct": 27.7,
         "revenueOmr": 3413055000.0,
         "netProfitOmr": 371015000.0,
         "netMarginPct": 10.9,
@@ -688,7 +688,7 @@
       "pe": 11.53,
       "evEbitda": 5.11,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OQBI",
@@ -709,7 +709,7 @@
         "pb": 2.13,
         "evToEbitda": 10.76,
         "divYieldPct": 4.34,
-        "perf1yPct": 21.28,
+        "perf1yPct": 20.0,
         "revenueOmr": 225971984.0,
         "netProfitOmr": 47684872.0,
         "netMarginPct": 21.1,
@@ -745,7 +745,7 @@
       "securityType": "ordinary",
       "pe": 16.29,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "ABOB",
@@ -814,7 +814,7 @@
       "securityType": "ordinary",
       "pe": 11.76,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-20"
     },
     {
       "ticker": "OAB",
@@ -835,7 +835,7 @@
         "pb": 1.05,
         "evToEbitda": null,
         "divYieldPct": 2.06,
-        "perf1yPct": 40.46,
+        "perf1yPct": 39.66,
         "revenueOmr": 138984000.0,
         "netProfitOmr": 34352000.0,
         "netMarginPct": 24.7,
@@ -871,7 +871,7 @@
       "securityType": "ordinary",
       "pe": 14.29,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OMVS",
@@ -892,7 +892,7 @@
         "pb": 1.78,
         "evToEbitda": 34.45,
         "divYieldPct": 4.99,
-        "perf1yPct": 20.42,
+        "perf1yPct": 23.38,
         "revenueOmr": 442699000.0,
         "netProfitOmr": 47717000.0,
         "netMarginPct": 10.8,
@@ -928,7 +928,7 @@
       "securityType": "ordinary",
       "pe": 10.84,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "BKNZ",
@@ -949,7 +949,7 @@
         "pb": 1.18,
         "evToEbitda": null,
         "divYieldPct": 1.86,
-        "perf1yPct": 29.46,
+        "perf1yPct": 33.03,
         "revenueOmr": 62654000.0,
         "netProfitOmr": 20051000.0,
         "netMarginPct": 32.0,
@@ -985,7 +985,7 @@
       "securityType": "ordinary",
       "pe": 18.12,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OCAI",
@@ -1006,7 +1006,7 @@
         "pb": 1.67,
         "evToEbitda": 7.86,
         "divYieldPct": 2.97,
-        "perf1yPct": 28.24,
+        "perf1yPct": 27.52,
         "revenueOmr": 287019854.0,
         "netProfitOmr": 24267261.0,
         "netMarginPct": 8.5,
@@ -1046,7 +1046,7 @@
       "securityType": "ordinary",
       "pe": 11.88,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "SSPW",
@@ -1107,7 +1107,7 @@
       "securityType": "ordinary",
       "pe": 10.62,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OCOI",
@@ -1128,7 +1128,7 @@
         "pb": 2.45,
         "evToEbitda": 14.1,
         "divYieldPct": 6.5,
-        "perf1yPct": 44.44,
+        "perf1yPct": 44.74,
         "revenueOmr": 69847782.0,
         "netProfitOmr": 8302779.0,
         "netMarginPct": 11.9,
@@ -1164,7 +1164,7 @@
       "securityType": "ordinary",
       "pe": 28.6,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "ORDS",
@@ -1185,7 +1185,7 @@
         "pb": 0.87,
         "evToEbitda": 3.65,
         "divYieldPct": 3.32,
-        "perf1yPct": 16.89,
+        "perf1yPct": 17.29,
         "revenueOmr": 242059000.0,
         "netProfitOmr": 909000.0,
         "netMarginPct": 0.4,
@@ -1225,7 +1225,7 @@
       "securityType": "ordinary",
       "pe": 346.0,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "VOES",
@@ -1246,7 +1246,7 @@
         "pb": 5.35,
         "evToEbitda": 10.19,
         "divYieldPct": 3.85,
-        "perf1yPct": 71.7,
+        "perf1yPct": 65.45,
         "revenueOmr": 72951493.0,
         "netProfitOmr": 14337993.0,
         "netMarginPct": 19.7,
@@ -1290,7 +1290,7 @@
       "securityType": "ordinary",
       "pe": 11.9,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "SUWP",
@@ -1311,7 +1311,7 @@
         "pb": 1.19,
         "evToEbitda": 6.04,
         "divYieldPct": 3.04,
-        "perf1yPct": 37.72,
+        "perf1yPct": 41.1,
         "revenueOmr": 89266000.0,
         "netProfitOmr": 16294000.0,
         "netMarginPct": 18.3,
@@ -1359,7 +1359,7 @@
       "securityType": "ordinary",
       "pe": 10.0,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "BATP",
@@ -1380,7 +1380,7 @@
         "pb": 1.21,
         "evToEbitda": 7.18,
         "divYieldPct": 3.26,
-        "perf1yPct": 42.07,
+        "perf1yPct": 42.94,
         "revenueOmr": 84688000.0,
         "netProfitOmr": 15303000.0,
         "netMarginPct": 18.1,
@@ -1428,7 +1428,7 @@
       "securityType": "ordinary",
       "pe": 10.13,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "NFCI",
@@ -1485,7 +1485,7 @@
       "securityType": "ordinary",
       "pe": 8.6,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "DIDI",
@@ -1551,7 +1551,7 @@
       "pe": 6.27,
       "evEbitda": 40.01,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "LIVA",
@@ -1572,7 +1572,7 @@
         "pb": 1.15,
         "evToEbitda": null,
         "divYieldPct": 2.95,
-        "perf1yPct": 13.0,
+        "perf1yPct": 16.9,
         "revenueOmr": 408262536.0,
         "netProfitOmr": 14214970.0,
         "netMarginPct": 3.5,
@@ -1616,7 +1616,7 @@
       "securityType": "ordinary",
       "pe": 9.97,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "OETI",
@@ -1673,7 +1673,7 @@
       "securityType": "ordinary",
       "pe": 12.16,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-14"
     },
     {
       "ticker": "ATMI",
@@ -1694,7 +1694,7 @@
         "pb": 1.74,
         "evToEbitda": 11.57,
         "divYieldPct": 4.54,
-        "perf1yPct": 36.32,
+        "perf1yPct": 40.0,
         "revenueOmr": 150456244.0,
         "netProfitOmr": 9576833.0,
         "netMarginPct": 6.4,
@@ -1738,7 +1738,7 @@
       "securityType": "ordinary",
       "pe": 11.45,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "PRFD",
@@ -1803,7 +1803,7 @@
       "securityType": "ordinary",
       "pe": 13.08,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OFMI",
@@ -1824,7 +1824,7 @@
         "pb": 1.13,
         "evToEbitda": 9.48,
         "divYieldPct": 4.43,
-        "perf1yPct": 17.5,
+        "perf1yPct": 17.75,
         "revenueOmr": 135034324.0,
         "netProfitOmr": 8662811.0,
         "netMarginPct": 6.4,
@@ -1864,7 +1864,7 @@
       "securityType": "ordinary",
       "pe": 12.26,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "OMRF",
@@ -1885,7 +1885,7 @@
         "pb": 1.15,
         "evToEbitda": 24.05,
         "divYieldPct": 5.88,
-        "perf1yPct": 9.68,
+        "perf1yPct": 4.08,
         "revenueOmr": 8280409.0,
         "netProfitOmr": 4050148.0,
         "netMarginPct": 48.9,
@@ -1917,7 +1917,7 @@
       "securityType": "ordinary",
       "pe": 14.57,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "MHAS",
@@ -1978,7 +1978,7 @@
       "securityType": "ordinary",
       "pe": 15.73,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-16"
     },
     {
       "ticker": "OOMS",
@@ -1999,7 +1999,7 @@
         "pb": 0.97,
         "evToEbitda": 5.32,
         "divYieldPct": 4.07,
-        "perf1yPct": 82.1,
+        "perf1yPct": 78.79,
         "revenueOmr": 850599979.0,
         "netProfitOmr": 7513495.0,
         "netMarginPct": 0.9,
@@ -2039,7 +2039,7 @@
       "securityType": "ordinary",
       "pe": 12.72,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-17"
     },
     {
       "ticker": "SPFI",
@@ -2060,7 +2060,7 @@
         "pb": 1.59,
         "evToEbitda": 9.59,
         "divYieldPct": 3.98,
-        "perf1yPct": 39.43,
+        "perf1yPct": 35.8,
         "revenueOmr": 57049637.0,
         "netProfitOmr": 7167988.0,
         "netMarginPct": 12.6,
@@ -2108,7 +2108,7 @@
       "securityType": "ordinary",
       "pe": 11.32,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "SOMS",
@@ -2129,7 +2129,7 @@
         "pb": 1.36,
         "evToEbitda": 6.05,
         "divYieldPct": 5.16,
-        "perf1yPct": 8.24,
+        "perf1yPct": 7.79,
         "revenueOmr": 490326000.0,
         "netProfitOmr": 5293000.0,
         "netMarginPct": 1.1,
@@ -2181,7 +2181,7 @@
       "securityType": "ordinary",
       "pe": 14.62,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "GFIC",
@@ -2202,7 +2202,7 @@
         "pb": 1.44,
         "evToEbitda": 3.49,
         "divYieldPct": 4.95,
-        "perf1yPct": 74.16,
+        "perf1yPct": 75.85,
         "revenueOmr": 31465672.0,
         "netProfitOmr": 16134119.0,
         "netMarginPct": 51.3,
@@ -2238,7 +2238,7 @@
       "securityType": "ordinary",
       "pe": 4.49,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "SPSI",
@@ -2307,7 +2307,7 @@
       "securityType": "ordinary",
       "pe": 9.76,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-13"
     },
     {
       "ticker": "RNSS",
@@ -2328,7 +2328,7 @@
         "pb": 0.75,
         "evToEbitda": 7.59,
         "divYieldPct": 9.93,
-        "perf1yPct": -9.04,
+        "perf1yPct": -7.36,
         "revenueOmr": 108215000.0,
         "netProfitOmr": 4909000.0,
         "netMarginPct": 4.5,
@@ -2381,7 +2381,7 @@
       "pe": 9.74,
       "evEbitda": 7.51,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "RCCI",
@@ -2402,7 +2402,7 @@
         "pb": null,
         "evToEbitda": 20.35,
         "divYieldPct": 0.0,
-        "perf1yPct": 78.95,
+        "perf1yPct": 73.47,
         "revenueOmr": 90668108.0,
         "netProfitOmr": -15885078.0,
         "netMarginPct": -17.5,
@@ -2454,7 +2454,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "AAIC",
@@ -2475,7 +2475,7 @@
         "pb": 1.07,
         "evToEbitda": 65.04,
         "divYieldPct": 1.9,
-        "perf1yPct": 108.91,
+        "perf1yPct": 91.82,
         "revenueOmr": null,
         "netProfitOmr": 2385000.0,
         "netMarginPct": 86.7,
@@ -2507,7 +2507,7 @@
       "securityType": "ordinary",
       "pe": 19.18,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "DFIN",
@@ -2528,7 +2528,7 @@
         "pb": 1.19,
         "evToEbitda": 11.57,
         "divYieldPct": 0.0,
-        "perf1yPct": 270.13,
+        "perf1yPct": 295.83,
         "revenueOmr": 101988000.0,
         "netProfitOmr": 1780000.0,
         "netMarginPct": 1.7,
@@ -2572,7 +2572,7 @@
       "securityType": "ordinary",
       "pe": 31.67,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "AOFS",
@@ -2645,7 +2645,7 @@
       "securityType": "ordinary",
       "pe": 13.46,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "ORCI",
@@ -2710,7 +2710,7 @@
       "securityType": "ordinary",
       "pe": 13.64,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-21"
     },
     {
       "ticker": "GECP",
@@ -2779,7 +2779,7 @@
       "securityType": "preference",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-10-18"
     },
     {
       "ticker": "SFMI",
@@ -2800,7 +2800,7 @@
         "pb": 0.83,
         "evToEbitda": 11.04,
         "divYieldPct": 10.0,
-        "perf1yPct": 42.86,
+        "perf1yPct": 45.63,
         "revenueOmr": 99353847.0,
         "netProfitOmr": 2438482.0,
         "netMarginPct": 2.5,
@@ -2852,7 +2852,7 @@
       "securityType": "ordinary",
       "pe": 15.38,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "DICS",
@@ -2873,7 +2873,7 @@
         "pb": 0.94,
         "evToEbitda": null,
         "divYieldPct": 5.15,
-        "perf1yPct": 57.41,
+        "perf1yPct": 44.68,
         "revenueOmr": 86980269.0,
         "netProfitOmr": 5357275.0,
         "netMarginPct": 6.2,
@@ -2917,7 +2917,7 @@
       "securityType": "ordinary",
       "pe": 7.23,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-21"
     },
     {
       "ticker": "SMNP",
@@ -2938,7 +2938,7 @@
         "pb": 0.91,
         "evToEbitda": 4.42,
         "divYieldPct": 27.17,
-        "perf1yPct": -18.58,
+        "perf1yPct": -17.86,
         "revenueOmr": 74300000.0,
         "netProfitOmr": 1490000.0,
         "netMarginPct": 2.0,
@@ -2978,7 +2978,7 @@
       "securityType": "ordinary",
       "pe": 26.29,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-20"
     },
     {
       "ticker": "GECS",
@@ -3051,7 +3051,7 @@
       "securityType": "ordinary",
       "pe": 8.78,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "UFCI",
@@ -3116,7 +3116,7 @@
       "securityType": "ordinary",
       "pe": 11.62,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "AACT",
@@ -3137,7 +3137,7 @@
         "pb": 1.04,
         "evToEbitda": 12.63,
         "divYieldPct": 2.1,
-        "perf1yPct": -23.12,
+        "perf1yPct": -19.21,
         "revenueOmr": 18445389.0,
         "netProfitOmr": 556806.0,
         "netMarginPct": 3.0,
@@ -3181,7 +3181,7 @@
       "securityType": "ordinary",
       "pe": 47.67,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OUIC",
@@ -3202,7 +3202,7 @@
         "pb": 1.03,
         "evToEbitda": null,
         "divYieldPct": 6.76,
-        "perf1yPct": -7.5,
+        "perf1yPct": -3.9,
         "revenueOmr": 33578995.0,
         "netProfitOmr": 5149880.0,
         "netMarginPct": 15.3,
@@ -3250,7 +3250,7 @@
       "securityType": "ordinary",
       "pe": 5.8,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "TFCI",
@@ -3323,7 +3323,7 @@
       "securityType": "ordinary",
       "pe": 7.2,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OQIC",
@@ -3344,7 +3344,7 @@
         "pb": 0.71,
         "evToEbitda": null,
         "divYieldPct": 3.61,
-        "perf1yPct": -8.16,
+        "perf1yPct": -9.55,
         "revenueOmr": 69852555.0,
         "netProfitOmr": 3440055.0,
         "netMarginPct": 4.9,
@@ -3380,7 +3380,7 @@
       "securityType": "ordinary",
       "pe": 8.57,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-20"
     },
     {
       "ticker": "ORIC",
@@ -3390,15 +3390,15 @@
       "isin": "OM0000008660",
       "sectorGroup": "Financials",
       "sector": "Financials • Insurance",
-      "price": 0.085,
+      "price": 0.0,
       "dayChange": 0.0,
       "dayChangePct": 0.0,
-      "marketCapOmr": 28115926.000000004,
-      "marketCapFmt": "OMR 28.12M",
+      "marketCapOmr": 0.0,
+      "marketCapFmt": "—",
       "isFlagship": false,
       "screener": {
-        "pe": 6.03,
-        "pb": 0.62,
+        "pe": null,
+        "pb": null,
         "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": 0.0,
@@ -3445,7 +3445,7 @@
       "securityType": "ordinary",
       "pe": 6.03,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2024-05-09"
     },
     {
       "ticker": "GMPI",
@@ -3466,7 +3466,7 @@
         "pb": 1.87,
         "evToEbitda": 7.68,
         "divYieldPct": 4.71,
-        "perf1yPct": 69.11,
+        "perf1yPct": 65.94,
         "revenueOmr": 12008646.0,
         "netProfitOmr": 2342226.0,
         "netMarginPct": 19.5,
@@ -3506,7 +3506,7 @@
       "securityType": "ordinary",
       "pe": 10.41,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-21"
     },
     {
       "ticker": "BWPC",
@@ -3527,7 +3527,7 @@
         "pb": 0.88,
         "evToEbitda": 4.99,
         "divYieldPct": 26.27,
-        "perf1yPct": -14.13,
+        "perf1yPct": -11.24,
         "revenueOmr": 30805662.0,
         "netProfitOmr": 1255475.0,
         "netMarginPct": 4.1,
@@ -3563,7 +3563,7 @@
       "securityType": "ordinary",
       "pe": 19.75,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "AFAI",
@@ -3636,7 +3636,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-10-18"
     },
     {
       "ticker": "MSPW",
@@ -3701,7 +3701,7 @@
       "securityType": "ordinary",
       "pe": 9.74,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "ONES",
@@ -3722,7 +3722,7 @@
         "pb": 0.66,
         "evToEbitda": 13.42,
         "divYieldPct": 6.62,
-        "perf1yPct": 7.09,
+        "perf1yPct": 1.34,
         "revenueOmr": 93015122.0,
         "netProfitOmr": 2696341.0,
         "netMarginPct": 2.9,
@@ -3774,7 +3774,7 @@
       "securityType": "ordinary",
       "pe": 8.39,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-21"
     },
     {
       "ticker": "SAHS",
@@ -3847,7 +3847,7 @@
       "securityType": "ordinary",
       "pe": 8.14,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-07-05"
     },
     {
       "ticker": "MFCI",
@@ -3868,7 +3868,7 @@
         "pb": 0.53,
         "evToEbitda": null,
         "divYieldPct": 2.46,
-        "perf1yPct": 27.78,
+        "perf1yPct": 23.64,
         "revenueOmr": null,
         "netProfitOmr": 855000.0,
         "netMarginPct": 8.0,
@@ -3916,7 +3916,7 @@
       "securityType": "ordinary",
       "pe": 23.0,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "AJSP",
@@ -3977,7 +3977,7 @@
       "securityType": "preference",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-11-09"
     },
     {
       "ticker": "DGEN",
@@ -3998,7 +3998,7 @@
         "pb": 0.33,
         "evToEbitda": 10.58,
         "divYieldPct": 0.0,
-        "perf1yPct": -9.09,
+        "perf1yPct": -10.11,
         "revenueOmr": 65263909.0,
         "netProfitOmr": 437897.0,
         "netMarginPct": 0.7,
@@ -4042,7 +4042,7 @@
       "securityType": "ordinary",
       "pe": 40.0,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "AMAT",
@@ -4063,7 +4063,7 @@
         "pb": 0.79,
         "evToEbitda": null,
         "divYieldPct": 7.77,
-        "perf1yPct": 8.42,
+        "perf1yPct": 7.29,
         "revenueOmr": 36406286.0,
         "netProfitOmr": 4001457.0,
         "netMarginPct": 11.0,
@@ -4103,7 +4103,7 @@
       "securityType": "ordinary",
       "pe": 4.48,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OCCI",
@@ -4124,7 +4124,7 @@
         "pb": 2.62,
         "evToEbitda": 10.63,
         "divYieldPct": 1.0,
-        "perf1yPct": 20.24,
+        "perf1yPct": 21.71,
         "revenueOmr": 4891324.0,
         "netProfitOmr": 522170.0,
         "netMarginPct": 10.7,
@@ -4176,7 +4176,7 @@
       "securityType": "ordinary",
       "pe": 31.58,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-21"
     },
     {
       "ticker": "KPCS",
@@ -4237,7 +4237,7 @@
       "securityType": "liquidation",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-05-13"
     },
     {
       "ticker": "TAOI",
@@ -4258,7 +4258,7 @@
         "pb": 1.66,
         "evToEbitda": null,
         "divYieldPct": 3.81,
-        "perf1yPct": 12.5,
+        "perf1yPct": 14.55,
         "revenueOmr": 21717122.0,
         "netProfitOmr": 573988.0,
         "netMarginPct": 2.6,
@@ -4302,7 +4302,7 @@
       "securityType": "ordinary",
       "pe": 31.5,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "SHRQ",
@@ -4323,7 +4323,7 @@
         "pb": 1.05,
         "evToEbitda": 12.29,
         "divYieldPct": 9.26,
-        "perf1yPct": 8.72,
+        "perf1yPct": 7.28,
         "revenueOmr": 10828417.0,
         "netProfitOmr": 502395.0,
         "netMarginPct": 4.6,
@@ -4363,7 +4363,7 @@
       "securityType": "ordinary",
       "pe": 32.4,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-17"
     },
     {
       "ticker": "NGCI",
@@ -4384,7 +4384,7 @@
         "pb": 0.76,
         "evToEbitda": 10.97,
         "divYieldPct": 1.39,
-        "perf1yPct": 82.11,
+        "perf1yPct": 84.04,
         "revenueOmr": 83404623.0,
         "netProfitOmr": -758924.0,
         "netMarginPct": -0.9,
@@ -4433,7 +4433,7 @@
       "evEbitda": 11.15,
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "AMCI",
@@ -4454,7 +4454,7 @@
         "pb": 1.9,
         "evToEbitda": 14.03,
         "divYieldPct": 1.45,
-        "perf1yPct": -2.48,
+        "perf1yPct": -2.14,
         "revenueOmr": 6970251.0,
         "netProfitOmr": 297211.0,
         "netMarginPct": 4.3,
@@ -4502,7 +4502,7 @@
       "securityType": "ordinary",
       "pe": 55.0,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "BACS",
@@ -4523,7 +4523,7 @@
         "pb": 0.89,
         "evToEbitda": 15.31,
         "divYieldPct": 5.58,
-        "perf1yPct": -3.73,
+        "perf1yPct": 7.5,
         "revenueOmr": 4439987.0,
         "netProfitOmr": 737473.0,
         "netMarginPct": 16.6,
@@ -4559,7 +4559,7 @@
       "securityType": "ordinary",
       "pe": 16.12,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "AFIC",
@@ -4624,7 +4624,7 @@
       "securityType": "ordinary",
       "pe": 6.14,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-08-24"
     },
     {
       "ticker": "MCDE",
@@ -4645,7 +4645,7 @@
         "pb": 0.49,
         "evToEbitda": 6.69,
         "divYieldPct": 5.73,
-        "perf1yPct": 1.14,
+        "perf1yPct": 0.0,
         "revenueOmr": 17513000.0,
         "netProfitOmr": 2437000.0,
         "netMarginPct": 13.9,
@@ -4685,7 +4685,7 @@
       "securityType": "ordinary",
       "pe": 5.56,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OEIO",
@@ -4706,7 +4706,7 @@
         "pb": 0.48,
         "evToEbitda": 152.7,
         "divYieldPct": 7.58,
-        "perf1yPct": -7.77,
+        "perf1yPct": -2.06,
         "revenueOmr": 2988996.0,
         "netProfitOmr": 384693.0,
         "netMarginPct": null,
@@ -4751,7 +4751,7 @@
       "pe": 95.0,
       "evEbitda": 155.64,
       "oldFinancials": true,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "BRDE",
@@ -4816,7 +4816,7 @@
       "securityType": "ordinary",
       "pe": 7.64,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "DTCS",
@@ -4885,7 +4885,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-04-22"
     },
     {
       "ticker": "GHOS",
@@ -4946,7 +4946,7 @@
       "securityType": "ordinary",
       "pe": 28.33,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-08-11"
     },
     {
       "ticker": "OCHL",
@@ -4967,7 +4967,7 @@
         "pb": 0.5,
         "evToEbitda": 8.19,
         "divYieldPct": 3.03,
-        "perf1yPct": -31.25,
+        "perf1yPct": -28.88,
         "revenueOmr": 27021334.0,
         "netProfitOmr": 1607987.0,
         "netMarginPct": 6.0,
@@ -5016,7 +5016,7 @@
       "pe": 7.5,
       "evEbitda": 8.14,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "AMAN",
@@ -5073,7 +5073,7 @@
       "securityType": "ordinary",
       "pe": 26.0,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "AJSS",
@@ -5094,7 +5094,7 @@
         "pb": 1.27,
         "evToEbitda": 18.1,
         "divYieldPct": 8.03,
-        "perf1yPct": 31.05,
+        "perf1yPct": 33.87,
         "revenueOmr": 11517647.0,
         "netProfitOmr": 849450.0,
         "netMarginPct": 7.4,
@@ -5146,7 +5146,7 @@
       "securityType": "ordinary",
       "pe": 22.64,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "NDTI",
@@ -5219,7 +5219,7 @@
       "securityType": "ordinary",
       "pe": 23.57,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-14"
     },
     {
       "ticker": "UBAR",
@@ -5229,16 +5229,16 @@
       "isin": "OM0000001871",
       "sectorGroup": "Services",
       "sector": "Services • Tourism",
-      "price": 0.118,
+      "price": 0.0,
       "dayChange": 0.0,
       "dayChangePct": 0.0,
-      "marketCapOmr": 9442065.0,
-      "marketCapFmt": "OMR 9.44M",
+      "marketCapOmr": 0.0,
+      "marketCapFmt": "—",
       "isFlagship": false,
       "screener": {
         "pe": null,
         "pb": null,
-        "evToEbitda": 104.81,
+        "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": 0.0,
         "revenueOmr": 3028864.0,
@@ -5277,7 +5277,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2022-03-30"
     },
     {
       "ticker": "SIHC",
@@ -5298,7 +5298,7 @@
         "pb": 0.45,
         "evToEbitda": 2.94,
         "divYieldPct": 6.06,
-        "perf1yPct": 2.06,
+        "perf1yPct": 4.21,
         "revenueOmr": null,
         "netProfitOmr": 3392798.0,
         "netMarginPct": 902.2,
@@ -5346,7 +5346,7 @@
       "securityType": "ordinary",
       "pe": 2.61,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "NRED",
@@ -5419,7 +5419,7 @@
       "securityType": "ordinary",
       "pe": 13.83,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-07-14"
     },
     {
       "ticker": "OPCI",
@@ -5492,7 +5492,7 @@
       "securityType": "ordinary",
       "pe": 33.86,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-20"
     },
     {
       "ticker": "MCTI",
@@ -5561,7 +5561,7 @@
       "securityType": "ordinary",
       "pe": 5.65,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-08"
     },
     {
       "ticker": "NBII",
@@ -5582,7 +5582,7 @@
         "pb": 0.74,
         "evToEbitda": 3.84,
         "divYieldPct": 7.7,
-        "perf1yPct": 53.09,
+        "perf1yPct": 19.21,
         "revenueOmr": 19688739.0,
         "netProfitOmr": 915508.0,
         "netMarginPct": 4.6,
@@ -5622,7 +5622,7 @@
       "securityType": "ordinary",
       "pe": 7.09,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "FINC",
@@ -5687,7 +5687,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-20"
     },
     {
       "ticker": "SOMP",
@@ -5740,7 +5740,7 @@
       "securityType": "preference",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-16"
     },
     {
       "ticker": "SHPS",
@@ -5761,7 +5761,7 @@
         "pb": 0.87,
         "evToEbitda": 0.5,
         "divYieldPct": 0.0,
-        "perf1yPct": 71.05,
+        "perf1yPct": 36.84,
         "revenueOmr": 14077000.0,
         "netProfitOmr": 16780000.0,
         "netMarginPct": 119.2,
@@ -5805,7 +5805,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "CMII",
@@ -5826,7 +5826,7 @@
         "pb": 0.73,
         "evToEbitda": 13.3,
         "divYieldPct": 0.0,
-        "perf1yPct": 2.7,
+        "perf1yPct": -3.8,
         "revenueOmr": 3385201.0,
         "netProfitOmr": 8647.0,
         "netMarginPct": 0.3,
@@ -5878,7 +5878,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "FSCI",
@@ -5939,7 +5939,7 @@
       "securityType": "ordinary",
       "pe": 47.2,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-13"
     },
     {
       "ticker": "MTMI",
@@ -6012,7 +6012,7 @@
       "securityType": "ordinary",
       "pe": 11.14,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-16"
     },
     {
       "ticker": "MGMC",
@@ -6069,7 +6069,7 @@
       "securityType": "ordinary",
       "pe": 2.86,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "OFCI",
@@ -6087,7 +6087,7 @@
       "isFlagship": false,
       "screener": {
         "pe": null,
-        "pb": null,
+        "pb": 7.0,
         "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": -25.0,
@@ -6126,7 +6126,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "HMCI",
@@ -6136,15 +6136,15 @@
       "isin": "OM0000002879",
       "sectorGroup": "Services",
       "sector": "Services • Tourism",
-      "price": 1.25,
+      "price": 0.0,
       "dayChange": 0.0,
       "dayChangePct": 0.0,
-      "marketCapOmr": 3750000.0,
-      "marketCapFmt": "OMR 3.75M",
+      "marketCapOmr": 0.0,
+      "marketCapFmt": "—",
       "isFlagship": false,
       "screener": {
-        "pe": 4.14,
-        "pb": 0.56,
+        "pe": null,
+        "pb": null,
         "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": 0.0,
@@ -6195,7 +6195,7 @@
       "securityType": "ordinary",
       "pe": 4.14,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2011-07-11"
     },
     {
       "ticker": "DBCI",
@@ -6268,7 +6268,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-06-30"
     },
     {
       "ticker": "AMII",
@@ -6333,7 +6333,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "DBIH",
@@ -6354,7 +6354,7 @@
         "pb": 1.05,
         "evToEbitda": null,
         "divYieldPct": 0.0,
-        "perf1yPct": -9.72,
+        "perf1yPct": -7.14,
         "revenueOmr": 303321.0,
         "netProfitOmr": -91722.0,
         "netMarginPct": -30.2,
@@ -6398,7 +6398,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "OEFI",
@@ -6455,7 +6455,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2025-12-24"
     },
     {
       "ticker": "GICI",
@@ -6476,7 +6476,7 @@
         "pb": 0.54,
         "evToEbitda": 15.41,
         "divYieldPct": 5.65,
-        "perf1yPct": -4.17,
+        "perf1yPct": -2.82,
         "revenueOmr": 1679601.0,
         "netProfitOmr": 84349.0,
         "netMarginPct": 5.0,
@@ -6516,7 +6516,7 @@
       "securityType": "ordinary",
       "pe": 17.25,
       "oldFinancials": false,
-      "lastTradeDate": "2026-12-24"
+      "lastTradeDate": "2026-12-23"
     },
     {
       "ticker": "NMWI",
@@ -6585,7 +6585,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-06"
     },
     {
       "ticker": "OOMP",
@@ -6638,7 +6638,7 @@
       "securityType": "preference",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-16"
     },
     {
       "ticker": "NAPI",
@@ -6659,7 +6659,7 @@
         "pb": null,
         "evToEbitda": 13.13,
         "divYieldPct": 0.0,
-        "perf1yPct": -35.19,
+        "perf1yPct": -36.36,
         "revenueOmr": 25759026.0,
         "netProfitOmr": -672966.0,
         "netMarginPct": -2.6,
@@ -6707,7 +6707,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-22"
     },
     {
       "ticker": "HECI",
@@ -6776,7 +6776,7 @@
       "securityType": "liquidation",
       "pe": null,
       "oldFinancials": true,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-16"
     },
     {
       "ticker": "ABMI",
@@ -6849,7 +6849,7 @@
       "securityType": "liquidation",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-10-06"
     },
     {
       "ticker": "OSCI",
@@ -6922,7 +6922,7 @@
       "securityType": "liquidation",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-09-16"
     },
     {
       "ticker": "ABHS",
@@ -6983,7 +6983,7 @@
       "securityType": "liquidation",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2007-10-02"
     },
     {
       "ticker": "CGPI",
@@ -7040,7 +7040,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2010-08-15"
     },
     {
       "ticker": "DVOD",
@@ -7162,7 +7162,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2020-09-09"
     },
     {
       "ticker": "OFII",
@@ -7215,7 +7215,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2014-06-12"
     },
     {
       "ticker": "OMCI",
@@ -7280,7 +7280,7 @@
       "securityType": "liquidation",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2017-11-19"
     }
   ]
 }

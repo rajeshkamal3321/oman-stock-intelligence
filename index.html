@@ -2004,7 +2004,9 @@
       if (repEl) repEl.href = `mailto:omanstockintelligence@gmail.com?subject=${encodeURIComponent(`Oman Stock Intelligence - error report (${company.ticker})`)}`;
       const pDate = company.priceDate || "";
       if (company.dormant) {
-        lutEl.textContent = pDate ? `Last trade: ${pDate} • No recent trade` : `No recent trade • Downloaded: ${stampGst}`;
+        lutEl.textContent = pDate ? `Last traded: ${pDate} • No recent trade` : `No recent trade • Downloaded: ${stampGst}`;
+      } else if (company.staleQuote && pDate) {
+        lutEl.textContent = `Last traded: ${pDate} • Downloaded: ${stampGst}`;
       } else {
         const pPrefix = pDate ? `Price date: ${pDate} • Downloaded: ` : "";
         lutEl.textContent = isDelayed ? `Prices delayed • ${pPrefix}${stampGst}` : `${pPrefix}${stampGst}`;

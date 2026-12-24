@@ -147,6 +147,13 @@ for (const c of indexJson.companies) {
       throw new Error(`Publish check failed: ${c.ticker} EV=${d.evNumeric} != mcap+netDebt+NCI=${expEv}.`);
     }
   }
+  const serP = (d.series && Array.isArray(d.series.prices)) ? d.series.prices : [];
+  if (!d.dormant && serP.length >= 2 && serP[0] > 0 && sc.perf1yPct != null) {
+    const exp1y = ((serP[serP.length - 1] - serP[0]) / serP[0]) * 100;
+    if (Math.abs(exp1y - sc.perf1yPct) > 0.15) {
+      throw new Error(`Publish check failed: ${c.ticker} 1Y return mismatch (series=${exp1y.toFixed(2)}%, screener=${sc.perf1yPct}%).`);
+    }
+  }
 }
 
 // Self-hosted vendor JS libraries and WOFF2 fonts
