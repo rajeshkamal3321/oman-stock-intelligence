@@ -15,6 +15,10 @@ on:
         required: false
         default: "gemini-4-hydrogen"
 
+concurrency:
+  group: msx-deploy
+  cancel-in-progress: false
+
 permissions:
   contents: write
   deployments: write
@@ -26,6 +30,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Latest main, not the trigger commit: this run may have queued behind another deploy
+          ref: main
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -41,9 +48,6 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install -r requirements-ai.txt
-
-      - name: Pre-sync latest MSX filings & XBRL statements
-        run: python3 scripts/sync_all_msx.py
 
       - name: Enrich company overviews & business segments via Gemini API
         env:
@@ -83,10 +87,9 @@ jobs:
           git diff --staged --quiet || git commit -m "chore: quarterly refresh of AI overviews, debt notes, and governance"
           git push
 
-      - name: Refresh all 113 company JSONs & build dist/
-        run: |
-          python3 scripts/sync_all_msx.py
-          npm run build
+      # Do not run sync_all_msx.py here: it rebuilds company JSONs without the manual corrections (CLAUDE.md section 6)
+      - name: Build dist/ from committed data (runs build.mjs publish checks)
+        run: npm run build
 
       - name: Deploy updated dist/ to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

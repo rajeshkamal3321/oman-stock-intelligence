@@ -20,6 +20,10 @@ on:
         required: false
         default: "10"
 
+concurrency:
+  group: msx-deploy
+  cancel-in-progress: false
+
 permissions:
   contents: write
   deployments: write
@@ -31,6 +35,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Latest main, not the trigger commit: this run may have queued behind another deploy
+          ref: main
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -69,10 +76,9 @@ jobs:
           fi
           git diff --staged --quiet || (git commit -m "chore: add zero-credit earnings call transcripts" && git pull --rebase origin main && git push)
 
-      - name: Refresh company JSONs & build dist/
-        run: |
-          python3 scripts/sync_all_msx.py
-          npm run build
+      # Do not run sync_all_msx.py here: it rebuilds company JSONs without the manual corrections (CLAUDE.md section 6)
+      - name: Build dist/ from committed data (runs build.mjs publish checks)
+        run: npm run build
 
       - name: Deploy dist/ to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
