@@ -1,0 +1,56 @@
+name: Daily MSX Price Refresh & Deploy
+
+on:
+  schedule:
+    # Daily at 11:45 UTC (15:45 Oman GST, after MSX market close), Sunday–Thursday
+    - cron: "45 11 * * 0-4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  deployments: write
+
+jobs:
+  refresh-prices-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh all 113 live MSX quotes & run publish checks
+        run: python3 scripts/daily_price_refresh.py
+
+      - name: Build static dist/ bundle (runs build.mjs publish checks)
+        run: npm run build
+
+      - name: Commit updated data/ back to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/; then
+            git add data/
+            git commit -m "chore: daily MSX price refresh"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Deploy dist/ to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=oman-stock-intelligence

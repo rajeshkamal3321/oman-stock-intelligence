@@ -74,18 +74,22 @@ def parse_vol(v):
 
 
 def fetch_quote(tk):
-    try:
-        r = s.http_post_json(
-            "https://www.msx.om/snapshot.aspx/company",
-            {"Symbol": tk},
-            f"https://www.msx.om/snapshot.aspx?s={tk}",
-            timeout=15,
-        )
-        arr = r.get("d") if isinstance(r, dict) else r
-        if isinstance(arr, list) and arr:
-            return tk, arr[0]
-    except Exception:
-        pass
+    import time
+    for attempt in range(3):
+        try:
+            r = s.http_post_json(
+                "https://www.msx.om/snapshot.aspx/company",
+                {"Symbol": tk},
+                f"https://www.msx.om/snapshot.aspx?s={tk}",
+                timeout=15,
+            )
+            arr = r.get("d") if isinstance(r, dict) else r
+            if isinstance(arr, list) and arr:
+                return tk, arr[0]
+        except Exception:
+            pass
+        if attempt < 2:
+            time.sleep(1.5 * (attempt + 1))
     return tk, None
 
 
@@ -153,7 +157,7 @@ def main():
     tickers = [c["ticker"] for c in idx["companies"]]
 
     quotes = {}
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         for tk, q in [f.result() for f in as_completed([ex.submit(fetch_quote, t) for t in tickers])]:
             if q:
                 quotes[tk] = q
