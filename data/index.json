@@ -1,7 +1,7 @@
 {
   "exchange": "Muscat Stock Exchange (MSX)",
   "currency": "OMR",
-  "generatedAt": "2026-12-24 08:04 GST",
+  "generatedAt": "2026-12-24 09:32 GST",
   "totalCompanies": 113,
   "sources": [
     {
@@ -27,8 +27,8 @@
       "sectorGroup": "Banking",
       "sector": "Financials • Banking",
       "price": 0.407,
-      "dayChange": -0.005,
-      "dayChangePct": -1.21,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 3055103604.237895,
       "marketCapFmt": "OMR 3.06B",
       "isFlagship": true,
@@ -77,7 +77,7 @@
       "securityType": "ordinary",
       "pe": 13.13,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "BKSB",
@@ -88,8 +88,8 @@
       "sectorGroup": "Banking",
       "sector": "Financials • Banking",
       "price": 0.184,
-      "dayChange": 0.004,
-      "dayChangePct": 2.22,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 1412385043.8289502,
       "marketCapFmt": "OMR 1.41B",
       "isFlagship": true,
@@ -146,7 +146,7 @@
       "securityType": "ordinary",
       "pe": 12.27,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "NBOB",
@@ -211,7 +211,7 @@
       "securityType": "ordinary",
       "pe": 15.73,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "BKDB",
@@ -284,7 +284,7 @@
       "securityType": "ordinary",
       "pe": 17.23,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OQGN",
@@ -295,8 +295,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Energy & Utilities • Gas Transmission",
       "price": 0.211,
-      "dayChange": 0.001,
-      "dayChangePct": 0.48,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 913761647.12,
       "marketCapFmt": "OMR 913.76M",
       "isFlagship": true,
@@ -337,7 +337,7 @@
       "securityType": "ordinary",
       "pe": 17.88,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OQEP",
@@ -348,8 +348,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Energy & Utilities • Upstream Oil & Gas",
       "price": 0.458,
-      "dayChange": 0.004,
-      "dayChangePct": 0.88,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 3664000000.0,
       "marketCapFmt": "OMR 3.66B",
       "isFlagship": true,
@@ -390,7 +390,7 @@
       "securityType": "ordinary",
       "pe": 13.09,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "ABRJ",
@@ -401,8 +401,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Energy & Utilities • Oilfield & Drilling Services",
       "price": 0.449,
-      "dayChange": 0.004,
-      "dayChangePct": 0.9,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 345819800.0,
       "marketCapFmt": "OMR 345.82M",
       "isFlagship": true,
@@ -451,7 +451,7 @@
       "securityType": "ordinary",
       "pe": 19.52,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "PHPC",
@@ -462,8 +462,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Energy & Utilities • Power Generation (IPP)",
       "price": 0.196,
-      "dayChange": -0.001,
-      "dayChangePct": -0.51,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 286669886.16,
       "marketCapFmt": "OMR 286.67M",
       "isFlagship": true,
@@ -516,7 +516,7 @@
       "securityType": "ordinary",
       "pe": 10.89,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OMIF",
@@ -527,8 +527,8 @@
       "sectorGroup": "Services",
       "sector": "Services • Chemicals",
       "price": 0.203,
-      "dayChange": -0.001,
-      "dayChangePct": -0.49,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 1357943125.0,
       "marketCapFmt": "OMR 1.36B",
       "isFlagship": false,
@@ -577,7 +577,7 @@
       "securityType": "ordinary",
       "pe": 10.97,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "ASCO",
@@ -588,8 +588,8 @@
       "sectorGroup": "Services",
       "sector": "Services • Logistics",
       "price": 0.228,
-      "dayChange": 0.003,
-      "dayChangePct": 1.33,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 1187593695.8400002,
       "marketCapFmt": "OMR 1.19B",
       "isFlagship": false,
@@ -630,7 +630,7 @@
       "securityType": "ordinary",
       "pe": 20.73,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OTEL",
@@ -641,8 +641,8 @@
       "sectorGroup": "Services",
       "sector": "Services • Telecommunication",
       "price": 1.36,
-      "dayChange": 0.033,
-      "dayChangePct": 2.49,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 1020000000.0000001,
       "marketCapFmt": "OMR 1.02B",
       "isFlagship": false,
@@ -688,7 +688,7 @@
       "pe": 11.53,
       "evEbitda": 5.11,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OQBI",
@@ -699,8 +699,8 @@
       "sectorGroup": "Services",
       "sector": "Services • Petrochemicals",
       "price": 0.228,
-      "dayChange": -0.004,
-      "dayChangePct": -1.72,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 788763913.8000001,
       "marketCapFmt": "OMR 788.76M",
       "isFlagship": false,
@@ -745,7 +745,7 @@
       "securityType": "ordinary",
       "pe": 16.29,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "ABOB",
@@ -825,8 +825,8 @@
       "sectorGroup": "Banking",
       "sector": "Financials • Banking",
       "price": 0.243,
-      "dayChange": -0.002,
-      "dayChangePct": -0.82,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 506138628.15715903,
       "marketCapFmt": "OMR 506.14M",
       "isFlagship": false,
@@ -871,7 +871,7 @@
       "securityType": "ordinary",
       "pe": 14.29,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OMVS",
@@ -882,8 +882,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Investment",
       "price": 0.401,
-      "dayChange": -0.008,
-      "dayChangePct": -1.96,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 450264419.92,
       "marketCapFmt": "OMR 450.26M",
       "isFlagship": false,
@@ -928,7 +928,7 @@
       "securityType": "ordinary",
       "pe": 10.84,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "BKNZ",
@@ -939,8 +939,8 @@
       "sectorGroup": "Banking",
       "sector": "Financials • Banking",
       "price": 0.145,
-      "dayChange": 0.003,
-      "dayChangePct": 2.11,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 324358189.6420139,
       "marketCapFmt": "OMR 324.36M",
       "isFlagship": false,
@@ -985,7 +985,7 @@
       "securityType": "ordinary",
       "pe": 18.12,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OCAI",
@@ -1046,7 +1046,7 @@
       "securityType": "ordinary",
       "pe": 11.88,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "SSPW",
@@ -1107,7 +1107,7 @@
       "securityType": "ordinary",
       "pe": 10.62,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OCOI",
@@ -1118,8 +1118,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Cement",
       "price": 0.715,
-      "dayChange": -0.005,
-      "dayChangePct": -0.69,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 236573987.64999998,
       "marketCapFmt": "OMR 236.57M",
       "isFlagship": false,
@@ -1164,7 +1164,7 @@
       "securityType": "ordinary",
       "pe": 28.6,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "ORDS",
@@ -1175,8 +1175,8 @@
       "sectorGroup": "Services",
       "sector": "Services • Telecommunication",
       "price": 0.346,
-      "dayChange": -0.002,
-      "dayChangePct": -0.57,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 225226703.57999998,
       "marketCapFmt": "OMR 225.23M",
       "isFlagship": false,
@@ -1225,7 +1225,7 @@
       "securityType": "ordinary",
       "pe": 346.0,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "VOES",
@@ -1236,8 +1236,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Electrical",
       "price": 0.182,
-      "dayChange": 0.001,
-      "dayChangePct": 0.55,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 182000000.0,
       "marketCapFmt": "OMR 182.00M",
       "isFlagship": false,
@@ -1290,7 +1290,7 @@
       "securityType": "ordinary",
       "pe": 11.9,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "SUWP",
@@ -1301,8 +1301,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Services • Energy",
       "price": 0.23,
-      "dayChange": -0.001,
-      "dayChangePct": -0.43,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 164313458.20000002,
       "marketCapFmt": "OMR 164.31M",
       "isFlagship": false,
@@ -1359,7 +1359,7 @@
       "securityType": "ordinary",
       "pe": 10.0,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "BATP",
@@ -1370,8 +1370,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Services • Energy",
       "price": 0.233,
-      "dayChange": 0.002,
-      "dayChangePct": 0.87,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 157248771.19000003,
       "marketCapFmt": "OMR 157.25M",
       "isFlagship": false,
@@ -1428,7 +1428,7 @@
       "securityType": "ordinary",
       "pe": 10.13,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "NFCI",
@@ -1485,7 +1485,7 @@
       "securityType": "ordinary",
       "pe": 8.6,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "DIDI",
@@ -1496,8 +1496,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Investment",
       "price": 0.276,
-      "dayChange": -0.002,
-      "dayChangePct": -0.72,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 136911494.916,
       "marketCapFmt": "OMR 136.91M",
       "isFlagship": false,
@@ -1551,7 +1551,7 @@
       "pe": 6.27,
       "evEbitda": 40.01,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "LIVA",
@@ -1684,8 +1684,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Constructions Materials Support",
       "price": 0.882,
-      "dayChange": 0.001,
-      "dayChangePct": 0.11,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 110160000.72,
       "marketCapFmt": "OMR 110.16M",
       "isFlagship": false,
@@ -1738,7 +1738,7 @@
       "securityType": "ordinary",
       "pe": 11.45,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "PRFD",
@@ -1803,7 +1803,7 @@
       "securityType": "ordinary",
       "pe": 13.08,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OFMI",
@@ -1917,7 +1917,7 @@
       "securityType": "ordinary",
       "pe": 14.57,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "MHAS",
@@ -2108,7 +2108,7 @@
       "securityType": "ordinary",
       "pe": 11.32,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "SOMS",
@@ -2238,7 +2238,7 @@
       "securityType": "ordinary",
       "pe": 4.49,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "SPSI",
@@ -2392,8 +2392,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Cement",
       "price": 0.17,
-      "dayChange": -0.001,
-      "dayChangePct": -0.58,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 68000000.0,
       "marketCapFmt": "OMR 68.00M",
       "isFlagship": false,
@@ -2454,7 +2454,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "AAIC",
@@ -2507,7 +2507,7 @@
       "securityType": "ordinary",
       "pe": 19.18,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "DFIN",
@@ -2518,8 +2518,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Food",
       "price": 0.285,
-      "dayChange": -0.004,
-      "dayChangePct": -1.38,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 56337923.057958476,
       "marketCapFmt": "OMR 56.34M",
       "isFlagship": false,
@@ -2572,7 +2572,7 @@
       "securityType": "ordinary",
       "pe": 31.67,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "AOFS",
@@ -2645,7 +2645,7 @@
       "securityType": "ordinary",
       "pe": 13.46,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "ORCI",
@@ -3051,7 +3051,7 @@
       "securityType": "ordinary",
       "pe": 8.78,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "UFCI",
@@ -3116,7 +3116,7 @@
       "securityType": "ordinary",
       "pe": 11.62,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "AACT",
@@ -3127,8 +3127,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Constructions Materials Support",
       "price": 0.143,
-      "dayChange": -0.001,
-      "dayChangePct": -0.69,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 31460000.0,
       "marketCapFmt": "OMR 31.46M",
       "isFlagship": false,
@@ -3181,7 +3181,7 @@
       "securityType": "ordinary",
       "pe": 47.67,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OUIC",
@@ -3250,7 +3250,7 @@
       "securityType": "ordinary",
       "pe": 5.8,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "TFCI",
@@ -3261,8 +3261,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Finance",
       "price": 0.108,
-      "dayChange": -0.002,
-      "dayChangePct": -1.82,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 30638604.672,
       "marketCapFmt": "OMR 30.64M",
       "isFlagship": false,
@@ -3323,7 +3323,7 @@
       "securityType": "ordinary",
       "pe": 7.2,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OQIC",
@@ -3701,7 +3701,7 @@
       "securityType": "ordinary",
       "pe": 9.74,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "ONES",
@@ -3988,8 +3988,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Services • Energy",
       "price": 0.08,
-      "dayChange": -0.001,
-      "dayChangePct": -1.23,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 17779199.999999996,
       "marketCapFmt": "OMR 17.78M",
       "isFlagship": false,
@@ -4042,7 +4042,7 @@
       "securityType": "ordinary",
       "pe": 40.0,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "AMAT",
@@ -4053,8 +4053,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Insurance",
       "price": 0.103,
-      "dayChange": -0.001,
-      "dayChangePct": -0.96,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 18025000.0,
       "marketCapFmt": "OMR 18.02M",
       "isFlagship": false,
@@ -4103,7 +4103,7 @@
       "securityType": "ordinary",
       "pe": 4.48,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OCCI",
@@ -4248,8 +4248,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Insurance",
       "price": 0.063,
-      "dayChange": -0.003,
-      "dayChangePct": -4.55,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 15750000.0,
       "marketCapFmt": "OMR 15.75M",
       "isFlagship": false,
@@ -4302,7 +4302,7 @@
       "securityType": "ordinary",
       "pe": 31.5,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "SHRQ",
@@ -4374,8 +4374,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Services • Oil and Gas",
       "price": 0.173,
-      "dayChange": 0.001,
-      "dayChangePct": 0.58,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 14704999.999999998,
       "marketCapFmt": "OMR 14.70M",
       "isFlagship": false,
@@ -4433,7 +4433,7 @@
       "evEbitda": 11.15,
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "AMCI",
@@ -4502,7 +4502,7 @@
       "securityType": "ordinary",
       "pe": 55.0,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "BACS",
@@ -4513,8 +4513,8 @@
       "sectorGroup": "Services",
       "sector": "Services • Education",
       "price": 0.129,
-      "dayChange": -0.001,
-      "dayChangePct": -0.77,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 13545000.0,
       "marketCapFmt": "OMR 13.54M",
       "isFlagship": false,
@@ -4559,7 +4559,7 @@
       "securityType": "ordinary",
       "pe": 16.12,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "AFIC",
@@ -4685,7 +4685,7 @@
       "securityType": "ordinary",
       "pe": 5.56,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OEIO",
@@ -4696,8 +4696,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Investment",
       "price": 0.095,
-      "dayChange": -0.002,
-      "dayChangePct": -2.06,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 12157031.25,
       "marketCapFmt": "OMR 12.16M",
       "isFlagship": false,
@@ -4751,7 +4751,7 @@
       "pe": 95.0,
       "evEbitda": 155.64,
       "oldFinancials": true,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "BRDE",
@@ -4816,7 +4816,7 @@
       "securityType": "ordinary",
       "pe": 7.64,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "DTCS",
@@ -5073,7 +5073,7 @@
       "securityType": "ordinary",
       "pe": 26.0,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "AJSS",
@@ -5084,8 +5084,8 @@
       "sectorGroup": "Services",
       "sector": "Services • Diversified commercial Services",
       "price": 0.249,
-      "dayChange": 0.001,
-      "dayChangePct": 0.4,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 10667904.76,
       "marketCapFmt": "OMR 10.67M",
       "isFlagship": false,
@@ -5146,7 +5146,7 @@
       "securityType": "ordinary",
       "pe": 22.64,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "NDTI",
@@ -5288,8 +5288,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Investment",
       "price": 0.099,
-      "dayChange": -0.001,
-      "dayChangePct": -1.0,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 8910000.0,
       "marketCapFmt": "OMR 8.91M",
       "isFlagship": false,
@@ -5346,7 +5346,7 @@
       "securityType": "ordinary",
       "pe": 2.61,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "NRED",
@@ -5805,7 +5805,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "CMII",
@@ -5816,8 +5816,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Constructions Materials Support",
       "price": 0.076,
-      "dayChange": -0.001,
-      "dayChangePct": -1.3,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 4750000.0,
       "marketCapFmt": "OMR 4.75M",
       "isFlagship": false,
@@ -5878,7 +5878,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "FSCI",
@@ -6023,8 +6023,8 @@
       "sectorGroup": "Energy & Utilities",
       "sector": "Services • Oil and Gas",
       "price": 0.143,
-      "dayChange": -0.004,
-      "dayChangePct": -2.72,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 4290000.0,
       "marketCapFmt": "OMR 4.29M",
       "isFlagship": false,
@@ -6069,7 +6069,7 @@
       "securityType": "ordinary",
       "pe": 2.86,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "OFCI",
@@ -6080,8 +6080,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Food",
       "price": 0.021,
-      "dayChange": -0.001,
-      "dayChangePct": -4.55,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 3823646.3800000004,
       "marketCapFmt": "OMR 3.82M",
       "isFlagship": false,
@@ -6126,7 +6126,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "HMCI",
@@ -6279,8 +6279,8 @@
       "sectorGroup": "Financials",
       "sector": "Financials • Investment",
       "price": 0.069,
-      "dayChange": 0.001,
-      "dayChangePct": 1.47,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 2973900.0000000005,
       "marketCapFmt": "OMR 2.97M",
       "isFlagship": false,
@@ -6333,7 +6333,7 @@
       "securityType": "ordinary",
       "pe": null,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "DBIH",
@@ -6466,8 +6466,8 @@
       "sectorGroup": "Industrials",
       "sector": "Industrials • Chemicals",
       "price": 0.069,
-      "dayChange": -0.001,
-      "dayChangePct": -1.43,
+      "dayChange": 0.0,
+      "dayChangePct": 0.0,
       "marketCapOmr": 1448999.9999999998,
       "marketCapFmt": "OMR 1.45M",
       "isFlagship": false,
@@ -6516,7 +6516,7 @@
       "securityType": "ordinary",
       "pe": 17.25,
       "oldFinancials": false,
-      "lastTradeDate": ""
+      "lastTradeDate": "2026-12-24"
     },
     {
       "ticker": "NMWI",
