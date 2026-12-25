@@ -883,6 +883,71 @@ class AuditedYears(unittest.TestCase):
         self.assertEqual(years.under_date(rows, line, "2025-03-31"), [-5.0])
 
 
+class OrdinaryShareholderFigures(unittest.TestCase):
+    """EPS after interest on perpetual bonds, price to book with negative equity, and the parts of Enterprise Value."""
+    STORE = {"perpetual": {}, "preference": {"TEST": "PREF"}}
+    PREF = {"ticker": "PREF", "price": 0.5, "sharesOutRaw": 100, "msxUrl": "u", "series": {"prices": [0.4, 0.5], "fullDates": ["2026-01-01", "2026-02-01"]}}
+
+    def company(self):
+        return {"ticker": "TEST", "marketCapOmr": 1000.0, "netDebtNumeric": 200.0, "minorityInterestNumeric": 30.0, "evNumeric": 1330.0,
+                "statements": {"periods": [{"key": "FY2025"}, {"key": "Q26_CUR", "isYtd": True}], "periodSources": {"Q26_CUR": {"url": "new"}},
+                               "balanceSheet": [{"key": "tier1Securities", "values": {"FY2025": 70.0, "Q26_CUR": 50.0}}]}}
+
+    def test_enterprise_value_holds_bonds_and_preference_shares(self):
+        d = self.company()
+        bonds, preferred, parts = calc.senior_claims(d, self.STORE, self.PREF)
+        self.assertEqual((bonds, preferred, parts["perpetual"]["period"], parts["preference"]["date"]), (50.0, 50.0, "Q26_CUR", "2026-02-01"))
+        d["seniorClaims"] = parts
+        self.assertEqual(calc.check_senior_claims(d, self.STORE, self.PREF), [])
+        d["evNumeric"] = 1230.0  # the old Enterprise Value, without them
+        self.assertTrue(any("add up" in x for x in calc.check_senior_claims(d, self.STORE, self.PREF)))
+
+    def test_a_new_preference_price_must_reach_enterprise_value(self):
+        d = self.company()
+        d["seniorClaims"] = calc.senior_claims(d, self.STORE, self.PREF)[2]
+        self.assertTrue(calc.check_senior_claims(d, self.STORE, {**self.PREF, "price": 0.6}))
+
+    def test_bonds_entered_by_hand_belong_to_their_filing(self):
+        entry = {"value": 60, "period": "Q26_CUR", "line": "x", "pdf": "a.pdf", "page": 1, "url": "old"}
+        d, store = self.company(), {"perpetual": {"TEST": entry}, "preference": {}}
+        d["evNumeric"], d["seniorClaims"] = 1290.0, calc.senior_claims(d, store)[2]
+        self.assertTrue(any("new filing" in x for x in calc.check_senior_claims(d, store)))
+        entry["url"] = "new"
+        d["seniorClaims"] = calc.senior_claims(d, store)[2]
+        self.assertEqual(calc.check_senior_claims(d, store), [])
+
+    def test_no_price_to_book_with_negative_equity(self):
+        d = {"statements": {"periods": [{"key": "FY2025"}, {"key": "Q26_CUR"}], "balanceSheet": [{"key": "nav", "values": {"FY2025": 0.003, "Q26_CUR": -0.005}}]},
+             "valuation": [{"label": "EV / EBITDA (FY2025)", "value": "N/A", "sub": "P/B: 7.00x"}]}
+        self.assertTrue(calc.check_negative_book(d, {"pb": 7.0}))
+        d["valuation"][0]["sub"] = "P/B: Not meaningful"
+        self.assertEqual(calc.check_negative_book(d, {"pb": None}), [])
+
+    def test_eps_that_keeps_bond_interest_is_found(self):
+        entry = {"profit": 1000, "deduct": {"value": 400}}
+        d = {"sharesOutRaw": 1000, "statements": {"incomeStatement": [{"key": "eps", "values": {"FY2025": 1.0}, "sources": {}}]}}
+        self.assertTrue(roe.interest_left_in(d, entry, "FY2025"))
+        d["statements"]["incomeStatement"][0]["values"]["FY2025"] = 0.6
+        self.assertFalse(roe.interest_left_in(d, entry, "FY2025"))
+        # fewer shares at the time make a correct EPS look too high until the note's average is used
+        d["statements"]["incomeStatement"][0]["values"]["FY2025"] = 1.2
+        self.assertTrue(roe.interest_left_in(d, entry, "FY2025"))
+        self.assertFalse(roe.interest_left_in(d, {**entry, "avgShares": 500}, "FY2025"))
+
+    def test_calculated_eps_is_adjusted_for_later_bonus_shares(self):
+        src = {"t": "calc", "corrected": True, "pdf": "6_TEST_Notes_14032026_50.pdf"}
+        self.assertEqual(ca.basis_day({}, "eps", "FY2025", src, None), "2026-03-14")
+        self.assertIsNone(ca.basis_day({}, "eps", "FY2025", {"t": "calc"}, None))
+
+    def test_page_data_after_the_correction(self):
+        store = ca.load_store()["epsCorrections"]
+        for tk in ("NFCI", "TFCI", "TAOI"):
+            held = load("shareholder_profit")["companies"][tk]
+            for p, c in store[tk].items():
+                entry = held[p]
+                self.assertAlmostEqual(c["value"] / ((entry["profit"] - entry["deduct"]["value"]) / load(tk)["sharesOutRaw"]), 1, delta=0.1, msg=f"{tk} {p}")
+
+
 class SmallFixes(unittest.TestCase):
     def test_net_profit_includes_discontinued_operations(self):
         import re

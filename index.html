@@ -2991,6 +2991,13 @@
     // card-basis:end
 
     // compare:start (tests/compare.test.mjs and build.mjs load this block)
+    // Price to book has no meaning once losses have used up the shareholders' money
+    function negativeBookReason(d) {
+      const st = d.statements || {}, nav = ((st.balanceSheet || []).find(r => r.key === "nav") || {}).values || {};
+      const at = [...(st.periods || [])].reverse().find(p => nav[p.key] != null);
+      return `Book value per share is ${nav[at.key] < 0 ? "negative" : "zero"} on the latest balance sheet (${at.label})`;
+    }
+
     // Peer comparison. Every figure is read from what the company page already shows; nothing is recalculated here.
     const COMPARE_MAX = 5;
     const PEER_GROUPS = { PHPC: "Services • Energy", LIVA: "Financials • Insurance" }; // filed under a sub-sector of their own
@@ -3102,9 +3109,10 @@
         const shown = src ? src.value : (cards.map(m => String(m.sub || "").match(/P\/B:\s*(-?[\d.,]+x)/)).find(Boolean) || [])[1];
         const bv = cards.map(m => String(m.sub || "").match(/Book Value\/Sh:\s*OMR\s*(-?[\d.]+)/)).find(Boolean);
         const value = cardNumber(shown);
-        if (value == null) return na(bv && Number(bv[1]) <= 0 ? "Book value per share is negative" : "Book value is not available in the filings held");
+        if (value == null && cards.some(m => /P\/B: Not meaningful/.test(m.sub || "") || (/^Price \/ Book/.test(m.label) && m.value === "Not meaningful"))) return na(negativeBookReason(c), "Not meaningful");
+        if (value == null) return na("Book value is not available in the filings held");
         const nav = (rowOf("nav", "balanceSheet") || {}).values || {};
-        // The card may not print the book value (OFCI); then take the period whose book value gives the P/B shown
+        // The card may not print the book value; then take the period whose book value gives the P/B shown
         const at = [...periods].reverse().find(p => nav[p.key] != null
           && (bv ? Math.abs(nav[p.key] - Number(bv[1])) <= 0.00051 : Math.abs(c.price / nav[p.key] - value) <= 0.0051));
         const bvps = bv ? Number(bv[1]) : at ? nav[at.key] : null;
@@ -3232,6 +3240,13 @@
       });
     }
 
+    // The parts of Enterprise Value, as stored by the daily refresh: [name, amount in OMR]
+    function evParts(d) {
+      const claims = d.seniorClaims || {};
+      return [["Market Capitalization", d.marketCapOmr], ["Net Debt", d.netDebtNumeric], ["Minority Interest", d.minorityInterestNumeric || 0],
+        ["Perpetual Bonds", (claims.perpetual || {}).value || 0], ["Preference Shares", (claims.preference || {}).value || 0]].filter((x, i) => i < 2 || x[1] > 0);
+    }
+
     function openKpiSourceModal(kpiIdx) {
       if (!currentCompanyData || !Array.isArray(currentCompanyData.valuation)) return;
       const m = currentCompanyData.valuation[kpiIdx];
@@ -3263,9 +3278,6 @@
       const epsAnn = getV("eps", annP);
       const sharesOut = (mcap && currentCompanyData.price > 0) ? (mcap / currentCompanyData.price) : 0;
       const eqAnn = getV("equity", annP) || eqLat;
-      const teqAnn = getV("totalEquity", annP);
-      const t1Ann = getV("tier1Securities", annP) || 0;
-      const nciAnn = (teqAnn != null && eqAnn != null) ? Math.max(0, teqAnn - eqAnn - t1Ann) : 0;
       const basis = resolveCardBasis(currentCompanyData, m);
       const isNa = m.value === "N/A" || m.value === "Not meaningful";
       if (basis.basis && basis.key) {
@@ -3278,13 +3290,14 @@
         formula = "Share Price × Issued Shares";
         if (mcap > 0) calc = `${cCode} ${(currentCompanyData.price * rate).toFixed(3)} × ${Math.round(sharesOut).toLocaleString("en-US")} = ${fCur(mcap)}`;
       } else if (lbl === "enterprise value") {
-        const nd = currentCompanyData.netDebtNumeric, nci = currentCompanyData.minorityInterestNumeric || 0;
-        formula = nci > 0 ? "Market Capitalization + Net Debt + Minority Interest" : "Market Capitalization + Net Debt";
-        if (mcap > 0 && nd != null) calc = `${[mcap, nd, ...(nci > 0 ? [nci] : [])].map(fCur).join(" + ")} = ${fCur(currentCompanyData.evNumeric)}`;
+        const nd = currentCompanyData.netDebtNumeric;
+        const parts = evParts(currentCompanyData);
+        formula = parts.map(x => x[0]).join(" + ");
+        if (mcap > 0 && nd != null) calc = `${parts.map(x => fCur(x[1])).join(" + ")} = ${fCur(currentCompanyData.evNumeric)}`;
       } else if (lbl.includes("p/e")) {
         if (currentCompanyData.price > 0 && epsAnn > 0) {
           formula = `Share Price ÷ Basic EPS (${annP ? annP.label : "FY2025"})`;
-          const epsDp = Math.abs(epsAnn) < 0.05 ? 4 : 3;
+          const epsDp = Math.abs(epsAnn) < 0.001 ? 6 : Math.abs(epsAnn) < 0.05 ? 4 : 3;
           calc = `${cCode} ${(currentCompanyData.price * rate).toFixed(3)} ÷ ${cCode} ${(epsAnn * rate).toFixed(epsDp)} = ${m.value}`;
         } else {
           formula = "Market Capitalization ÷ Latest Audited FY Net Profit";
@@ -3294,14 +3307,9 @@
         formula = "Share Price ÷ Book Value / NAV per Share";
         if (currentCompanyData.price && navLat) calc = `${cCode} ${(currentCompanyData.price * rate).toFixed(3)} ÷ ${cCode} ${(navLat * rate).toFixed(3)} = ${m.value}`;
       } else if (lbl.includes("ev / ebitda")) {
-        const netDebt = getV("netDebt", latP) ?? getV("netDebt", annP) ?? 0;
-        if (nciAnn > 0.05 * (mcap || 0)) {
-          formula = "(Market Capitalization + Net Debt + Minority Interest) ÷ Latest Audited FY EBITDA";
-          if (mcap && ebAnn) calc = `(${fCur(mcap)} + ${fCur(netDebt)} + ${fCur(nciAnn)}) ÷ ${fCur(ebAnn)} = ${m.value}`;
-        } else {
-          formula = "(Market Capitalization + Net Debt) ÷ Latest Audited FY EBITDA";
-          if (mcap && ebAnn) calc = `(${fCur(mcap)} + ${fCur(netDebt)}) ÷ ${fCur(ebAnn)} = ${m.value}`;
-        }
+        const parts = evParts(currentCompanyData);
+        formula = `(${parts.map(x => x[0]).join(" + ")}) ÷ Latest Audited FY EBITDA`;
+        if (mcap && ebAnn) calc = `(${parts.map(x => fCur(x[1])).join(" + ")}) ÷ ${fCur(ebAnn)} = ${m.value}`;
       } else if (lbl.includes("return on equity")) {
         const roeSrc = roeSource(annP && annP.key);
         formula = roeSrc.f || "Profit for Shareholders ÷ Shareholders' Equity × 100";
@@ -3366,6 +3374,19 @@
         const notes = roeNotes(roeSrc);
         if (notes.length) blocks.push(["Read from the filing", notes.join("; ")]);
       }
+      const claims = currentCompanyData.seniorClaims || {};
+      if ((lbl === "enterprise value" || lbl.includes("ev / ebitda")) && !(isNa && lbl !== "enterprise value")) {
+        if (claims.perpetual) {
+          const b = claims.perpetual, at = periods.find(p => p.key === b.period);
+          blocks.push(["Perpetual bonds", `${fCur(b.value)} on the ${at ? at.label : b.period} balance sheet. They have no repayment date and rank before ordinary shareholders`]);
+        }
+        if (claims.preference) {
+          const s = claims.preference;
+          blocks.push(["Preference shares", `${s.shares.toLocaleString("en-US")} ${s.ticker} shares × ${cCode} ${(s.price * rate).toFixed(3)}, their last MSX price (${s.date}). They rank before ordinary shareholders`]);
+          addLink({ label: `MSX Quote ${s.ticker}`, url: s.url });
+        }
+      }
+      if (/P\/B: Not meaningful/.test(m.sub || "") || (lbl.includes("price / book") && m.value === "Not meaningful")) blocks.push(["Why P/B is not meaningful", negativeBookReason(currentCompanyData)]);
       const pLbl = basis.period ? (basis.period.label || basis.period.key) : "Key Valuation Metric";
       showSourceModal({
         badge: basis.basis === "Reported" ? "Reported" : basis.basis === "Calculated" ? "Calculated" : "Not available",
@@ -4957,7 +4978,7 @@
       if (key === "sharesOffered") return ipoCount(v);
       if (key === "pctSold") return `${v}%`;
       if (key === "amountRaised") return fmtLarge(v);
-      if (key === "subscription") return `${v}x`;
+      if (key === "subscription") return `${v.toFixed(1)}x`;
       if (key === "sellers") return v.length > 1 ? `${v[0].name} +${v.length - 1} more` : v[0].name;
       return v;
     }
@@ -5063,6 +5084,7 @@
       if (key === "sellers" && f.value) f.value.forEach(s => blocks.push([s.name, `${ipoCount(s.shares)} shares`]));
       if (key === "pctSold") blocks.push(["Shares", `${ipoCount(o.facts.sharesOffered.value)} of ${ipoCount(o.facts.totalShares.value)}`]);
       if (key === "offerPrice" && o.facts.priceRange) blocks.push(["Price range offered", o.facts.priceRange.value.map(px).join(" to ")]);
+      if (key === "subscription" && f.value != null && Number(f.value.toFixed(1)) !== f.value) blocks.push(["Exact figure in the source", `${f.value} times`]);
       if (f.note) blocks.push(["Note", dealText(f.note)]);
       if (reported) blocks.push(["Source", `${d.label}, ${d.date}, ${d.web ? "web page" : `PDF page ${f.page}`}${site(d)}`]);
       showSourceModal({

@@ -38,7 +38,7 @@ import return_on_equity  # noqa: E402
 import statement_corrections  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
-    calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures, net_debt_and_minority,
+    calendar_returns, check_bank_ratios, check_compared_cards, check_negative_book, check_returns, check_sector_figures, check_senior_claims, net_debt_and_minority, senior_claims,
 )
 
 EXPECTED_MIN_COMPANIES = 113
@@ -207,9 +207,15 @@ def share_count_flag(d, mcd_row, checked):
     return {"stored": stored, "mcd": shares, "checked": checked, "sourceUrl": s.MCD_URLS["listed"]}
 
 
+def load_claims():
+    with open(os.path.join(DATA_DIR, "senior_claims.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
 def blank_price_cards(d):
     """A dormant share has no current price, so price-based cards must not show old values."""
     d["evNumeric"] = None
+    d.pop("seniorClaims", None)
     reason = f"No current price: last traded {d.get('priceDate')}" if d.get("priceDate") else "No current price"
     for c in d.get("valuation", []):
         lbl = c.get("label") or ""
@@ -217,7 +223,7 @@ def blank_price_cards(d):
             c["value"] = "N/A"
             c["reason"] = reason
         if lbl.startswith("EV / EBITDA"):
-            c["sub"] = re.sub(r"P/B:\s*[\d.]+x", "P/B: N/A", c.get("sub") or "")
+            c["sub"] = re.sub(r"P/B:\s*(?:[\d.]+x|Not meaningful)", "P/B: N/A", c.get("sub") or "")
 
 
 def value_holders(d, price):
@@ -325,7 +331,8 @@ def run_publish_checks(idx):
             and d.get("marketCapOmr", 0) > 0
             and d.get("netDebtNumeric") is not None
         ):
-            exp_ev = d["marketCapOmr"] + d["netDebtNumeric"] + (d.get("minorityInterestNumeric") or 0)
+            claims = sum(x["value"] for x in (d.get("seniorClaims") or {}).values())
+            exp_ev = d["marketCapOmr"] + d["netDebtNumeric"] + (d.get("minorityInterestNumeric") or 0) + claims
             if abs(exp_ev - d["evNumeric"]) > max(1000, 0.01 * abs(exp_ev)):
                 fails.append((c["ticker"], "EV mismatch", d["evNumeric"], exp_ev))
         bars = (d.get("series") or {}).get("volumes") or [0]
@@ -359,6 +366,10 @@ def run_publish_checks(idx):
     if old:
         print("REMINDER: newest audited year ended over 16 months ago, look for a newer filing:", ", ".join(sorted(old)))
     fails += return_on_equity.check(return_on_equity.load_store(), details)
+    claims_store = load_claims()
+    for tk, d in details.items():
+        fails += [(tk, "enterprise value", x) for x in check_senior_claims(d, claims_store, details.get(claims_store["preference"].get(tk)))]
+        fails += [(tk, "P/B", x) for x in check_negative_book(d, next(c["screener"] for c in idx["companies"] if c["ticker"] == tk))]
     fails += statement_corrections.check(statement_corrections.load_store(), details, {c["ticker"]: c.get("screener") or {} for c in idx["companies"]})
     fails += quarterly.check_all(details)
     fails += market_home.check(market_home.load(), idx["companies"], details)
@@ -434,8 +445,11 @@ def refresh(local=False):
     added = annual_years.load_store()
     roe_store = return_on_equity.load_store()
 
+    claims_store = load_claims()
+    page = {c["ticker"]: os.path.join(ROOT, c["dataFile"]) for c in idx["companies"]}
     market_days = set()
-    for entry in idx["companies"]:
+    # Preference shares first: their price is part of the Enterprise Value of the company that issued them
+    for entry in sorted(idx["companies"], key=lambda c: c.get("securityType") != "preference"):
         tk = entry["ticker"]
         q = quotes.get(tk)
         raw_h = hists.get(tk)
@@ -612,21 +626,28 @@ def refresh(local=False):
             if mb and (c["label"].startswith("Price / Book") or disp_bvps is None):
                 disp_bvps = float(mb.group(1))
         if disp_bvps is None:
-            nav_lat = get_row_val(bs, "nav", lat)
-            nav_fy = get_row_val(bs, "nav", fy)
-            disp_bvps = nav_lat if (isinstance(nav_lat, (int, float)) and nav_lat > 0) else (nav_fy if isinstance(nav_fy, (int, float)) else None)
+            disp_bvps = statement_corrections.book_value(d) if ps else None
 
         new_pb = (new_p / disp_bvps) if (new_p > 0 and disp_bvps and disp_bvps > 0 and not d.get("pbUnverified")) else None
+        no_book = bool(new_p > 0 and disp_bvps is not None and disp_bvps <= 0)  # losses have used up the shareholders' money
         new_pe = (new_p / eps_fy) if (new_p > 0 and isinstance(eps_fy, (int, float)) and eps_fy > 0) else None
         dps = d.get("dpsOmr") or 0.0
         new_dy = (dps / new_p * 100) if (new_p > 0 and dps > 0) else 0.0
         d["dividendYieldPct"] = round(new_dy, 2)
 
-        ev_v = (new_mcap + nd_v + nci_v) if new_mcap > 0 else None
+        preference = claims_store["preference"].get(tk)
+        if preference:
+            with open(page[preference], encoding="utf-8") as f:
+                preference = json.load(f)
+        bonds_v, pref_v, claim_parts = senior_claims(d, claims_store, preference)
+        ev_v = (new_mcap + nd_v + nci_v + bonds_v + pref_v) if new_mcap > 0 else None
+        d.pop("seniorClaims", None)
         if any(c["label"] == "Enterprise Value" for c in d.get("valuation", [])) and ev_v is not None:
             d["netDebtNumeric"] = round(nd_v, 2)
             d["minorityInterestNumeric"] = round(nci_v, 2)
             d["evNumeric"] = round(ev_v, 2)
+            if claim_parts:
+                d["seniorClaims"] = claim_parts
 
         for c in d.get("valuation", []):
             lbl = c.get("label") or ""
@@ -634,11 +655,12 @@ def refresh(local=False):
                 c["value"] = fmt_omr_large(new_mcap) if new_mcap > 0 else "N/A"
             elif lbl == "Enterprise Value" and ev_v is not None:
                 c["value"] = fmt_omr_large(ev_v)
-                c["sub"] = f"Net Debt: {fmt_omr_large(nd_v)}" + (f" • NCI: {fmt_omr_large(nci_v)}" if nci_v > 0 else "")
+                c["sub"] = f"Net Debt: {fmt_omr_large(nd_v)}" + "".join(
+                    f" • {name}: {fmt_omr_large(v)}" for name, v in (("NCI", nci_v), ("Perpetual bonds", bonds_v), ("Preference shares", pref_v)) if v > 0)
             elif lbl.startswith("P/E Ratio") and c.get("value") != "Not meaningful":
                 c["value"] = f"{new_pe:.2f}x" if new_pe is not None else "N/A"
             elif lbl.startswith("Price / Book") and not d.get("pbUnverified"):
-                c["value"] = f"{new_pb:.2f}x" if new_pb is not None else "N/A"
+                c["value"] = f"{new_pb:.2f}x" if new_pb is not None else "Not meaningful" if no_book else "N/A"
             elif lbl.startswith("EV / EBITDA"):
                 if ev_v is not None and ev_v <= 0:
                     c["value"] = "Not meaningful"
@@ -647,7 +669,7 @@ def refresh(local=False):
                 elif isinstance(eb_fy, (int, float)):
                     c["value"] = "N/A"  # a loss before interest, tax and depreciation gives no multiple
                 if not d.get("pbUnverified"):
-                    c["sub"] = f"P/B: {new_pb:.2f}x" if new_pb is not None else "P/B: N/A"
+                    c["sub"] = f"P/B: {new_pb:.2f}x" if new_pb is not None else "P/B: Not meaningful" if no_book else "P/B: N/A"
             elif "dividend yield" in lbl.lower():
                 c["value"] = f"{new_dy:.2f}%" if new_dy > 0 else "N/A"
 

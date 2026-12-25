@@ -891,7 +891,7 @@
       "screener": {
         "pe": 13.02,
         "pb": 1.78,
-        "evToEbitda": 37.95,
+        "evToEbitda": 42.36,
         "divYieldPct": 4.16,
         "perf1yPct": 41.55,
         "revenueOmr": 442699000.0,
@@ -1446,7 +1446,7 @@
       "marketCapFmt": "OMR 139.90M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.19,
+        "pe": 10.97,
         "pb": 1.19,
         "evToEbitda": null,
         "divYieldPct": 6.51,
@@ -1484,7 +1484,7 @@
       },
       "dataFile": "data/NFCI.json",
       "securityType": "ordinary",
-      "pe": 9.19,
+      "pe": 10.97,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-23"
     },
@@ -1505,7 +1505,7 @@
       "screener": {
         "pe": 6.34,
         "pb": 0.89,
-        "evToEbitda": 39.96,
+        "evToEbitda": 42.47,
         "divYieldPct": 1.43,
         "perf1yPct": 9.41,
         "revenueOmr": 110138148.0,
@@ -1998,7 +1998,7 @@
       "screener": {
         "pe": 12.72,
         "pb": 0.97,
-        "evToEbitda": 5.32,
+        "evToEbitda": 5.35,
         "divYieldPct": 4.07,
         "perf1yPct": 78.79,
         "revenueOmr": 850599979.0,
@@ -2128,7 +2128,7 @@
       "screener": {
         "pe": 14.62,
         "pb": 1.36,
-        "evToEbitda": 6.05,
+        "evToEbitda": 6.34,
         "divYieldPct": 5.16,
         "perf1yPct": 7.79,
         "revenueOmr": 490326000.0,
@@ -2999,7 +2999,7 @@
       "screener": {
         "pe": 8.83,
         "pb": 1.67,
-        "evToEbitda": 4.89,
+        "evToEbitda": 6.71,
         "divYieldPct": 0.0,
         "perf1yPct": 152.38,
         "revenueOmr": 285638000.0,
@@ -3269,7 +3269,7 @@
       "marketCapFmt": "OMR 30.64M",
       "isFlagship": false,
       "screener": {
-        "pe": 7.3,
+        "pe": 13.33,
         "pb": 0.57,
         "evToEbitda": null,
         "divYieldPct": 5.83,
@@ -3323,7 +3323,7 @@
       },
       "dataFile": "data/TFCI.json",
       "securityType": "ordinary",
-      "pe": 7.3,
+      "pe": 13.33,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-23"
     },
@@ -4261,7 +4261,7 @@
       "marketCapFmt": "OMR 16.25M",
       "isFlagship": false,
       "screener": {
-        "pe": 32.5,
+        "pe": 253.91,
         "pb": 2.95,
         "evToEbitda": null,
         "divYieldPct": null,
@@ -4307,7 +4307,7 @@
       },
       "dataFile": "data/TAOI.json",
       "securityType": "ordinary",
-      "pe": 32.5,
+      "pe": 253.91,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -5101,7 +5101,7 @@
       "screener": {
         "pe": 22.09,
         "pb": 1.24,
-        "evToEbitda": 17.46,
+        "evToEbitda": 67.15,
         "divYieldPct": 8.23,
         "perf1yPct": 29.95,
         "revenueOmr": 11517647.0,
@@ -6101,7 +6101,7 @@
       "isFlagship": false,
       "screener": {
         "pe": null,
-        "pb": 7.0,
+        "pb": null,
         "evToEbitda": null,
         "divYieldPct": 0.0,
         "perf1yPct": -27.59,

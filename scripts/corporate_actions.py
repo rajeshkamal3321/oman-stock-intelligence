@@ -83,8 +83,8 @@ def basis_day(d, key, period, src, overrides):
     o = (overrides or {}).get(f"{key}.{period}")
     if o:
         return o["day"]
-    if (src or {}).get("t") != "pdf":
-        return None  # worked out from today's share count
+    if (src or {}).get("t") != "pdf" and not (src or {}).get("corrected"):
+        return None  # worked out from today's share count; a corrected EPS uses the average shares in its filing
     return period_end(d, period) if key == "nav" else filing_date(src)
 
 
@@ -287,7 +287,7 @@ def update_cards(d, fy):
             if eps_src.get("adj"):
                 c["sub"] = f"EPS: OMR {eps:.4f} (Adjusted)"
             elif "(Adjusted)" in sub or eps_src.get("corrected"):
-                c["sub"] = f"EPS: OMR {eps:.4f}"
+                c["sub"] = f"EPS: OMR {eps:.6f}" if 0 < abs(eps) < 0.001 else f"EPS: OMR {eps:.4f}"
         elif "dividend yield" in lbl.lower():
             pre = f"{fy} " if fy and "(FY" in lbl else ""
             if d["dpsOmr"] > 0:

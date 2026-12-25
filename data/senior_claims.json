@@ -1,0 +1,19 @@
+{
+ "_readme": "Claims that come before ordinary shareholders in Enterprise Value, besides debt and minority interests. Perpetual bonds are read from the latest balance sheet on the page (tier1Securities); `perpetual` holds those that the balance sheet does not list separately, each tied to its filing. `preference` names the preference shares of a company, which are valued at their own MSX price. Used by scripts/shared_calc.py. A full sync does not touch this file.",
+ "perpetual": {
+  "TAOI": {
+   "period": "Q26_CUR",
+   "value": 6000000,
+   "line": "Perpetual sukuk eligible as additional capital, closing balance",
+   "pdf": "6_TAOI_Notes_27102026_40.pdf",
+   "page": 22,
+   "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2026_Q3%20%28Un-Audited%29_e.zip"
+  }
+ },
+ "preference": {
+  "AJSS": "AJSP",
+  "GECS": "GECP",
+  "OOMS": "OOMP",
+  "SOMS": "SOMP"
+ }
+}

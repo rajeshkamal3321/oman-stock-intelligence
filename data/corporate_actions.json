@@ -10399,12 +10399,6 @@
     "why": "The FY2023 filing restated 2022 book value for the March 2023 bonus: OMR 0.200 = equity ÷ 45.8M shares"
    }
   },
-  "NFCI": {
-   "eps.FY2024": {
-    "day": "2024-12-31",
-    "why": "Filed EPS 0.021 = profit OMR 12.11M ÷ the 573.7M shares before the March 2025 bonus; not restated"
-   }
-  },
   "OFMI": {
    "eps.FY2024": {
     "day": "2024-12-31",
@@ -10891,6 +10885,93 @@
     "pdf": "6_BACS_Notes_31102026_25.pdf",
     "page": 20,
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2026_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "NFCI": {
+   "FY2024": {
+    "value": 0.018,
+    "basis": "Reported",
+    "was": 0.021,
+    "why": "The filing's summary table leaves the interest on its perpetual bonds in the profit. The EPS note deducts it and prints 0.018, on the shares after the bonus issue of March 2025.",
+    "pdf": "6_NFCI_Notes_12032026_40.pdf",
+    "page": 29,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "value": 0.021,
+    "basis": "Reported",
+    "was": 0.025,
+    "why": "The filing's summary table leaves the interest on its perpetual bonds in the profit. The EPS note deducts it and prints 0.021.",
+    "pdf": "6_NFCI_Notes_12032026_40.pdf",
+    "page": 29,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.015,
+    "basis": "Reported",
+    "was": 0.02,
+    "why": "The filing's summary table leaves the interest on its perpetual bonds in the profit. The EPS note deducts it and prints 0.015.",
+    "pdf": "6_NFCI_Notes_28102026_6.pdf",
+    "page": 3,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "TFCI": {
+   "FY2024": {
+    "value": 0.01867,
+    "basis": "Calculated",
+    "was": 0.02,
+    "why": "(Profit OMR 5,525,618 − interest on perpetual bonds OMR 312,500) ÷ 279,223,000 average shares. The company's own EPS, 19.79 baisas, leaves this interest in, although it does not belong to ordinary shareholders. The company's accounting policy says that it should be left out.",
+    "pdf": "6_TFCI_Notes_14032026_50.pdf",
+    "page": 43,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "value": 0.00822,
+    "basis": "Calculated",
+    "was": 0.015,
+    "why": "(Profit OMR 4,169,799 − interest on perpetual bonds OMR 1,875,000) ÷ 279,223,000 average shares. The company's own EPS, 14.93 baisas, leaves this interest in, although it does not belong to ordinary shareholders. The company's accounting policy says that it should be left out.",
+    "pdf": "6_TFCI_Notes_14032026_50.pdf",
+    "page": 43,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.00457,
+    "basis": "Calculated",
+    "was": 0.008,
+    "why": "(Profit OMR 2,225,319 − interest on perpetual bonds OMR 927,452) ÷ 283,691,000 average shares. The company's own EPS, 0.008, leaves this interest in, although it does not belong to ordinary shareholders.",
+    "pdf": "6_TFCI_Notes_29102026_4.pdf",
+    "page": 24,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "TAOI": {
+   "FY2024": {
+    "value": -0.00942,
+    "basis": "Calculated",
+    "was": -0.007,
+    "why": "(Profit OMR -1,845,830 − profit paid on perpetual sukuk OMR 510,000) ÷ 250,000,000 average shares. The company's own EPS, -0.0074, leaves this payment in, although it does not belong to ordinary shareholders. Its EPS notes for 2022 and 2023 still deducted it.",
+    "pdf": "6_TAOI_Notes_26022026_53_U.pdf",
+    "page": 59,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "value": 0.000256,
+    "basis": "Calculated",
+    "was": 0.002,
+    "why": "(Profit OMR 573,988 − profit paid on perpetual sukuk OMR 510,000) ÷ 250,000,000 average shares. The company's own EPS, 0.0023, leaves this payment in, although it does not belong to ordinary shareholders. Its EPS notes for 2022 and 2023 still deducted it.",
+    "pdf": "6_TAOI_Notes_26022026_53_U.pdf",
+    "page": 59,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": -0.0032,
+    "basis": "Calculated",
+    "was": -0.001,
+    "why": "(Profit OMR -225,002 − profit paid on perpetual sukuk OMR 575,500) ÷ 250,000,000 average shares. The company's own EPS, -0.0009, leaves this payment in, although it does not belong to ordinary shareholders.",
+    "pdf": "6_TAOI_Notes_27102026_40.pdf",
+    "page": 17,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2026_Q3%20%28Un-Audited%29_e.zip"
    }
   }
  },

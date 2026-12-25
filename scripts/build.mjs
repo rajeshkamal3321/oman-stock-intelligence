@@ -156,6 +156,7 @@ function bankRatioProblems(d) {
   return out;
 }
 
+const claimStore = JSON.parse(fs.readFileSync(path.join(dataDir, "senior_claims.json"), "utf-8"));
 const details = {};
 for (const c of indexJson.companies) {
   const cPath = path.join(rootDir, c.dataFile);
@@ -204,10 +205,24 @@ for (const c of indexJson.companies) {
     }
   }
   if (!d.dormant && d.evNumeric != null && d.marketCapOmr > 0 && d.netDebtNumeric != null) {
-    const expEv = d.marketCapOmr + d.netDebtNumeric + (d.minorityInterestNumeric || 0);
-    if (Math.abs(expEv - d.evNumeric) > Math.max(1000, 0.01 * Math.abs(expEv))) {
-      throw new Error(`Publish check failed: ${c.ticker} EV=${d.evNumeric} != mcap+netDebt+NCI=${expEv}.`);
+    // Perpetual bonds and preference shares also come before ordinary shareholders
+    const claims = d.seniorClaims || {}, listed = claimStore.perpetual[c.ticker], prefTicker = claimStore.preference[c.ticker];
+    const tier1 = d.statements?.balanceSheet?.find((r) => r.key === "tier1Securities")?.values || {};
+    const lastTier1 = [...(d.statements?.periods || [])].reverse().map((p) => tier1[p.key]).find((v) => v != null) || 0;
+    const pref = prefTicker && JSON.parse(fs.readFileSync(path.join(dataDir, `${prefTicker}.json`), "utf-8"));
+    const bonds = listed ? listed.value : lastTier1, preferred = pref ? (pref.price || pref.series.prices.at(-1)) * pref.sharesOutRaw : 0;
+    if (Math.abs((claims.perpetual?.value || 0) - bonds) > 1 || Math.abs((claims.preference?.value || 0) - preferred) > 1) {
+      throw new Error(`Publish check failed: ${c.ticker} Enterprise Value does not use the latest perpetual bonds or preference shares.`);
     }
+    const expEv = d.marketCapOmr + d.netDebtNumeric + (d.minorityInterestNumeric || 0) + bonds + preferred;
+    if (Math.abs(expEv - d.evNumeric) > 2) {
+      throw new Error(`Publish check failed: ${c.ticker} EV=${d.evNumeric} is not the sum of its parts (${expEv}).`);
+    }
+  }
+  const navRow = d.statements?.balanceSheet?.find((r) => r.key === "nav")?.values || {};
+  const lastNav = [...(d.statements?.periods || [])].reverse().map((p) => navRow[p.key]).find((v) => v != null);
+  if (lastNav != null && lastNav <= 0 && (sc.pb != null || (d.valuation || []).some((m) => /P\/B: [\d.]+x/.test(m.sub || "")))) {
+    throw new Error(`Publish check failed: ${c.ticker} shows a P/B although its latest book value is not above zero.`);
   }
   for (const problem of [...returnProblems(d, sc), ...bankRatioProblems(d)]) {
     throw new Error(`Publish check failed: ${c.ticker} ${problem}.`);
@@ -415,6 +430,12 @@ for (const c of indexJson.companies) {
     if (x.profit !== (e ? e.profit : val("incomeStatement", "netProfit", p)) || x.deduct !== (e?.deduct?.value ?? 0) || x.equity !== (e?.equity ?? val("balanceSheet", "equity", p))) bad(`${p} does not use the filed figures`);
     const eq = val("balanceSheet", "equity", p), total = val("balanceSheet", "totalEquity", p);
     if (!e && total != null && Math.abs(total - eq) > Math.max(2000, 0.002 * Math.abs(total))) bad(`${p} may include minority interests or perpetual bonds`);
+    // EPS must leave out the interest on perpetual bonds that ROE deducts, unless its note was read (epsCorrections)
+    const epsRow = st.incomeStatement.find((r) => r.key === "eps"), es = epsRow?.sources?.[p] || {}, interest = e?.deduct?.value;
+    if (interest > 0.01 * Math.abs(e?.profit) && epsRow?.values[p] != null && !es.corrected) {
+      const shares = e.avgShares || details[c.ticker].sharesOutRaw, v = e.avgShares ? es.adj?.filed ?? epsRow.values[p] : epsRow.values[p];
+      if (Math.abs(v - e.profit / shares) < Math.abs(v - (e.profit - interest) / shares)) bad(`${p}: EPS still holds the interest on perpetual bonds that ROE deducts`);
+    }
     roeCount += 1;
   }
   const annual = [...st.periods].reverse().find((p) => !p.isYtd)?.key;

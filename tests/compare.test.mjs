@@ -88,5 +88,9 @@ test("special cases stay out of the comparison figures", () => {
   assert.ok(omif > 0);
   assert.equal(fig("OMIF", "evEbitda").value, omif);
   assert.equal(fig("BKMB", "evEbitda").text, "—");
-  assert.equal(fig("OFCI", "pb").period, "FY2025"); // its latest equity is negative
+  for (const tk of ["OFCI", "RCCI", "NMWI", "NAPI"]) { // their latest equity is negative
+    const pb = fig(tk, "pb");
+    assert.deepEqual([pb.text, pb.value], ["Not meaningful", null]);
+    assert.match(pb.reason, /negative on the latest balance sheet/);
+  }
 });
