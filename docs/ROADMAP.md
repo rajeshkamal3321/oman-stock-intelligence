@@ -12,7 +12,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Phase 2: Corporate actions and dividend history | `feature/corporate-actions` | Built and approved |
 | Phase 3: IPO tracker | `feature/ipo-tracker` | Done, 24 December 2026. Nine offers. Oman Re (`ORIC`) was dropped: it listed on 2 November 2021 |
 | Phase 4: Market home page | `feature/market-home` | Done, 25 December 2026 |
-| Phase 5: Standalone quarterly results | — | Not started |
+| Phase 5: Standalone quarterly results | `feature/quarterly-results` | First five companies live, 25 December 2026; the other 108 not started |
 
 ## Step 0 findings (2026-12-24)
 
@@ -30,7 +30,7 @@ Gaps by phase:
 - Phase 2: VOES prices and EPS were already split-adjusted. (Resolved in Phase 2: filed figures are kept, and `scripts/corporate_actions.py` adjusts them once.)
 - Phase 3: solved. MSX publishes daily MSX 30 and total return closes; they are stored in `data/indices.json`.
 - Phase 4: solved. MSX's market summary gives the MSX 30, its change, turnover and date. Its combined news list refuses automated requests, so each company's own feed is read.
-- Phase 5: Q1 and H1 results are not stored.
+- Phase 5: Q1 and H1 results are not stored. (Resolved for BKMB, OTEL, OQEP, OCAI and VOES: `data/quarterly/`.)
 
 Node is now installed on the owner's Mac, and `npm test` runs the automated tests.
 

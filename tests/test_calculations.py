@@ -13,6 +13,7 @@ import corporate_actions as ca  # noqa: E402
 import daily_price_refresh as daily  # noqa: E402
 import ipo_tracker as ipo  # noqa: E402
 import market_home as market  # noqa: E402
+import quarterly  # noqa: E402
 import shared_calc as calc  # noqa: E402
 import sync_all_msx as sync  # noqa: E402
 
@@ -335,6 +336,95 @@ class IpoTracker(unittest.TestCase):
             store, _, _ = self.real()
             change(next(o for o in store["ipos"] if o["ticker"] == "OMIF"))
             self.assertTrue(self.fails(store))
+
+
+class Quarterly(unittest.TestCase):
+    """A made-up company: 2025 was restated a year later, from its full-year filing on."""
+
+    def setUp(self):
+        ref = lambda v, filing: {"v": v, "filing": filing, "line": "Revenue", "page": 1, "pdf": "x.pdf"}
+        self.metric = {
+            "2025-Q1": {"first": ref(100, "2025-Q1"), "later": ref(110, "2026-Q1")},
+            "2025-Q2": {"first": ref(100, "2025-Q2"), "later": ref(110, "2026-Q2")},
+            "2025-H1": {"first": ref(200, "2025-Q2"), "later": ref(220, "2026-Q2")},
+            "2025-Q3": {"first": ref(100, "2025-Q3"), "later": ref(110, "2026-Q3")},
+            "2025-9M": {"first": ref(300, "2025-Q3"), "later": ref(330, "2026-Q3")},
+            "2025-FY": {"first": ref(450, "2025-FY")},
+            "2024-9M": {"first": ref(270, "2024-Q3"), "later": ref(270, "2025-Q3")},
+            "2024-FY": {"first": ref(360, "2024-FY"), "later": ref(400, "2025-FY")},
+        }
+        self.notes = {"changes": [{"from": "2025-FY", "metrics": ["revenue"]}], "shares": {}}
+
+    def builder(self, notes=None):
+        return quarterly.Builder({"filed": {"revenue": self.metric}, "files": {"2025-FY": {"unit": 1}}}, notes or self.notes)
+
+    def test_fourth_quarter_uses_restated_nine_months(self):
+        x = self.builder().options("revenue", "2025-Q4")[0]
+        self.assertEqual((x["v"], x["basis"], x["restated"]), (120, "Calculated", True))
+
+    def test_unexplained_restatement_is_not_subtracted(self):
+        b = self.builder({"changes": [], "shares": {}})
+        self.assertEqual(b.options("revenue", "2025-Q4"), [])
+        self.assertIn("restated", b.missing("revenue", "2025-Q4"))
+
+    def test_year_restated_without_its_quarters_keeps_the_original_pair(self):
+        b = self.builder()
+        x = b.options("revenue", "2024-Q4")[0]
+        self.assertEqual(x["v"], 90)
+        self.assertTrue(b.before_restatement("revenue", "2024-Q4", x))
+
+    def test_growth_never_crosses_an_accounting_change(self):
+        b = self.builder()
+        now = b.options("revenue", "2025-Q1")[0]
+        self.assertEqual((now["v"], now["basis"], now["restated"]), (110, "Reported", True))
+        g = quarterly.growth(now, b.options("revenue", "2024-Q4"), "The previous quarter")
+        self.assertEqual((g["pct"], g["reason"]), (None, "The previous quarter is on a different accounting basis"))
+        self.assertEqual(quarterly.growth(b.options("revenue", "2025-Q4")[0], b.options("revenue", "2025-Q3"), "x")["pct"], 9.1)
+
+    def test_growth_with_a_loss_is_not_meaningful(self):
+        x = lambda v: {"v": v, "era": None}
+        for now, prior in ((5, -5), (-5, 5)):
+            self.assertIsNone(quarterly.growth(x(now), [x(prior)], "x")["pct"])
+
+    def test_quarter_order_and_periods(self):
+        self.assertEqual([quarterly.before("2026-Q1", n) for n in (0, 1, 4, 5)], ["2026-Q1", "2025-Q4", "2025-Q1", "2024-Q4"])
+        cols = quarterly.columns(quarterly.date_ranges("01/01/2025-30/09/2025 01/01/2026-30/09/2026 01/07/2025-30/09/2025 01/07/2026-30/09/2026"))
+        self.assertEqual([quarterly.period_of(c) for c in cols], ["2026-Q3", "2025-Q3", "2026-9M", "2025-9M"])
+        split = quarterly.date_ranges("Income | -01/07/2026 | -01/01/2026\n30/09/2026 | 30/09/2026")
+        self.assertEqual([quarterly.period_of(c) for c in quarterly.columns(split)], ["2026-Q3", "2026-9M"])
+        with self.assertRaises(ValueError):
+            quarterly.period_of(("2025-04-01", "2026-03-31"))
+
+    def test_parent_company_columns_are_skipped(self):
+        cols = [("2026-07-01", "2026-09-30"), ("2025-07-01", "2025-09-30")]
+        self.assertEqual(list(quarterly.pick("Revenue | 10 1 (20) 2", "revenue", cols, True)[0].values()), [10, -20])
+        self.assertIsNone(quarterly.pick("Revenue 10 1 20", "revenue", cols, True))  # a missing figure is never guessed
+
+    def test_repeated_depreciation_line_counts_once(self):
+        line = "Depreciation and amortisation 5 4\n"
+        text = "Revenue 1 1\nAnalysis of Income\n01/01/2026-31/03/2026 01/01/2025-31/03/2025\nCOST OF SALES\n" + line + "GENERAL AND ADMINISTRATIVE EXPENSES\n" + line + "#### PAGE 2\nSOME COMPANY\n" + line
+        got = quarterly.depreciation(text, quarterly.columns(quarterly.date_ranges(text)), False)
+        self.assertEqual(list(got[0].values()), [10, 8])
+
+    def test_eps_deducts_bond_interest(self):
+        b = self.builder({"shares": {"2025-Q4": {"value": 100, "bondInterest": 20, "basis": "x", "filing": "2025-FY", "page": 1}}})
+        self.assertEqual(quarterly.eps(b, "2025-Q4", {"v": 120, "restated": False})["v"], 1.0)
+        self.assertIsNone(quarterly.eps(b, "2025-Q3", {"v": 120, "restated": False})["v"])
+
+    def test_published_quarters_pass_and_errors_are_caught(self):
+        notes = quarterly.load_notes()
+        with open(os.path.join(ROOT, "data", "quarterly_list.json"), encoding="utf-8") as f:
+            tickers = json.load(f)
+        self.assertGreaterEqual(len(tickers), 5)
+        for t in tickers:
+            store, company = load(f"quarterly/{t}"), load(t)
+            self.assertEqual(quarterly.check(store, notes[t], company), [])
+            broken = copy.deepcopy(store)
+            broken["rows"]["netProfit"][store["quarters"][0]]["v"] += 5000
+            self.assertTrue(quarterly.check(broken, notes[t], company))
+            broken = copy.deepcopy(store)
+            broken["filed"]["netProfit"]["2025-FY"]["first"]["v"] += 5e6
+            self.assertTrue(any("company page" in f[2] for f in quarterly.check(broken, notes[t], company)))
 
 
 class MarketHome(unittest.TestCase):

@@ -1056,6 +1056,10 @@
               <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
               <span>Income Statement (P&amp;L)</span>
             </button>
+            <button data-fin-subtab="quarterly" class="fin-subtab-btn hidden px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i>
+              <span>Quarterly</span>
+            </button>
             <button data-fin-subtab="balance" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
               <i data-lucide="scale" class="w-3.5 h-3.5"></i>
               <span>Balance Sheet</span>
@@ -1838,6 +1842,7 @@
       }
       if (currentCompanyData && tabName === "financials") {
         renderFinancialsTab(currentCompanyData);
+        loadQuarterly(currentCompanyData);
       }
       if (currentCompanyData && tabName === "dividends") renderDividendChart(currentCompanyData);
       safeCreateIcons();
@@ -1845,11 +1850,13 @@
 
     window.switchFinSubTab = function(subTab) {
       currentFinSubTab = subTab;
+      document.getElementById("fin-stmt-table-wrap").scrollLeft = 0;
       document.querySelectorAll(".fin-subtab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-fin-subtab") === subTab);
       });
       if (currentCompanyData) {
         renderFinancialsTab(currentCompanyData);
+        safeCreateIcons();
       }
     };
 
@@ -2648,6 +2655,11 @@
       const tableWrapEl = document.getElementById("fin-stmt-table-wrap");
       const debtPanelEl = document.getElementById("fin-debt-panel");
       if (currentFinSubTab === "discussion") currentFinSubTab = "income";
+      const hasQuarterly = quarterlyFor(company);
+      const quarterlyBtn = document.querySelector('[data-fin-subtab="quarterly"]');
+      quarterlyBtn.classList.toggle("hidden", !hasQuarterly);
+      quarterlyBtn.classList.toggle("flex", hasQuarterly);
+      if (currentFinSubTab === "quarterly" && !hasQuarterly) return switchFinSubTab("income");
       const isDebtTab = currentFinSubTab === "debt";
 
       if (tableWrapEl) tableWrapEl.classList.toggle("hidden", isDebtTab);
@@ -2669,6 +2681,8 @@
         renderDebtSubTab(company);
         return;
       }
+
+      if (currentFinSubTab === "quarterly") return renderQuarterly(company, headEl, bodyEl, footEl);
 
       if (!stmts || !Array.isArray(stmts.periods) || stmts.periods.length === 0) {
         document.getElementById("fin-template-badge").textContent = "IFRS";
@@ -3412,6 +3426,8 @@
       const closeBtn = document.getElementById("close-fin-source-modal");
       if (tbody) {
         tbody.addEventListener("click", (e) => {
+          const cell = e.target.closest("td[data-q-row]");
+          if (cell) return openQuarterlySource(cell.dataset.qRow, cell.dataset.qPart, cell.dataset.qPeriod);
           const td = e.target.closest("td[data-fin-row][data-fin-period]");
           if (!td) return;
           openFinSourceModal(td.getAttribute("data-fin-row"), td.getAttribute("data-fin-period"));
@@ -3704,6 +3720,7 @@
         URL.revokeObjectURL(url);
         return;
       }
+      if (currentFinSubTab === "quarterly") return downloadQuarterlyCsv();
       const stmts = currentCompanyData.statements;
       const periods = stmts.periods || [];
       const rows = getActiveFinRows(stmts);
@@ -4583,6 +4600,166 @@
       }
       window.scrollTo({ top: 0, behavior: "instant" });
       safeCreateIcons();
+    }
+
+    // ============================================================================
+    // QUARTERLY RESULTS: displays data/quarterly/<TICKER>.json, built by scripts/quarterly.py, and never recalculates it
+    // ============================================================================
+    let quarterlyList = null;
+    const quarterlyStore = {};
+    const quarterlyFor = (company) => Boolean(quarterlyList && quarterlyList.includes(company.ticker));
+    const quarterName = (q) => q.split("-").reverse().join(" ");
+    const Q_LABELS = { revenue: "Revenue", ebitda: "EBITDA", netProfit: "Net Profit", attributable: "Profit of Shareholders", cfo: "Operating Cash Flow", ebitdaMargin: "EBITDA Margin", netMargin: "Net Profit Margin", eps: "EPS (OMR / Share)" };
+
+    async function loadQuarterly(company) {
+      try {
+        if (!quarterlyList) quarterlyList = await (await fetch("./data/quarterly_list.json")).json();
+        if (quarterlyFor(company) && !quarterlyStore[company.ticker]) quarterlyStore[company.ticker] = await (await fetch(`./data/quarterly/${company.ticker}.json`)).json();
+        if (currentCompanyData === company && currentTab === "financials") { renderFinancialsTab(company); safeCreateIcons(); }
+      } catch (e) {
+        console.error("Failed to load quarterly results:", e);
+      }
+    }
+
+    const quarterlyLabel = (s, key) => key === "revenue" && s.bank ? "Total Operating Income" : Q_LABELS[key].replace("OMR", currCode());
+
+    // [row key, part of the cell, format]
+    function quarterlyRows(s) {
+      const main = ["revenue", "ebitda", "netProfit", "attributable"].filter((k) => s.rows[k]);
+      return [
+        ["Results"], ...main.map((k) => [k, "v", "currency"]),
+        ["Change on previous quarter (calculated)"], ...main.map((k) => [k, "qoq", "growth"]),
+        ["Change on same quarter last year (calculated)"], ...main.map((k) => [k, "yoy", "growth"]),
+        ["Margins and earnings per share (calculated)"], ...["ebitdaMargin", "netMargin"].filter((k) => s.rows[k]).map((k) => [k, "v", "pct"]), ["eps", "v", "perShare"],
+        ["Cash flow"], ["cfo", "v", "currency"],
+      ];
+    }
+
+    function quarterlyText(cell, part, fmt) {
+      const v = part === "v" ? cell.v : cell[part].pct;
+      if (v == null) return "N/A";
+      return fmt === "growth" ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` : fmtStmtValue(v, fmt).text;
+    }
+
+    const quarterlyTags = (cell) => [cell.basis === "Calculated" ? "Calculated" : "", cell.restated ? "Restated" : "", cell.beforeRestatement ? "Before restatement" : ""].filter(Boolean);
+
+    function quarterlyNotes(s) {
+      return [
+        ...s.changes.map((c) => [c.title, `${c.reason}. Growth between the two bases is N/A.`]),
+        ...[...new Map(s.gaps.filter((g) => g.period.slice(0, 4) > s.quarters[0].slice(0, 4)).map((g) => [g.reason, g])).values()].map((g) => ["Filed figures that do not add up", `${g.reason}.`]),
+      ];
+    }
+
+    function renderQuarterly(company, headEl, bodyEl, footEl) {
+      const s = quarterlyStore[company.ticker];
+      if (!s) {
+        headEl.innerHTML = footEl.innerHTML = "";
+        bodyEl.innerHTML = `<tr><td class="py-10 px-4 text-center text-xs text-slate-400">Loading quarterly results…</td></tr>`;
+        loadQuarterly(company);
+        return;
+      }
+      document.getElementById("fin-template-badge").textContent = "Quarterly";
+      document.getElementById("fin-tab-subtitle").textContent = `Results of each three-month period from msx.om filings${currentCurrency === "USD" ? ", converted at 1 OMR = $2.6008" : ""}. Group figures.`;
+      document.getElementById("fin-period-summary").textContent = `${quarterName(s.quarters[0])} to ${quarterName(s.quarters.at(-1))}`;
+      headEl.innerHTML = `<tr class="border-b border-slate-800 text-slate-400 bg-slate-900/95">
+          <th class="fin-sticky-col py-3 px-4 font-semibold text-left min-w-[150px] sm:min-w-[240px] border-r border-slate-800/80">Quarter</th>
+          ${s.quarters.map((q) => `<th class="py-3 px-4 font-semibold text-right font-mono whitespace-nowrap">${quarterName(q)}</th>`).join("")}</tr>`;
+      bodyEl.innerHTML = quarterlyRows(s).map(([key, part, fmt]) => {
+        if (!part) return `<tr class="fin-row-section bg-slate-900/75 border-t border-slate-800"><td colspan="${s.quarters.length + 1}" class="py-2 px-4 text-[11px] font-bold uppercase tracking-wider text-indigo-400"><span class="sticky left-4 inline-block max-w-[280px] sm:max-w-none">${key}</span></td></tr>`;
+        return `<tr class="hover:bg-slate-800/35 text-slate-300 transition">
+          <td class="fin-sticky-col py-2.5 px-4 border-r border-slate-800/60 sm:whitespace-nowrap">${escapeHtml(quarterlyLabel(s, key))}</td>
+          ${s.quarters.map((q) => {
+            const cell = s.rows[key][q], v = part === "v" ? cell.v : cell[part].pct;
+            const color = v == null ? "text-slate-500" : fmt === "growth" ? moveCls(v) : v < 0 ? "text-rose-400" : "";
+            const tags = part === "v" && fmt === "currency" && v != null ? quarterlyTags(cell) : [];
+            return `<td data-q-row="${key}" data-q-part="${part}" data-q-period="${q}" title="Click to see the source" class="py-2.5 px-4 text-right font-mono tabular-nums whitespace-nowrap align-top cursor-pointer hover:underline decoration-dotted underline-offset-4 ${color}">${quarterlyText(cell, part, fmt)}${
+              tags.map((t) => `<div class="text-[10px] font-normal ${t === "Calculated" ? "text-slate-400" : "text-amber-400"}">${t}</div>`).join("")}</td>`;
+          }).join("")}</tr>`;
+      }).join("");
+      footEl.innerHTML = [
+        ...quarterlyNotes(s).map(([head, text]) => `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed"><strong>${escapeHtml(head)}:</strong> ${escapeHtml(dealText(text))}</div>`),
+        `<div class="text-slate-400">Results without a label are reported by the filing. Click any figure, or N/A, for its source or reason.</div>`,
+      ].join("");
+      const wrap = document.getElementById("fin-stmt-table-wrap");
+      wrap.scrollLeft = wrap.scrollWidth; // narrow screens start at the newest quarter
+    }
+
+    function openQuarterlySource(key, part, q) {
+      const s = quarterlyStore[currentCompanyData.ticker], cell = s.rows[key][q];
+      const fmt = quarterlyRows(s).find((r) => r[0] === key && r[1] === part)[2];
+      const money = (v) => `${currCode()} ${(v * fxRate()).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+      const signedPart = (v) => v < 0 ? `(${money(v)})` : money(v);
+      const fileName = (f) => `${s.files[f].name}, ${f.slice(0, 4)}`;
+      const filings = new Set();
+      const from = (p) => { filings.add(p.filing); return `${signedPart(p.v)}. "${p.line}", page ${p.page} of ${p.pdf}. Filing: ${fileName(p.filing)}`; };
+      const label = quarterlyLabel(s, key), blocks = [];
+      let reported = false;
+      const minus = (parts) => {
+        const [a, b] = parts;
+        return [[`${quarterName(a.period)}`, from(a)], [`${quarterName(b.period)}`, from(b)]];
+      };
+      if (part !== "v") {
+        const g = cell[part], before = part === "qoq" ? "previous quarter" : "same quarter last year";
+        blocks.push(["Formula", `(This quarter ÷ ${before} − 1) × 100`, "text-indigo-300"]);
+        if (g.pct == null) blocks.push(["Why it is N/A", `${g.reason}.`]);
+        else blocks.push(["Calculation", `(${signedPart(cell.v)} ÷ ${signedPart(g.base)} − 1) × 100 = ${quarterlyText(cell, part, fmt)}`, "text-emerald-300"]);
+        (cell.parts || []).flatMap((p) => p.parts || [p]).forEach((p) => filings.add(p.filing));
+      } else if (cell.v == null) blocks.push(["Why it is N/A", `${cell.reason}.`]);
+      else if (key === "eps") {
+        filings.add(cell.filing);
+        blocks.push(["Formula", cell.bondInterest || s.bank ? "(Profit of shareholders − interest on perpetual bonds) ÷ weighted average shares" : "Profit of shareholders ÷ weighted average shares", "text-indigo-300"]);
+        blocks.push(["Calculation", `${cell.bondInterest ? `(${signedPart(cell.profit)} − ${money(cell.bondInterest)})` : signedPart(cell.profit)} ÷ ${cell.shares.toLocaleString("en-US")} = ${quarterlyText(cell, part, fmt)}`, "text-emerald-300"]);
+        blocks.push(["Shares", dealText(`${cell.sharesBasis}. Page ${cell.page}, ${fileName(cell.filing)}`)]);
+      } else if (key.endsWith("Margin")) {
+        blocks.push(["Formula", `${key === "netMargin" ? "Net profit" : "EBITDA"} ÷ ${quarterlyLabel(s, "revenue").toLowerCase()} × 100`, "text-indigo-300"]);
+        blocks.push(["Calculation", `${signedPart(cell.top)} ÷ ${money(cell.revenue)} × 100 = ${quarterlyText(cell, part, fmt)}`, "text-emerald-300"]);
+        (s.rows.revenue[q].parts || []).forEach((p) => filings.add(p.filing));
+      } else if (key === "ebitda") {
+        const [a, b] = cell.parts;
+        blocks.push(["Formula", "Operating profit + depreciation and amortisation", "text-indigo-300"]);
+        blocks.push(["Calculation", `${signedPart(a.v)} + ${signedPart(b.v)} = ${signedPart(cell.v)}`, "text-emerald-300"]);
+        for (const p of cell.parts) {
+          if (p.parts.length === 1) blocks.push([p.name, from(p.parts[0])]);
+          else minus(p.parts).forEach(([h, t]) => blocks.push([`${p.name}, ${h}`, t]));
+        }
+      } else if (cell.basis === "Reported") {
+        reported = true;
+        blocks.push(["As filed", from(cell.parts[0])]);
+      } else {
+        const [a, b] = cell.parts;
+        blocks.push(["Formula", `${quarterName(a.period)} − ${quarterName(b.period)}`, "text-indigo-300"]);
+        blocks.push(["Calculation", `${signedPart(a.v)} − ${signedPart(b.v)} = ${signedPart(cell.v)}`, "text-emerald-300"]);
+        blocks.push(...minus(cell.parts));
+      }
+      if (part === "v" && cell.restated) blocks.push(["Restated", cell.basis === "Reported" ? "The company changed this figure in a later filing. The later figure is shown." : "The company changed at least one of these figures in a later filing. The later figures are used."]);
+      if (part === "v" && cell.beforeRestatement) blocks.push(["Before restatement", "The company later restated this full year but not its quarters, so this figure uses the original filings."]);
+      const mode = part === "qoq" ? ", change on previous quarter" : part === "yoy" ? ", change on same quarter last year" : "";
+      showSourceModal({
+        badge: reported ? "Reported" : "Calculated", reported, title: `${label}${mode}`,
+        subtitle: `${currentCompanyData.ticker} • ${quarterName(q)} • Displayed: ${quarterlyText(cell, part, fmt)}${part === "v" && fmt === "currency" && cell.v != null ? ` (${currCode()} millions)` : ""}`,
+        blocks, links: [...filings].map((f) => ({ label: `${f.slice(0, 4)} ${s.files[f].name}`, url: s.files[f].url })),
+      });
+    }
+
+    function downloadQuarterlyCsv() {
+      const s = quarterlyStore[currentCompanyData.ticker];
+      if (!s) return;
+      const line = (cells) => cells.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",");
+      const lines = [line([`Quarterly results (${currCode()} millions)`, ...s.quarters.map(quarterName)])];
+      for (const [key, part, fmt] of quarterlyRows(s)) {
+        if (!part) { lines.push(line([key, ...s.quarters.map(() => "")])); continue; }
+        lines.push(line([quarterlyLabel(s, key), ...s.quarters.map((q) => quarterlyText(s.rows[key][q], part, fmt))]));
+        if (part === "v" && fmt === "currency") lines.push(line([`${quarterlyLabel(s, key)}: basis`, ...s.quarters.map((q) => s.rows[key][q].v == null ? s.rows[key][q].reason : quarterlyTags(s.rows[key][q]).join(", ") || "Reported")]));
+      }
+      quarterlyNotes(s).forEach(([head, text]) => lines.push(line([head, dealText(text)])));
+      lines.push(line(["Source", "Financial statement filings on msx.om"]), line([EXPORT_DISCLAIMER]));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+      a.download = `${currentCompanyData.ticker}_Quarterly_${currCode()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
     }
 
     // ============================================================================
@@ -6410,6 +6587,7 @@
       const wrapped = {
         disclaimer: "Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.",
         data: currentCompanyData,
+        ...(quarterlyStore[currentCompanyData.ticker] ? { quarterly: quarterlyStore[currentCompanyData.ticker] } : {}),
       };
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(wrapped, null, 2));
       const a = document.createElement("a");
