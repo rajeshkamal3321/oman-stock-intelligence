@@ -500,6 +500,11 @@
      "label": "MSX listing decision",
      "date": "2024-12-12",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-2024.pdf"
+    },
+    "results": {
+     "label": "OQ Annual Report 2024",
+     "date": "2025-04-13",
+     "url": "https://assets.oq.com/-/media/oq/files/reports/english-oq-annual-report-2024---media_compressed.pdf"
     }
    },
    "facts": {
@@ -571,8 +576,11 @@
      "formula": "Offer price × shares offered"
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
+     "value": 2.1,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 14,
+     "note": "Stated by OQ, the parent company. The report prints no publication date, so the date shown is that of the file."
     },
     "priceRange": {
      "value": [
@@ -764,6 +772,11 @@
      "label": "MSX listing decision",
      "date": "2024-10-27",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/27102024-53-D-116-2024.pdf"
+    },
+    "results": {
+     "label": "OQEP offer price and demand announcement",
+     "date": "2024-10-17",
+     "url": "https://oqep.om/files/Price_and_Demand_EN.pdf"
     }
    },
    "facts": {
@@ -827,8 +840,11 @@
      "reason": "The final split between investor groups was not found on msx.om. At the full offer price the shares were worth OMR 780,000,000. Omani individuals paid 10% less"
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
+     "value": 2.7,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 1,
+     "note": "The company states about 2.7 times, including anchor investors, on demand of about OMR 2.1 billion. The 2024 annual report of its parent, OQ, states 2.4 times (PDF page 14)."
     },
     "priceRange": {
      "value": [

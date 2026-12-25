@@ -473,7 +473,11 @@ if (ipoStore.ipos.length < 9) throw new Error(`Publish check failed: only ${ipoS
 for (const o of ipoStore.ipos) {
   const bad = (why) => { throw new Error(`Publish check failed: IPO ${o.ticker}: ${why}.`); };
   const f = o.facts;
-  for (const doc of Object.values(o.docs)) if (!/^https:\/\/(www\.msx\.om\/MSM|fsa\.gov\.om\/)/i.test(doc.url)) bad(`${doc.label} is not on msx.om or fsa.gov.om`);
+  for (const [name, doc] of Object.entries(o.docs)) {
+    if (/^https:\/\/www\.msx\.om\/MSM/i.test(doc.url)) continue;
+    if (!/^https:\/\/(fsa\.gov\.om\/|oqep\.om\/files\/|assets\.oq\.com\/-\/media\/oq\/files\/)/.test(doc.url)) bad(`${doc.label} is not from an approved source`);
+    if (Object.entries(f).some(([k, x]) => k !== "subscription" && x.doc === name)) bad(`${doc.label} may only be the source of the subscription level`);
+  }
   for (const [k, x] of Object.entries(f)) {
     if (x.value == null ? !x.reason : x.basis === "Reported" ? !(o.docs[x.doc] && x.page) : !x.formula) bad(`${k} has no source, formula or reason`);
   }

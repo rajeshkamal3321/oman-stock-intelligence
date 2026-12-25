@@ -16,6 +16,9 @@ from corporate_actions import DONE, factor_since, share_steps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IPO_PATH = os.path.join(ROOT, "data", "ipos.json")
 INDEX_PATH = os.path.join(ROOT, "data", "indices.json")
+MSX_DOCS = "https://www.msx.om/MSM"
+# The regulator and the companies' own sites, for the subscription level only.
+SUBSCRIPTION_DOCS = ("https://fsa.gov.om/", "https://oqep.om/files/", "https://assets.oq.com/-/media/oq/files/")
 INDEX_URL = "https://www.msx.om/performance-chart-data.aspx?i="
 INDICES = ("MSX30", "MSXTR")  # price index, total return index
 HORIZONS = (("first", 0), ("1m", 1), ("6m", 6), ("1y", 12), ("latest", None))
@@ -173,9 +176,11 @@ def check(store, indices, action_store, details):
     for ipo in store["ipos"]:
         bad = lambda why: fails.append((ipo["ticker"], "ipo", why))
         facts, docs = ipo["facts"], ipo["docs"]
-        for d in docs.values():
-            if not d["url"].startswith(("https://www.msx.om/MSM", "https://fsa.gov.om/")) or not d.get("date"):
-                bad(f"{d['label']} is not a dated msx.om or fsa.gov.om document")
+        for name, d in docs.items():
+            if not d["url"].startswith((MSX_DOCS, *SUBSCRIPTION_DOCS)) or not d.get("date"):
+                bad(f"{d['label']} is not a dated document from an approved source")
+            elif not d["url"].startswith(MSX_DOCS) and any(f.get("doc") == name for k, f in facts.items() if k != "subscription"):
+                bad(f"{d['label']} may only be the source of the subscription level")
         for k in FACTS:
             f = facts.get(k)
             if not f or (f.get("value") is None and not f.get("reason")):

@@ -313,6 +313,16 @@ class IpoTracker(unittest.TestCase):
         self.assertEqual((r["1m"]["msx30"]["pct"], r["1m"]["msx30"]["startDate"]), (10.0, "2025-01-01"))
         self.assertEqual(r["1m"]["msxtr"]["pct"], 12.0)
 
+    def test_company_documents_support_only_the_subscription_level(self):
+        store = load("ipos")
+        self.assertEqual(self.fails(store), [])
+        o = next(o for o in store["ipos"] if o["ticker"] == "OQEP")
+        o["facts"]["offerPrice"]["doc"] = "results"
+        self.assertTrue(any("only be the source" in why for *_, why in self.fails(store)))
+        o["facts"]["offerPrice"]["doc"] = "listing"
+        o["docs"]["results"]["url"] = "https://example.com/a.pdf"
+        self.assertTrue(any("approved source" in why for *_, why in self.fails(store)))
+
     def test_period_that_has_not_passed_is_not_due(self):
         c = self.listing({"2025-01-02": 0.12, "2025-06-30": 0.2}, "2025-06-30")["closes"]
         self.assertEqual(c["6m"]["reason"], "Not due until 2025-07-02")
