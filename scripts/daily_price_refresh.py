@@ -31,6 +31,7 @@ import corporate_actions  # noqa: E402
 import ipo_tracker  # noqa: E402
 import market_home  # noqa: E402
 import quarterly  # noqa: E402
+import return_on_equity  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
     calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures,
@@ -326,6 +327,7 @@ def run_publish_checks(idx):
         fails += check_sector_figures(json.load(f), details)
     actions = corporate_actions.load_store()
     fails += corporate_actions.check(actions, details)
+    fails += return_on_equity.check(return_on_equity.load_store(), details)
     fails += quarterly.check_all(details)
     fails += market_home.check(market_home.load(), idx["companies"], details)
     fails += ipo_tracker.check(ipo_tracker.load(ipo_tracker.IPO_PATH), ipo_tracker.load(ipo_tracker.INDEX_PATH), actions, details)
@@ -394,6 +396,7 @@ def refresh():
     today_date = now_gst_dt.date()
     ipo_store = ipo_tracker.load(ipo_tracker.IPO_PATH)
     store = update_action_store(tickers, today_date, ipo_store)
+    roe_store = return_on_equity.load_store()
 
     market_days = set()
     for entry in idx["companies"]:
@@ -403,6 +406,7 @@ def refresh():
         path = os.path.join(ROOT, entry["dataFile"])
         d = json.load(open(path, encoding="utf-8"))
         corporate_actions.apply(d, store)
+        return_on_equity.apply(d, roe_store)
         sc = entry.setdefault("screener", {})
         st = d.get("statements") or {}
         ps = st.get("periods") or []

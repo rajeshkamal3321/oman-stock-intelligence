@@ -14,6 +14,7 @@ import daily_price_refresh as daily  # noqa: E402
 import ipo_tracker as ipo  # noqa: E402
 import market_home as market  # noqa: E402
 import quarterly  # noqa: E402
+import return_on_equity as roe  # noqa: E402
 import shared_calc as calc  # noqa: E402
 import sync_all_msx as sync  # noqa: E402
 
@@ -356,6 +357,66 @@ class IpoTracker(unittest.TestCase):
             store, _, _ = self.real()
             change(next(o for o in store["ipos"] if o["ticker"] == "OMIF"))
             self.assertTrue(self.fails(store))
+
+
+class ReturnOnEquity(unittest.TestCase):
+    @staticmethod
+    def company(net=100, equity=1000, total=1000, ytd=False):
+        rows = lambda **k: [{"key": key, "values": {"FY2025": v}} for key, v in k.items()]
+        period = {"key": "FY2025", "isYtd": ytd, "annualizeFactor": 1.3333}
+        return {"ticker": "TEST", "valuation": [{"label": "Return on Equity (FY2025)", "value": "99.0%"}, {"label": "Net Profit (FY2025)", "value": "x", "sub": "ROE: 99.0%"}],
+                "statements": {"periods": [period], "periodSources": {"FY2025": {"url": "https://www.msx.om/a.zip"}}, "incomeStatement": rows(netProfit=net),
+                               "balanceSheet": rows(equity=equity, totalEquity=total), "keyStats": rows(roe=99.0)}}
+
+    @staticmethod
+    def store(**entry):
+        base = {"profit": 60000, "line": "x", "pdf": "a.pdf", "page": 1, "url": "https://www.msx.om/a.zip"}
+        return {"companies": {"TEST": {"FY2025": {**base, **entry}}}}
+
+    def test_formula(self):
+        self.assertEqual(roe.return_on_equity(100, 1000), 10.0)
+        self.assertEqual(roe.return_on_equity(100, 1000, deduct=40), 6.0)
+        self.assertEqual(roe.return_on_equity(-50, 1000), -5.0)
+        self.assertEqual(roe.return_on_equity(50, 1000, annualise=2), 10.0)
+        self.assertIsNone(roe.return_on_equity(100, 0))
+        self.assertIsNone(roe.return_on_equity(100, -5))
+
+    def test_minorities_and_bondholders_are_left_out(self):
+        d = self.company(net=100000, equity=1000000, total=1500000)
+        roe.apply(d, self.store(deduct={"value": 10000, "line": "i", "pdf": "n.pdf", "page": 2}))
+        self.assertEqual(d["statements"]["keyStats"][0]["values"]["FY2025"], 5.0)
+        self.assertEqual([c["value"] if "Equity" in c["label"] else c["sub"] for c in d["valuation"]], ["5.0%", "ROE: 5.0%"])
+        roe.apply(d, self.store(equity=800000, equityWhy="bonds"))
+        self.assertEqual(d["statements"]["keyStats"][0]["values"]["FY2025"], 7.5)
+
+    def test_group_profit_is_never_used_when_minorities_exist(self):
+        d = self.company(net=100000, equity=1000000, total=1500000)
+        roe.apply(d, {"companies": {}})
+        self.assertIsNone(d["statements"]["keyStats"][0]["values"]["FY2025"])
+        self.assertEqual(d["valuation"][0]["value"], "N/A")
+        self.assertTrue(roe.check({"companies": {}}, {"TEST": d}))
+
+    def test_a_new_filing_stops_the_publish(self):
+        d, store = self.company(net=60500), self.store()
+        roe.apply(d, store)
+        self.assertEqual(roe.check(store, {"TEST": d}), [])
+        d["statements"]["periodSources"]["FY2025"]["url"] = "https://www.msx.om/new.zip"
+        self.assertTrue(roe.check(store, {"TEST": d}))
+
+    def test_wrong_card_and_wrong_unit_are_found(self):
+        d, store = self.company(net=60500), self.store()
+        roe.apply(d, store)
+        d["valuation"][0]["value"] = "7.0%"
+        self.assertTrue(any("card" in str(x) for x in roe.check(store, {"TEST": d})))
+        d = self.company(net=60)
+        roe.apply(d, store)
+        self.assertTrue(any("unit" in str(x) for x in roe.check(store, {"TEST": d})))
+
+    def test_not_meaningful_stays(self):
+        d = self.company()
+        d["valuation"][0].update(value="Not meaningful", sub="Raw 99.0% • why")
+        roe.apply(d, {"companies": {}})
+        self.assertEqual((d["valuation"][0]["value"], d["valuation"][0]["sub"]), ("Not meaningful", "Raw 10.0% • why"))
 
 
 class Quarterly(unittest.TestCase):

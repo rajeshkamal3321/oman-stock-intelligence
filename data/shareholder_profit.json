@@ -1,0 +1,1362 @@
+{
+ "_readme": "Profit for shareholders, interest on perpetual bonds and ordinary shareholders' equity, read from MSX filings, for companies with minority interests, perpetual bonds or preference shares. Used by scripts/return_on_equity.py. Each entry is tied to the filing in `url`; add new entries when new filings are published. A full sync does not touch this file.",
+ "companies": {
+  "ABOB": {
+   "FY2022": {
+    "profit": 33090000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_ABOB_IncomeStatement_10032024_36.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 9300000,
+     "line": "AT1 interest paid during the period",
+     "pdf": "6_ABOB_Notes_10032024_36.pdf",
+     "page": 38
+    }
+   },
+   "FY2023": {
+    "profit": 36452000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_ABOB_IncomeStatement_10032024_36.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 11175000,
+     "line": "AT1 interest paid during the period",
+     "pdf": "6_ABOB_Notes_10032024_36.pdf",
+     "page": 38
+    }
+   },
+   "FY2024": {
+    "profit": 41662000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ABOB_IncomeStatement_04032026_10_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 12220000,
+     "line": "AT1 interest paid during the period",
+     "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+     "page": 37
+    }
+   },
+   "FY2025": {
+    "profit": 46322000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ABOB_IncomeStatement_04032026_10_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 13543000,
+     "line": "AT1 interest paid during the period",
+     "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+     "page": 37
+    }
+   },
+   "Q26_CUR": {
+    "profit": 36540000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_ABOB_IncomeStatement_29102026_35.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 9745000,
+     "line": "AT1 interest paid during the period",
+     "pdf": "6_ABOB_Notes_29102026_35.pdf",
+     "page": 13
+    }
+   }
+  },
+  "AJSS": {
+   "FY2022": {
+    "profit": 1614682.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_AJSS_IncomeStatement_02032024_30.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AJSS_2023_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "FY2023": {
+    "profit": 2285982.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_AJSS_IncomeStatement_02032024_30.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AJSS_2023_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "FY2024": {
+    "profit": 966814.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_AJSS_IncomeStatement_18022026_57.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AJSS_2025_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "FY2025": {
+    "profit": 849450.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_AJSS_IncomeStatement_18022026_57.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AJSS_2025_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "Q26_CUR": {
+    "profit": 1657401.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_AJSS_IncomeStatement_11112026_54.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AJSS_2026_Q3%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   }
+  },
+  "ASCO": {
+   "FY2023": {
+    "profit": 34976765.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ASCO_IncomeStatement_16032025_34_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ASCO_2024_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 47058000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ASCO_IncomeStatement_24022026_27.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ASCO_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 57280000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ASCO_IncomeStatement_24022026_27.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ASCO_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 67403000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ASCO_IncomeStatement_09112026_1.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ASCO_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "ATMI": {
+   "FY2023": {
+    "profit": 4114392.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ATMI_IncomeStatement_13022024_21_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ATMI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 7131223.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ATMI_IncomeStatement_17022026_56.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ATMI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 9772575.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ATMI_IncomeStatement_17022026_56.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ATMI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 6411730.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ATMI_IncomeStatement_28102026_8.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ATMI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "BACS": {
+   "FY2025": {
+    "profit": 735268.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BACS_IncomeStatement_11112025_49.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 1069304.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2026_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "BKDB": {
+   "FY2022": {
+    "profit": 34173000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_BKDB_IncomeStatement_10032024_53.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 9375600,
+     "line": "Additional Tier 1 coupon",
+     "pdf": "6_BKDB_Notes_10032024_53.pdf",
+     "page": 63
+    }
+   },
+   "FY2023": {
+    "profit": 38758000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_BKDB_IncomeStatement_10032024_53.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 10796750,
+     "line": "Additional Tier 1 coupon",
+     "pdf": "6_BKDB_Notes_10032024_53.pdf",
+     "page": 63
+    }
+   },
+   "FY2024": {
+    "profit": 43609000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_BKDB_IncomeStatement_04032026_22_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 10625281,
+     "line": "Additional Tier 1 coupon",
+     "pdf": "6_BKDB_Notes_04032026_22_U.pdf",
+     "page": 75
+    }
+   },
+   "FY2025": {
+    "profit": 51051000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_BKDB_IncomeStatement_04032026_22_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 10580908,
+     "line": "Additional Tier 1 coupon",
+     "pdf": "6_BKDB_Notes_04032026_22_U.pdf",
+     "page": 75
+    }
+   },
+   "Q26_CUR": {
+    "profit": 38851000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_BKDB_IncomeStatement_26102026_55.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKDB_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 9192000,
+     "line": "Additional Tier 1 coupon",
+     "pdf": "6_BKDB_Notes_26102026_55.pdf",
+     "page": 41
+    }
+   }
+  },
+  "BKMB": {
+   "FY2022": {
+    "profit": 200753000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKMB_IncomeStatement_03032024_30.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 7150000,
+     "line": "Interest on perpetual Tier 1 capital",
+     "pdf": "6_BKMB_Notes_03032024_30.pdf",
+     "page": 40
+    }
+   },
+   "FY2023": {
+    "profit": 212446000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKMB_IncomeStatement_03032024_30.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 23101000,
+     "line": "Interest on perpetual Tier 1 capital",
+     "pdf": "6_BKMB_Notes_03032024_30.pdf",
+     "page": 40
+    }
+   },
+   "FY2024": {
+    "profit": 225580000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKMB_IncomeStatement_02032026_6_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 23621000,
+     "line": "Interest on perpetual Tier 1 capital",
+     "pdf": "6_BKMB_Notes_02032026_6_U.pdf",
+     "page": 46
+    }
+   },
+   "FY2025": {
+    "profit": 255535000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKMB_IncomeStatement_02032026_6_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 24011000,
+     "line": "Interest on perpetual Tier 1 capital",
+     "pdf": "6_BKMB_Notes_02032026_6_U.pdf",
+     "page": 46
+    }
+   },
+   "Q26_CUR": {
+    "profit": 209183000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKMB_IncomeStatement_27102026_46.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 11929000,
+     "line": "Interest on perpetual Tier 1 capital",
+     "pdf": "6_BKMB_Notes_27102026_46.pdf",
+     "page": 19
+    }
+   }
+  },
+  "BKNZ": {
+   "FY2024": {
+    "profit": 18111000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKNZ_IncomeStatement_11032026_44_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 267000,
+     "line": "Profit on mandatory convertible sukuk",
+     "pdf": "6_BKNZ_Notes_11032026_44_U.pdf",
+     "page": 35
+    }
+   },
+   "FY2025": {
+    "profit": 20051000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKNZ_IncomeStatement_11032026_44_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 958000,
+     "line": "Profit on mandatory convertible sukuk",
+     "pdf": "6_BKNZ_Notes_11032026_44_U.pdf",
+     "page": 35
+    }
+   },
+   "Q26_CUR": {
+    "profit": 7045000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKNZ_IncomeStatement_29102026_33.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 1077000,
+     "line": "Profit on mandatory convertible sukuk",
+     "pdf": "6_BKNZ_Notes_29102026_33.pdf",
+     "page": 8
+    }
+   }
+  },
+  "BKSB": {
+   "FY2022": {
+    "profit": 34878000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKSB_IncomeStatement_14032024_38_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 15250000,
+     "line": "Interest paid on perpetual Tier 1 securities",
+     "pdf": "6_BKSB_Notes_14032024_38_U.pdf",
+     "page": 41
+    }
+   },
+   "FY2023": {
+    "profit": 70335000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKSB_IncomeStatement_14032024_38_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 7500000,
+     "line": "Interest paid on perpetual Tier 1 securities",
+     "pdf": "6_BKSB_Notes_14032024_38_U.pdf",
+     "page": 41
+    }
+   },
+   "FY2024": {
+    "profit": 100181000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_BKSB_IncomeStatement_17032026_27.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 3740000,
+     "line": "Interest paid on perpetual Tier 1 securities",
+     "pdf": "6_BKSB_Notes_17032026_27.pdf",
+     "page": 42
+    }
+   },
+   "FY2025": {
+    "profit": 100467000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKSB_IncomeStatement_17032026_27.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 213000,
+     "line": "Issue expense on perpetual AT1 securities (no interest was paid in 2025)",
+     "pdf": "6_BKSB_Notes_17032026_27.pdf",
+     "page": 42
+    }
+   },
+   "Q26_CUR": {
+    "profit": 77637000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_BKSB_IncomeStatement_29102026_53.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 13500000,
+     "line": "Interest paid on perpetual Tier 1 securities",
+     "pdf": "6_BKSB_Notes_29102026_53.pdf",
+     "page": 20
+    }
+   }
+  },
+  "DBIH": {
+   "FY2022": {
+    "profit": -170035.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DBIH_IncomeStatement_27022024_39.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": -187932.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DBIH_IncomeStatement_27022024_39.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": -116128.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DBIH_IncomeStatement_02032026_33_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": -72714.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DBIH_IncomeStatement_02032026_33_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 71792.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DBIH_IncomeStatement_05112026_51.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "DFIN": {
+   "FY2022": {
+    "profit": -2755000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DFIN_IncomeStatement_17032024_8.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": -315000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DFIN_IncomeStatement_17032024_8.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": -4093000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DFIN_IncomeStatement_03032026_20_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 290000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DFIN_IncomeStatement_03032026_20_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "DIDI": {
+   "FY2025": {
+    "profit": 18335966.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DIDI_IncomeStatement_31032026_10.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DIDI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 17053366.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_DIDI_IncomeStatement_14112026_40.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DIDI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "equity": 155327484,
+    "equityWhy": "The filing's shareholders' equity includes perpetual bonds of OMR 26,429,469, which are left out.",
+    "note": "The filing shows no coupon paid on the perpetual bonds issued in May 2026, so none is deducted."
+   }
+  },
+  "FINC": {
+   "Q26_CUR": {
+    "profit": 3270.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_FINC_IncomeStatement_26102026_4.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/FINC_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "GECS": {
+   "FY2022": {
+    "profit": 1304000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GECS_IncomeStatement_13032024_26.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GECS_2023_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "FY2023": {
+    "profit": 168000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GECS_IncomeStatement_13032024_26.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GECS_2023_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "FY2024": {
+    "profit": -3857000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GECS_IncomeStatement_12032026_13.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GECS_2025_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "FY2025": {
+    "profit": 5198000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GECS_IncomeStatement_12032026_13.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GECS_2025_Yearly%20%28Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   },
+   "Q26_CUR": {
+    "profit": 3846000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GECS_IncomeStatement_11112026_32.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GECS_2026_Q3%20%28Un-Audited%29_e.zip",
+    "note": "Includes preference shareholders in both profit and equity, as the filing's EPS note does."
+   }
+  },
+  "GFIC": {
+   "FY2022": {
+    "profit": 622363.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GFIC_IncomeStatement_14032024_10.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 1566724.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GFIC_IncomeStatement_14032024_10.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 5279894.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GFIC_IncomeStatement_05032026_38_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 9142325.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GFIC_IncomeStatement_05032026_38_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 9023712.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GFIC_IncomeStatement_15112026_42.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "GICI": {
+   "Q26_CUR": {
+    "profit": 48412.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GICI_2026_Q2%20%28Un-Audited%29_e.zip",
+    "note": "Six months to 30 June 2026. The income statement on this page shows the second quarter only."
+   }
+  },
+  "LIVA": {
+   "FY2022": {
+    "profit": 3296674,
+    "line": "Profit attributable to equity holders of the Parent Company",
+    "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 5760637,
+    "line": "Profit attributable to equity holders of the Parent Company",
+    "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": -6620806.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_LIVA_IncomeStatement_26022026_0.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 12770126.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_LIVA_IncomeStatement_26022026_0.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 7105441.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_LIVA_IncomeStatement_08112026_15.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "NBOB": {
+   "FY2022": {
+    "profit": 48211000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NBOB_IncomeStatement_12032024_59.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 9240000,
+     "line": "Interest on Tier 1 perpetual bond",
+     "pdf": "6_NBOB_Notes_12032024_59.pdf",
+     "page": 53
+    }
+   },
+   "FY2023": {
+    "profit": 58029000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NBOB_IncomeStatement_12032024_59.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 12725000,
+     "line": "Interest on Tier 1 perpetual bond",
+     "pdf": "6_NBOB_Notes_12032024_59.pdf",
+     "page": 53
+    }
+   },
+   "FY2024": {
+    "profit": 63063000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NBOB_IncomeStatement_08032026_48.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 12725000,
+     "line": "Interest on Tier 1 perpetual bond",
+     "pdf": "6_NBOB_Notes_08032026_48.pdf",
+     "page": 48
+    }
+   },
+   "FY2025": {
+    "profit": 70207000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NBOB_IncomeStatement_08032026_48.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 16634000,
+     "line": "Interest on Tier 1 perpetual bond",
+     "pdf": "6_NBOB_Notes_08032026_48.pdf",
+     "page": 48
+    }
+   },
+   "Q26_CUR": {
+    "profit": 57575000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NBOB_IncomeStatement_01112026_50_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 14056000,
+     "line": "Interest on Tier 1 perpetual bond",
+     "pdf": "6_NBOB_Notes_01112026_50_U.pdf",
+     "page": 17
+    }
+   }
+  },
+  "NFCI": {
+   "FY2022": {
+    "profit": 10134000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_NFCI_IncomeStatement_13032024_8.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 1456000,
+     "line": "Interest on perpetual bonds",
+     "pdf": "6_NFCI_Notes_13032024_8.pdf",
+     "page": 29
+    }
+   },
+   "FY2023": {
+    "profit": 11106000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_NFCI_IncomeStatement_13032024_8.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 722000,
+     "line": "Interest on perpetual bonds",
+     "pdf": "6_NFCI_Notes_13032024_8.pdf",
+     "page": 29
+    }
+   },
+   "FY2024": {
+    "profit": 12114000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_NFCI_IncomeStatement_12032026_40.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 1360000,
+     "line": "Interest on perpetual bonds",
+     "pdf": "6_NFCI_Notes_12032026_40.pdf",
+     "page": 29
+    }
+   },
+   "FY2025": {
+    "profit": 15210000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_NFCI_IncomeStatement_12032026_40.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 2713000,
+     "line": "Interest on perpetual bonds",
+     "pdf": "6_NFCI_Notes_12032026_40.pdf",
+     "page": 29
+    }
+   },
+   "Q26_CUR": {
+    "profit": 12689000.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_NFCI_IncomeStatement_28102026_6.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 2713000,
+     "line": "Interest on perpetual bonds",
+     "pdf": "6_NFCI_Notes_28102026_6.pdf",
+     "page": 3
+    }
+   }
+  },
+  "NGCI": {
+   "FY2022": {
+    "profit": 465876.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NGCI_IncomeStatement_04032024_49.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NGCI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": -270196.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NGCI_IncomeStatement_04032024_49.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NGCI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 12328.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NGCI_IncomeStatement_03032026_40_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NGCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": -790657.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NGCI_IncomeStatement_03032026_40_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NGCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 625103.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NGCI_IncomeStatement_01112026_33.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NGCI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "NMWI": {
+   "FY2024": {
+    "profit": -3462978.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_NMWI_IncomeStatement_17032026_38.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NMWI_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "OAB": {
+   "FY2022": {
+    "profit": 16181000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OAB_IncomeStatement_10032024_26.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 10787000,
+     "line": "Interest distribution of perpetual Tier 1 bonds and issuance cost",
+     "pdf": "6_OAB_Notes_10032024_26.pdf",
+     "page": 45
+    }
+   },
+   "FY2023": {
+    "profit": 20555000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OAB_IncomeStatement_10032024_26.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 10712000,
+     "line": "Interest distribution of perpetual Tier 1 bonds and issuance cost",
+     "pdf": "6_OAB_Notes_10032024_26.pdf",
+     "page": 45
+    }
+   },
+   "FY2024": {
+    "profit": 30439000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OAB_IncomeStatement_08032026_44.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 10900000,
+     "line": "Interest distribution of perpetual Tier 1 bonds and issuance cost",
+     "pdf": "6_OAB_Notes_08032026_44.pdf",
+     "page": 50
+    }
+   },
+   "FY2025": {
+    "profit": 34352000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OAB_IncomeStatement_08032026_44.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 13390000,
+     "line": "Interest distribution of perpetual Tier 1 bonds and issuance cost",
+     "pdf": "6_OAB_Notes_08032026_44.pdf",
+     "page": 50
+    }
+   },
+   "Q26_CUR": {
+    "profit": 28167000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OAB_IncomeStatement_09112026_42.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 7551000,
+     "line": "Interest distribution of perpetual Tier 1 bonds and issuance cost",
+     "pdf": "6_OAB_Notes_09112026_42.pdf",
+     "page": 17
+    }
+   }
+  },
+  "OCHL": {
+   "FY2022": {
+    "profit": 3919497.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OCHL_IncomeStatement_29022024_54.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OCHL_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 1968036.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OCHL_IncomeStatement_29022024_54.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OCHL_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 1529770.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OCHL_IncomeStatement_26022026_51.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OCHL_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 1153529.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OCHL_IncomeStatement_26022026_51.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OCHL_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": -683023.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OCHL_IncomeStatement_03112026_33.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OCHL_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "OEIO": {
+   "FY2022": {
+    "profit": 2084274.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OEIO_IncomeStatement_12032024_40_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 179933.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OEIO_IncomeStatement_12032024_40_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": -1608405.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OEIO_IncomeStatement_12112026_50.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2026_Q2%20%28Reviewed%29_e.zip"
+   }
+  },
+  "OFMI": {
+   "FY2022": {
+    "profit": 2008275.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OFMI_IncomeStatement_17042024_43_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 1781965.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OFMI_IncomeStatement_17042024_43_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 7559815.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OFMI_IncomeStatement_04032026_42.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 8600814.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OFMI_IncomeStatement_04032026_42.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 8409053.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OFMI_IncomeStatement_10112026_50.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "OMVS": {
+   "FY2022": {
+    "profit": 49813000,
+    "line": "Profit for the year attributable to equity holders of the Parent Company",
+    "pdf": "3_OMVS_IncomeStatement_07042024_24.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OMVS_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 7823000,
+     "line": "Perpetual interest / expense",
+     "pdf": "6_OMVS_Notes_07042024_24.pdf",
+     "page": 62
+    },
+    "equity": 240319000,
+    "equityWhy": "The filing's shareholders' equity includes perpetual bonds of OMR 111,631,000, which are left out."
+   },
+   "FY2023": {
+    "profit": 40122000,
+    "line": "Profit for the year attributable to equity holders of the Parent Company",
+    "pdf": "3_OMVS_IncomeStatement_07042024_24.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OMVS_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 7344000,
+     "line": "Perpetual interest / expense",
+     "pdf": "6_OMVS_Notes_07042024_24.pdf",
+     "page": 62
+    },
+    "equity": 193411000,
+    "equityWhy": "The filing's shareholders' equity includes perpetual bonds of OMR 113,761,000, which are left out."
+   },
+   "FY2024": {
+    "profit": 37160000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OMVS_IncomeStatement_12032026_20.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OMVS_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 6605000,
+     "line": "Perpetual interest / expense",
+     "pdf": "6_OMVS_Notes_12032026_20.pdf",
+     "page": 55
+    },
+    "equity": 211438000,
+    "equityWhy": "The filing's shareholders' equity includes perpetual bonds of OMR 110,720,000, which are left out."
+   },
+   "FY2025": {
+    "profit": 40240000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OMVS_IncomeStatement_12032026_20.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OMVS_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 6397000,
+     "line": "Perpetual interest / expense",
+     "pdf": "6_OMVS_Notes_12032026_20.pdf",
+     "page": 55
+    },
+    "equity": 219462000,
+    "equityWhy": "The filing's shareholders' equity includes perpetual bonds of OMR 116,720,000, which are left out."
+   },
+   "Q26_CUR": {
+    "profit": 32100000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OMVS_IncomeStatement_12112026_27.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OMVS_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 4112000,
+     "line": "Perpetual interest / expense",
+     "pdf": "6_OMVS_Notes_12112026_27.pdf",
+     "page": 18
+    },
+    "equity": 252425000,
+    "equityWhy": "The filing's shareholders' equity includes perpetual bonds of OMR 110,720,000, which are left out."
+   }
+  },
+  "ONES": {
+   "FY2022": {
+    "profit": 2167731.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ONES_IncomeStatement_27022024_45.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ONES_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 2387179.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ONES_IncomeStatement_27022024_45.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ONES_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 2612492.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ONES_IncomeStatement_24022026_59.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ONES_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 2733317.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ONES_IncomeStatement_24022026_59.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ONES_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 2057363.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ONES_IncomeStatement_31102026_55.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ONES_2026_Q3%20%28Reviewed%29_e.zip"
+   }
+  },
+  "OQEP": {
+   "FY2022": {
+    "url": null,
+    "reason": "The split between shareholders and minority interests is not in the filings held"
+   },
+   "FY2023": {
+    "profit": 620172000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OQEP_IncomeStatement_27022025_52_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQEP_2024_Yearly%20%28Audited%29_e.zip",
+    "equity": 1299627000,
+    "equityWhy": "The balance sheet figure on this page is total equity, which includes minority interests."
+   },
+   "FY2024": {
+    "profit": 321335000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OQEP_IncomeStatement_24022026_17.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQEP_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "ORDS": {
+   "FY2022": {
+    "profit": 19101000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ORDS_IncomeStatement_13022024_19_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORDS_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 10692000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ORDS_IncomeStatement_13022024_19_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORDS_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 11733000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ORDS_IncomeStatement_26022026_50_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORDS_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 833000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ORDS_IncomeStatement_26022026_50_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORDS_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 12612000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_ORDS_IncomeStatement_22102026_49_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORDS_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "OTEL": {
+   "FY2022": {
+    "profit": 91316000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OTEL_IncomeStatement_13032024_44_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OTEL_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 74792000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OTEL_IncomeStatement_13032024_44_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OTEL_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 54153000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OTEL_IncomeStatement_03032026_28.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OTEL_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 88423000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OTEL_IncomeStatement_03032026_28.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OTEL_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 84749000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OTEL_IncomeStatement_15112026_11_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OTEL_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "RCCI": {
+   "FY2022": {
+    "profit": -97641783.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RCCI_IncomeStatement_05032024_38.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RCCI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": -5174592.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RCCI_IncomeStatement_05032024_38.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RCCI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": -12958436.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RCCI_IncomeStatement_16032026_33_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RCCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": -15975465.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RCCI_IncomeStatement_16032026_33_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RCCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 3056663.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RCCI_IncomeStatement_31102026_35.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RCCI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "RNSS": {
+   "FY2022": {
+    "profit": 11378000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RNSS_IncomeStatement_05032024_44.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RNSS_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 12480000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RNSS_IncomeStatement_05032024_44.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RNSS_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 10436000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RNSS_IncomeStatement_19022026_2.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RNSS_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 6539000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RNSS_IncomeStatement_19022026_2.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RNSS_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 3260000.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_RNSS_IncomeStatement_02112026_5.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/RNSS_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "TFCI": {
+   "FY2024": {
+    "profit": 5525618.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TFCI_IncomeStatement_14032026_50.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 312500,
+     "line": "Increase (decrease) through other changes, equity: interest of 7.5% on perpetual bonds",
+     "pdf": "5_TFCI_StockHolderEquity_14032026_50.pdf",
+     "page": 1
+    },
+    "note": "The filing's EPS note does not deduct this interest, so ROE is lower than EPS suggests."
+   },
+   "FY2025": {
+    "profit": 4169799.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TFCI_IncomeStatement_14032026_50.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 1875000,
+     "line": "Increase (decrease) through other changes, equity: interest of 7.5% on perpetual bonds",
+     "pdf": "5_TFCI_StockHolderEquity_14032026_50.pdf",
+     "page": 1
+    },
+    "note": "The filing's EPS note does not deduct this interest, so ROE is lower than EPS suggests."
+   },
+   "Q26_CUR": {
+    "profit": 2225319.0,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TFCI_IncomeStatement_29102026_4.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 927452,
+     "line": "Increase (decrease) through other changes, equity: interest of 7.5% on perpetual bonds",
+     "pdf": "5_TFCI_StockHolderEquity_29102026_4.pdf",
+     "page": 1
+    },
+    "note": "The filing's EPS note does not deduct this interest, so ROE is lower than EPS suggests."
+   }
+  },
+  "VOES": {
+   "FY2022": {
+    "profit": -1460924.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_VOES_IncomeStatement_03032024_21.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": 816510.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_VOES_IncomeStatement_03032024_21.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 5281005.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_VOES_IncomeStatement_08032026_39_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2025": {
+    "profit": 12191941.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_VOES_IncomeStatement_08032026_39_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "profit": 8512245.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_VOES_IncomeStatement_01112026_22.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  }
+ }
+}
