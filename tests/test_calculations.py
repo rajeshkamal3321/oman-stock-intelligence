@@ -486,23 +486,87 @@ class Quarterly(unittest.TestCase):
 
     def test_quarter_order_and_periods(self):
         self.assertEqual([quarterly.before("2026-Q1", n) for n in (0, 1, 4, 5)], ["2026-Q1", "2025-Q4", "2025-Q1", "2024-Q4"])
-        cols = quarterly.columns(quarterly.date_ranges("01/01/2025-30/09/2025 01/01/2026-30/09/2026 01/07/2025-30/09/2025 01/07/2026-30/09/2026"))
-        self.assertEqual([quarterly.period_of(c) for c in cols], ["2026-Q3", "2025-Q3", "2026-9M", "2025-9M"])
-        split = quarterly.date_ranges("Income | -01/07/2026 | -01/01/2026\n30/09/2026 | 30/09/2026")
-        self.assertEqual([quarterly.period_of(c) for c in quarterly.columns(split)], ["2026-Q3", "2026-9M"])
+        self.assertEqual(quarterly.period_of(("2026-07-01", "2026-09-30")), "2026-Q3")
+        self.assertEqual(quarterly.period_of(("2025-01-01", "2025-09-30")), "2025-9M")
         with self.assertRaises(ValueError):
             quarterly.period_of(("2025-04-01", "2026-03-31"))
 
-    def test_parent_company_columns_are_skipped(self):
-        cols = [("2026-07-01", "2026-09-30"), ("2025-07-01", "2025-09-30")]
-        self.assertEqual(list(quarterly.pick("Revenue | 10 1 (20) 2", "revenue", cols, True)[0].values()), [10, -20])
-        self.assertIsNone(quarterly.pick("Revenue 10 1 20", "revenue", cols, True))  # a missing figure is never guessed
+    @staticmethod
+    def page(*lines):
+        """Words with positions, as read from a statement: [(y, [(text, right edge), ...]), ...]."""
+        return [[[text, right - 5, right, y] for y, words in lines for text, right in words]]
 
-    def test_repeated_depreciation_line_counts_once(self):
-        line = "Depreciation and amortisation 5 4\n"
-        text = "Revenue 1 1\nAnalysis of Income\n01/01/2026-31/03/2026 01/01/2025-31/03/2025\nCOST OF SALES\n" + line + "GENERAL AND ADMINISTRATIVE EXPENSES\n" + line + "#### PAGE 2\nSOME COMPANY\n" + line
-        got = quarterly.depreciation(text, quarterly.columns(quarterly.date_ranges(text)), False)
-        self.assertEqual(list(got[0].values()), [10, 8])
+    def test_figures_belong_to_the_date_above_them(self):
+        head = (90, [("01/07/2025-30/09/2025", 300), ("01/07/2026-30/09/2026", 200)])
+        tabs = quarterly.tables(self.page(head, (80, [("Revenue", 50), ("20", 300), ("10", 200)])))
+        self.assertEqual(quarterly.line_of(tabs, "revenue")[0], {"2026-Q3": 10, "2025-Q3": 20})
+        # one figure missing: the other still belongs to its own date
+        tabs = quarterly.tables(self.page(head, (80, [("Revenue", 50), ("(20)", 300)])))
+        self.assertEqual(quarterly.line_of(tabs, "revenue")[0], {"2025-Q3": -20})
+
+    def test_header_on_two_lines_and_table_over_two_pages(self):
+        one = self.page((90, [("-01/07/2026", 200), ("-01/01/2026", 300)]), (85, [("30/09/2026", 200), ("30/09/2026", 300)]))
+        two = self.page((90, [("Revenue", 50), ("10", 200), ("30", 300)]))
+        self.assertEqual(quarterly.line_of(quarterly.tables(one + two), "revenue")[0], {"2026-Q3": 10, "2026-9M": 30})
+
+    def test_parent_company_columns_are_skipped(self):
+        d = "01/07/2026-30/09/2026"
+        lines = [(95, [("Consolidated", 200), ("Standalone", 300)]), (90, [(d, 200), (d, 300)]), (80, [("Revenue", 50), ("10", 200), ("1", 300)])]
+        self.assertEqual(quarterly.line_of(quarterly.tables(self.page(*lines)), "revenue")[0], {"2026-Q3": 10})
+        lines[2] = (80, [("Revenue", 50), ("1", 300)])
+        self.assertIsNone(quarterly.line_of(quarterly.tables(self.page(*lines)), "revenue"))  # a missing group figure is never guessed
+
+    def test_quarters_that_contradict_the_filed_total_are_not_shown(self):
+        x = lambda v: {"first": {"v": v, "line": "Revenue", "page": 1, "pdf": "x", "filing": "2025-Q2"}}
+        make = lambda q1: quarterly.Builder({"files": {"2025-Q2": {"unit": 1}}, "filed": {"revenue": {"2025-Q1": x(q1), "2025-Q2": x(100), "2025-H1": x(200)}}}, {})
+        self.assertEqual(make(103).options("revenue", "2025-Q1")[0]["v"], 103)  # within 5%: shown, with a note
+        self.assertEqual(make(150).options("revenue", "2025-Q1"), [])
+        self.assertIn("OMR 50", make(150).missing("revenue", "2025-Q2"))
+        self.assertEqual([m[:3] for m in quarterly.mismatches(make(103), [])], [("revenue", "2025-H1", 3)])
+
+    def test_share_counts_follow_the_share_capital(self):
+        day = lambda v: {"v": v, "filing": "2026-Q3", "page": 1}
+        store = {"filed": {"revenue": {f"2026-Q{n}": {} for n in (1, 2, 3)}}, "capital": {"2025-12-31": day(100), "2026-03-31": day(110), "2026-06-30": day(110), "2026-09-30": day(110)}}
+        bonus = [{"type": "bonus", "status": "Paid", "factor": 1.1, "exDate": "2026-03-10"}]
+        count = lambda notes, actions: {q: s["value"] for q, s in quarterly.share_counts(store, notes, {"sharesOutRaw": 1100}, actions).items() if q > "2026"}
+        self.assertEqual(count({}, bonus), {"2026-Q1": 1100, "2026-Q2": 1100, "2026-Q3": 1100})
+        self.assertEqual(count({}, []), {"2026-Q1": None, "2026-Q2": 1100, "2026-Q3": 1100})  # new shares for cash: no average is guessed
+        # Shares issued after the latest balance sheet belong to no quarter yet
+        rights = [{"type": "rights", "status": "Completed", "effectiveDate": "2026-11-30"}]
+        self.assertEqual(set(count({}, bonus + rights).values()), {None})
+        self.assertEqual(count({"issued": {"value": 900, "why": "x"}}, bonus + rights)["2026-Q3"], 900)
+        bonds = {"bonds": {"2026-Q2": {"interest": 7, "basis": "x", "filing": "2026-Q2", "page": 2}}}
+        got = quarterly.share_counts(store, bonds, {"sharesOutRaw": 1100}, bonus)
+        self.assertEqual((got["2026-Q2"]["bondInterest"], got["2026-Q3"]["value"]), (7, None))
+
+    def test_unavailable_quarter_has_a_reason_for_every_cell(self):
+        filed = {m: {p: {"first": {"v": v * k, "filing": p, "line": m, "page": 1, "pdf": "x.pdf"}} for p, v in
+                     {"2025-Q1": 100, "2025-Q2": 100, "2025-H1": 300, "2025-Q3": 100, "2025-9M": 400, "2025-FY": 500}.items()}
+                 for m, k in (("revenue", 10), ("opProfit", 1), ("da", 1), ("netProfit", 1), ("attributable", 1), ("cfo", 1))}
+        store = {"filed": filed, "files": {"2025-FY": {"unit": 1}}}
+        rows = quarterly.build(store, {}, False)["rows"]
+        self.assertIsNone(rows["netProfit"]["2025-Q2"]["v"])  # 100 + 100 is far from the filed 300
+        self.assertEqual(rows["netProfit"]["2025-Q4"]["v"], 100)
+        for metric in ("revenue", "ebitda", "netProfit", "attributable"):
+            for q, cell in rows[metric].items():
+                for change in ("qoq", "yoy"):
+                    self.assertTrue(cell[change]["pct"] is not None or cell[change]["reason"], f"{metric} {q} {change}")
+        self.assertIn("differ from the filed", rows["netMargin"]["2025-Q2"]["reason"])
+
+    def test_later_comparative_that_misses_its_own_total_is_set_aside(self):
+        for period, first, later in (("2025-Q1", 100, 100), ("2025-Q2", 100, 140), ("2025-H1", 200, 200)):
+            for slot, v in (("first", first), ("later", later)):
+                self.metric[period][slot]["v"] = v
+        b = self.builder({"changes": [], "shares": {}})
+        self.assertEqual(b.options("revenue", "2025-Q2")[0]["v"], 100)
+        self.assertNotIn(("revenue", "2025-Q2"), b.contradicted)
+        self.metric["2025-H1"]["later"]["v"] = 240  # a real restatement: the new total fits the new quarter
+        self.assertEqual(self.builder({"changes": [], "shares": {}}).options("revenue", "2025-Q2")[0]["v"], 140)
+
+    def test_first_quarter_without_its_own_filing(self):
+        del self.metric["2025-Q1"]
+        x = self.builder().options("revenue", "2025-Q1")[0]
+        self.assertEqual((x["v"], x["basis"], [p["period"] for p in x["parts"]]), (110, "Calculated", ["2025-H1", "2025-Q2"]))
 
     def test_eps_deducts_bond_interest(self):
         b = self.builder({"shares": {"2025-Q4": {"value": 100, "bondInterest": 20, "basis": "x", "filing": "2025-FY", "page": 1}}})
@@ -510,19 +574,32 @@ class Quarterly(unittest.TestCase):
         self.assertIsNone(quarterly.eps(b, "2025-Q3", {"v": 120, "restated": False})["v"])
 
     def test_published_quarters_pass_and_errors_are_caught(self):
-        notes = quarterly.load_notes()
+        notes, actions = quarterly.load_notes(), quarterly.load_actions()
         with open(os.path.join(ROOT, "data", "quarterly_list.json"), encoding="utf-8") as f:
             tickers = json.load(f)
-        self.assertGreaterEqual(len(tickers), 5)
+        self.assertGreaterEqual(len(tickers), 60)
         for t in tickers:
             store, company = load(f"quarterly/{t}"), load(t)
-            self.assertEqual(quarterly.check(store, notes[t], company), [])
+            check = lambda s: quarterly.check(s, notes.get(t, {}), company, actions.get(t, []))
+            self.assertEqual(check(store), [])
             broken = copy.deepcopy(store)
-            broken["rows"]["netProfit"][store["quarters"][0]]["v"] += 5000
-            self.assertTrue(quarterly.check(broken, notes[t], company))
+            cell = broken["rows"]["netProfit"][store["quarters"][0]]
+            cell["v"] = (cell["v"] or 0) + 5000
+            self.assertTrue(check(broken))
+            if "2025-FY" not in store["filed"]["netProfit"]:
+                continue  # OMIF listed in 2026
             broken = copy.deepcopy(store)
             broken["filed"]["netProfit"]["2025-FY"]["first"]["v"] += 5e6
-            self.assertTrue(any("company page" in f[2] for f in quarterly.check(broken, notes[t], company)))
+            self.assertTrue(any("company page" in f[2] for f in check(broken)))
+
+    def test_share_count_that_disagrees_with_the_printed_eps_is_caught(self):
+        t = "RCCI"
+        store, company, actions = load(f"quarterly/{t}"), load(t), quarterly.load_actions()[t]
+        notes = copy.deepcopy(quarterly.load_notes()[t])
+        notes["issued"]["value"] *= 2
+        store["shares"] = quarterly.share_counts(store, notes, company, actions)
+        store.update(quarterly.build(store, notes, store["bank"]))
+        self.assertTrue(any("printed in the filings" in f[2] for f in quarterly.check(store, notes, company, actions)))
 
 
 class MarketHome(unittest.TestCase):

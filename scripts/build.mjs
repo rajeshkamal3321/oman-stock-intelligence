@@ -422,14 +422,19 @@ for (const tk of quarterlyList) {
   const value = (metric, q, x) => {
     x.parts.forEach((p) => filedPart(metric, p));
     if (x.parts.length === 1) { if (x.basis !== "Reported" || x.parts[0].period !== q || x.v !== x.parts[0].v) bad(`${metric} ${q} is not the reported quarter`); return; }
-    const want = { Q2: ["H1", "Q1"], Q3: ["9M", "H1"], Q4: ["FY", "9M"] }[q.slice(5)].map((e) => `${q.slice(0, 4)}-${e}`);
+    const want = { Q1: ["H1", "Q2"], Q2: ["H1", "Q1"], Q3: ["9M", "H1"], Q4: ["FY", "9M"] }[q.slice(5)].map((e) => `${q.slice(0, 4)}-${e}`);
     if (x.basis !== "Calculated" || x.parts.map((p) => p.period).join() !== want.join() || !near(x.v, x.parts[0].v - x.parts[1].v, 0.01)) bad(`${metric} ${q} is not ${want.join(" - ")}`);
     if (changed(metric, x.parts[0].filing) !== changed(metric, x.parts[1].filing)) bad(`${metric} ${q} subtracts figures from before and after an accounting change`);
   };
   for (const [metric, row] of Object.entries(s.rows)) {
     for (const q of s.quarters) {
       const x = row[q];
-      if (x.v == null) { if (!x.reason) bad(`${metric} ${q} is N/A without a reason`); continue; }
+      // The page draws a change for every one of these cells, so an N/A quarter needs one too
+      if (["revenue", "ebitda", "netProfit", "attributable"].includes(metric) && !(x.qoq && x.yoy)) bad(`${metric} ${q} has no change on the previous quarter or year`);
+      if (x.v == null) {
+        if (!x.reason || ["qoq", "yoy"].some((g) => x[g] && !x[g].reason)) bad(`${metric} ${q} is N/A without a reason`);
+        continue;
+      }
       if (metric === "eps") { if (!near(x.v, (s.rows.attributable[q].v - x.bondInterest) / x.shares, 6e-6)) bad(`EPS ${q} is wrong`); continue; }
       if (metric.endsWith("Margin")) { if (!near(x.v, (s.rows[metric === "netMargin" ? "netProfit" : "ebitda"][q].v / s.rows.revenue[q].v) * 100, 0.051)) bad(`${metric} ${q} is wrong`); continue; }
       if (metric === "ebitda") { value("opProfit", q, x.parts[0]); value("da", q, x.parts[1]); if (!near(x.v, x.parts[0].v + x.parts[1].v, 0.01)) bad(`EBITDA ${q} is wrong`); }

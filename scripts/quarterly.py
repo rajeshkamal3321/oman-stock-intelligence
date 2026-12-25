@@ -8,6 +8,8 @@ Filings are cached in .msx_cache/quarterly. Each company gets data/quarterly/<TI
 
 Rules
 - Q1, Q2 and Q3 income figures are reported by the filings. Q4 = full year - nine months.
+- A first quarter without a filing of its own (OMIF before its listing) = half year - second quarter, both from one filing.
+- When last year's comparative misses its own total and the figure as first filed fits it, the first figure is used.
 - Cash flow statements only give year-to-date totals, so Q2, Q3 and Q4 are subtracted.
 - A subtraction or a growth rate never mixes figures from before and after an accounting change
   (`changes` in data/quarterly_notes.json). If the same basis is not available, the result is None with a reason.
@@ -30,17 +32,19 @@ CACHE = ROOT / ".msx_cache" / "quarterly"
 FILE_URL = "https://www.msx.om/MSMDOCS/FinancialReports/"
 FILED_METRICS = ("revenue", "opProfit", "da", "netProfit", "attributable", "cfo")
 SHOWN = 8  # quarters on the page
+MAX_GAP = 0.05  # quarters further than this from the filing's own total are not shown
+MATERIAL = 0.001  # a reprinted total that moved less than this does not stop a subtraction
+SPAN = {"H1": "first half", "9M": "nine months"}
 ORDER = ("Q1", "Q2", "Q3", "FY")
 
 # ---------------------------------------------------------------- reading the filings
 
 JXA = r"""
 ObjC.import('PDFKit');
-function run(argv){let out=[];const d=$.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(argv[0]));if(d.isNil())return '';
-for(let p=0;p<Math.min(d.pageCount,4);p++){const pg=d.pageAtIndex(p);out.push('#### PAGE '+(p+1));const sel=pg.selectionForRect(pg.boundsForBox(0));if(sel.isNil())continue;
-const L=sel.selectionsByLine,r=[];for(let i=0;i<L.count;i++){const s=L.objectAtIndex(i),t=s.string.js;if(!t||!t.trim())continue;const q=s.boundsForPage(pg);r.push([q.origin.y+q.size.height/2,q.origin.x,t.trim()])}
-r.sort((a,b)=>b[0]-a[0]);let cur=[],y=null;const fl=()=>{if(cur.length)out.push(cur.sort((a,b)=>a[1]-b[1]).map(z=>z[2]).join(' | '));cur=[]};
-for(const z of r){if(y===null||Math.abs(z[0]-y)>4){fl();y=z[0]}cur.push(z)}fl()}return out.join('\n')}
+function run(argv){const d=$.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(argv[0]));if(d.isNil())return '[]';const P=[];
+for(let p=0;p<Math.min(d.pageCount,4);p++){const g=d.pageAtIndex(p),s=g.string.isNil()?'':g.string.js,W=[],re=/\S+/g;let m;
+while((m=re.exec(s))){if(!/[0-9A-Za-z]/.test(m[0])&&m[0]!=='/')continue;const b=g.selectionForRange($.NSMakeRange(m.index,m[0].length)).boundsForPage(g);
+W.push([m[0],b.origin.x,b.origin.x+b.size.width,b.origin.y+b.size.height/2])}P.push(W)}return JSON.stringify(P)}
 """
 
 LINES = {
@@ -48,96 +52,108 @@ LINES = {
     "opProfit": (r"Profit \(loss\) from operating activities",),
     "netProfit": (r"Net Profit / \(Loss\) for the [Pp]eriod", r"Profit \(loss\) for (?:the )?period", r"Profit \(loss\)"),
     "attributable": (r"Profit \(loss\), attributable to owners of (?:parent|Bank)",),
-    "da": (r"Depreciation(?:, depletion)? and amorti[sz]ation(?: expense)?",),
+    "minority": (r"Profit \(loss\), attributable to non-controlling interests",),
+    "da": (r"Adjustments for depreciation and amorti[sz]ation expense",),  # cash flow statement, as on the company page: the income statement's expense tables are often incomplete
+    "eps": (r"Total basic earnings \(loss\) per share", r"Basic earnings \(loss\) per share from continuing operations"),
     "cfo": (r"Net cash flows from \(used in\) operating activities",),
+    "capital": (r"(?:Share|Issued) [Cc]apital",),
 }
-VALUE = r"\(?\d[\d,]*(?:\.\d+)?\)?"
+FACE = {"3_": ("revenue", "opProfit", "netProfit", "attributable", "minority", "eps"), "4_": ("da", "cfo"), "2_": ("capital",)}
+VALUE = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?")
+DATE = re.compile(r"-?(\d\d/\d\d/\d{4})(?:-(\d\d/\d\d/\d{4}))?-?")
+KIND = ("Consolidated", "Standalone")
 
 
-def amounts(text):
-    """The figures printed after a label, or None when something other than figures is there."""
-    tokens = text.replace("|", " ").split()
-    if not tokens or any(not re.fullmatch(VALUE, t) for t in tokens):
-        return None
-    return [(-1 if t[0] == "(" else 1) * float(t.strip("()").replace(",", "")) for t in tokens]
-
-
-def date_ranges(text):
-    """Column periods as (start, end), from headers printed on one line or split over two."""
-    d = r"(\d\d)/(\d\d)/(\d{4})"
-    iso = lambda m: f"{m[2]}-{m[1]}-{m[0]}"
-    found = [(iso(m[:3]), iso(m[3:])) for m in re.findall(f"(?<!\\d){d}-{d}", text)]
-    if not found:
-        starts = [iso(m) for m in re.findall(f"-{d}", text)]
-        rest = re.split(r"-\d\d/\d\d/\d{4}(?: \||$|\n)", text)[-1] if starts else ""
-        found = list(zip(starts, [iso(m) for m in re.findall(f"(?<!-){d}", rest)]))
-    return found
-
-
-def columns(ranges):
-    """Statements print the current period before the year-earlier one, and the quarter before the year to date."""
-    length = lambda r: (int(r[1][:4]) - int(r[0][:4])) * 12 + int(r[1][5:7]) - int(r[0][5:7]) + 1
-    return sorted(set(ranges), key=lambda r: (length(r), -int(r[1][:4])))
+def amount(token):
+    return (-1 if token[0] in "(-" else 1) * float(token.strip("()-").replace(",", ""))
 
 
 def period_of(rng):
     """'2025-Q2' for three months, '2025-H1' / '2025-9M' / '2025-FY' for the year to date."""
     (y1, m1), (y2, m2) = ((int(d[:4]), int(d[5:7])) for d in rng)
-    if y1 != y2:
-        raise ValueError(f"financial year does not follow the calendar: {rng}")
     keys = {(1, 3): "Q1", (4, 6): "Q2", (7, 9): "Q3", (1, 6): "H1", (1, 9): "9M", (1, 12): "FY"}
+    if y1 != y2 or (m1, m2) not in keys:
+        raise ValueError(f"financial year does not follow the calendar: {rng}")
     return f"{y1}-{keys[(m1, m2)]}"
 
 
-def pick(text, metric, cols, mixed):
-    """{period: value} and the printed label for one line. Group figures only: parent company columns are skipped."""
-    width = len(cols) * (2 if mixed else 1)
-    for pattern in LINES[metric]:
-        page = 1
-        for line in text.split("\n"):
-            if line.startswith("#### PAGE"):
-                page = int(line.split()[-1])
-            m = re.match(pattern + r"(?=\s*[|(\d])\s*", line)
-            vals = amounts(line[m.end():]) if m else None
-            if vals is None:
-                continue
-            if mixed and len(vals) == width:
-                vals = vals[::2]
-            if len(vals) == len(cols):
-                return {c: v for c, v in zip(cols, vals)}, m.group(0).strip(" |"), page
-    return None
-
-
-def depreciation(text, cols, mixed):
-    """Income statements by function split depreciation between cost of sales, selling and administration."""
-    head, _, analysis = text.partition("Analysis of")
-    one = pick(head, "da", cols, mixed)
-    if one:
-        return one
-    cols = columns(date_ranges("\n".join(analysis.split("\n")[:4]))) or cols  # this part can have more columns than the first
-    total, seen, first_page = {}, set(), None
-    page = int((re.findall(r"#### PAGE (\d+)", head) or [1])[-1])
-    section = ""
-    for line in analysis.split("\n"):
-        if line.startswith("#### PAGE"):
-            page = int(line.split()[-1])
-        if re.fullmatch(r"[A-Z][A-Z, &]*(EXPENSES?|SALES|INCOME|REVENUE)", line):
-            section = line
-        found = pick(line, "da", cols, mixed)
-        if found and section not in seen:  # one line per section; a repeated print is not counted twice
-            seen.add(section)
-            first_page = first_page or page
-            for c, v in found[0].items():
-                total[c] = total.get(c, 0) + v
-    return (total, "Depreciation and amortisation (sum of the expense sections)", first_page) if total else None
-
-
-def statement_text(blob):
+def statement_words(blob):
+    """Every word of the first four pages with its position: [[[text, left, right, middle], ...] per page]."""
     with tempfile.TemporaryDirectory() as tmp:
-        pdf, js = Path(tmp, "statement.pdf"), Path(tmp, "rows.js")
+        pdf, js = Path(tmp, "statement.pdf"), Path(tmp, "words.js")
         pdf.write_bytes(blob)
         js.write_text(JXA)
-        return subprocess.run(["osascript", "-l", "JavaScript", str(js), str(pdf)], capture_output=True, text=True, timeout=60).stdout
+        return json.loads(subprocess.run(["osascript", "-l", "JavaScript", str(js), str(pdf)], capture_output=True, text=True, timeout=60).stdout or "[]")
+
+
+def tables(pages):
+    """The statement's tables: [{cols: [{x, d, kind}], rows: [(label, {column: value}, page)]}].
+
+    Filings print their columns in different orders, and not every line has a figure in every column, so each figure
+    belongs to the header date it stands under."""
+    iso = lambda s: "-".join(reversed(s.split("/")))
+    out, kinds, cur = [], [], None  # a table can continue on the next page
+    for number, page in enumerate(pages, 1):
+        lines, pend = {}, []
+        for w in page:
+            lines.setdefault(next((y for y in lines if abs(y - w[3]) < 2.2), w[3]), []).append(w)
+        for y in sorted(lines, reverse=True):
+            words = sorted(lines[y], key=lambda w: w[1])
+            named = [(w[2], w[0]) for w in words if w[0] in KIND]
+            dates = [w for w in words if DATE.fullmatch(w[0])]
+            if len(named) >= 2:
+                kinds, pend = named, []
+            if len(dates) >= 2 and not any(VALUE.fullmatch(w[0]) for w in words):
+                pend += dates  # start and end dates can be on two lines
+                cols = []
+                for w in sorted(pend, key=lambda w: w[2]):
+                    c = next((c for c in cols if abs(c["x"] - w[2]) < 9), None)
+                    if not c:
+                        c = {"x": w[2], "d": []}
+                        cols.append(c)
+                    c["d"] += [iso(x) for x in re.findall(r"\d\d/\d\d/\d{4}", w[0])]
+                for c in cols:
+                    c["kind"] = min(kinds, key=lambda k: abs(k[0] - c["x"]))[1] if kinds else KIND[0]
+                if cur and not cur["rows"]:
+                    out.pop()
+                cur = {"cols": cols, "rows": []}
+                out.append(cur)
+                continue
+            if cur is None or len(named) >= 2:
+                continue
+            pend = []
+            left = min(c["x"] for c in cur["cols"]) - 28
+            figures = [w for w in words if VALUE.fullmatch(w[0]) and w[2] > left]
+            values = {}
+            for w in figures:
+                i = min(range(len(cur["cols"])), key=lambda i: abs(cur["cols"][i]["x"] - w[2]))
+                values[i] = None if i in values else amount(w[0])  # two figures under one date: unreadable
+            cur["rows"].append((" ".join(w[0] for w in words if w not in figures), values, number))
+    return out
+
+
+def by_period(table, values, dated=period_of):
+    """{period: value} of one line. Group figures only: parent company columns are skipped."""
+    cols = table["cols"]
+    use = KIND[0] if any(c["kind"] == KIND[0] for c in cols) else KIND[1]
+    out = {}
+    for i, c in enumerate(cols):
+        if c["kind"] == use and values.get(i) is not None:
+            out.setdefault(dated((min(c["d"]), max(c["d"]))), values[i])
+    return out
+
+
+def line_of(tabs, metric):
+    """The first printed line of a metric that has figures: ({period: value}, label, page)."""
+    dated = (lambda r: r[1]) if metric == "capital" else period_of
+    for pattern in LINES[metric]:
+        for table in tabs:
+            for label, values, page in table["rows"]:
+                if values and re.fullmatch(pattern, label.strip()):
+                    got = by_period(table, values, dated)
+                    if got:
+                        return got, label.strip(), page
+    return None
 
 
 def read_filing(path):
@@ -145,18 +161,18 @@ def read_filing(path):
     out, unit = {}, None
     with zipfile.ZipFile(path) as z:
         names = {Path(n).name[:2]: n for n in z.namelist() if n.lower().endswith(".pdf") and not n.startswith("__MACOSX")}
-        for prefix, metrics in (("3_", FILED_METRICS[:-1]), ("4_", ("cfo",))):
-            text = statement_text(z.read(names[prefix]))
-            unit = unit or (1000 if "Thousands/Omani Rial" in text else 1 if "Actuals/Omani Rial" in text else None)
+        for prefix, metrics in FACE.items():
+            pages = statement_words(z.read(names[prefix]))
+            printed = {w[0].split("/")[0] for page in pages for w in page if w[0].endswith("/Omani")}
+            unit = unit or (1000 if "Thousands" in printed else 1 if "Actuals" in printed else None)
             if not unit:
                 raise ValueError(f"unit not found in {names[prefix]}")
-            top = "\n".join(text.split("\n")[:12])  # the header of the first statement only
-            cols, mixed = columns(date_ranges(top)), "Standalone" in top
+            tabs = tables(pages)
             for metric in metrics:
-                got = depreciation(text, cols, mixed) if metric == "da" else pick(text, metric, cols, mixed)
+                got = line_of(tabs[:1] if prefix == "3_" else tabs, metric)
                 if got:
-                    out[metric] = {period_of(c): {"v": round(v * unit, 2), "line": got[1], "page": got[2], "pdf": Path(names[prefix]).name}
-                                   for c, v in got[0].items()}
+                    out[metric] = {p: {"v": v if metric == "eps" else round(v * unit, 2), "line": got[1], "page": got[2], "pdf": Path(names[prefix]).name}
+                                   for p, v in got[0].items()}
     return out, unit
 
 
@@ -171,15 +187,17 @@ def filings(ticker, first_year=2024):
         if not listing.exists():
             rows = s.http_post_json("https://www.msx.om/snapshot.aspx/FinancialsReports", {"Symbol": ticker, "Year": str(year)}, ref)["d"]
             listing.write_text(json.dumps(rows, ensure_ascii=False))
-            time.sleep(0.6)
+            time.sleep(1)
         for r in json.loads(listing.read_text()):
             name, label = r.get("FileNameEn") or "", r.get("NameEn") or ""
             if not name.endswith(".zip") or label.startswith("Yearly (Un"):
                 continue
             path = CACHE / name
+            if year == first_year and label[:2] in ("Q1", "Q2") and not path.exists():
+                continue  # the next year's filings repeat these quarters
             if not path.exists():
                 path.write_bytes(s.http_get(FILE_URL + urllib.parse.quote(name), headers={"Referer": ref}, timeout=40, retries=1))
-                time.sleep(0.7)
+                time.sleep(1)
             key = f"{year}-{'FY' if label.startswith('Yearly') else label[:2]}"
             found.setdefault(key, (path, label))
     return dict(sorted(found.items(), key=lambda kv: filing_rank(kv[0])))
@@ -189,17 +207,85 @@ def filing_rank(key):
     return int(key[:4]) * 4 + ORDER.index(key[5:])
 
 
-def collect(ticker):
+def collect(ticker, bank=False, units=()):
     """Figures as filed: filed[metric][period] = {"first": {...}, "later": {...}}, later being the next year's comparative."""
-    filed, files = {}, {}
+    filed, files, capital, eps_filed = {}, {}, {}, {}
     for key, (path, label) in filings(ticker).items():
         figures, unit = read_filing(path)
+        if key in units:  # the filing's heading names the wrong unit
+            figures = {m: {p: {**x, "v": x["v"] if m == "eps" else round(x["v"] / unit * units[key]["unit"], 2)} for p, x in ps.items()} for m, ps in figures.items()}
+            unit = units[key]["unit"]
+        if bank:  # no EBITDA for banks
+            figures.pop("da", None)
+        minority = figures.pop("minority", {})
+        for period, x in figures.pop("eps", {}).items():
+            if period[:4] == key[:4]:
+                eps_filed[period] = {"v": x["v"], "filing": key, "page": x["page"], "pdf": x["pdf"]}
+        for day, x in figures.pop("capital", {}).items():
+            if day[:4] == key[:4] or day not in capital:
+                capital[day] = {**x, "filing": key}
+        # Without minority shareholders, all of net profit belongs to the shareholders and many filings leave the line blank
+        if "attributable" not in figures and not any(x["v"] for x in minority.values()):
+            figures["attributable"] = dict(figures.get("netProfit", {}))
         files[key] = {"name": label, "url": FILE_URL + urllib.parse.quote(path.name), "unit": unit}
         for metric, periods in figures.items():
             for period, x in periods.items():
                 slot = "first" if period[:4] == key[:4] else "later"
                 filed.setdefault(metric, {}).setdefault(period, {})[slot] = {**x, "filing": key}
-    return {"files": files, "filed": filed}
+    return {"files": files, "filed": filed, "capital": dict(sorted(capital.items())), "epsFiled": eps_filed}
+
+
+# ---------------------------------------------------------------- share counts
+
+def quarter_end(quarter):
+    return f"{quarter[:4]}-" + {"1": "03-31", "2": "06-30", "3": "09-30", "4": "12-31"}[quarter[-1]]
+
+
+NEW_SHARES = ("rights", "conversion", "issue", "reduction", "merger")  # these change the share count without a factor
+
+
+def share_counts(store, notes, company, actions):
+    """Shares behind each quarter's EPS, from the share capital at its start and end.
+
+    When the capital did not change, or changed only by bonus shares or splits, every quarter has today's share count.
+    Other changes (rights issues, conversions) need the weighted average from the EPS note, entered in quarterly_notes.json.
+    Shares issued after the latest balance sheet are not in any quarter yet: notes["issued"] then gives the count before them."""
+    if notes.get("noAutoShares"):
+        return {}
+    capital = store.get("capital", {})
+    if not capital:
+        return {}
+    issued = notes.get("issued") or {"value": company["sharesOutRaw"]}
+    last_day = max(capital)
+    later = [a for a in actions if a["type"] in NEW_SHARES and not a.get("factor") and a["status"] == "Completed" and (a.get("effectiveDate") or "") > last_day]
+    steps, product = [1.0], 1.0
+    for a in sorted((a for a in actions if a.get("factor") and a["status"] not in ("Proposed", "Cancelled")), key=lambda a: a.get("exDate") or a.get("effectiveDate") or "", reverse=True):
+        product *= a["factor"]
+        steps.append(product)
+    same = lambda day: any(abs(capital[last_day]["v"] / capital[day]["v"] / s - 1) < 0.0005 for s in steps)
+    out = {}
+    for quarter in {p for p in store["filed"].get("revenue", {}) if re.search(r"Q\d$", p)} | {f"{d[:4]}-Q4" for d in capital if d.endswith("12-31")}:
+        start, end = quarter_end(before(quarter, 1)), quarter_end(quarter)
+        if later and not notes.get("issued"):
+            out[quarter] = {"value": None, "reason": f"The share count changed on {later[0]['effectiveDate']}, after the latest filing, and the count before it is not confirmed"}
+        elif start not in capital or end not in capital:
+            out[quarter] = {"value": None, "reason": "The share capital at the start or end of this quarter is not in the filings"}
+        elif not (same(start) and same(end)):
+            out[quarter] = {"value": None, "reason": "The share capital changed in or after this quarter, and the average share count of the quarter is not confirmed"}
+        else:
+            bonus = capital[start]["v"] != capital[last_day]["v"] or capital[end]["v"] != capital[last_day]["v"]
+            basis = "Issued shares, adjusted for later bonus shares or splits (share capital from the balance sheet)" if bonus else "Issued shares. The share capital on the balance sheet did not change in this quarter"
+            out[quarter] = {"value": issued["value"], "basis": basis + (f". {issued['why']}" if issued.get("why") else ""), "filing": capital[end]["filing"], "page": capital[end]["page"]}
+    if notes.get("bonds"):  # interest on perpetual bonds comes before ordinary shareholders and differs by quarter
+        for quarter, s in out.items():
+            x = notes["bonds"].get(quarter)
+            if s["value"] is None:
+                continue
+            if x is None or x.get("interest") is None:
+                out[quarter] = {"value": None, "reason": (x or {}).get("reason", "The interest on perpetual bonds in this quarter is not confirmed")}
+            else:
+                s.update(bondInterest=x["interest"], filing=x["filing"], page=x["page"], basis=f"{s['basis']}. {x['basis']}")
+    return dict(sorted(out.items()))
 
 
 # ---------------------------------------------------------------- building the quarters
@@ -211,9 +297,49 @@ def before(quarter, steps):
 
 class Builder:
     def __init__(self, store, notes):
-        self.filed, self.notes = store["filed"], notes
+        self.filed, self.notes = store["filed"], {**notes, "shares": {**store.get("shares", {}), **notes.get("shares", {})}}
         self.unit = max(f["unit"] for f in store["files"].values())
         self.tol = 2 * self.unit  # rounding of two printed figures
+        self.set_aside = {}
+        for metric, periods in self.filed.items():
+            for period in periods:
+                self.compare_versions(metric, period)
+        self.contradicted = {}
+        for metric, periods in self.filed.items():
+            for period in periods:
+                self.compare_with_total(metric, period)
+
+    def compare_versions(self, metric, period):
+        """A comparative printed a year later is set aside when it misses its own total, the total did not change, and the figure as first filed fits it."""
+        year, part = period.split("-")
+        slots = self.filed[metric].get(period, {})
+        if part not in SPAN or set(slots) != {"first", "later"} or abs(slots["first"]["v"] - slots["later"]["v"]) > max(self.tol, MATERIAL * abs(slots["first"]["v"])):
+            return
+        prev, last = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3")}[part]
+        a, z = (self.filed[metric].get(f"{year}-{p}", {}) for p in (prev, last))
+        if set(a) != {"first", "later"} or set(z) != {"first", "later"}:
+            return
+        misses = {s: abs(a[s]["v"] + z[s]["v"] - slots[s]["v"]) for s in ("first", "later")}
+        same_basis = self.era(metric, z["first"]["filing"]) == self.era(metric, z["later"]["filing"])
+        if same_basis and misses["first"] <= self.tol and misses["later"] > max(self.tol, 0.01 * abs(slots["later"]["v"])):
+            for p, x in ((prev, a), (last, z)):
+                if p.startswith("Q") and abs(x["first"]["v"] - x["later"]["v"]) > self.tol:
+                    self.set_aside[(metric, f"{year}-{p}")] = {**x["later"], "period": f"{year}-{p}"}
+
+    def compare_with_total(self, metric, period):
+        """Quarters that miss the filed total by more than MAX_GAP are not shown: the filings do not say which figure is right."""
+        year, part = period.split("-")
+        if part not in SPAN:
+            return
+        prev, last = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3")}[part]
+        for total in self.views(metric, period):
+            a, z = (next((v for v in self.views(metric, f"{year}-{p}") if v["era"] == total["era"] and v["slot"] == total["slot"]), None) for p in (prev, last))
+            if a and z:
+                diff = a["v"] + z["v"] - total["v"]
+                if abs(diff) > max(self.tol, MAX_GAP * max(abs(total["v"]), abs(a["v"]) + abs(z["v"]))):
+                    for q in ("Q1", "Q2") if part == "H1" else ("Q3",):
+                        self.contradicted[(metric, f"{year}-{q}")] = f"The filed quarters differ from the filed {SPAN[part]} of {year} by OMR {abs(diff):,.0f}, and the statements do not say which is right"
+                return  # the newest pair decides, as on the page
 
     def era(self, metric, filing):
         """How many accounting changes affecting this line a filing already reflects. None: the line never changed."""
@@ -223,7 +349,7 @@ class Builder:
     def views(self, metric, period):
         """The filed versions of a figure, newest first."""
         slots = self.filed.get(metric, {}).get(period, {})
-        return [{**slots[s], "slot": s, "period": period, "era": self.era(metric, slots[s]["filing"])} for s in ("later", "first") if s in slots]
+        return [{**slots[s], "slot": s, "period": period, "era": self.era(metric, slots[s]["filing"])} for s in ("later", "first") if s in slots and not (s == "later" and (metric, period) in self.set_aside)]
 
     def changed(self, metric, period):
         v = self.views(metric, period)
@@ -231,17 +357,19 @@ class Builder:
 
     def unexplained(self, metric, period):
         v = self.views(metric, period)
-        return self.changed(metric, period) and v[0]["era"] == v[1]["era"]
+        return self.changed(metric, period) and v[0]["era"] == v[1]["era"] and abs(v[0]["v"] - v[1]["v"]) > MATERIAL * abs(v[1]["v"])
 
     def options(self, metric, quarter):
         """Every way to state one quarter, best first: [{v, basis, era, parts, restated}]."""
+        if (metric, quarter) in self.contradicted:
+            return []
         year, q = quarter.split("-")
         out = []
         for x in self.views(metric, quarter):
             out.append({"v": x["v"], "basis": "Reported", "era": x["era"], "parts": [x], "restated": x["slot"] == "later" and self.changed(metric, quarter)})
-        if out or q == "Q1":
+        if out:
             return out
-        total, less = {"Q2": ("H1", "Q1"), "Q3": ("9M", "H1"), "Q4": ("FY", "9M")}[q]
+        total, less = {"Q1": ("H1", "Q2"), "Q2": ("H1", "Q1"), "Q3": ("9M", "H1"), "Q4": ("FY", "9M")}[q]
         total, less = f"{year}-{total}", f"{year}-{less}"
         for a in self.views(metric, total):
             for b in self.views(metric, less):
@@ -257,10 +385,15 @@ class Builder:
         return out
 
     def missing(self, metric, quarter):
+        if metric == "ebitda":
+            part = next(m for m in ("opProfit", "da") if not self.options(m, quarter))
+            return f"{'Operating profit' if part == 'opProfit' else 'Depreciation'}: {self.missing(part, quarter)[:1].lower()}{self.missing(part, quarter)[1:]}"
+        if (metric, quarter) in self.contradicted:
+            return self.contradicted[(metric, quarter)]
         year, q = quarter.split("-")
         if q == "Q4" and self.views(metric, f"{year}-FY") and self.views(metric, f"{year}-9M"):
             return "The nine months were restated later without a full year on the same basis"
-        return "Not in the filings"
+        return self.notes.get("missing") or "Not in the filings"
 
     def ebitda(self, quarter):
         out = []
@@ -325,9 +458,13 @@ def build(store, notes, bank):
             opts = b.choices(metric, q)
             if not opts:
                 row[q] = {"v": None, "reason": b.missing(metric, q)}
+                if metric != "cfo":
+                    row[q]["qoq"] = row[q]["yoy"] = {"pct": None, "reason": "This quarter is not available"}
                 continue
             x = opts[0]
             cell = {"v": x["v"], "basis": x["basis"], "restated": x["restated"], "beforeRestatement": b.before_restatement(metric, q, x)}
+            if (metric, q) in b.set_aside:
+                cell["setAside"] = source(b.set_aside[(metric, q)])
             if x.get("sum"):
                 cell["parts"] = [{"name": p["name"], "v": p["v"], "basis": p["basis"], "parts": [source(s) for s in p["parts"]]} for p in x["parts"]]
             else:
@@ -343,12 +480,13 @@ def build(store, notes, bank):
         for q in quarters:
             a, r = b.choices(top, q), b.choices("revenue", q)
             ok = a and r and same_era(a[0], r[0]) and r[0]["v"] > 0
+            why = b.missing(top, q) if not a else b.missing("revenue", q) if not r else "Profit and revenue are not available on the same basis" if not same_era(a[0], r[0]) else "Not meaningful without revenue"
             rows[name][q] = ({"v": round(a[0]["v"] / r[0]["v"] * 100, 1), "basis": "Calculated", "top": a[0]["v"], "revenue": r[0]["v"]} if ok
-                             else {"v": None, "reason": "Profit and revenue are not available on the same basis"})
+                             else {"v": None, "reason": why})
     rows["eps"] = {}
     for q in quarters:
         p = b.options("attributable", q)
-        rows["eps"][q] = eps(b, q, p[0]) if p else {"v": None, "reason": "Profit of shareholders is not available"}
+        rows["eps"][q] = eps(b, q, p[0]) if p else {"v": None, "reason": b.missing("attributable", q)}
     return {"quarters": quarters, "rows": rows, "years": year_totals(b, quarters, rows)}
 
 
@@ -371,16 +509,36 @@ def year_totals(b, quarters, rows):
     return out
 
 
+def mismatches(b, years):
+    """Filed quarters that do not add up to the filed total: [(metric, period, difference, total)]."""
+    out = []
+    for metric, periods in b.filed.items():
+        for period in periods:
+            year, part = period.split("-")
+            if part not in ("H1", "9M"):
+                continue
+            for total in b.views(metric, period):
+                prev, last = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3")}[part]
+                pick_one = lambda p: next((v for v in b.views(metric, f"{year}-{p}") if v["era"] == total["era"] and v["slot"] == total["slot"]), None)
+                a, z = pick_one(prev), pick_one(last)
+                if a and z and abs(a["v"] + z["v"] - total["v"]) > b.tol:
+                    out.append((metric, period, round(a["v"] + z["v"] - total["v"], 2), total["v"]))
+    out += [(y["metric"], f"{y['year']}-{y['period']}", y["diff"], y["filed"]) for y in years if abs(y["diff"]) > b.tol]
+    return list(dict.fromkeys(out))
+
+
 # ---------------------------------------------------------------- publish checks
 
 PAGE_ROWS = {"revenue": ("revenue", "opInc"), "opProfit": ("opProfit",), "da": ("da",), "netProfit": ("netProfit",), "cfo": ("cfo",)}
 
 
-def check(store, notes, company):
+def check(store, notes, company, actions=()):
     """Rebuild the quarters from the filed figures and compare them with each other and with the company page."""
     fails = []
     t = store["ticker"]
     bad = lambda where, why: fails.append((t, where, why))
+    if store.get("capital") and store.get("shares") != share_counts(store, notes, company, actions):
+        bad("shares", "do not follow from the share capital as filed")
     now = build(store, notes, store["bank"])
     for k, v in now.items():
         if store.get(k) != v:
@@ -390,35 +548,37 @@ def check(store, notes, company):
         if not (c.get("reason") and c.get("page") and c["evidence"] in store["files"]):
             bad("changes", "an accounting change has no reason, filing or page")
     # A mismatch inside the filings is accepted only with a written reason and exactly this amount
-    gaps = {(g["metric"], g["period"]): g["diff"] for g in notes.get("gaps", []) if g.get("reason")}
-    explained = lambda metric, period, diff: min(abs(diff), abs(gaps.get((metric, period), 0) - diff)) <= b.tol
+    gaps = {}
+    for g in notes.get("gaps", []):
+        if g.get("reason"):
+            gaps.setdefault((g["metric"], g["period"]), [0]).append(g["diff"])
+    explained = lambda metric, period, diff: min(abs(g - diff) for g in gaps.get((metric, period), [0])) <= b.tol
     for metric, periods in b.filed.items():
         for x in (y for slots in periods.values() for y in slots.values()):
             if x["filing"] not in store["files"] or not store["files"][x["filing"]]["url"].startswith(FILE_URL):
                 bad(metric, f"{x['filing']} has no msx.om filing")
-        # Reported quarters must add up to the year to date of the same filing
-        for period in periods:
-            year, part = period.split("-")
-            if part not in ("H1", "9M"):
-                continue
-            for total in b.views(metric, period):
-                prev, last = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3")}[part]
-                pick_one = lambda p: next((v for v in b.views(metric, f"{year}-{p}") if v["era"] == total["era"] and v["slot"] == total["slot"]), None)
-                a, z = pick_one(prev), pick_one(last)
-                if a and z and not explained(metric, period, a["v"] + z["v"] - total["v"]):
-                    bad(metric, f"{prev} + {last} differs from {period} by {a['v'] + z['v'] - total['v']:,.0f} without a stated reason")
-    for y in now["years"]:
-        if not explained(y["metric"], f"{y['year']}-{y['period']}", y["diff"]):
-            bad(y["metric"], f"quarters differ from {y['year']}-{y['period']} by {y['diff']:,.0f} without a stated reason")
+            if x["v"] and any(y["v"] and not 0.01 < abs(x["v"] / y["v"]) < 100 for y in slots_of(b, metric, x)):
+                bad(metric, f"{x['filing']} may name the wrong unit: {x['v']:,.0f}")
+    # Reported quarters must add up to the year to date, and the quarters shown to the filed year
+    for metric, period, diff, total in mismatches(b, now["years"]):
+        if not explained(metric, period, diff):
+            bad(metric, f"the quarters differ from {period} by {diff:,.0f} ({abs(diff) / max(1, abs(total)):.1%}) without a stated reason")
     for metric, row in now["rows"].items():
         for q, x in row.items():
             if x["v"] is None and not x.get("reason"):
                 bad(metric, f"{q} is N/A without a reason")
-            if metric not in ("cfo", "eps", "netMargin", "ebitdaMargin") and x["v"] is not None and any(x[g]["pct"] is None and not x[g].get("reason") for g in ("qoq", "yoy")):
+            if metric not in ("cfo", "eps", "netMargin", "ebitdaMargin") and any(x[g]["pct"] is None and not x[g].get("reason") for g in ("qoq", "yoy")):
                 bad(metric, f"{q} growth is N/A without a reason")
-    held = next((notes["shares"][q]["value"] for q in reversed(now["quarters"]) if notes["shares"].get(q, {}).get("value")), None)
-    if held and abs(held / company["sharesOutRaw"] - 1) > 0.02:
+    counts = b.notes["shares"]
+    held, new = next(((counts[q]["value"], counts[q].get("newShares")) for q in reversed(now["quarters"]) if counts.get(q, {}).get("value")), (None, None))
+    if held and not new and not notes.get("issued", {}).get("why") and abs(held / company["sharesOutRaw"] - 1) > 0.02:
         bad("eps", f"uses {held:,} shares, the company page {company['sharesOutRaw']:,}: update data/quarterly_notes.json")
+    if notes.get("issued", {}).get("asOf") and store.get("capital") and max(store["capital"]) != notes["issued"]["asOf"]:
+        bad("eps", "a newer balance sheet is available: update or remove the share count under issued in data/quarterly_notes.json")
+    # A wrong share count moves every quarter by the same factor, so compare with the EPS the filings print
+    ratios = sorted(x["v"] / f["v"] for q, x in now["rows"]["eps"].items() if x["v"] and (f := store.get("epsFiled", {}).get(q)) and abs(f["v"]) >= 0.004)
+    if len(ratios) >= 3 and not 0.8 <= ratios[len(ratios) // 2] <= 1.25 and not notes.get("epsDiffers"):
+        bad("eps", f"is {ratios[len(ratios) // 2]:.2f} times the EPS printed in the filings: check the share count")
     # The company page shows the same full years and the same latest year to date
     st = company["statements"]
     page = {r["key"]: r.get("values", {}) for r in st["incomeStatement"] + st["cashFlow"]}
@@ -435,33 +595,52 @@ def check(store, notes, company):
     return fails
 
 
+def slots_of(b, metric, x):
+    """The other filed versions of the same figure."""
+    return next(([y for y in slots.values() if y is not x] for slots in b.filed[metric].values() if any(y is x for y in slots.values())), [])
+
+
 def load_notes():
     return json.loads(NOTES_PATH.read_text(encoding="utf-8"))
 
 
+def load_actions():
+    return json.loads((ROOT / "data" / "corporate_actions.json").read_text(encoding="utf-8"))["companies"]
+
+
 def check_all(details):
-    notes, fails = load_notes(), []
+    notes, actions, fails = load_notes(), load_actions(), []
     for path in sorted(OUT.glob("*.json")):
         store = json.loads(path.read_text(encoding="utf-8"))
-        fails += check(store, notes[store["ticker"]], details[store["ticker"]])
+        fails += check(store, notes.get(store["ticker"], {}), details[store["ticker"]], actions.get(store["ticker"], []))
     return fails
 
 
+def make(t, notes, actions):
+    company = json.loads((ROOT / "data" / f"{t}.json").read_text(encoding="utf-8"))
+    bank = company["statements"]["template"] == "banking"
+    store = {"ticker": t, "bank": bank, **collect(t, bank, notes.get("units", {}))}
+    store["shares"] = share_counts(store, notes, company, actions)
+    store.update(build(store, notes, store["bank"]))
+    store["changes"], store["gaps"] = notes.get("changes", []), notes.get("gaps", [])
+    return store, check(store, notes, company, actions)
+
+
 def main(tickers):
-    notes = load_notes()
+    """Reads several companies at once. Run it only after their filings are in the cache, so MSX is asked for one file at a time."""
+    from concurrent.futures import ThreadPoolExecutor
+    notes, actions, problems = load_notes(), load_actions(), 0
     OUT.mkdir(exist_ok=True)
-    problems = 0
     for t in tickers:
-        company = json.loads((ROOT / "data" / f"{t}.json").read_text(encoding="utf-8"))
-        store = {"ticker": t, "bank": company["statements"]["template"] == "banking", **collect(t)}
-        store.update(build(store, notes[t], store["bank"]))
-        store["changes"], store["gaps"] = notes[t].get("changes", []), notes[t].get("gaps", [])
-        fails = check(store, notes[t], company)
-        for f in fails:
-            print("FAIL", *f)
-        problems += len(fails)
-        (OUT / f"{t}.json").write_text(json.dumps(store, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-        print(f"{t}: {len(store['files'])} filings, {store['quarters'][0]} to {store['quarters'][-1]}, {len(fails)} check failures")
+        filings(t)
+    with ThreadPoolExecutor(5) as pool:
+        results = pool.map(lambda t: make(t, notes.get(t, {}), actions.get(t, [])), tickers)
+        for t, (store, fails) in zip(tickers, results):
+            for f in fails:
+                print("FAIL", *f)
+            problems += len(fails)
+            (OUT / f"{t}.json").write_text(json.dumps(store, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+            print(f"{t}: {len(store['files'])} filings, {store['quarters'][0]} to {store['quarters'][-1]}, {len(fails)} check failures")
     (ROOT / "data" / "quarterly_list.json").write_text(json.dumps(sorted(p.stem for p in OUT.glob("*.json"))) + "\n", encoding="utf-8")
     return 1 if problems else 0
 

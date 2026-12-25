@@ -408,6 +408,2024 @@
     "filing": "2026-Q3",
     "page": 5
    }
+  },
+  "epsDiffers": "The 10-for-1 split of June 2026 and the bonus shares came after most of these filings"
+ },
+ "ABOB": {
+  "shares": {
+   "2024-Q4": {
+    "value": 2349657000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. Interest = year OMR 12,220,000 - nine months OMR 8,423,000",
+    "filing": "2024-FY",
+    "page": 37,
+    "bondInterest": 3797000
+   },
+   "2025-Q1": {
+    "value": 2349657000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid",
+    "filing": "2025-Q1",
+    "page": 13,
+    "bondInterest": 2836000
+   },
+   "2025-Q2": {
+    "value": 2349657000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. Interest = half year OMR 6,611,000 - first quarter OMR 2,836,000",
+    "filing": "2025-Q2",
+    "page": 13,
+    "bondInterest": 3775000
+   },
+   "2026-Q1": {
+    "value": 2584491000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid",
+    "filing": "2026-Q1",
+    "page": 12,
+    "bondInterest": 2836000,
+    "newShares": true
+   },
+   "2025-Q3": {
+    "value": null,
+    "reason": "The filings give only the average share count of the year to date, and new shares were issued"
+   },
+   "2025-Q4": {
+    "value": null,
+    "reason": "The filings give only the average share count of the year to date, and new shares were issued"
+   },
+   "2026-Q2": {
+    "value": null,
+    "reason": "The filings give only the average share count of the year to date, and new shares were issued"
+   },
+   "2026-Q3": {
+    "value": null,
+    "reason": "The filings give only the average share count of the year to date, and new shares were issued"
+   }
+  },
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": -1000.0,
+    "reason": "The filed quarters of operating income add up to OMR 1,000 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "BKDB": {
+  "bonds": {
+   "2024-Q4": {
+    "interest": 1404281,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. Year OMR 10,625,281 - nine months OMR 9,221,000",
+    "filing": "2024-FY",
+    "page": 74
+   },
+   "2025-Q1": {
+    "interest": 0,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q1",
+    "page": 39
+   },
+   "2025-Q2": {
+    "interest": 5267000,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. None was paid in the first quarter, so this is the half-year figure",
+    "filing": "2025-Q2",
+    "page": 40
+   },
+   "2025-Q3": {
+    "interest": 3888000,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. Nine months OMR 9,155,000 - half year OMR 5,267,000",
+    "filing": "2025-Q3",
+    "page": 41
+   },
+   "2025-Q4": {
+    "interest": 1425908,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. Year OMR 10,580,908 - nine months OMR 9,155,000",
+    "filing": "2025-FY",
+    "page": 75
+   },
+   "2026-Q1": {
+    "interest": 3887000,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. As in the EPS note",
+    "filing": "2026-Q1",
+    "page": 40
+   },
+   "2026-Q2": {
+    "interest": 1397000,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. Half year OMR 5,284,000 - first quarter OMR 3,887,000",
+    "filing": "2026-Q2",
+    "page": 40
+   },
+   "2026-Q3": {
+    "interest": 3908000,
+    "basis": "The coupon on Additional Tier 1 bonds is deducted when paid. Nine months OMR 9,192,000 - half year OMR 5,284,000",
+    "filing": "2026-Q3",
+    "page": 41
+   }
   }
+ },
+ "BKNZ": {
+  "bonds": {
+   "2024-Q4": {
+    "interest": 267000,
+    "basis": "Profit on the mandatory convertible sukuk is deducted. The nine-month results had none, so this is the figure of the year",
+    "filing": "2024-FY",
+    "page": 35
+   },
+   "2025-Q1": {
+    "interest": null,
+    "reason": "The first two quarters do not state the profit paid on the mandatory convertible sukuk. Only the nine-month total was given later"
+   },
+   "2025-Q2": {
+    "interest": null,
+    "reason": "The first two quarters do not state the profit paid on the mandatory convertible sukuk. Only the nine-month total was given later"
+   },
+   "2025-Q3": {
+    "interest": 301000,
+    "basis": "Profit on the mandatory convertible sukuk is deducted. As in the EPS note a year later",
+    "filing": "2026-Q3",
+    "page": 8
+   },
+   "2025-Q4": {
+    "interest": 306000,
+    "basis": "Profit on the mandatory convertible sukuk is deducted. Year OMR 958,000 - nine months OMR 652,000",
+    "filing": "2025-FY",
+    "page": 35
+   },
+   "2026-Q1": {
+    "interest": null,
+    "reason": "The first two quarters do not state the profit paid on the mandatory convertible sukuk. Only the nine-month total was given later"
+   },
+   "2026-Q2": {
+    "interest": null,
+    "reason": "The first two quarters do not state the profit paid on the mandatory convertible sukuk. Only the nine-month total was given later"
+   },
+   "2026-Q3": {
+    "interest": 429000,
+    "basis": "Profit on the mandatory convertible sukuk is deducted. As in the EPS note",
+    "filing": "2026-Q3",
+    "page": 8
+   }
+  },
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 346000.0,
+    "reason": "The filed quarters of operating income add up to OMR 346,000 more than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": -38000.0,
+    "reason": "The filed quarters of operating income add up to OMR 38,000 less than the filed nine months of 2025"
+   }
+  ]
+ },
+ "BKSB": {
+  "shares": {
+   "2024-Q4": {
+    "value": null,
+    "reason": "New shares were issued in December 2024, and the filings give only the yearly average share count"
+   },
+   "2025-Q1": {
+    "value": 6617246000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q1",
+    "page": 21,
+    "bondInterest": 0
+   },
+   "2025-Q2": {
+    "value": 6617246000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q2",
+    "page": 20,
+    "bondInterest": 0
+   },
+   "2025-Q3": {
+    "value": 6617246000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q3",
+    "page": 20,
+    "bondInterest": 0
+   },
+   "2026-Q1": {
+    "value": 6617246000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid",
+    "filing": "2026-Q1",
+    "page": 20,
+    "bondInterest": 6696000
+   },
+   "2026-Q2": {
+    "value": 6617246000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2026-Q2",
+    "page": 20,
+    "bondInterest": 0
+   },
+   "2025-Q4": {
+    "value": 6617246000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. The year has only an issue cost of OMR 213,000",
+    "filing": "2025-FY",
+    "page": 42,
+    "bondInterest": 213000
+   },
+   "2026-Q3": {
+    "value": 7401666000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. New shares were issued on 2 August 2026",
+    "filing": "2026-Q3",
+    "page": 20,
+    "bondInterest": 6805000,
+    "newShares": true
+   }
+  },
+  "gaps": [
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 705.0,
+    "reason": "The filed quarters of net profit add up to OMR 705 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 705.0,
+    "reason": "The filed quarters of net profit add up to OMR 705 more than the filed nine months of 2024"
+   }
+  ]
+ },
+ "AMCI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -89.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 89 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -89.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 89 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -89.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 89 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": -89.0,
+    "reason": "The filed quarters of net profit add up to OMR 89 less than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": -89.0,
+    "reason": "The filed quarters of net profit add up to OMR 89 less than the filed full year of 2025"
+   }
+  ]
+ },
+ "ASCO": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 49000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 49,000 more than the filed first half of 2026"
+   }
+  ]
+ },
+ "CMII": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": 2000.0,
+    "reason": "The filed quarters of revenue add up to OMR 2,000 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": 2754.0,
+    "reason": "The filed quarters of revenue add up to OMR 2,754 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": 2000.0,
+    "reason": "The filed quarters of revenue add up to OMR 2,000 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -6338.0,
+    "reason": "The filed quarters of net profit add up to OMR 6,338 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -6338.0,
+    "reason": "The filed quarters of net profit add up to OMR 6,338 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": 2754.0,
+    "reason": "The filed quarters of revenue add up to OMR 2,754 more than the filed full year of 2025"
+   }
+  ]
+ },
+ "DBCI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 9597.0,
+    "reason": "The filed quarters of operating profit add up to OMR 9,597 more than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 129516.0,
+    "reason": "The filed quarters of operating profit add up to OMR 129,516 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 117218.0,
+    "reason": "The filed quarters of operating profit add up to OMR 117,218 more than the filed first half of 2026"
+   }
+  ]
+ },
+ "DGEN": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": -27.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 27 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": -27.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 27 less than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": -27.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 27 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -27.0,
+    "reason": "The filed quarters of net profit add up to OMR 27 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -27.0,
+    "reason": "The filed quarters of net profit add up to OMR 27 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "GICI": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": -6560.0,
+    "reason": "The filed quarters of revenue add up to OMR 6,560 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -72770.0,
+    "reason": "The filed quarters of revenue add up to OMR 72,770 less than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-H1",
+    "diff": 77752.0,
+    "reason": "The filed quarters of revenue add up to OMR 77,752 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -18744.0,
+    "reason": "The filed quarters of operating profit add up to OMR 18,744 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -9220.0,
+    "reason": "The filed quarters of operating profit add up to OMR 9,220 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 3197.0,
+    "reason": "The filed quarters of operating profit add up to OMR 3,197 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -25137.0,
+    "reason": "The filed quarters of operating profit add up to OMR 25,137 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 296.0,
+    "reason": "The filed quarters of operating profit add up to OMR 296 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 3762.0,
+    "reason": "The filed quarters of net profit add up to OMR 3,762 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 3762.0,
+    "reason": "The filed quarters of net profit add up to OMR 3,762 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -9121.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,121 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": -9121.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,121 less than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -1665.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,665 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -1665.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,665 less than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -322.0,
+    "reason": "The filed quarters of net profit add up to OMR 322 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -322.0,
+    "reason": "The filed quarters of net profit add up to OMR 322 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": -168.0,
+    "reason": "The filed quarters of net profit add up to OMR 168 less than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": -168.0,
+    "reason": "The filed quarters of net profit add up to OMR 168 less than the filed first half of 2026"
+   }
+  ],
+  "units": {
+   "2026-Q2": {
+    "unit": 1,
+    "reason": "The heading says thousands, but the figures are in Omani Rials, as in the company's other filings"
+   }
+  }
+ },
+ "AJSS": {
+  "issued": {
+   "value": 78202018,
+   "why": "As in the EPS note, preference shares are included in both profit and shares"
+  }
+ },
+ "DFIN": {
+  "changes": [
+   {
+    "from": "2025-FY",
+    "metrics": [
+     "revenue",
+     "opProfit"
+    ],
+    "title": "Poultry business sold",
+    "reason": "The group sold its poultry company in November 2025 and has since shown it as a discontinued operation, outside revenue and operating profit. The comparatives of the first quarter of 2025 were not changed, so that quarter still includes it",
+    "evidence": "2025-FY",
+    "page": 40
+   }
+  ],
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 1340012.0,
+    "reason": "The filed quarters of revenue add up to OMR 1,340,012 more than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -20459.0,
+    "reason": "The filed quarters of revenue add up to OMR 20,459 less than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-H1",
+    "diff": -20460.0,
+    "reason": "The filed quarters of revenue add up to OMR 20,460 less than the filed first half of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": 77000.0,
+    "reason": "The filed quarters of revenue add up to OMR 77,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-H1",
+    "diff": 68581.0,
+    "reason": "The filed quarters of revenue add up to OMR 68,581 more than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -1042778.0,
+    "reason": "The filed quarters of operating profit add up to OMR 1,042,778 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 79000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 79,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 67627.0,
+    "reason": "The filed quarters of operating profit add up to OMR 67,627 more than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": 474000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 474,000 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": 26000.0,
+    "reason": "The filed quarters of net profit add up to OMR 26,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": 26000.0,
+    "reason": "The filed quarters of net profit add up to OMR 26,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 343217.0,
+    "reason": "The filed quarters of net profit add up to OMR 343,217 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 343217.0,
+    "reason": "The filed quarters of net profit add up to OMR 343,217 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": 9000.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,000 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": 9000.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,000 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": 1417012.0,
+    "reason": "The filed quarters of revenue add up to OMR 1,417,012 more than the filed full year of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": 68581.0,
+    "reason": "The filed quarters of revenue add up to OMR 68,581 more than the filed nine months of 2026"
+   }
+  ]
+ },
+ "GECS": {
+  "issued": {
+   "value": 290650000,
+   "why": "As in the EPS note, preference shares are included in both profit and shares"
+  }
+ },
+ "HMCI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -12110.0,
+    "reason": "The filed quarters of operating profit add up to OMR 12,110 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 8324.0,
+    "reason": "The filed quarters of operating profit add up to OMR 8,324 more than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": -10502.0,
+    "reason": "The filed quarters of operating profit add up to OMR 10,502 less than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -7460.0,
+    "reason": "The filed quarters of operating profit add up to OMR 7,460 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 5371.0,
+    "reason": "The filed quarters of operating profit add up to OMR 5,371 more than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": -34151.0,
+    "reason": "The filed quarters of operating profit add up to OMR 34,151 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -126869.0,
+    "reason": "The filed quarters of net profit add up to OMR 126,869 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -126869.0,
+    "reason": "The filed quarters of net profit add up to OMR 126,869 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "MGMC": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": -65591.0,
+    "reason": "The filed quarters of revenue add up to OMR 65,591 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": -11330.0,
+    "reason": "The filed quarters of revenue add up to OMR 11,330 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 1045116.0,
+    "reason": "The filed quarters of operating profit add up to OMR 1,045,116 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 7207.0,
+    "reason": "The filed quarters of operating profit add up to OMR 7,207 more than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 9819.0,
+    "reason": "The filed quarters of operating profit add up to OMR 9,819 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -34635.0,
+    "reason": "The filed quarters of operating profit add up to OMR 34,635 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 5548.0,
+    "reason": "The filed quarters of operating profit add up to OMR 5,548 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 1106913.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,106,913 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 1106913.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,106,913 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -21146.0,
+    "reason": "The filed quarters of net profit add up to OMR 21,146 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -21146.0,
+    "reason": "The filed quarters of net profit add up to OMR 21,146 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": -11330.0,
+    "reason": "The filed quarters of revenue add up to OMR 11,330 less than the filed full year of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": -21146.0,
+    "reason": "The filed quarters of net profit add up to OMR 21,146 less than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": -21146.0,
+    "reason": "The filed quarters of net profit add up to OMR 21,146 less than the filed full year of 2025"
+   }
+  ]
+ },
+ "MSPW": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 299.0,
+    "reason": "The filed quarters of revenue add up to OMR 299 more than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-H1",
+    "diff": 1001.0,
+    "reason": "The filed quarters of revenue add up to OMR 1,001 more than the filed first half of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": 300.0,
+    "reason": "The filed quarters of revenue add up to OMR 300 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 6399.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 6,399 more than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": 6399.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 6,399 more than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": 6399.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 6,399 more than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 2402.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,402 more than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": 2402.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,402 more than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": 2402.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,402 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -6100.0,
+    "reason": "The filed quarters of operating profit add up to OMR 6,100 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 501.0,
+    "reason": "The filed quarters of operating profit add up to OMR 501 more than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": -99.0,
+    "reason": "The filed quarters of operating profit add up to OMR 99 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -4920.0,
+    "reason": "The filed quarters of net profit add up to OMR 4,920 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -4920.0,
+    "reason": "The filed quarters of net profit add up to OMR 4,920 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": -400.0,
+    "reason": "The filed quarters of net profit add up to OMR 400 less than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": -400.0,
+    "reason": "The filed quarters of net profit add up to OMR 400 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": 801.0,
+    "reason": "The filed quarters of net profit add up to OMR 801 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": 801.0,
+    "reason": "The filed quarters of net profit add up to OMR 801 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": 298.0,
+    "reason": "The filed quarters of revenue add up to OMR 298 more than the filed full year of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": 1479.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,479 more than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": 1479.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,479 more than the filed full year of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": 299.0,
+    "reason": "The filed quarters of revenue add up to OMR 299 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": 401.0,
+    "reason": "The filed quarters of net profit add up to OMR 401 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": 401.0,
+    "reason": "The filed quarters of net profit add up to OMR 401 more than the filed nine months of 2026"
+   }
+  ]
+ },
+ "NBOB": {
+  "bonds": {
+   "2024-Q4": {
+    "interest": 6362000,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. Year OMR 12,725,000 - nine months OMR 6,363,000",
+    "filing": "2024-FY",
+    "page": 47
+   },
+   "2025-Q1": {
+    "interest": 0,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q1",
+    "page": 16
+   },
+   "2025-Q2": {
+    "interest": 8316000,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. As in the EPS note",
+    "filing": "2025-Q2",
+    "page": 16
+   },
+   "2025-Q3": {
+    "interest": 0,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q3",
+    "page": 19
+   },
+   "2025-Q4": {
+    "interest": 8317000,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. Year OMR 16,634,000 - nine months OMR 8,317,000",
+    "filing": "2025-FY",
+    "page": 48
+   },
+   "2026-Q1": {
+    "interest": 0,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2026-Q1",
+    "page": 16
+   },
+   "2026-Q2": {
+    "interest": 14056000,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. As in the EPS note",
+    "filing": "2026-Q2",
+    "page": 17
+   },
+   "2026-Q3": {
+    "interest": 0,
+    "basis": "Interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2026-Q3",
+    "page": 17
+   }
+  }
+ },
+ "NGCI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 100000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 100,000 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 100000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 100,000 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 100000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 100,000 more than the filed first half of 2026"
+   }
+  ]
+ },
+ "NMWI": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -4629.0,
+    "reason": "The filed quarters of revenue add up to OMR 4,629 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -10.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 10 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -10.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 10 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -16616.0,
+    "reason": "The filed quarters of operating profit add up to OMR 16,616 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 3011.0,
+    "reason": "The filed quarters of operating profit add up to OMR 3,011 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 23989.0,
+    "reason": "The filed quarters of operating profit add up to OMR 23,989 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": 46417.0,
+    "reason": "The filed quarters of operating profit add up to OMR 46,417 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -4616.0,
+    "reason": "The filed quarters of net profit add up to OMR 4,616 less than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": 3012.0,
+    "reason": "The filed quarters of net profit add up to OMR 3,012 more than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": 3012.0,
+    "reason": "The filed quarters of net profit add up to OMR 3,012 more than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -11.0,
+    "reason": "The filed quarters of net profit add up to OMR 11 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 3287.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 3,287 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": -4617.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 4,617 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -10.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 10 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": -225.0,
+    "reason": "The filed quarters of net profit add up to OMR 225 less than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": -214.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 214 less than the filed full year of 2025"
+   }
+  ]
+ },
+ "OAB": {
+  "shares": {
+   "2024-Q4": {
+    "value": 1749541680,
+    "basis": "Weighted average shares, including those due from the mandatory convertible bonds; interest on perpetual Tier 1 bonds is deducted when paid. Interest and issue costs = year OMR 10,900,000 - nine months OMR 5,424,000",
+    "filing": "2024-FY",
+    "page": 45,
+    "bondInterest": 5476000
+   },
+   "2025-Q1": {
+    "value": 1749541680,
+    "basis": "Weighted average shares, including those due from the mandatory convertible bonds; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q1",
+    "page": 16,
+    "bondInterest": 0
+   },
+   "2025-Q2": {
+    "value": 1749541680,
+    "basis": "Weighted average shares, including those due from the mandatory convertible bonds; interest on perpetual Tier 1 bonds is deducted when paid",
+    "filing": "2025-Q2",
+    "page": 17,
+    "bondInterest": 6686000
+   },
+   "2025-Q3": {
+    "value": 1782150376,
+    "basis": "Weighted average shares, including those due from the mandatory convertible bonds; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter. New shares were issued on 25 September 2025",
+    "filing": "2025-Q3",
+    "page": 17,
+    "bondInterest": 0
+   },
+   "2025-Q4": {
+    "value": null,
+    "reason": "New shares were issued in September 2025, and the filings give only the yearly average share count"
+   },
+   "2026-Q1": {
+    "value": 2002743333,
+    "basis": "Weighted average shares, without those due from the mandatory convertible bonds; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2026-Q1",
+    "page": 15,
+    "bondInterest": 0
+   },
+   "2026-Q2": {
+    "value": 2082875013,
+    "basis": "Weighted average shares, including those due from the mandatory convertible bonds; interest on perpetual Tier 1 bonds is deducted when paid. Interest OMR 6,686,000 and issue costs OMR 865,000",
+    "filing": "2026-Q2",
+    "page": 17,
+    "bondInterest": 7551000
+   },
+   "2026-Q3": {
+    "value": 2082875013,
+    "basis": "Weighted average shares, including those due from the mandatory convertible bonds; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2026-Q3",
+    "page": 17,
+    "bondInterest": 0
+   }
+  },
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": -18000.0,
+    "reason": "The filed quarters of operating income add up to OMR 18,000 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -19000.0,
+    "reason": "The filed quarters of net profit add up to OMR 19,000 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": -19000.0,
+    "reason": "The filed quarters of net profit add up to OMR 19,000 less than the filed nine months of 2024"
+   }
+  ],
+  "units": {
+   "2025-Q2": {
+    "unit": 1000,
+    "reason": "The heading says Omani Rials, but the figures are in thousands, as in the bank's other filings"
+   }
+  }
+ },
+ "OCCI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -9912.0,
+    "reason": "The filed quarters of operating profit add up to OMR 9,912 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -5085.0,
+    "reason": "The filed quarters of operating profit add up to OMR 5,085 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -30240.0,
+    "reason": "The filed quarters of operating profit add up to OMR 30,240 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": -9933.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 9,933 less than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -9933.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 9,933 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -9933.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 9,933 less than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -48816.0,
+    "reason": "The filed quarters of operating profit add up to OMR 48,816 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 24357.0,
+    "reason": "The filed quarters of operating profit add up to OMR 24,357 more than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": -28677.0,
+    "reason": "The filed quarters of operating profit add up to OMR 28,677 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -8425.0,
+    "reason": "The filed quarters of net profit add up to OMR 8,425 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": -8425.0,
+    "reason": "The filed quarters of net profit add up to OMR 8,425 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 9466.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,466 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 9466.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,466 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": 9466.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,466 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": 9466.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,466 more than the filed nine months of 2026"
+   }
+  ]
+ },
+ "OCOI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -20614.0,
+    "reason": "The filed quarters of operating profit add up to OMR 20,614 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": -7608.0,
+    "reason": "The filed quarters of operating profit add up to OMR 7,608 less than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": -2024.0,
+    "reason": "The filed quarters of operating profit add up to OMR 2,024 less than the filed first half of 2026"
+   }
+  ],
+  "shares": {
+   "2024-Q4": {
+    "value": 330872710,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2024-FY",
+    "page": 29,
+    "bondInterest": 0
+   },
+   "2025-Q1": {
+    "value": 330872710,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2025-Q1",
+    "page": 31,
+    "bondInterest": 0
+   },
+   "2025-Q2": {
+    "value": 330872710,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2025-Q2",
+    "page": 31,
+    "bondInterest": 0
+   },
+   "2025-Q3": {
+    "value": 330872710,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2025-Q3",
+    "page": 30,
+    "bondInterest": 0
+   },
+   "2025-Q4": {
+    "value": 330872710,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2025-FY",
+    "page": 26,
+    "bondInterest": 0
+   }
+  }
+ },
+ "OCHL": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 18724.0,
+    "reason": "The filed quarters of operating profit add up to OMR 18,724 more than the filed nine months of 2024"
+   }
+  ]
+ },
+ "OFCI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 1702.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 1,702 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 1702.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 1,702 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 1702.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 1,702 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 21601.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 21,601 more than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": 21601.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 21,601 more than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": 21601.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 21,601 more than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": -14023.0,
+    "reason": "The filed quarters of net profit add up to OMR 14,023 less than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": -14023.0,
+    "reason": "The filed quarters of net profit add up to OMR 14,023 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -14023.0,
+    "reason": "The filed quarters of net profit add up to OMR 14,023 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -14023.0,
+    "reason": "The filed quarters of net profit add up to OMR 14,023 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "OFMI": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": -402616.0,
+    "reason": "The filed quarters of revenue add up to OMR 402,616 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": 351040.0,
+    "reason": "The filed quarters of revenue add up to OMR 351,040 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -149148.0,
+    "reason": "The filed quarters of operating profit add up to OMR 149,148 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 592631.0,
+    "reason": "The filed quarters of operating profit add up to OMR 592,631 more than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 214929.0,
+    "reason": "The filed quarters of operating profit add up to OMR 214,929 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 475499.0,
+    "reason": "The filed quarters of operating profit add up to OMR 475,499 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 151843.0,
+    "reason": "The filed quarters of operating profit add up to OMR 151,843 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -3.0,
+    "reason": "The filed quarters of net profit add up to OMR 3 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -10.0,
+    "reason": "The filed quarters of net profit add up to OMR 10 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 43422.0,
+    "reason": "The filed quarters of net profit add up to OMR 43,422 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": -4518.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 4,518 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": 5.0,
+    "reason": "The filed quarters of net profit add up to OMR 5 more than the filed full year of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": 43422.0,
+    "reason": "The filed quarters of net profit add up to OMR 43,422 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -4518.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 4,518 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "OMIF": {
+  "missing": "The company listed in 2026, and its filings on the MSX do not give this quarter",
+  "shares": {
+   "2025-Q1": {
+    "value": 6689375000,
+    "basis": "Shares in issue after the split of 7 May 2026, used by the EPS note for every period",
+    "filing": "2026-Q3",
+    "page": 23,
+    "bondInterest": 0
+   },
+   "2025-Q2": {
+    "value": 6689375000,
+    "basis": "Shares in issue after the split of 7 May 2026, used by the EPS note for every period",
+    "filing": "2026-Q3",
+    "page": 23,
+    "bondInterest": 0
+   },
+   "2025-Q3": {
+    "value": 6689375000,
+    "basis": "Shares in issue after the split of 7 May 2026, used by the EPS note for every period",
+    "filing": "2026-Q3",
+    "page": 23,
+    "bondInterest": 0
+   },
+   "2026-Q1": {
+    "value": 6689375000,
+    "basis": "Shares in issue after the split of 7 May 2026, used by the EPS note for every period",
+    "filing": "2026-Q3",
+    "page": 23,
+    "bondInterest": 0
+   },
+   "2026-Q2": {
+    "value": 6689375000,
+    "basis": "Shares in issue after the split of 7 May 2026, used by the EPS note for every period",
+    "filing": "2026-Q3",
+    "page": 23,
+    "bondInterest": 0
+   },
+   "2026-Q3": {
+    "value": 6689375000,
+    "basis": "Shares in issue after the split of 7 May 2026, used by the EPS note for every period",
+    "filing": "2026-Q3",
+    "page": 23,
+    "bondInterest": 0
+   }
+  }
+ },
+ "ONES": {
+  "gaps": [
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": 15965.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 15,965 more than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -2567.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 2,567 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": 15965.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 15,965 more than the filed full year of 2025"
+   }
+  ]
+ },
+ "OOMS": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -3189107.0,
+    "reason": "The filed quarters of revenue add up to OMR 3,189,107 less than the filed first half of 2025"
+   }
+  ],
+  "issued": {
+   "value": 64500000,
+   "why": "As in the EPS note, preference shares are included in both profit and shares"
+  }
+ },
+ "OPCI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 3800.0,
+    "reason": "The filed quarters of operating profit add up to OMR 3,800 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -25500.0,
+    "reason": "The filed quarters of operating profit add up to OMR 25,500 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 1806.0,
+    "reason": "The filed quarters of operating profit add up to OMR 1,806 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": -60882.0,
+    "reason": "The filed quarters of operating profit add up to OMR 60,882 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 1163.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,163 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 1163.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,163 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": 1163.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,163 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": 1163.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,163 more than the filed nine months of 2026"
+   }
+  ]
+ },
+ "OQBI": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -5285123.0,
+    "reason": "The filed quarters of operating profit add up to OMR 5,285,123 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": 3.0,
+    "reason": "The filed quarters of operating profit add up to OMR 3 more than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 642321.0,
+    "reason": "The filed quarters of operating profit add up to OMR 642,321 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 3.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 3 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 3.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 3 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 3.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 3 more than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": 40812.0,
+    "reason": "The filed quarters of operating profit add up to OMR 40,812 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": 1528395.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,528,395 more than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": 1528395.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,528,395 more than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -1057435.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,057,435 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -1057435.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,057,435 less than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -86.0,
+    "reason": "The filed quarters of net profit add up to OMR 86 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -86.0,
+    "reason": "The filed quarters of net profit add up to OMR 86 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -3.0,
+    "reason": "The filed quarters of net profit add up to OMR 3 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -3.0,
+    "reason": "The filed quarters of net profit add up to OMR 3 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "OQGN": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -4.0,
+    "reason": "The filed quarters of revenue add up to OMR 4 less than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-H1",
+    "diff": -24999.0,
+    "reason": "The filed quarters of revenue add up to OMR 24,999 less than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 347750.0,
+    "reason": "The filed quarters of operating profit add up to OMR 347,750 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -5.0,
+    "reason": "The filed quarters of operating profit add up to OMR 5 less than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": -4.0,
+    "reason": "The filed quarters of revenue add up to OMR 4 less than the filed full year of 2025"
+   }
+  ],
+  "epsDiffers": "Several filings print the EPS in baisas or ten times too high. Profit and share count agree with the EPS notes"
+ },
+ "PHPC": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -2997000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 2,997,000 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -2999000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,999,000 less than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -2999000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,999,000 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": -2999000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,999,000 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 3000000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 3,000,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": 3000000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 3,000,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": 3000000.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 3,000,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -2998000.0,
+    "reason": "The filed quarters of net profit add up to OMR 2,998,000 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": -2998000.0,
+    "reason": "The filed quarters of net profit add up to OMR 2,998,000 less than the filed first half of 2025"
+   }
+  ]
+ },
+ "RCCI": {
+  "issued": {
+   "value": 200000000,
+   "why": "The rights issue completed on 30 November 2026 doubled the shares after this quarter",
+   "asOf": "2026-09-30"
+  }
+ },
+ "UBAR": {
+  "issued": {
+   "value": 55017500,
+   "why": "The rights issue of 25,000,000 shares was completed on 17 November 2026, after this quarter",
+   "asOf": "2026-09-30"
+  },
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -161641.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 161,641 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -161641.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 161,641 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": -161641.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 161,641 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -146901.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 146,901 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -146901.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 146,901 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -146901.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 146,901 less than the filed nine months of 2025"
+   }
+  ]
+ },
+ "SFMI": {
+  "gaps": [
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": 4.0,
+    "reason": "The filed quarters of net profit add up to OMR 4 more than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": 4.0,
+    "reason": "The filed quarters of net profit add up to OMR 4 more than the filed full year of 2025"
+   }
+  ]
+ },
+ "SHPS": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -6000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 6,000 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": 1909000.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,909,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": 1909000.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,909,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 1856000.0,
+    "reason": "The filed quarters of revenue add up to OMR 1,856,000 more than the filed first half of 2025"
+   }
+  ]
+ },
+ "RNSS": {
+  "shares": {
+   "2024-Q4": {
+    "value": 213400000,
+    "basis": "Weighted average for the year from the EPS note, without the shares the group holds itself. That number hardly changes during the year",
+    "filing": "2024-FY",
+    "page": 37,
+    "bondInterest": 0
+   },
+   "2025-Q1": {
+    "value": 213272000,
+    "basis": "Weighted average for the year from the EPS note, without the shares the group holds itself. That number hardly changes during the year",
+    "filing": "2025-FY",
+    "page": 38,
+    "bondInterest": 0
+   },
+   "2025-Q2": {
+    "value": 213272000,
+    "basis": "Weighted average for the year from the EPS note, without the shares the group holds itself. That number hardly changes during the year",
+    "filing": "2025-FY",
+    "page": 38,
+    "bondInterest": 0
+   },
+   "2025-Q3": {
+    "value": 213272000,
+    "basis": "Weighted average for the year from the EPS note, without the shares the group holds itself. That number hardly changes during the year",
+    "filing": "2025-FY",
+    "page": 38,
+    "bondInterest": 0
+   },
+   "2025-Q4": {
+    "value": 213272000,
+    "basis": "Weighted average for the year from the EPS note, without the shares the group holds itself. That number hardly changes during the year",
+    "filing": "2025-FY",
+    "page": 38,
+    "bondInterest": 0
+   },
+   "2026-Q1": {
+    "value": 213474609,
+    "basis": "Issued shares less the 22,935,391 shares the group holds itself at the end of the quarter",
+    "filing": "2026-Q1",
+    "page": 20,
+    "bondInterest": 0
+   },
+   "2026-Q2": {
+    "value": 213147637,
+    "basis": "Issued shares less the 23,262,363 shares the group holds itself at the end of the quarter",
+    "filing": "2026-Q2",
+    "page": 20,
+    "bondInterest": 0
+   },
+   "2026-Q3": {
+    "value": 213147637,
+    "basis": "Issued shares less the 23,262,363 shares the group holds itself at the end of the quarter",
+    "filing": "2026-Q3",
+    "page": 20,
+    "bondInterest": 0
+   }
+  },
+  "issued": {
+   "value": 213147637,
+   "why": "The group holds 23,262,363 of its own shares, which do not count",
+   "asOf": "2026-09-30"
+  }
+ },
+ "SPFI": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -288328.0,
+    "reason": "The filed quarters of revenue add up to OMR 288,328 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -318592.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 318,592 less than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -318592.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 318,592 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": -318592.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 318,592 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 5308.0,
+    "reason": "The filed quarters of operating profit add up to OMR 5,308 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": 5309.0,
+    "reason": "The filed quarters of net profit add up to OMR 5,309 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": 5309.0,
+    "reason": "The filed quarters of net profit add up to OMR 5,309 more than the filed nine months of 2025"
+   }
+  ]
  }
 }

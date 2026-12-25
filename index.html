@@ -2421,7 +2421,7 @@
     // ============================================================================
     // 3B. FINANCIAL STATEMENTS & KEY STATS TAB RENDERER
     // ============================================================================
-    function fmtStmtValue(val, fmt) {
+    function fmtStmtValue(val, fmt, digits = 2) {
       if (val === null || val === undefined || Number.isNaN(Number(val))) {
         return { text: "—", isNeg: false };
       }
@@ -2429,7 +2429,7 @@
       const isNeg = num < 0;
       if (fmt === "currency") {
         const scaled = (num * fxRate()) / 1e6;
-        const absStr = Math.abs(scaled).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const absStr = Math.abs(scaled).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
         return { text: isNeg ? `(${absStr})` : absStr, isNeg };
       }
       if (fmt === "perShare") {
@@ -3186,7 +3186,7 @@
         const cls = i === 0
           ? "bg-indigo-600 hover:bg-indigo-500 text-white"
           : "bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700";
-        return `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold ${cls} transition" style="color:#fff !important"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open ${escapeHtml(lk.label)}</a>`;
+        return `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold ${cls} transition"${i === 0 ? ' style="color:#fff !important"' : ""}><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open ${escapeHtml(lk.label)}</a>`;
       }).join("");
       document.getElementById("fin-source-modal").classList.remove("hidden");
       lucide.createIcons();
@@ -4662,18 +4662,24 @@
       ];
     }
 
+    // Two decimals of a million say too little when quarterly revenue is below OMR 5 million
+    const quarterlyDigits = () => Math.max(...Object.values(quarterlyStore[currentCompanyData.ticker].rows.revenue).map((c) => c.v || 0)) < 5e6 ? 3 : 2;
+
     function quarterlyText(cell, part, fmt) {
       const v = part === "v" ? cell.v : cell[part].pct;
       if (v == null) return "N/A";
-      return fmt === "growth" ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` : fmtStmtValue(v, fmt).text;
+      return fmt === "growth" ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` : fmtStmtValue(v, fmt, quarterlyDigits()).text;
     }
 
     const quarterlyTags = (cell) => [cell.basis === "Calculated" ? "Calculated" : "", cell.restated ? "Restated" : "", cell.beforeRestatement ? "Before restatement" : ""].filter(Boolean);
 
+    // Rounding differences below 0.1% of the filed total stay in the data but are not listed on the page
+    const isNotableGap = (s, g) => Object.values(s.filed[g.metric]?.[g.period] || {}).some((x) => Math.abs(g.diff) >= 0.001 * Math.abs(x.v));
+
     function quarterlyNotes(s) {
       return [
         ...s.changes.map((c) => [c.title, `${c.reason}. Growth between the two bases is N/A.`]),
-        ...[...new Map(s.gaps.filter((g) => g.period.slice(0, 4) > s.quarters[0].slice(0, 4)).map((g) => [g.reason, g])).values()].map((g) => ["Filed figures that do not add up", `${g.reason}.`]),
+        ...[[...new Set(s.gaps.filter((g) => g.period.slice(0, 4) > s.quarters[0].slice(0, 4) && isNotableGap(s, g)).map((g) => g.reason))]].filter((r) => r.length).map((r) => ["Filed figures that do not add up", `${r.join(". ")}.`]),
       ];
     }
 
@@ -4758,7 +4764,9 @@
         blocks.push(["Calculation", `${signedPart(a.v)} − ${signedPart(b.v)} = ${signedPart(cell.v)}`, "text-emerald-300"]);
         blocks.push(...minus(cell.parts));
       }
+      if (key === "attributable" && part === "v" && cell.v != null && cell.parts.every((p) => !p.line.includes("attributable"))) blocks.push(["Shareholders' part", "The filing shows no minority shareholders, so all of net profit belongs to the shareholders."]);
       if (part === "v" && cell.restated) blocks.push(["Restated", cell.basis === "Reported" ? "The company changed this figure in a later filing. The later figure is shown." : "The company changed at least one of these figures in a later filing. The later figures are used."]);
+      if (part === "v" && cell.setAside) blocks.push(["Later filing", `A year later the comparative was ${from(cell.setAside)}. It does not add up to the total in the same filing, and the first figure does, so the first figure is shown.`]);
       if (part === "v" && cell.beforeRestatement) blocks.push(["Before restatement", "The company later restated this full year but not its quarters, so this figure uses the original filings."]);
       const mode = part === "qoq" ? ", change on previous quarter" : part === "yoy" ? ", change on same quarter last year" : "";
       showSourceModal({
