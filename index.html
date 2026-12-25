@@ -396,7 +396,7 @@
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
     <!-- VIEW 1: GOOGLE-STYLE LANDING HOME VIEW -->
-    <section id="home-view" class="min-h-[70vh] flex flex-col items-center justify-center py-8 px-2">
+    <section id="home-view" class="flex flex-col items-center py-8 px-0 sm:px-2">
       <div class="w-full max-w-2xl mx-auto text-center space-y-6">
         <div class="space-y-3">
           <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-xl shadow-indigo-500/25">
@@ -430,6 +430,9 @@
           </button>
         </div>
       </div>
+      <!-- MARKET HOME: filled by renderMarket -->
+      <div id="market-home" class="hidden w-full max-w-6xl mx-auto mt-10 space-y-4"></div>
+      <!-- /MARKET HOME -->
     </section>
 
     <!-- VIEW 2: FULL-PAGE MSX STOCK SCREENER -->
@@ -1701,6 +1704,7 @@
       }
       if (currentAppView === "compare") renderCompareTable();
       if (currentAppView === "ipos") renderIpos();
+      if (currentAppView === "home") renderMarket();
       if (currentCompanyData) {
         renderDashboard(currentCompanyData);
       }
@@ -4564,6 +4568,7 @@
       }
       document.getElementById("open-ipos-btn")?.classList.toggle("border-indigo-500", view === "ipos");
       if (view === "ipos") loadIpos();
+      if (view === "home") loadMarket();
 
       if (updateUrl) {
         try {
@@ -4579,6 +4584,105 @@
       window.scrollTo({ top: 0, behavior: "instant" });
       safeCreateIcons();
     }
+
+    // ============================================================================
+    // MARKET HOME: displays data/market.json, built by scripts/market_home.py, and never recalculates it
+    // ============================================================================
+    let marketData = null;
+    const signed = (v, d = 2) => `${v > 0 ? "+" : ""}${v.toFixed(d)}`;
+    const moveCls = (v) => v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : "text-slate-300";
+    const marketValue = (v) => v * fxRate() < 1000 ? `${currPrefix()}${Math.round(v * fxRate())}` : fmtLarge(v);
+    const longDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const omanToday = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
+
+    async function loadMarket() {
+      if (marketData) return renderMarket();
+      try {
+        const resp = await fetch("./data/market.json");
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        marketData = await resp.json();
+        renderMarket();
+      } catch (e) {
+        console.error("Failed to load market data:", e);
+      }
+    }
+
+    function renderMarket() {
+      if (!marketData) return;
+      const m = marketData, ix = m.index;
+      const session = m.date !== omanToday() ? "Previous session" : ix.open ? `During trading, ${ix.time}` : "Today's close";
+      const card = (key, title, body, sub = "") => `<div class="glass-card rounded-2xl border border-slate-800 p-4 min-w-0">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div><h3 class="text-sm font-semibold text-white">${title}</h3>${sub ? `<p class="text-[11px] text-slate-400">${sub}</p>` : ""}</div>
+            <button type="button" data-mkt-src="${key}" class="text-[11px] text-slate-400 hover:text-white underline decoration-dotted underline-offset-4 shrink-0" aria-label="Source of ${title}">Source</button>
+          </div>${body}</div>`;
+      const row = (x) => `<button type="button" data-mkt-open="${escapeHtml(x.ticker)}" class="w-full flex items-center justify-between gap-3 py-2 text-left border-t border-slate-800/60 hover:bg-slate-800/40">
+          <span class="min-w-0"><span class="font-mono font-bold text-xs text-indigo-400">${escapeHtml(x.ticker)}</span><span class="block text-[11px] text-slate-400 truncate">${escapeHtml(x.name.replace(/ SAOG$/, ""))}</span></span>
+          <span class="text-right font-mono tabular-nums text-xs shrink-0"><span class="font-semibold ${moveCls(x.changePct)}">${signed(x.changePct)}%</span>
+            <span class="block text-[11px] text-slate-400">${fmtPrice(x.price)} • ${marketValue(x.turnoverOmr)} traded</span></span></button>`;
+      const list = (rows, none) => rows.length ? rows.map(row).join("") : `<p class="py-3 text-xs text-slate-400 border-t border-slate-800/60">${none}</p>`;
+      const widest = Math.max(...m.sectors.map(s => Math.abs(s.changePct)), 0.01);
+      const sectors = m.sectors.map(s => `<div class="py-2 border-t border-slate-800/60">
+          <div class="flex justify-between gap-3 text-xs"><span class="text-slate-200">${escapeHtml(s.name)}</span><span class="font-mono font-semibold tabular-nums ${moveCls(s.changePct)}">${signed(s.changePct)}%</span></div>
+          <div class="h-1.5 mt-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full ${s.changePct < 0 ? "bg-rose-400" : "bg-emerald-400"}" style="width:${(Math.abs(s.changePct) / widest * 100).toFixed(1)}%"></div></div>
+          <div class="text-[11px] text-slate-400 mt-1">${s.traded} of ${s.companies} traded • ${fmtLarge(s.marketCapOmr)}</div></div>`).join("");
+      const news = m.disclosures.map(n => `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="block py-2 border-t border-slate-800/60 hover:bg-slate-800/40">
+          <span class="flex justify-between gap-3 text-[11px] text-slate-400"><span class="font-mono font-bold text-indigo-400">${escapeHtml(n.ticker)}</span><span class="font-mono">${n.time}</span></span>
+          <span class="block text-xs text-slate-200">${escapeHtml(n.title)}</span></a>`).join("");
+      const stat = (label, value) => `<div><div class="text-[11px] text-slate-400">${label}</div><div class="font-mono font-semibold text-sm text-slate-100">${value}</div></div>`;
+
+      document.getElementById("market-home").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <h2 class="text-base font-bold text-white mr-1">Market</h2>
+          <span class="text-slate-300">${longDay(m.date)}</span>
+          <span class="px-2 py-0.5 rounded-lg border border-slate-700 text-slate-300">${session}</span>
+          ${m.delayed ? `<span class="px-2 py-0.5 rounded-lg border border-amber-500/40 text-amber-400" title="${escapeHtml(m.delayedReason)}">Delayed: the latest update did not complete</span>` : ""}
+        </div>
+        ${card("index", "MSX 30", `<div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div class="flex items-baseline gap-3 font-mono tabular-nums"><span class="text-2xl sm:text-3xl font-bold text-white">${ix.level.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+              <span class="text-sm font-semibold ${moveCls(ix.change)}">${signed(ix.change)} (${signed(ix.changePct)}%)</span></div>
+            <div class="flex flex-wrap gap-x-6 gap-y-2">${stat("Market turnover", fmtLarge(ix.turnoverOmr))}${stat("Shares traded", `${(ix.volume / 1e6).toFixed(1)}M`)}${stat("Trades", ix.trades.toLocaleString("en-US"))}</div>
+          </div>`)}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${card("movers", "Top gainers", list(m.gainers, "No share rose."), `Turnover of at least ${currCode()} ${Math.round(m.minTurnoverOmr * fxRate()).toLocaleString("en-US")}`)}
+          ${card("movers", "Top losers", list(m.losers, "No share fell."), `Turnover of at least ${currCode()} ${Math.round(m.minTurnoverOmr * fxRate()).toLocaleString("en-US")}`)}
+          ${card("active", "Most traded", list(m.mostTraded, "No trades."), "By value")}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+          <div class="space-y-4 min-w-0">
+            ${card("range", "At 52-week high", list(m.highs, "None in this session."))}
+            ${card("range", "At 52-week low", list(m.lows, "None in this session."))}
+          </div>
+          ${card("sectors", "Sectors", sectors, "Weighted by market cap")}
+          ${card("news", "Latest disclosures", news, `As of ${escapeHtml(m.disclosuresAsOf)}`)}
+        </div>`;
+      document.getElementById("market-home").classList.remove("hidden");
+    }
+
+    function openMarketSource(key) {
+      const m = marketData, ix = m.index, msx = { label: "MSX Website", url: "https://www.msx.om/" };
+      const pool = `Ordinary shares that traded on ${m.date}: ${m.traded} of ${m.listed}. Dormant and preference shares, and companies in liquidation, are left out`;
+      const change = ["Change", "Closing price against the previous close. Dividends are not included"];
+      const min = `${currCode()} ${Math.round(m.minTurnoverOmr * fxRate()).toLocaleString("en-US")}`;
+      const show = (reported, title, blocks) => showSourceModal({ badge: reported ? "Reported" : "Calculated", reported, title, subtitle: `Session: ${m.date} • Updated: ${m.updated}`, blocks, links: [msx] });
+      if (key === "index") show(true, "MSX 30 and market totals", [
+        ["Level", `${ix.level} points, ${signed(ix.change, 3)} (${signed(ix.changePct)}%)`], ["As on", `${ix.date}, ${ix.time}`],
+        ["Whole market", `${fmtLarge(ix.turnoverOmr)} turnover, ${ix.volume.toLocaleString("en-US")} shares, ${ix.trades.toLocaleString("en-US")} trades, as published by MSX`]]);
+      else if (key === "movers") show(false, "Top gainers and losers", [["Rule", `The five largest rises and falls with turnover of at least ${min}. ${m.eligible} shares qualified`, "text-indigo-300"], change, ["Shares considered", pool]]);
+      else if (key === "active") show(false, "Most traded", [["Rule", "The five shares with the highest turnover, as published by MSX", "text-indigo-300"], ["Shares considered", pool]]);
+      else if (key === "range") show(false, "52-week highs and lows", [["Rule", "Shares whose closing price equals their highest or lowest closing price of the last 52 weeks, however small the turnover", "text-indigo-300"], ["Shares considered", pool]]);
+      else if (key === "news") show(true, "Latest disclosures", [["Rule", "The ten newest notices published on msx.om by the companies on this site"], ["Times", "Oman time, as published by MSX"]]);
+      else show(false, "Sector performance", [
+        ["Formula", "(Sector market cap ÷ the same shares at their previous close − 1) × 100", "text-indigo-300"],
+        ...m.sectors.map(s => [s.name, `${fmtLarge(s.marketCapOmr)} ÷ ${fmtLarge(s.previousCapOmr)} = ${signed(s.changePct)}%, ${s.traded} of ${s.companies} shares traded`]),
+        ["Basis", "Larger companies count for more. A share that did not trade counts as unchanged. Dividends are not included"]]);
+    }
+
+    document.getElementById("market-home").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (b?.dataset.mktOpen) selectCompany(b.dataset.mktOpen);
+      else if (b?.dataset.mktSrc) openMarketSource(b.dataset.mktSrc);
+    });
 
     // ============================================================================
     // IPO TRACKER VIEW: displays the results stored by scripts/ipo_tracker.py and never recalculates them

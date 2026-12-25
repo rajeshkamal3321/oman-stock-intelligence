@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import corporate_actions as ca  # noqa: E402
 import daily_price_refresh as daily  # noqa: E402
 import ipo_tracker as ipo  # noqa: E402
+import market_home as market  # noqa: E402
 import shared_calc as calc  # noqa: E402
 import sync_all_msx as sync  # noqa: E402
 
@@ -334,6 +335,80 @@ class IpoTracker(unittest.TestCase):
             store, _, _ = self.real()
             change(next(o for o in store["ipos"] if o["ticker"] == "OMIF"))
             self.assertTrue(self.fails(store))
+
+
+class MarketHome(unittest.TestCase):
+    def setUp(self):
+        self.companies, self.details = [], {}
+        self.add("UP", 1.10, 1.00, 5000)
+        self.add("DOWN", 0.90, 1.00, 4000, sector="B")
+        self.add("SMALL", 2.00, 1.00, 999)
+        self.add("PREF", 2.00, 1.00, 9000, kind="preference")
+        self.add("DORM", 2.00, 1.00, 9000, dormant=True)
+        self.add("OLD", 2.00, 1.00, 9000, day="2026-12-23", sector="B")
+        self.add("ZERO", 2.00, 1.00, 0, volume=0)
+
+    def add(self, tk, price, prev, turnover, kind="ordinary", dormant=False, day="2026-12-24", sector="A", volume=10):
+        pct = round((price / prev - 1) * 100, 2)
+        self.companies.append({"ticker": tk, "name": tk, "securityType": kind, "price": price, "dayChangePct": pct, "marketCapOmr": price * 1000, "sectorGroup": sector})
+        self.details[tk] = {"dormant": dormant, "priceDate": day, "turnoverOmr": turnover, "volumeRaw": volume, "prevClose": prev, "high52w": 1.10, "low52w": 0.90}
+
+    def post(self, url, payload, *a, **k):
+        if url.endswith("MarketToday"):
+            return {"d": [{"StatusEn": "Closed", "MSX30": "1,010.000", "ChangeValue": "10.000", "Change": "1.000", "Turnover": "10,000.0", "Volume": "20", "Trades": "3"}]}
+        if url.endswith("MarketTodayDateTime"):
+            return {"d": [{"AsOnDateEn": "Dec 24, 2026", "AsOnTimeEn": "03:00 PM"}]}
+        n = [c["ticker"] for c in self.companies].index(payload["Symbol"]) * 10
+        return {"d": [{"NewsID": str(n + i), "TitleEn": "Notice", "DateTime": f"Dec {20 + i}, 2026 08:00 AM"} for i in range(4)]}
+
+    def run_refresh(self, post, stored=None):
+        """Returns what refresh() would write, using a temporary file."""
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "market.json")
+            if stored:
+                market.save(stored, path)
+            real_load, real_save = market.load, market.save
+            with mock.patch.object(market, "load", lambda p=path: real_load(p)), mock.patch.object(market, "save", lambda m, p=path: real_save(m, p)), \
+                    mock.patch.object(market.time, "sleep"), mock.patch("builtins.print"):
+                market.refresh(self.companies, self.details, post, "now")
+            return real_load(path) if os.path.exists(path) else None
+
+    def test_excludes_dormant_preference_untraded_and_small(self):
+        m = market.compute(self.companies, self.details)
+        self.assertEqual([[r["ticker"] for r in m[k]] for k in ("gainers", "losers", "mostTraded", "highs", "lows")],
+                         [["UP"], ["DOWN"], ["UP", "DOWN", "SMALL"], ["UP", "SMALL"], ["DOWN"]])
+        self.assertEqual((m["date"], m["traded"], m["eligible"]), ("2026-12-24", 3, 2))
+
+    def test_sectors_are_weighted_and_untraded_shares_are_unchanged(self):
+        b = next(x for x in market.compute(self.companies, self.details)["sectors"] if x["name"] == "B")
+        self.assertEqual((b["changePct"], b["companies"], b["traded"]), (round((2900 / 3000 - 1) * 100, 2), 2, 1))
+
+    def test_full_refresh_passes_its_own_check(self):
+        m = self.run_refresh(self.post)
+        self.assertEqual((m["index"]["level"], len(m["disclosures"]), m["disclosures"][0]["time"]), (1010.0, 10, "2026-12-23 08:00"))
+        self.assertEqual(market.check(m, self.companies, self.details), [])
+
+    def test_failure_keeps_the_last_good_version_marked_delayed(self):
+        def down(*a, **k):
+            raise OSError("down")
+        good = self.run_refresh(self.post)
+        self.assertEqual(self.run_refresh(down, good), good)  # same prices: still current
+        self.add("NEW", 1.0, 0.5, 8000)
+        m = self.run_refresh(down, good)
+        self.assertTrue(m["delayed"] and m["delayedReason"])
+        self.assertEqual(m["gainers"], good["gainers"])
+        self.assertEqual(market.check(m, self.companies, self.details), [])
+        self.assertNotIn("delayed", self.run_refresh(self.post, m))
+
+    def test_check_finds_wrong_figures(self):
+        good = self.run_refresh(self.post)
+        for change in (lambda m: m["gainers"][0].update(changePct=99), lambda m: m["index"].update(changePct=5.0), lambda m: m["index"].update(date="2026-12-23"),
+                       lambda m: m["disclosures"].pop(), lambda m: m["sectors"][0].update(changePct=7), lambda m: m.update(delayed=True)):
+            m = copy.deepcopy(good)
+            change(m)
+            self.assertTrue(market.check(m, self.companies, self.details))
 
 
 if __name__ == "__main__":

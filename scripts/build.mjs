@@ -330,6 +330,45 @@ for (const c of indexJson.companies) {
 }
 if (adjustedCount < 80) throw new Error(`Publish check failed: only ${adjustedCount} adjusted figures were found.`);
 
+// Market home page: every figure is recalculated here from the company pages. A delayed version only has to say so
+const market = JSON.parse(fs.readFileSync(path.join(dataDir, "market.json"), "utf-8"));
+if (market.delayed) {
+  if (!market.delayedReason) throw new Error("Publish check failed: market home page is delayed without a reason.");
+  console.warn(`Note: market home page is delayed: ${market.delayedReason}.`);
+} else {
+  const bad = (why) => { throw new Error(`Publish check failed: market home page: ${why}.`); };
+  const active = indexJson.companies.filter((c) => c.securityType === "ordinary" && !details[c.ticker].dormant && c.price > 0);
+  const day = active.map((c) => details[c.ticker].priceDate.slice(0, 10)).sort().at(-1);
+  if (market.date !== day || market.index.date !== day) bad(`dates differ (prices ${day}, page ${market.date}, MSX 30 ${market.index.date})`);
+  const traded = active.filter((c) => details[c.ticker].priceDate.slice(0, 10) === day && details[c.ticker].volumeRaw > 0);
+  const inPlay = new Set(traded.map((c) => c.ticker));
+  for (const list of ["gainers", "losers", "mostTraded", "highs", "lows"]) {
+    for (const r of market[list]) {
+      const d = details[r.ticker];
+      if (!inPlay.has(r.ticker)) bad(`${r.ticker} in ${list} is dormant, not an ordinary share or did not trade`);
+      if (r.price !== d.price || r.changePct !== d.dayChangePct || r.turnoverOmr !== d.turnoverOmr) bad(`${r.ticker} in ${list} differs from its company page`);
+      if (["gainers", "losers"].includes(list) && r.turnoverOmr < market.minTurnoverOmr) bad(`${r.ticker} is below the minimum turnover`);
+      if (list === "highs" && r.price < d.high52w) bad(`${r.ticker} is not at its 52-week high`);
+      if (list === "lows" && r.price > d.low52w) bad(`${r.ticker} is not at its 52-week low`);
+    }
+  }
+  const moved = traded.filter((c) => details[c.ticker].turnoverOmr >= market.minTurnoverOmr).map((c) => c.dayChangePct).sort((a, b) => b - a);
+  const same = (rows, want) => JSON.stringify(rows.map((r) => r.changePct)) === JSON.stringify(want);
+  if (!same(market.gainers, moved.filter((x) => x > 0).slice(0, 5)) || !same(market.losers, moved.filter((x) => x < 0).reverse().slice(0, 5))) bad("a larger mover is missing");
+  for (const s of market.sectors) {
+    let now = 0, before = 0;
+    for (const c of active.filter((x) => x.sectorGroup === s.name && x.marketCapOmr)) {
+      const prev = details[c.ticker].prevClose;
+      now += c.marketCapOmr;
+      before += inPlay.has(c.ticker) && prev ? (c.marketCapOmr * prev) / c.price : c.marketCapOmr;
+    }
+    if (Math.abs((now / before - 1) * 100 - s.changePct) > 0.011) bad(`${s.name} sector change is wrong`);
+  }
+  const ix = market.index;
+  if (Math.abs((ix.change / (ix.level - ix.change)) * 100 - ix.changePct) > 0.011) bad("MSX 30 level, change and percentage do not agree");
+  if (market.disclosures.length !== 10 || market.disclosures.some((n) => !details[n.ticker] || !n.url.startsWith("https://www.msx.om/"))) bad("disclosures are incomplete");
+}
+
 // IPO tracker: sourced terms, amounts that add up, and returns recalculated here from the stored closes
 const ipoStore = JSON.parse(fs.readFileSync(path.join(dataDir, "ipos.json"), "utf-8"));
 const indexHistory = JSON.parse(fs.readFileSync(path.join(dataDir, "indices.json"), "utf-8"));

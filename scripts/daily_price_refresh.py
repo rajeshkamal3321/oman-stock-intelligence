@@ -29,6 +29,7 @@ SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS_DIR)
 import corporate_actions  # noqa: E402
 import ipo_tracker  # noqa: E402
+import market_home  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
     calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures,
@@ -324,6 +325,7 @@ def run_publish_checks(idx):
         fails += check_sector_figures(json.load(f), details)
     actions = corporate_actions.load_store()
     fails += corporate_actions.check(actions, details)
+    fails += market_home.check(market_home.load(), idx["companies"], details)
     fails += ipo_tracker.check(ipo_tracker.load(ipo_tracker.IPO_PATH), ipo_tracker.load(ipo_tracker.INDEX_PATH), actions, details)
     if fails:
         for f in fails[:25]:
@@ -336,7 +338,7 @@ def main():
     idx_path = os.path.join(DATA_DIR, "index.json")
     with open(idx_path, encoding="utf-8") as f:
         originals = {idx_path: f.read()}
-    for path in (corporate_actions.STORE_PATH, ipo_tracker.IPO_PATH, ipo_tracker.INDEX_PATH):
+    for path in (corporate_actions.STORE_PATH, ipo_tracker.IPO_PATH, ipo_tracker.INDEX_PATH, market_home.MARKET_PATH):
         with open(path, encoding="utf-8") as f:
             originals[path] = f.read()
     for c in json.loads(originals[idx_path])["companies"]:
@@ -683,6 +685,12 @@ def refresh():
     idx["generatedAt"] = now_gst
     with open(idx_path, "w", encoding="utf-8") as f:
         json.dump(idx, f, indent=2, ensure_ascii=False)
+
+    details = {}
+    for c in idx["companies"]:
+        with open(os.path.join(ROOT, c["dataFile"]), encoding="utf-8") as f:
+            details[c["ticker"]] = json.load(f)
+    market_home.refresh(idx["companies"], details, s.http_post_json, now_gst)
 
     run_publish_checks(idx)
     print(f"OK! Refreshed {len(idx['companies'])} companies to {now_gst} (0 publish check failures).")

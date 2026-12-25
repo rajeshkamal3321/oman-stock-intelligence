@@ -8,7 +8,7 @@ Guidance for coding agents working in this repository.
 **Oman Stock Intelligence** (`https://oman-stock-intelligence.pages.dev`) is a personal, non-commercial, static equity intelligence dashboard covering **113 Muscat Stock Exchange (MSX) listed SAOG companies** in OMR (with an OMR | USD toggle).
 
 Features:
-- Google-style landing page with company search and full-page **Screener**
+- Landing page with company search and the **market home page** (MSX 30, movers, most traded, 52-week highs and lows, sectors, latest disclosures), and full-page **Screener**
 - **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button in the Financials tab
 - **IPO Tracker** (`?view=ipos`): offer terms and returns against the offer price for MSX offers listed since January 2022, next to the MSX 30
 - Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
@@ -27,6 +27,7 @@ Features:
 │   ├── build.mjs                     # Static bundle builder -> dist/ + strict publish checks
 │   ├── shared_calc.py                # Shared formulas: calendar returns, bank cost-to-income, and their checks
 │   ├── corporate_actions.py          # Splits, bonus shares and dividends: the only place figures are adjusted
+│   ├── market_home.py                # Builds data/market.json for the home page during the daily refresh
 │   ├── ipo_tracker.py                # IPO returns and their checks: the only place they are calculated
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
@@ -41,6 +42,7 @@ Features:
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
+│   ├── market.json                   # Home page figures of the last session (built, never edited by hand)
 │   ├── ipos.json                     # IPO offer terms (entered by hand), closes used and results
 │   ├── indices.json                  # Official MSX 30 and total return closes since December 2021
 │   ├── corporate_actions.json        # Every dividend, bonus, split, rights issue, reduction and merger since 2021
@@ -94,6 +96,13 @@ A full sync does not touch them. **Add a new offer by hand from its prospectus a
 - `undatedDividends`: dividends without an ex-date, and between which dates a return including dividends is N/A.
 - `indices.json`: `MSX30` and `MSXTR` (`dates`, `values`) from `msx.om/performance-chart-data.aspx?i=`. The index starts from its last close before the listing day.
 
+### `data/market.json`
+Built by `market_home.refresh` at the end of the daily refresh. The page only displays it.
+- `date` (trading day), `updated`, `listed`/`traded`/`eligible` counts, `gainers[]`, `losers[]`, `mostTraded[]`, `highs[]`, `lows[]` (`ticker`, `name`, `price`, `changePct`, `turnoverOmr`, all copied from the company pages), `sectors[]`, `index` (MSX 30 and market totals as published by MSX), `disclosures[]` (10 newest), `disclosuresAsOf`.
+- Only ordinary shares that traded that day count. Gainers and losers also need turnover of OMR 1,000 (`MIN_TURNOVER`). Sector change = market cap ÷ the same shares at their previous close; untraded shares count as unchanged.
+- If the build fails, the last good version stays with `delayed: true` and `delayedReason`, and the price refresh continues.
+- The page shows "Previous session" when `date` is not today in Oman.
+
 ### `data/<TICKER>.json`
 - Core: `ticker`, `name`, `isin`, `sector`, `sectorGroup`, `market`, `securityType`, `ceo`, `website`, `msxUrl`, `auditor`, `faceValue`, `highlights[]`
 - Quotes & dates: `price`, `prevClose`, `dayChange`, `dayChangePct`, `volume`, `volumeRaw`, `turnover`, `turnoverOmr`, `volatility` (annualized 1Y from `series.prices`), `marketCapOmr`, `marketCapFmt`, `low52w`, `high52w`, `dpsOmr`, `dividendYieldPct`, `priceDate` (MSX trading date from `series.fullDates[-1]`), `lastUpdated` (download time in `GST`), `dormant` (`bool`), `staleQuote` (`bool`, last trade > 30 days ago), `oldFinancials` (`bool`), `paidAboveEarnings` (`bool`), `pbUnverified` (`bool`)
@@ -117,6 +126,7 @@ A full sync does not touch them. **Add a new offer by hand from its prospectus a
      - `https://www.msx.om/snapshot.aspx/company` (live quotes, volume, turnover)
      - `https://www.msx.om/company-chart-data.aspx?s=<SYM>` (rolling 1Y chart history; no invented days)
      - `https://www.msx.om/performance-chart-data.aspx?i=MSX30` and `MSXTR`, plus the `JREF` chart, for the IPO tracker (best effort)
+     - `https://www.msx.om/api.aspx/MarketToday` and `MarketTodayDateTime` (MSX 30, market totals and their date), and `snapshot.aspx/SnapNews` for each company (4 latest notices), for the home page (best effort)
      - Best-effort `mcd.om` `ListedInstrumentsInfo` share-count check: a difference is only flagged on the company page. Market cap keeps the stored count until the owner reviews it.
    - Runs `npm test` (every deploying workflow does) and **all publish checks** in both `daily_price_refresh.py` and `scripts/build.mjs`.
    - Commits updated `data/` back to `main` (`permissions: contents: write`) and deploys `dist/` to Cloudflare Pages.
@@ -152,6 +162,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 14. **Corporate actions:** yearly dividends equal the DPS shown or the gap has a reason; proposed and cancelled actions are never counted; every adjusted figure equals the filed figure ÷ factor once; prices do not jump at an adjusted date; `Paid` needs a filing; every action other than a registry dividend or bonus has a dated msx.om link.
 15. **Comparison:** every compared figure equals the company page and the screener and has a period; every gap has a reason.
 16. **IPO tracker:** every term has a dated msx.om document and page, a formula or a reason; offer price × shares equals the amount raised (by investor group when prices differ); sellers and groups add up to the shares offered; returns follow from the stored closes; the latest close equals the company page; index closes are in order.
+17. **Market home page:** every mover, high, low and sector equals the company pages, no larger mover is missing, the MSX 30 is for the same date and its level, change and percentage agree, and there are 10 dated disclosures. A delayed version is only checked for its reason.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -198,6 +209,8 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
 - **`OFCI` P/B** (7.00x) uses FY2025 book value (`0.003`); its 9M 2026 book value is negative (`-0.005`). Not changed; for the owner to decide.
 - **Capital adequacy and bad-loan ratios** start at FY2024. Ahli Bank's notes are page images, so read them by eye.
+- **Home page disclosures are newer than the company pages:** a company's own disclosure list is only collected by the full sync.
+- **GitHub can start the scheduled refresh hours late** (24 December 2026: 21:55 instead of 15:45 Oman time).
 - **Chart range buttons** (1M/3M/6M) show a number of trading days, while the returns use calendar dates.
 - **Prior-year impairment notes:** `BKDB` and `BKSB` FY2024 impairment differs slightly between the income statement (used) and its note.
 - **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.

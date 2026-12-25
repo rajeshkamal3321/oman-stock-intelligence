@@ -1,0 +1,290 @@
+{
+ "updated": "2026-12-25 16:07 GST",
+ "date": "2026-12-24",
+ "listed": 95,
+ "traded": 59,
+ "eligible": 44,
+ "turnoverOmr": 56314823,
+ "gainers": [
+  {
+   "ticker": "OUIC",
+   "name": "OMAN United Insurance SAOG",
+   "price": 0.305,
+   "changePct": 3.04,
+   "turnoverOmr": 3258.0
+  },
+  {
+   "ticker": "GICI",
+   "name": "Gulf International Chemicals SAOG",
+   "price": 0.071,
+   "changePct": 2.9,
+   "turnoverOmr": 4517.0
+  },
+  {
+   "ticker": "GMPI",
+   "name": "Gulf Mushroom Products SAOG",
+   "price": 0.545,
+   "changePct": 2.64,
+   "turnoverOmr": 1667.0
+  },
+  {
+   "ticker": "AMCI",
+   "name": "Almaha Ceramics SAOG",
+   "price": 0.282,
+   "changePct": 2.55,
+   "turnoverOmr": 10212.0
+  },
+  {
+   "ticker": "AMII",
+   "name": "AL Madina Investment Holding SAOG",
+   "price": 0.07,
+   "changePct": 1.45,
+   "turnoverOmr": 1771.0
+  }
+ ],
+ "losers": [
+  {
+   "ticker": "ABOB",
+   "name": "Ahli Bank SAOG",
+   "price": 0.193,
+   "changePct": -3.5,
+   "turnoverOmr": 1834.0
+  },
+  {
+   "ticker": "MFCI",
+   "name": "Muscat Finance SAOG",
+   "price": 0.067,
+   "changePct": -2.9,
+   "turnoverOmr": 7383.0
+  },
+  {
+   "ticker": "AJSS",
+   "name": "Aljazeera Services SAOG",
+   "price": 0.243,
+   "changePct": -2.41,
+   "turnoverOmr": 4879.0
+  },
+  {
+   "ticker": "RCCI",
+   "name": "Raysut Cement SAOG",
+   "price": 0.166,
+   "changePct": -2.35,
+   "turnoverOmr": 16855.0
+  },
+  {
+   "ticker": "SMNP",
+   "name": "Smn Power Holding SAOG",
+   "price": 0.18,
+   "changePct": -2.17,
+   "turnoverOmr": 1800.0
+  }
+ ],
+ "mostTraded": [
+  {
+   "ticker": "OTEL",
+   "name": "OMAN Telecom SAOG",
+   "price": 1.364,
+   "changePct": 0.29,
+   "turnoverOmr": 12987650.0
+  },
+  {
+   "ticker": "OQEP",
+   "name": "OQ Exploration & Production SAOG",
+   "price": 0.458,
+   "changePct": 0.0,
+   "turnoverOmr": 11868266.0
+  },
+  {
+   "ticker": "OQGN",
+   "name": "OQ Gas Networks SAOG",
+   "price": 0.211,
+   "changePct": 0.0,
+   "turnoverOmr": 10555450.0
+  },
+  {
+   "ticker": "BKSB",
+   "name": "Sohar International Bank SAOG",
+   "price": 0.185,
+   "changePct": 0.54,
+   "turnoverOmr": 8311345.0
+  },
+  {
+   "ticker": "OQBI",
+   "name": "OQ Base Industries (sfz) SAOG",
+   "price": 0.229,
+   "changePct": 0.44,
+   "turnoverOmr": 4052545.0
+  }
+ ],
+ "highs": [
+  {
+   "ticker": "MHAS",
+   "name": "Al MAHA PETROLEUM PRODUCTS MARKETING SAOG",
+   "price": 1.4,
+   "changePct": 0.0,
+   "turnoverOmr": 119.0
+  },
+  {
+   "ticker": "MTMI",
+   "name": "Muscat Thread Mills SAOG",
+   "price": 0.248,
+   "changePct": 1.22,
+   "turnoverOmr": 25.0
+  }
+ ],
+ "lows": [
+  {
+   "ticker": "AMAN",
+   "name": "Aman Real Estate SAOG",
+   "price": 0.051,
+   "changePct": -1.92,
+   "turnoverOmr": 55949.0
+  },
+  {
+   "ticker": "AFAI",
+   "name": "Alfajar Alamia SAOG",
+   "price": 0.494,
+   "changePct": 0.0,
+   "turnoverOmr": 77.0
+  }
+ ],
+ "sectors": [
+  {
+   "name": "Banking",
+   "changePct": 0.35,
+   "marketCapOmr": 7404338711,
+   "previousCapOmr": 7378424678,
+   "companies": 7,
+   "traded": 7
+  },
+  {
+   "name": "Services",
+   "changePct": 0.19,
+   "marketCapOmr": 5085965984,
+   "previousCapOmr": 5076321880,
+   "companies": 15,
+   "traded": 9
+  },
+  {
+   "name": "Industrials",
+   "changePct": 0.18,
+   "marketCapOmr": 1374988010,
+   "previousCapOmr": 1372549212,
+   "companies": 25,
+   "traded": 14
+  },
+  {
+   "name": "Financials",
+   "changePct": 0.16,
+   "marketCapOmr": 1418271102,
+   "previousCapOmr": 1415972095,
+   "companies": 26,
+   "traded": 12
+  },
+  {
+   "name": "Energy & Utilities",
+   "changePct": 0.02,
+   "marketCapOmr": 6248937136,
+   "previousCapOmr": 6247526618,
+   "companies": 22,
+   "traded": 17
+  }
+ ],
+ "minTurnoverOmr": 1000,
+ "index": {
+  "date": "2026-12-24",
+  "time": "03:00 PM",
+  "open": false,
+  "level": 7468.156,
+  "change": 11.855,
+  "changePct": 0.16,
+  "turnoverOmr": 56338786.204,
+  "volume": 182010757,
+  "trades": 5326,
+  "basis": "Reported",
+  "source": "https://www.msx.om/"
+ },
+ "disclosures": [
+  {
+   "id": "118426",
+   "ticker": "NMWI",
+   "name": "National Mineral Water SAOG",
+   "title": "Change of Board Secretary",
+   "time": "2026-12-21 09:14",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118426"
+  },
+  {
+   "id": "118430",
+   "ticker": "RCCI",
+   "name": "Raysut Cement SAOG",
+   "title": "Disclosure Regarding the Settlement of Financial Obligations with Integrated Gas Company",
+   "time": "2026-12-21 09:11",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118430"
+  },
+  {
+   "id": "118429",
+   "ticker": "OQEP",
+   "name": "OQ Exploration & Production SAOG",
+   "title": "Complementary disclosure - Completion of Disposal of Treasury Shares",
+   "time": "2026-12-21 09:08",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118429"
+  },
+  {
+   "id": "118428",
+   "ticker": "OOMS",
+   "name": "OMAN Oil Marketing SAOG",
+   "title": "Appointment of Chief Financial Officer",
+   "time": "2026-12-21 09:06",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118428"
+  },
+  {
+   "id": "118449",
+   "ticker": "ABRJ",
+   "name": "Abraj Energy Services SAOG",
+   "title": "Dividend Distribution Policy",
+   "time": "2026-12-21 09:04",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118449"
+  },
+  {
+   "id": "118410",
+   "ticker": "BWPC",
+   "name": "Barka Water And Power SAOG",
+   "title": "Announcing the Resolutions of Board Meeting",
+   "time": "2026-12-20 09:10",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118410"
+  },
+  {
+   "id": "118387",
+   "ticker": "ORIC",
+   "name": "OMAN Reinsurance SAOG",
+   "title": "Disclosure of credit rating of Oman Reinsurance Company SAOG",
+   "time": "2026-12-17 13:21",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118387"
+  },
+  {
+   "id": "118368",
+   "ticker": "BKDB",
+   "name": "Bank Dhofar SAOG",
+   "title": "Issuance of 154 million AT1 Perpetual Bonds",
+   "time": "2026-12-16 19:46",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118368"
+  },
+  {
+   "id": "118370",
+   "ticker": "ONES",
+   "name": "OMAN National Engineering & Investment SAOG",
+   "title": "Tender Award",
+   "time": "2026-12-16 16:56",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118370"
+  },
+  {
+   "id": "118340",
+   "ticker": "OCOI",
+   "name": "OMAN Cement SAOG",
+   "title": "Appointment of Investor Relations Officer",
+   "time": "2026-12-16 16:53",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118340"
+  }
+ ],
+ "disclosuresAsOf": "2026-12-25 16:07 GST"
+}
