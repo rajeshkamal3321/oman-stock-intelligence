@@ -337,6 +337,7 @@ for (const [tk, periods] of Object.entries(actionStore.epsCorrections)) {
   }
 }
 for (const c of indexJson.companies) {
+  if ("pe" in c && c.pe !== (c.screener?.pe ?? null)) throw new Error(`Publish check failed: ${c.ticker} P/E is ${c.pe} in index.json but ${c.screener?.pe} in its screener block.`);
   const card = (details[c.ticker].valuation || []).find((x) => x.label.startsWith("P/E Ratio"));
   const shown = card?.sub?.match(/^EPS: OMR (-?[\d.]+)/), pe = parseFloat(card?.value);
   if (!shown || !Number.isFinite(pe)) continue;
