@@ -15,6 +15,7 @@ Rules
   (`changes` in data/quarterly_notes.json). If the same basis is not available, the result is None with a reason.
 - EPS = profit of ordinary shareholders / weighted average shares given by the filings, never a difference of two EPS.
 """
+import calendar
 import json
 import re
 import subprocess
@@ -34,7 +35,12 @@ FILED_METRICS = ("revenue", "opProfit", "da", "netProfit", "attributable", "cfo"
 SHOWN = 8  # quarters on the page
 MAX_GAP = 0.05  # quarters further than this from the filing's own total are not shown
 MATERIAL = 0.001  # a reprinted total that moved less than this does not stop a subtraction
-SPAN = {"H1": "first half", "9M": "nine months"}
+SPAN = {"H1": "first half", "9M": "nine months", "6M": "six months"}
+PARTS = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3"), "6M": ("Q2", "Q3")}  # what each year-to-date total is made of
+# Month in which the financial year ends, when it is not December. A year has the name of the year in which it ends.
+# OEIO moved from December to March in 2026: its quarters keep calendar names, and April to September 2026 is "2026-6M".
+YEAR_END = {"AAIC": 3, "AMII": 3, "NBII": 3, "AFAI": 6, "BACS": 8, "OETI": 8, "SAHS": 11}
+MOVED = {"OEIO": ("2026-04-01", 3)}  # first day on the new financial year, and its last month
 ORDER = ("Q1", "Q2", "Q3", "FY")
 
 # ---------------------------------------------------------------- reading the filings
@@ -75,7 +81,9 @@ LAYOUTS = {
     "fund": {"tickers": ("PRFD", "OMRF", "AMAN"), "label": "Total Revenue", "page": ("revenue",), "noEbitda": NO_PROFIT_LINE,
              "lines": {"revenue": (r"Total revenue",), "netProfit": (r"Net profit \(loss\)",), "eps": (r"Profit / \(loss\) per unit",), "capital": (r"Unit capital",)}},
     "broker": {"tickers": ("FSCI",), "label": "Total Revenue", "page": ("revenue",), "noEbitda": NO_PROFIT_LINE, "lines": {"revenue": (r"Total revenue",)}},
-    "investment": {"tickers": ("SIHC", "FINC"), "label": "Income from Investments", "page": ("investmentIncome",), "noMargin": MIXED, "lines": {"revenue": (r"Income from investments in securities",)}},
+    "investment": {"tickers": ("SIHC", "FINC", "OEIO"), "label": "Income from Investments", "page": ("investmentIncome",), "noMargin": MIXED, "lines": {"revenue": (r"Income from investments in securities",)}},
+    "holding": {"tickers": ("AAIC", "AMII"), "label": "Income from Investments", "page": ("investmentIncome",), "noMargin": MIXED, "lines": {"revenue": (r"Income from investments in securities",)},
+                "noEbitda": "EBITDA is not shown: this company's cash flow statement gives no depreciation."},
     "mixed": {"tickers": ("OMVS",), "label": "Insurance Revenue", "page": ("revenue",), "noMargin": MIXED, "lines": {"revenue": (r"Insurance revenue",)},
               "noEbitda": "EBITDA is not shown: most of this group's revenue comes from insurance."},
 }
@@ -97,13 +105,37 @@ def amount(token):
     return (-1 if token[0] in "(-" else 1) * float(token.strip("()-").replace(",", ""))
 
 
-def period_of(rng):
+def fiscal(day, end=12):
+    """(year, month of the year) of a date, in a financial year that ends with month `end`."""
+    y, m = int(day[:4]), int(day[5:7])
+    return y + (m > end), (m - end - 1) % 12 + 1
+
+
+def period_of(rng, end=12, moved=None):
     """'2025-Q2' for three months, '2025-H1' / '2025-9M' / '2025-FY' for the year to date."""
-    (y1, m1), (y2, m2) = ((int(d[:4]), int(d[5:7])) for d in rng)
+    (y1, m1), (y2, m2) = (fiscal(d, end) for d in rng)
     keys = {(1, 3): "Q1", (4, 6): "Q2", (7, 9): "Q3", (1, 6): "H1", (1, 9): "9M", (1, 12): "FY"}
+    if moved and y1 == y2 and (m1, m2) == (4, 9):
+        return f"{y1}-6M"
     if y1 != y2 or (m1, m2) not in keys:
-        raise ValueError(f"financial year does not follow the calendar: {rng}")
+        raise ValueError(f"not a period of a financial year that ends with month {end}: {rng}")
     return f"{y1}-{keys[(m1, m2)]}"
+
+
+def period_names(period, end=12, moved=None):
+    """What the page shows for a period: its real months, and its name in the company's financial year."""
+    year, part = int(period[:4]), period[5:]
+    first, last = {"Q1": (1, 3), "Q2": (4, 6), "Q3": (7, 9), "Q4": (10, 12), "H1": (1, 6), "9M": (1, 9), "FY": (1, 12), "6M": (4, 9)}[part]
+    day = lambda n: ((year - (end < 12)) * 12 + end % 12 + n - 1)
+    (y1, m1), (y2, m2) = divmod(day(first), 12), divmod(day(last), 12)
+    month = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    months = f"{month[m1]}{f' {y1}' if y1 != y2 else ''}–{month[m2]} {y2}"
+    if moved and f"{y1}-{m1 + 1:02d}-01" >= moved[0]:
+        (fy, a), (_, b) = fiscal(f"{y1}-{m1 + 1:02d}", moved[1]), fiscal(f"{y2}-{m2 + 1:02d}", moved[1])
+        return [months, f"{ {(1, 3): 'Q1', (4, 6): 'Q2', (7, 9): 'Q3', (10, 12): 'Q4', (1, 6): 'H1', (1, 9): '9M', (1, 12): 'Full year'}[(a, b)]} FY{fy}"]
+    if moved and part == "Q1" and str(year) == moved[0][:4]:
+        return [months, "Change of year-end"]
+    return [months, f"{'Full year' if part == 'FY' else part} FY{year}"]
 
 
 def statement_words(blob):
@@ -169,7 +201,9 @@ def by_period(table, values, dated=period_of):
     out = {}
     for i, c in enumerate(cols):
         if c["kind"] == use and values.get(i) is not None:
-            out.setdefault(dated((min(c["d"]), max(c["d"]))), values[i])
+            period = dated((min(c["d"]), max(c["d"])))
+            if period:
+                out.setdefault(period, values[i])
     return out
 
 
@@ -202,9 +236,9 @@ def takaful_tables(pages):
     return out
 
 
-def line_of(tabs, metric, own=()):
+def line_of(tabs, metric, own=(), dated=period_of):
     """The first printed line of a metric that has figures: ({period: value}, label, page). `own`: the layout's lines, tried first."""
-    dated = (lambda r: r[1]) if metric == "capital" else period_of
+    dated = (lambda r: r[1]) if metric == "capital" else dated
     for pattern in (*own, *LINES[metric]):
         for table in tabs:
             for label, values, page in table["rows"]:
@@ -215,8 +249,15 @@ def line_of(tabs, metric, own=()):
     return None
 
 
-def read_filing(path, layout=None):
+def read_filing(path, layout=None, end=12, moved=None):
     """Every figure of one filing: {metric: {period: {v, line, page, pdf}}} and its unit."""
+    def dated(rng):
+        try:
+            return period_of(rng, end, moved)
+        except ValueError:
+            if end == 12 and not moved:
+                raise
+            return None  # a year of another length, before the company moved its year-end (NBII FY2023 has nine months)
     out, unit, own = {}, None, LAYOUTS[layout]["lines"] if layout else {}
     with zipfile.ZipFile(path) as z:
         names = {Path(n).name[:2]: n for n in z.namelist() if n.lower().endswith(".pdf") and not n.startswith("__MACOSX")}
@@ -230,7 +271,7 @@ def read_filing(path, layout=None):
             tabs = takaful_tables(pages) if split else tables(pages)
             for metric in metrics:
                 for group in ([t] for t in tabs) if split else (tabs[:1] if prefix == "3_" else tabs,):
-                    got = line_of(group, metric, own.get(metric, ()))
+                    got = line_of(group, metric, own.get(metric, ()), dated)
                     for p, v in (got[0] if got else {}).items():
                         out.setdefault(metric, {}).setdefault(p, {"v": v if metric == "eps" else round(v * unit, 2), "line": got[1], "page": got[2], "pdf": Path(names[prefix]).name})
     return out, unit
@@ -253,8 +294,8 @@ def filings(ticker, first_year=2024):
             if not name.endswith(".zip") or label.startswith("Yearly (Un"):
                 continue
             path = CACHE / name
-            if year == first_year and label[:2] in ("Q1", "Q2") and not path.exists():
-                continue  # the next year's filings repeat these quarters
+            if year == first_year and label[:2] in ("Q1", "Q2") and not path.exists() and YEAR_END.get(ticker) != 8:
+                continue  # the next year's filings repeat these quarters, except those of BACS and OETI, which leave last year's columns empty
             if not path.exists():
                 path.write_bytes(s.http_get(FILE_URL + urllib.parse.quote(name), headers={"Referer": ref}, timeout=40, retries=1))
                 time.sleep(1)
@@ -270,29 +311,43 @@ def filing_rank(key):
 def collect(ticker, bank=False, units=(), entered=None, fixed=None):
     """Figures as filed: filed[metric][period] = {"first": {...}, "later": {...}}, later being the next year's comparative."""
     filed, files, capital, eps_filed = {}, {}, {}, {}
-    layout = layout_of(ticker) or {}
-    for key, (path, label) in filings(ticker).items():
+    layout, end, moved = layout_of(ticker) or {}, YEAR_END.get(ticker, 12), MOVED.get(ticker)
+    listed = filings(ticker)
+    if end != 12 or moved:  # MSX files these under the calendar year in which the financial year began or ended: use the dates printed inside
+        found = {}
+        for key, (path, label) in listed.items():
+            read = (entered or {}).get(key) or read_filing(path, layout.get("name"), end, moved)[0]
+            last = max((p for m in ("netProfit", "cfo") for p in read.get(m, {})), key=lambda p: (quarter_of(p), p[5:] == "FY"))
+            real = f"{last[:4]}-FY" if last.endswith("FY") else quarter_of(last)
+            if real in found:
+                raise ValueError(f"{ticker}: {path.name} and {found[real][0].name} are for the same period {real}")
+            found[real] = (path, label, key[:4])
+        listed = dict(sorted(found.items(), key=lambda kv: filing_rank(kv[0])))
+    for key, (path, label, *msx_year) in listed.items():
         if key in (entered or {}):  # scans and older formats: read by eye and entered in quarterly_notes.json
             figures, unit = {m: {p: dict(x) for p, x in ps.items()} for m, ps in entered[key].items()}, 1
         else:
-            figures, unit = read_filing(path, layout.get("name"))
+            figures, unit = read_filing(path, layout.get("name"), end, moved)
         if key in units:  # the filing's heading names the wrong unit
             figures = {m: {p: {**x, "v": x["v"] if m == "eps" else round(x["v"] / unit * units[key]["unit"], 2)} for p, x in ps.items()} for m, ps in figures.items()}
             unit = units[key]["unit"]
         if bank or layout.get("noEbitda"):
             for m in ("da",) if bank else ("da", "opProfit"):
                 figures.pop(m, None)
+        for p in [p for p, x in figures.get("netProfit", {}).items() if not x["v"] and p not in figures.get("revenue", {})]:
+            for m in ("netProfit", "attributable", "eps"):
+                figures.get(m, {}).pop(p, None)  # a column left empty prints its totals as 0
         minority = figures.pop("minority", {})
         for period, x in figures.pop("eps", {}).items():
             if period[:4] == key[:4]:
                 eps_filed[period] = {"v": x["v"], "filing": key, "page": x["page"], "pdf": x["pdf"]}
         for day, x in figures.pop("capital", {}).items():
-            if day[:4] == key[:4] or day not in capital:
+            if fiscal(day, end)[0] == int(key[:4]) or day not in capital:
                 capital[day] = {**x, "filing": key, **(fixed or {}).get(day, {})}
         # Without minority shareholders, all of net profit belongs to the shareholders and many filings leave the line blank
         if "attributable" not in figures and not any(x["v"] for x in minority.values()):
             figures["attributable"] = dict(figures.get("netProfit", {}))
-        files[key] = {"name": label, "url": FILE_URL + urllib.parse.quote(path.name), "unit": unit}
+        files[key] = {"name": label, "url": FILE_URL + urllib.parse.quote(path.name), "unit": unit, **({"year": msx_year[0]} if msx_year else {})}
         for metric, periods in figures.items():
             for period, x in periods.items():
                 slot = "first" if period[:4] == key[:4] else "later"
@@ -304,11 +359,13 @@ def collect(ticker, bank=False, units=(), entered=None, fixed=None):
 
 def quarter_of(period):
     """The last quarter of a period: 2025-9M ends with 2025-Q3."""
-    return period.replace("H1", "Q2").replace("9M", "Q3").replace("FY", "Q4")
+    return period.replace("H1", "Q2").replace("9M", "Q3").replace("6M", "Q3").replace("FY", "Q4")
 
 
-def quarter_end(quarter):
-    return f"{quarter[:4]}-" + {"1": "03-31", "2": "06-30", "3": "09-30", "4": "12-31"}[quarter[-1]]
+def quarter_end(quarter, end=12):
+    """The last day of a quarter."""
+    y, m = divmod((int(quarter[:4]) - (end < 12)) * 12 + end % 12 + int(quarter[-1]) * 3 - 1, 12)
+    return f"{y}-{m + 1:02d}-{calendar.monthrange(y, m + 1)[1]}"
 
 
 NEW_SHARES = ("rights", "conversion", "issue", "reduction", "merger")  # these change the share count without a factor
@@ -322,20 +379,20 @@ def share_counts(store, notes, company, actions):
     Shares issued after the latest balance sheet are not in any quarter yet: notes["issued"] then gives the count before them."""
     if notes.get("noAutoShares"):
         return {}
-    capital = store.get("capital", {})
+    capital, year_end = store.get("capital", {}), store.get("yearEnd", 12)
     if not capital:
         return {}
     issued = notes.get("issued") or {"value": company["sharesOutRaw"]}
     last_day = max(capital)
     later = [a for a in actions if a["type"] in NEW_SHARES and not a.get("factor") and a["status"] == "Completed" and (a.get("effectiveDate") or "") > last_day]
     steps, product = [1.0], 1.0
-    for a in sorted((a for a in actions if a.get("factor") and a["status"] not in ("Proposed", "Cancelled")), key=lambda a: a.get("exDate") or a.get("effectiveDate") or "", reverse=True):
+    for a in sorted((a for a in actions if a.get("factor") and a["status"] not in ("Proposed", "Cancelled") and (a.get("exDate") or a.get("effectiveDate") or "") <= last_day), key=lambda a: a.get("exDate") or a.get("effectiveDate") or "", reverse=True):
         product *= a["factor"]
         steps.append(product)
     same = lambda day: any(abs(capital[last_day]["v"] / capital[day]["v"] / s - 1) < 0.0005 for s in steps)
     out = {}
-    for quarter in {quarter_of(p) for m in ("revenue", "netProfit") for p in store["filed"].get(m, {}) if not p.endswith("FY")} | {f"{d[:4]}-Q4" for d in capital if d.endswith("12-31")}:
-        start, end = quarter_end(before(quarter, 1)), quarter_end(quarter)
+    for quarter in {quarter_of(p) for m in ("revenue", "netProfit") for p in store["filed"].get(m, {}) if not p.endswith("FY")} | {f"{fiscal(d, year_end)[0]}-Q4" for d in capital if fiscal(d, year_end)[1] == 12}:
+        start, end = quarter_end(before(quarter, 1), year_end), quarter_end(quarter, year_end)
         if later and not notes.get("issued"):
             out[quarter] = {"value": None, "reason": f"The share count changed on {later[0]['effectiveDate']}, after the latest filing, and the count before it is not confirmed"}
         elif start not in capital or end not in capital:
@@ -367,9 +424,14 @@ def before(quarter, steps):
 
 class Builder:
     def __init__(self, store, notes):
-        self.filed, self.notes = store["filed"], {**notes, "shares": {**store.get("shares", {}), **notes.get("shares", {})}}
+        self.filed, self.notes = dict(store["filed"]), {**notes, "shares": {**store.get("shares", {}), **notes.get("shares", {})}}
         self.unit = max(f["unit"] for f in store["files"].values())
         self.tol = 2 * self.unit  # rounding of two printed figures
+        self.names = store.get("names", {})
+        for u in notes.get("unusable", []):  # a filed figure that is provably wrong is never shown or subtracted
+            for m in u["metrics"]:
+                self.filed[m] = {p: {k: v for k, v in x.items() if p != u["period"] or u.get("slot", k) != k} for p, x in self.filed[m].items()}
+                self.filed[m] = {p: x for p, x in self.filed[m].items() if x}
         self.set_aside = {}
         for metric, periods in self.filed.items():
             for period in periods:
@@ -385,7 +447,7 @@ class Builder:
         slots = self.filed[metric].get(period, {})
         if part not in SPAN or set(slots) != {"first", "later"} or abs(slots["first"]["v"] - slots["later"]["v"]) > max(self.tol, MATERIAL * abs(slots["first"]["v"])):
             return
-        prev, last = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3")}[part]
+        prev, last = PARTS[part]
         a, z = (self.filed[metric].get(f"{year}-{p}", {}) for p in (prev, last))
         if set(a) != {"first", "later"} or set(z) != {"first", "later"}:
             return
@@ -401,14 +463,15 @@ class Builder:
         year, part = period.split("-")
         if part not in SPAN:
             return
-        prev, last = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3")}[part]
+        prev, last = PARTS[part]
         for total in self.views(metric, period):
             a, z = (next((v for v in self.views(metric, f"{year}-{p}") if v["era"] == total["era"] and v["slot"] == total["slot"]), None) for p in (prev, last))
             if a and z:
                 diff = a["v"] + z["v"] - total["v"]
                 if abs(diff) > max(self.tol, MAX_GAP * max(abs(total["v"]), abs(a["v"]) + abs(z["v"]))):
-                    for q in ("Q1", "Q2") if part == "H1" else ("Q3",):
-                        self.contradicted[(metric, f"{year}-{q}")] = f"The filed quarters differ from the filed {SPAN[part]} of {year} by OMR {abs(diff):,.0f}, and the statements do not say which is right"
+                    for q in ("Q3",) if part == "9M" else PARTS[part]:
+                        span = " to ".join(self.names[period][0].split("–")) if period in self.names else f"{SPAN[part]} of {year}"
+                        self.contradicted[(metric, f"{year}-{q}")] = f"The filed quarters differ from the filed {'total for ' if period in self.names else ''}{span} by OMR {abs(diff):,.0f}, and the statements do not say which is right"
                 return  # the newest pair decides, as on the page
 
     def era(self, metric, filing):
@@ -440,6 +503,8 @@ class Builder:
         if out:
             return out
         total, less = {"Q1": ("H1", "Q2"), "Q2": ("H1", "Q1"), "Q3": ("9M", "H1"), "Q4": ("FY", "9M")}[q]
+        if q == "Q3" and self.views(metric, f"{year}-6M"):  # the first half of a financial year that began in April
+            total, less = "6M", "Q2"
         total, less = f"{year}-{total}", f"{year}-{less}"
         for a in self.views(metric, total):
             for b in self.views(metric, less):
@@ -451,8 +516,17 @@ class Builder:
                     continue
                 restated = any(x["slot"] == "later" and self.changed(metric, x["period"]) for x in (a, b))
                 out.append({"v": round(a["v"] - b["v"], 2), "basis": "Calculated", "era": a["era"], "parts": [a, b], "restated": restated})
+        if less.endswith("Q2") and q == "Q3":  # restated when the totals from January give another result
+            whole, half = self.views(metric, f"{year}-9M"), self.views(metric, f"{year}-H1")
+            for o in out:
+                o["restated"] = o["restated"] or bool(whole and half and abs(whole[0]["v"] - half[0]["v"] - o["v"]) > self.tol)
         out.sort(key=lambda o: (-(o["era"] or 0), -sum(p["slot"] == "later" for p in o["parts"])))
         return out
+
+    def not_used(self, metric, quarter):
+        """Why a printed figure of this quarter is not used."""
+        lines = ("opProfit", "da") if metric == "ebitda" else (metric,)
+        return next((u["reason"] for u in self.notes.get("unusable", []) if u["period"] == quarter and any(m in u["metrics"] for m in lines)), None)
 
     def missing(self, metric, quarter):
         if metric == "ebitda":
@@ -461,6 +535,9 @@ class Builder:
         if (metric, quarter) in self.contradicted:
             return self.contradicted[(metric, quarter)]
         year, q = quarter.split("-")
+        wrong = self.not_used(metric, quarter)
+        if wrong:
+            return wrong
         if q == "Q4" and self.views(metric, f"{year}-FY") and self.views(metric, f"{year}-9M"):
             return "The nine months were restated later without a full year on the same basis"
         return self.notes.get("missing") or "Not in the filings"
@@ -536,6 +613,8 @@ def build(store, notes, bank):
             cell = {"v": x["v"], "basis": x["basis"], "restated": x["restated"], "beforeRestatement": b.before_restatement(metric, q, x)}
             if (metric, q) in b.set_aside:
                 cell["setAside"] = source(b.set_aside[(metric, q)])
+            if b.not_used(metric, q):
+                cell["notUsed"] = b.not_used(metric, q)
             if x.get("sum"):
                 cell["parts"] = [{"name": p["name"], "v": p["v"], "basis": p["basis"], "parts": [source(s) for s in p["parts"]]} for p in x["parts"]]
             else:
@@ -589,10 +668,10 @@ def mismatches(b, years):
     for metric, periods in b.filed.items():
         for period in periods:
             year, part = period.split("-")
-            if part not in ("H1", "9M"):
+            if part not in PARTS:
                 continue
             for total in b.views(metric, period):
-                prev, last = {"H1": ("Q1", "Q2"), "9M": ("H1", "Q3")}[part]
+                prev, last = PARTS[part]
                 pick_one = lambda p: next((v for v in b.views(metric, f"{year}-{p}") if v["era"] == total["era"] and v["slot"] == total["slot"]), None)
                 a, z = pick_one(prev), pick_one(last)
                 if a and z and abs(a["v"] + z["v"] - total["v"]) > b.tol:
@@ -613,6 +692,10 @@ def check(store, notes, company, actions=()):
     bad = lambda where, why: fails.append((t, where, why))
     if store.get("capital") and store.get("shares") != share_counts(store, notes, company, actions):
         bad("shares", "do not follow from the share capital as filed")
+    if store.get("yearEnd", 12) != YEAR_END.get(t, 12) or store.get("names") != names_of(t, store["filed"], store.get("quarters", ())):
+        bad("names", "do not follow from the financial year in scripts/quarterly.py")
+    if (company.get("statements", {}).get("periodSources") or {}) and [d for p, d in year_ends(t).items() if p.startswith("FY") and p >= "FY2024" and int(d[5:7]) != YEAR_END.get(t, 12)]:
+        bad("names", "the financial year differs from periodEnds in data/corporate_actions.json")
     layout = layout_of(t)
     if store.get("layout") != layout:
         bad("layout", "is not the one in scripts/quarterly.py")
@@ -623,6 +706,8 @@ def check(store, notes, company, actions=()):
         if store.get(k) != v:
             bad(k, "does not follow from the figures as filed")
     b = Builder(store, notes)
+    if any(not (u.get("reason") and u.get("metrics") and u["period"] in {p for m in u["metrics"] for p in store["filed"][m]}) for u in notes.get("unusable", [])):
+        bad("unusable", "a figure that is not used has no reason or is not in the filings")
     for c in notes.get("changes", []):
         if not (c.get("reason") and c.get("page") and c["evidence"] in store["files"]):
             bad("changes", "an accounting change has no reason, filing or page")
@@ -669,15 +754,28 @@ def check(store, notes, company, actions=()):
             year = key[2:] if label == "FY" else next(p["label"] for p in st["periods"] if p["key"] == key).split()[-1].replace("FY", "")
             if year < now["quarters"][0][:4]:
                 continue
-            views, shown = b.views(metric, f"{year}-{label}"), values.get(key)
+            period = "2026-6M" if t in MOVED and (label, year) == ("H1", "2027") else f"{year}-{label}"
+            views, shown = b.views(metric, period), values.get(key)
             if views and shown is not None and all(abs(v["v"] - shown) > b.tol for v in views):
-                bad(metric, f"{year}-{label} is {views[0]['v']:,.0f} here and {shown:,.0f} on the company page")
+                bad(metric, f"{period} is {views[0]['v']:,.0f} here and {shown:,.0f} on the company page")
     return fails
 
 
 def slots_of(b, metric, x):
     """The other filed versions of the same figure."""
     return next(([y for y in slots.values() if y is not x] for slots in b.filed[metric].values() if any(y is x for y in slots.values())), [])
+
+
+def names_of(ticker, filed, quarters):
+    """Names of every period that the page can show, for companies whose year does not end in December. Others need none."""
+    end, moved = YEAR_END.get(ticker, 12), MOVED.get(ticker)
+    if end == 12 and not moved:
+        return None
+    return {p: period_names(p, end, moved) for p in sorted({*quarters, *(p for periods in filed.values() for p in periods)})}
+
+
+def year_ends(ticker):
+    return json.loads((ROOT / "data" / "corporate_actions.json").read_text(encoding="utf-8"))["periodEnds"].get(ticker, {})
 
 
 def load_notes():
@@ -700,9 +798,16 @@ def make(t, notes, actions):
     company = json.loads((ROOT / "data" / f"{t}.json").read_text(encoding="utf-8"))
     bank = company["statements"]["template"] == "banking"
     store = {"ticker": t, "bank": bank, **({"layout": layout_of(t)} if layout_of(t) else {}), **collect(t, bank, notes.get("units", {}), notes.get("entered"), notes.get("capital"))}
+    if t in YEAR_END:
+        store["yearEnd"] = YEAR_END[t]
+    if names_of(t, store["filed"], ()):
+        last = max(quarter_of(p) for p in store["filed"]["revenue"])
+        store["names"] = names_of(t, store["filed"], [before(last, n) for n in range(SHOWN)])
     store["shares"] = share_counts(store, notes, company, actions)
     store.update(build(store, notes, store["bank"]))
     store["changes"], store["gaps"] = notes.get("changes", []), notes.get("gaps", [])
+    if notes.get("unusable"):
+        store["unusable"] = notes["unusable"]
     return store, check(store, notes, company, actions)
 
 

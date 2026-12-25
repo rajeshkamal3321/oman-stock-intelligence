@@ -192,6 +192,8 @@ def check(store, indices, action_store, details):
                     bad(f"{k} has no source page")
                 if f.get("basis") == "Calculated" and not f.get("formula"):
                     bad(f"{k} has no formula")
+                if any(n not in docs for n in f.get("also", [])):
+                    bad(f"{k} names a second source that is not listed")
         v = lambda k: (facts.get(k) or {}).get("value")
         if v("listingDate") != ipo["listingDate"] or ipo["listingDate"] < store["from"]:
             bad("listing date is inconsistent or before the tracker starts")
