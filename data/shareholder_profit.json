@@ -602,16 +602,6 @@
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2026_Q3%20%28Un-Audited%29_e.zip"
    }
   },
-  "GICI": {
-   "Q26_CUR": {
-    "profit": 48412.0,
-    "line": "Profit (loss), attributable to owners of parent",
-    "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
-    "page": 1,
-    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GICI_2026_Q2%20%28Un-Audited%29_e.zip",
-    "note": "Six months to 30 June 2026. The income statement on this page shows the second quarter only."
-   }
-  },
   "LIVA": {
    "FY2022": {
     "profit": 3296674,
@@ -1275,6 +1265,76 @@
     "pdf": "3_RNSS_IncomeStatement_02112026_5.pdf",
     "page": 1,
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/RNSS_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "TAOI": {
+   "FY2022": {
+    "reason": "The filing does not show how much profit was paid to the perpetual sukuk holders in 2022",
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2023": {
+    "profit": -1306483,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TAOI_IncomeStatement_28022024_31.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 510000,
+     "line": "Increase (decrease) through other changes, equity",
+     "pdf": "5_TAOI_StockHolderEquity_28022024_31.pdf",
+     "page": 1
+    },
+    "equity": 10441578,
+    "equityWhy": "The filing's equity includes perpetual sukuk of OMR 6,000,000, which are left out.",
+    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
+   },
+   "FY2024": {
+    "profit": -1845830,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 510000,
+     "line": "Other inflows (outflows) of cash: profit paid on perpetual sukuk",
+     "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+     "page": 1
+    },
+    "equity": 7534264,
+    "equityWhy": "The filing's equity includes perpetual sukuk of OMR 6,000,000, which are left out.",
+    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
+   },
+   "FY2025": {
+    "profit": 573988,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2025_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 510000,
+     "line": "Other inflows (outflows) of cash: profit paid on perpetual sukuk",
+     "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+     "page": 1
+    },
+    "equity": 6232623,
+    "equityWhy": "The filing's equity includes perpetual sukuk of OMR 12,000,000, which are left out.",
+    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
+   },
+   "Q26_CUR": {
+    "profit": -225002,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TAOI_IncomeStatement_27102026_40.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "deduct": {
+     "value": 575500,
+     "line": "Other inflows (outflows) of cash: profit paid on perpetual sukuk",
+     "pdf": "4_TAOI_CashFlowStatements_27102026_40.pdf",
+     "page": 1
+    },
+    "equity": 5470121,
+    "equityWhy": "The filing's equity includes perpetual sukuk of OMR 6,000,000, which are left out.",
+    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
    }
   },
   "TFCI": {

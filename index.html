@@ -1679,7 +1679,8 @@
     // Converts inline OMR strings (e.g. "OMR 3.09B", "-OMR 25.40M", "OMR 0.0180") to USD when USD is active
     function localizeOmrText(text) {
       if (!text || currentCurrency === "OMR") return text;
-      return String(text).replace(/(-?)OMR\s+([\d,]+(?:\.\d+)?)([BMK]?)/g, (_, sign, numStr, suffix) => {
+      return String(text).replace(/(-?)OMR\s+(-?)([\d,]+(?:\.\d+)?)([BMK]?)/g, (_, before, after, numStr, suffix) => {
+        const sign = before || after;
         const raw = parseFloat(numStr.replace(/,/g, ""));
         if (Number.isNaN(raw)) return _;
         const mult = suffix === "B" ? 1e9 : suffix === "M" ? 1e6 : suffix === "K" ? 1e3 : 1;
@@ -2771,6 +2772,7 @@
       }
 
       const notes = [];
+      if (stmts.periodNote) notes.push(`<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed">${escapeHtml(stmts.periodNote)}</div>`);
       if (currentFinSubTab === "ratios" && stmts.annualizeNote) {
         notes.push(`<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed">${stmts.annualizeNote}</div>`);
       }
@@ -2819,8 +2821,10 @@
         formula = "Finance Income − Finance Costs";
         if (fi != null && fc != null) calc = `${fCur(fi)} − ${fCur(Math.abs(fc))} = ${fCur(rawVal)}`;
       } else if (k === "debt") {
-        const bc = getStmtVal("borrowingsC", periodKey) || 0, bnc = getStmtVal("borrowingsNC", periodKey) || 0;
-        const lc = getStmtVal("leaseC", periodKey) || 0, lnc = getStmtVal("leaseNC", periodKey) || 0;
+        // Insurers have no separate rows for these parts, so read them from the debt profile
+        const split = stmts.template === "insurance" ? ((currentCompanyData.debtProfile || {}).periodHistory || []).find(x => x.period === periodKey) || {} : null;
+        const bc = (split ? split.shortTerm : getStmtVal("borrowingsC", periodKey)) || 0, bnc = (split ? split.longTerm : getStmtVal("borrowingsNC", periodKey)) || 0;
+        const lc = (split ? split.leases : getStmtVal("leaseC", periodKey)) || 0, lnc = split ? 0 : getStmtVal("leaseNC", periodKey) || 0;
         formula = "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities";
         calc = `${fCur(bc)} + ${fCur(bnc)} + ${fCur(lc + lnc)} = ${fCur(rawVal)}`;
       } else if (k === "netDebt") {
@@ -5615,7 +5619,7 @@
           sc.foreignPct ?? ""
         ].map(csvEsc).join(",");
       });
-      const blob = new Blob([[headers.map(csvEsc).join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob([[headers.map(csvEsc).join(","), ...rows, "", csvEsc(EXPORT_DISCLAIMER)].join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `MSX_Screener_${cCode}.csv`;

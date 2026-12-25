@@ -296,6 +296,33 @@ for (const c of indexJson.companies) {
 }
 if (comparedCount < 700) throw new Error(`Publish check failed: only ${comparedCount} comparison figures could be checked.`);
 
+// Statement corrections: every corrected figure is shown, and the balance sheets add up
+const fixStore = JSON.parse(fs.readFileSync(path.join(dataDir, "statement_corrections.json"), "utf-8"));
+let correctedCount = 0;
+for (const c of indexJson.companies) {
+  const d = details[c.ticker];
+  const st = d.statements || {};
+  const bad = (why) => { throw new Error(`Publish check failed: statements ${c.ticker}: ${why}.`); };
+  for (const [p, e] of Object.entries(fixStore.companies[c.ticker] || {})) {
+    if (st.periodSources?.[p]?.url !== e.url) bad(`${p} was corrected for a filing that is no longer used`);
+    for (const [name, fig] of Object.entries(e.figures)) {
+      const [section, key] = name.split(".");
+      const row = (st[section] || []).find((r) => r.key === key && r.values);
+      const shown = row?.sources?.[p]?.adj ? row.sources[p].adj.filed : row?.values?.[p];
+      if (shown !== fig.value) bad(`${name} ${p} is ${shown}, not the corrected ${fig.value}`);
+      correctedCount += 1;
+    }
+  }
+  const sheet = Object.fromEntries((st.balanceSheet || []).filter((r) => r.values).map((r) => [r.key, r.values]));
+  const known = fixStore.differences[c.ticker] || {};
+  for (const { key: p } of st.periods || []) {
+    const g = (k) => sheet[k]?.[p] ?? null;
+    const gap = g("assets") - g("liabilities") - g("totalEquity");
+    if (!known.balance && Math.abs(gap) > Math.max(3000, 1e-5 * g("assets"))) bad(`${p} assets are not liabilities plus equity`);
+    if (sheet.netDebt && g("debt") != null && g("cash") != null && Math.abs(g("netDebt") - g("debt") + g("cash")) > 2) bad(`${p} net debt is not debt less cash`);
+  }
+}
+
 // Corporate actions: yearly dividends equal the DPS shown, nothing proposed is counted, and nothing is adjusted twice
 const actionStore = JSON.parse(fs.readFileSync(path.join(dataDir, "corporate_actions.json"), "utf-8"));
 let adjustedCount = 0;
