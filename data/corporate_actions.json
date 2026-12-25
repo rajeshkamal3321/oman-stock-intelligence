@@ -10821,6 +10821,35 @@
     "page": 21,
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/UBAR_2025_Yearly%20%28Audited%29_e.zip"
    }
+  },
+  "LIVA": {
+   "FY2025": {
+    "value": 0.031,
+    "basis": "Reported",
+    "was": 0.034,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit and also counts the shares due from the mandatory convertible bonds.",
+    "pdf": "6_LIVA_Notes_26022026_0.pdf",
+    "page": 59,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": -0.016,
+    "basis": "Reported",
+    "was": -0.012,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit and also counts the shares due from the mandatory convertible bonds.",
+    "pdf": "6_LIVA_Notes_26022026_0.pdf",
+    "page": 59,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.017,
+    "basis": "Reported",
+    "was": 0.021,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit and also counts the shares due from the mandatory convertible bonds.",
+    "pdf": "6_LIVA_Notes_08112026_15.pdf",
+    "page": 16,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
   }
  },
  "cashFlowDividends": {
