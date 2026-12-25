@@ -161,29 +161,25 @@ def check(store, details):
 def read_filing(d, period):
     """Profit for the parent's shareholders in one period's MSX income statement, or None when it is not split out."""
     import quarterly as q
-    q.LINES["owners"] = (r"Profit \(loss\), attributable to owners of (?:parent|Bank)[^|(\d]*",)
+    from corporate_actions import period_end
     url = d["statements"]["periodSources"][period["key"]]["url"]
     path = q.CACHE / urllib.parse.unquote(url.rsplit("/", 1)[-1])
     if not path.exists():
         raise SystemExit(f"Download {url} to {path} first")
     with zipfile.ZipFile(path) as z:
         name = next(n for n in z.namelist() if Path(n).name.startswith("3_") and n.lower().endswith(".pdf"))
-        text = q.statement_text(z.read(name))
-    cols = q.columns(q.date_ranges("\n".join(text.split("\n")[:12])))
-    if not cols:
-        return None
-    months = lambda c: (int(c[1][:4]) - int(c[0][:4])) * 12 + int(c[1][5:7]) - int(c[0][5:7])
-    if period.get("isYtd"):
-        last = max(c[1] for c in cols)
-        want = max((c for c in cols if c[1] == last), key=months)
-    else:
-        year = int(period["key"][2:])
-        want = next((c for c in cols if c[1][:4] == str(year)), None) or next((c for c in cols if c[1][:4] == str(year + 1) and int(c[1][5:7]) < 9), None)
-    found = q.pick(text, "owners", cols, "Standalone" in text[:900] and "Consolidated" in text[:900]) or q.pick(text, "owners", cols, False)
-    if not found or found[0].get(want) is None:
-        return None
-    return {"profit": found[0][want] * (1000 if "Thousands" in text[:700] else 1), "line": "Profit (loss), attributable to owners of parent",
-            "pdf": Path(name).name, "page": found[2] or 1, "url": url}
+        pages = q.statement_words(z.read(name))
+    unit = 1000 if any(w[0].startswith("Thousands/") for page in pages for w in page) else 1
+    for table in q.tables(pages)[:1]:
+        for label, values, page in table["rows"]:
+            got = q.by_period(table, values, dated=tuple) if re.fullmatch(q.LINES["attributable"][0], label.strip()) else {}
+            if not got:
+                continue
+            last = max(r[1] for r in got) if period.get("isYtd") else period_end(d, period["key"])
+            fits = [r for r in got if r[1] == last]  # the longest range is the year to date
+            if fits:
+                return {"profit": round(got[min(fits)] * unit, 2), "line": label.strip(), "pdf": Path(name).name, "page": page, "url": url}
+    return None
 
 
 def main(tickers):

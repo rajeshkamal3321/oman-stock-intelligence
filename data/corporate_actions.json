@@ -10319,25 +10319,56 @@
    "FY2023": "2023-03-31",
    "FY2024": "2024-03-31",
    "FY2025": "2025-03-31",
-   "Q26_CUR": "2026-09-30"
+   "Q26_CUR": "2026-09-30",
+   "FY2026": "2026-03-31"
   },
   "BACS": {
    "FY2022": "2022-08-31",
    "FY2023": "2023-08-31",
    "FY2024": "2024-08-31",
    "FY2025": "2025-08-31",
+   "FY2026": "2026-08-31"
+  },
+  "AMII": {
+   "FY2022": "2022-03-31",
+   "FY2023": "2023-03-31",
+   "FY2024": "2024-03-31",
+   "FY2025": "2025-03-31",
+   "FY2026": "2026-03-31",
+   "Q26_CUR": "2026-09-30"
+  },
+  "NBII": {
+   "FY2022": "2022-06-30",
+   "FY2023": "2023-03-31",
+   "FY2024": "2024-03-31",
+   "FY2025": "2025-03-31",
+   "FY2026": "2026-03-31",
+   "Q26_CUR": "2026-09-30"
+  },
+  "AFAI": {
+   "FY2022": "2022-06-30",
+   "FY2023": "2023-06-30",
+   "FY2024": "2024-06-30",
+   "FY2025": "2025-06-30",
+   "FY2026": "2026-06-30",
+   "Q26_CUR": "2026-09-30"
+  },
+  "OETI": {
+   "FY2022": "2022-08-31",
+   "FY2023": "2023-08-31",
+   "FY2024": "2024-08-31",
+   "FY2025": "2025-08-31",
+   "FY2026": "2026-08-31"
+  },
+  "SAHS": {
+   "FY2022": "2022-11-30",
+   "FY2023": "2023-11-30",
+   "FY2024": "2024-11-30",
+   "FY2025": "2025-11-30",
    "Q26_CUR": "2026-08-31"
   }
  },
  "unverified": {
-  "BACS": [
-   {
-    "section": "incomeStatement",
-    "key": "eps",
-    "period": "Q26_CUR",
-    "why": "Unverified: the filing prints EPS of OMR 0.108, but profit OMR 1.07M ÷ 99M shares is about OMR 0.011"
-   }
-  ],
   "SHPS": [
    {
     "section": "incomeStatement",
@@ -10849,6 +10880,17 @@
     "pdf": "6_LIVA_Notes_08112026_15.pdf",
     "page": 16,
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "BACS": {
+   "FY2026": {
+    "value": 0.0108,
+    "basis": "Reported",
+    "was": 0.108,
+    "why": "The filing's summary table prints 0.108, ten times too high. The EPS note divides the profit of the parent's shareholders, OMR 1,069,304, by 99,000,000 shares",
+    "pdf": "6_BACS_Notes_31102026_25.pdf",
+    "page": 20,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2026_Yearly%20%28Audited%29_e.zip"
    }
   }
  },

@@ -29,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS_DIR)
+import annual_years  # noqa: E402
 import corporate_actions  # noqa: E402
 import ipo_tracker  # noqa: E402
 import market_home  # noqa: E402
@@ -347,6 +348,16 @@ def run_publish_checks(idx):
         fails += check_sector_figures(json.load(f), details)
     actions = corporate_actions.load_store()
     fails += corporate_actions.check(actions, details)
+    held = {}
+    for tk in details:
+        path = os.path.join(DATA_DIR, "quarterly", f"{tk}.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                held[tk] = json.load(f)
+    fails += annual_years.check(annual_years.load_store(), details, held)
+    old = annual_years.ageing(details, datetime.date.today().isoformat())
+    if old:
+        print("REMINDER: newest audited year ended over 16 months ago, look for a newer filing:", ", ".join(sorted(old)))
     fails += return_on_equity.check(return_on_equity.load_store(), details)
     fails += statement_corrections.check(statement_corrections.load_store(), details, {c["ticker"]: c.get("screener") or {} for c in idx["companies"]})
     fails += quarterly.check_all(details)
@@ -420,6 +431,7 @@ def refresh(local=False):
     ipo_store = ipo_tracker.load(ipo_tracker.IPO_PATH)
     store = corporate_actions.load_store() if local else update_action_store(tickers, today_date, ipo_store)
     fixes = statement_corrections.load_store()
+    added = annual_years.load_store()
     roe_store = return_on_equity.load_store()
 
     market_days = set()
@@ -429,6 +441,7 @@ def refresh(local=False):
         raw_h = hists.get(tk)
         path = os.path.join(ROOT, entry["dataFile"])
         d = json.load(open(path, encoding="utf-8"))
+        annual_years.apply(d, added)
         statement_corrections.apply(d, fixes)
         corporate_actions.apply(d, store)
         return_on_equity.apply(d, roe_store)
@@ -631,6 +644,8 @@ def refresh(local=False):
                     c["value"] = "Not meaningful"
                 elif ev_v is not None and isinstance(eb_fy, (int, float)) and eb_fy > 0:
                     c["value"] = f"{ev_v / eb_fy:.2f}x"
+                elif isinstance(eb_fy, (int, float)):
+                    c["value"] = "N/A"  # a loss before interest, tax and depreciation gives no multiple
                 if not d.get("pbUnverified"):
                     c["sub"] = f"P/B: {new_pb:.2f}x" if new_pb is not None else "P/B: N/A"
             elif "dividend yield" in lbl.lower():

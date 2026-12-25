@@ -1,0 +1,5887 @@
+{
+ "_readme": "Audited years the full sync does not collect, read from the MSX filing by scripts/annual_years.py. FY2026 is the year that ends in 2026. 'interim' names the part-year period that follows. FY2025 is repeated only when the FY2026 filing presents it differently.",
+ "companies": {
+  "AAIC": {
+   "years": {
+    "FY2025": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AAIC_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "otherOpInc": {
+        "value": 71000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Other income",
+         "raw": 71.0,
+         "mult": 1000
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_rev"
+       },
+       "sgaExpenses": {
+        "value": 520000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "ebitda": {
+        "value": 2301000.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sgaExpenses"
+       },
+       "opProfit": {
+        "value": 2301000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": 2301.0,
+         "mult": 1000
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 1264000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Finance costs",
+         "raw": 1264.0,
+         "mult": 1000
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "investmentIncome": {
+        "value": 2750000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Income from investments in securities",
+         "raw": 2750.0,
+         "mult": 1000
+        },
+        "label": "Investment & Dividend Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "financeCosts"
+       },
+       "impairment": {
+        "value": 540000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Impairment loss (reversal) of non-financial assets",
+         "raw": 540.0,
+         "mult": 1000
+        },
+        "label": "Impairment / Provisions",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentIncome"
+       },
+       "profitBeforeTax": {
+        "value": 2385000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": 2385.0,
+         "mult": 1000
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "impairment"
+       },
+       "netProfit": {
+        "value": 2385000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Profit (loss) for period",
+         "raw": 2385.0,
+         "mult": 1000
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": 0.01,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": 0.0,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 485000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Cash and bank balances",
+         "raw": 485.0,
+         "mult": 1000
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 1866000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Trade and other receivables",
+         "raw": 1866.0,
+         "mult": 1000
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "ppe": {
+        "value": 2284000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 2284.0,
+         "mult": 1000
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "investmentSecurities": {
+        "value": 32352000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Investment securities",
+         "raw": 32352.0,
+         "mult": 1000
+        },
+        "label": "Investments & Financial Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "investmentsAssociates": {
+        "value": 0.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Investments in associates",
+         "raw": 0.0,
+         "mult": 1000
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentSecurities"
+       },
+       "assets": {
+        "value": 66379000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investmentsAssociates"
+       },
+       "payables": {
+        "value": 140000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Trade and other payables",
+         "raw": 140.0,
+         "mult": 1000
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "borrowingsNC": {
+        "value": 28790000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Long-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "liabilities": {
+        "value": 28961000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "borrowingsNC"
+       },
+       "shareCapital": {
+        "value": 26086000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Issued capital",
+         "raw": 26086.0,
+         "mult": 1000
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "reserves": {
+        "value": 1646000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Other reserves",
+         "raw": 1646.0,
+         "mult": 1000
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "retainedEarnings": {
+        "value": 4756000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": 4756.0,
+         "mult": 1000
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 37418000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 37418000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Total equity",
+         "raw": 37418.0,
+         "mult": 1000
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 28790000.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": 28305000.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.13,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Net assets per share",
+         "raw": 0.13,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": 2385000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "interestPaid": {
+        "value": -1264000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Interest paid, classified as financing activities",
+         "raw": 1264.0,
+         "mult": 1000
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocf": {
+        "value": 1056000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": 1056.0,
+         "mult": 1000
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": -11000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 11.0,
+         "mult": 1000
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": -16370000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": -16370.0,
+         "mult": 1000
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": 1045000.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "debtProceeds": {
+        "value": 13065000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Proceeds from borrowings, classified as financing activities",
+         "raw": 13065.0,
+         "mult": 1000
+        },
+        "label": "Proceeds from Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "divPaid": {
+        "value": -1030000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Dividends paid, classified as financing activities",
+         "raw": 1030.0,
+         "mult": 1000
+        },
+        "label": "Cash Dividends Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debtProceeds"
+       },
+       "financing": {
+        "value": 15714000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": 15714.0,
+         "mult": 1000
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "divPaid"
+       },
+       "netChangeCash": {
+        "value": 400000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": 400.0,
+         "mult": 1000
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    },
+    "FY2026": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AAIC_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "otherOpInc": {
+        "value": 84000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Other income",
+         "raw": 84.0,
+         "mult": 1000
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_rev"
+       },
+       "sgaExpenses": {
+        "value": 585000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "ebitda": {
+        "value": 2301000.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sgaExpenses"
+       },
+       "opProfit": {
+        "value": 2301000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": 2301.0,
+         "mult": 1000
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 2492000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Finance costs",
+         "raw": 2492.0,
+         "mult": 1000
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "investmentIncome": {
+        "value": 2802000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Income from investments in securities",
+         "raw": 2802.0,
+         "mult": 1000
+        },
+        "label": "Investment & Dividend Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "financeCosts"
+       },
+       "impairment": {
+        "value": 1750000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Impairment loss (reversal) of non-financial assets",
+         "raw": 1750.0,
+         "mult": 1000
+        },
+        "label": "Impairment / Provisions",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentIncome"
+       },
+       "profitBeforeTax": {
+        "value": 765000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": 765.0,
+         "mult": 1000
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "impairment"
+       },
+       "netProfit": {
+        "value": 765000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Profit (loss) for period",
+         "raw": 765.0,
+         "mult": 1000
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": 0.003,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AAIC_IncomeStatement_08062026_36.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": 0.0,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 176000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Cash and bank balances",
+         "raw": 176.0,
+         "mult": 1000
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 3196000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Trade and other receivables",
+         "raw": 3196.0,
+         "mult": 1000
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "ppe": {
+        "value": 2284000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 2284.0,
+         "mult": 1000
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "investmentSecurities": {
+        "value": 62973000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Investment securities",
+         "raw": 62973.0,
+         "mult": 1000
+        },
+        "label": "Investments & Financial Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "investmentsAssociates": {
+        "value": 0.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Investments in associates",
+         "raw": 0.0,
+         "mult": 1000
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentSecurities"
+       },
+       "assets": {
+        "value": 97330000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investmentsAssociates"
+       },
+       "payables": {
+        "value": 170000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Trade and other payables",
+         "raw": 170.0,
+         "mult": 1000
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "borrowingsNC": {
+        "value": 48328000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Long-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "liabilities": {
+        "value": 48527000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "borrowingsNC"
+       },
+       "shareCapital": {
+        "value": 27234000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Issued capital",
+         "raw": 27234.0,
+         "mult": 1000
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "reserves": {
+        "value": 12108000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Other reserves",
+         "raw": 12108.0,
+         "mult": 1000
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "retainedEarnings": {
+        "value": 4448000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": 4448.0,
+         "mult": 1000
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 48803000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 48803000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Total equity",
+         "raw": 48803.0,
+         "mult": 1000
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 48328000.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": 48152000.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.163,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AAIC_BalanceSheet_08062026_36.pdf",
+         "line": "Net assets per share",
+         "raw": 0.163,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": 765000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "interestPaid": {
+        "value": -2492000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Interest paid, classified as financing activities",
+         "raw": 2492.0,
+         "mult": 1000
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocf": {
+        "value": 1327000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": 1327.0,
+         "mult": 1000
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": -1000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 1.0,
+         "mult": 1000
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": -17103000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": -17103.0,
+         "mult": 1000
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": 1326000.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "debtProceeds": {
+        "value": 19878000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Proceeds from borrowings, classified as financing activities",
+         "raw": 19878.0,
+         "mult": 1000
+        },
+        "label": "Proceeds from Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "divPaid": {
+        "value": -1148000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Dividends paid, classified as financing activities",
+         "raw": 1148.0,
+         "mult": 1000
+        },
+        "label": "Cash Dividends Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debtProceeds"
+       },
+       "financing": {
+        "value": 15467000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": 15467.0,
+         "mult": 1000
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "divPaid"
+       },
+       "netChangeCash": {
+        "value": -309000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AAIC_CashFlowStatements_08062026_36.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": -309.0,
+         "mult": 1000
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    }
+   },
+   "interim": {
+    "label": "H1 FY2027",
+    "fiscalYear": "FY2027"
+   }
+  },
+  "AMII": {
+   "years": {
+    "FY2025": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMII_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 553356.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Revenue",
+         "raw": 553356.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "otherOpInc": {
+        "value": -76860.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Other income",
+         "raw": -76860.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "sgaExpenses": {
+        "value": 292077.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "ebitda": {
+        "value": -130898.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sgaExpenses"
+       },
+       "opProfit": {
+        "value": -130898.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": -130898.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 651639.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Finance costs",
+         "raw": 651639.0,
+         "mult": 1
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "investmentIncome": {
+        "value": -315317.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Income from investments in securities",
+         "raw": -315317.0,
+         "mult": 1
+        },
+        "label": "Investment & Dividend Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "financeCosts"
+       },
+       "profitBeforeTax": {
+        "value": -308721.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": -308721.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "investmentIncome"
+       },
+       "netProfit": {
+        "value": -308721.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Profit (loss) for period",
+         "raw": -308721.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": -0.004,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": -0.004,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 273470.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Cash and bank balances",
+         "raw": 273470.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 609515.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Trade and other receivables",
+         "raw": 609515.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "inventories": {
+        "value": 1234000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Inventories",
+         "raw": 1234000.0,
+         "mult": 1
+        },
+        "label": "Inventories",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "receivables"
+       },
+       "investmentProperties": {
+        "value": 5176963.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Investment property",
+         "raw": 5176963.0,
+         "mult": 1
+        },
+        "label": "Investment Properties",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "investmentSecurities": {
+        "value": 7211117.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Investment securities",
+         "raw": 7211117.0,
+         "mult": 1
+        },
+        "label": "Investments & Financial Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentProperties"
+       },
+       "investmentsAssociates": {
+        "value": 4678656.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Investments accounted for using equity method",
+         "raw": 4678656.0,
+         "mult": 1
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentSecurities"
+       },
+       "assets": {
+        "value": 19253363.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investmentsAssociates"
+       },
+       "payables": {
+        "value": 1212145.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Trade and other payables",
+         "raw": 1212145.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "borrowingsNC": {
+        "value": 10352000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Long-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "liabilities": {
+        "value": 11848314.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "borrowingsNC"
+       },
+       "shareCapital": {
+        "value": 8500000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Issued capital",
+         "raw": 8500000.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "sharePremium": {
+        "value": 186751.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Share premium",
+         "raw": 186751.0,
+         "mult": 1
+        },
+        "label": "Share Premium",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "reserves": {
+        "value": -348996.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Other reserves",
+         "raw": -348996.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sharePremium"
+       },
+       "retainedEarnings": {
+        "value": -2754599.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": -2754599.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 7405049.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 7405049.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Total equity",
+         "raw": 7405049.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 10352000.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": 10078530.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.087,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Net assets per share",
+         "raw": 0.087,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": -308721.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "taxPaid": {
+        "value": -5088.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Income taxes paid (refund), classified as operating activities",
+         "raw": -5088.0,
+         "mult": 1
+        },
+        "label": "Income Taxes Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "interestPaid": {
+        "value": -562872.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Interest paid, classified as financing activities",
+         "raw": 562872.0,
+         "mult": 1
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "taxPaid"
+       },
+       "ocf": {
+        "value": 1283296.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": 1283296.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": -8568.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 8568.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": -561171.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": -561171.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": 1274728.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "financing": {
+        "value": -727878.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": -727878.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_fin"
+       },
+       "netChangeCash": {
+        "value": -5753.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": -5753.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    },
+    "FY2026": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMII_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 413611.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Revenue",
+         "raw": 413611.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "otherOpInc": {
+        "value": -308028.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Other income",
+         "raw": -308028.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "sgaExpenses": {
+        "value": 323683.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "ebitda": {
+        "value": -828117.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sgaExpenses"
+       },
+       "opProfit": {
+        "value": -828117.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": -828117.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 640623.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Finance costs",
+         "raw": 640623.0,
+         "mult": 1
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "investmentIncome": {
+        "value": -610017.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Income from investments in securities",
+         "raw": -610017.0,
+         "mult": 1
+        },
+        "label": "Investment & Dividend Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "financeCosts"
+       },
+       "profitBeforeTax": {
+        "value": -1820721.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": -1820721.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "investmentIncome"
+       },
+       "netProfit": {
+        "value": -1820721.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Profit (loss) for period",
+         "raw": -1820721.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": -0.021,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AMII_IncomeStatement_21052026_23.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": -0.021,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 562188.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Cash and bank balances",
+         "raw": 562188.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 414907.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Trade and other receivables",
+         "raw": 414907.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "inventories": {
+        "value": 191999.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Inventories",
+         "raw": 191999.0,
+         "mult": 1
+        },
+        "label": "Inventories",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "receivables"
+       },
+       "investmentProperties": {
+        "value": 5195963.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Investment property",
+         "raw": 5195963.0,
+         "mult": 1
+        },
+        "label": "Investment Properties",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "investmentSecurities": {
+        "value": 5812199.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Investment securities",
+         "raw": 5812199.0,
+         "mult": 1
+        },
+        "label": "Investments & Financial Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentProperties"
+       },
+       "investmentsAssociates": {
+        "value": 4311497.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Investments accounted for using equity method",
+         "raw": 4311497.0,
+         "mult": 1
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentSecurities"
+       },
+       "assets": {
+        "value": 16553217.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investmentsAssociates"
+       },
+       "payables": {
+        "value": 588415.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Trade and other payables",
+         "raw": 588415.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "borrowingsNC": {
+        "value": 10108000.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Long-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "liabilities": {
+        "value": 10984067.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "borrowingsNC"
+       },
+       "shareCapital": {
+        "value": 8500000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Issued capital",
+         "raw": 8500000.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "sharePremium": {
+        "value": 186751.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Share premium",
+         "raw": 186751.0,
+         "mult": 1
+        },
+        "label": "Share Premium",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "reserves": {
+        "value": -364174.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Other reserves",
+         "raw": -364174.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sharePremium"
+       },
+       "retainedEarnings": {
+        "value": -4575320.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": -4575320.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 5569150.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 5569150.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Total equity",
+         "raw": 5569150.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 10108000.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": 9545812.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.066,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AMII_BalanceSheet_21052026_23.pdf",
+         "line": "Net assets per share",
+         "raw": 0.066,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": -1820721.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "interestPaid": {
+        "value": -551856.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Interest paid, classified as financing activities",
+         "raw": 551856.0,
+         "mult": 1
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "taxPaid"
+       },
+       "ocf": {
+        "value": 44586.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": 44586.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": 0.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 0.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": 1000000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": 1000000.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": 44586.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "financing": {
+        "value": -755868.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": -755868.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_fin"
+       },
+       "netChangeCash": {
+        "value": 288718.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AMII_CashFlowStatements_21052026_23.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": 288718.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    }
+   },
+   "interim": {
+    "label": "H1 FY2027",
+    "fiscalYear": "FY2027"
+   }
+  },
+  "NBII": {
+   "years": {
+    "FY2026": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBII_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 19480671.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Revenue",
+         "raw": 19480671.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "costOfSales": {
+        "value": 16127937.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Cost of sales",
+         "raw": 16127937.0,
+         "mult": 1
+        },
+        "label": "Cost of Sales",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "grossProfit": {
+        "value": 3352734.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Gross profit",
+         "raw": 3352734.0,
+         "mult": 1
+        },
+        "label": "Gross Profit",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "costOfSales"
+       },
+       "otherOpInc": {
+        "value": 61028.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Other income",
+         "raw": 61028.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "grossProfit"
+       },
+       "sgaExpenses": {
+        "value": 935946.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "General and administrative expense",
+         "raw": 935946.0,
+         "mult": 1
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "da": {
+        "value": 701481.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 701481.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sgaExpenses"
+       },
+       "ebitda": {
+        "value": 1952019.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "da"
+       },
+       "opProfit": {
+        "value": 1250538.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": 1250538.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 62723.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Finance costs",
+         "raw": 62723.0,
+         "mult": 1
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "profitBeforeTax": {
+        "value": 1187815.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Profit (loss) before income tax, continuing operations",
+         "raw": 1187815.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "financeCosts"
+       },
+       "taxExpense": {
+        "value": 178248.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Income tax expense, continuing operations",
+         "raw": 178248.0,
+         "mult": 1
+        },
+        "label": "Income Tax Expense",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "profitBeforeTax"
+       },
+       "netProfit": {
+        "value": 1009567.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Net Profit / (Loss) for the period",
+         "raw": 1009567.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": 1.01,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_NBII_IncomeStatement_08062026_12.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": 1.01,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 1782412.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Cash and bank balances",
+         "raw": 1782412.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 5031145.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Trade and other current receivables",
+         "raw": 5031145.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "inventories": {
+        "value": 3150682.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Current inventories",
+         "raw": 3150682.0,
+         "mult": 1
+        },
+        "label": "Inventories",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "receivables"
+       },
+       "totalCurrentAssets": {
+        "value": 9964239.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Total current assets",
+         "raw": 9964239.0,
+         "mult": 1
+        },
+        "label": "Total Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "inventories"
+       },
+       "ppe": {
+        "value": 7197226.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 7197226.0,
+         "mult": 1
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "rouAssets": {
+        "value": 591316.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Right-of-use assets",
+         "raw": 591316.0,
+         "mult": 1
+        },
+        "label": "Right-of-Use Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "intangibles": {
+        "value": 102022.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Intangible assets other than goodwill",
+         "raw": 102022.0,
+         "mult": 1
+        },
+        "label": "Intangible Assets & Goodwill",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "rouAssets"
+       },
+       "totalNonCurrentAssets": {
+        "value": 7890564.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Total non-current assets",
+         "raw": 7890564.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "intangibles"
+       },
+       "assets": {
+        "value": 17854803.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentAssets"
+       },
+       "payables": {
+        "value": 7072763.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Trade and other current payables",
+         "raw": 7072763.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "leaseC": {
+        "value": 2233.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Current lease liabilities",
+         "raw": 2233.0,
+         "mult": 1
+        },
+        "label": "Current Lease Liabilities",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "payables"
+       },
+       "totalCurrentLiabilities": {
+        "value": 7257554.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Total current liabilities",
+         "raw": 7257554.0,
+         "mult": 1
+        },
+        "label": "Total Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "leaseC"
+       },
+       "leaseNC": {
+        "value": 719415.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Non-current lease liabilities",
+         "raw": 719415.0,
+         "mult": 1
+        },
+        "label": "Non-Current Lease Liabilities",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "totalNonCurrentLiabilities": {
+        "value": 1431735.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Total non-current liabilities",
+         "raw": 1431735.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "leaseNC"
+       },
+       "liabilities": {
+        "value": 8689289.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentLiabilities"
+       },
+       "shareCapital": {
+        "value": 1000000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Issued capital",
+         "raw": 1000000.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "reserves": {
+        "value": 333333.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Statutory reserve",
+         "raw": 333333.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "retainedEarnings": {
+        "value": 7832181.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": 7832181.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 9165514.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 9165514.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Total equity",
+         "raw": 9165514.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 721648.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": -1060764.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 9.166,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_NBII_BalanceSheet_08062026_12.pdf",
+         "line": "Net assets per share",
+         "raw": 9.166,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": 1187815.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Profit (loss) before tax",
+         "raw": 1187815.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "da": {
+        "value": 701481.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 701481.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocfBeforeWc": {
+        "value": 2006177.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Cash flows from (used in) operations before changes in working capit",
+         "raw": 2006177.0,
+         "mult": 1
+        },
+        "label": "Operating Cash Flow Before Working Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "da"
+       },
+       "taxPaid": {
+        "value": -177764.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Income taxes paid (refund), classified as operating activities",
+         "raw": -177764.0,
+         "mult": 1
+        },
+        "label": "Income Taxes Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ocfBeforeWc"
+       },
+       "interestPaid": {
+        "value": -20930.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Interest paid, classified as operating activities",
+         "raw": -20930.0,
+         "mult": 1
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "taxPaid"
+       },
+       "ocf": {
+        "value": 1952667.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": 1952667.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": -1525495.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 1525495.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": -1146247.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": -1146247.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": 427172.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "divPaid": {
+        "value": -500000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Dividends paid",
+         "raw": 500000.0,
+         "mult": 1
+        },
+        "label": "Cash Dividends Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "financing": {
+        "value": -543936.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": -543936.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "divPaid"
+       },
+       "netChangeCash": {
+        "value": 262484.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_NBII_CashFlowStatements_08062026_12.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": 262484.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    }
+   },
+   "interim": {
+    "label": "H1 FY2027",
+    "fiscalYear": "FY2027"
+   }
+  },
+  "AFAI": {
+   "years": {
+    "FY2026": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AFAI_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 16393214.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Revenue",
+         "raw": 16393214.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "costOfSales": {
+        "value": 13229320.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Cost of sales",
+         "raw": 13229320.0,
+         "mult": 1
+        },
+        "label": "Cost of Sales",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "grossProfit": {
+        "value": 3163894.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Gross profit",
+         "raw": 3163894.0,
+         "mult": 1
+        },
+        "label": "Gross Profit",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "costOfSales"
+       },
+       "otherOpInc": {
+        "value": 483003.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Other income",
+         "raw": 483003.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "grossProfit"
+       },
+       "sgaExpenses": {
+        "value": 1732091.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "General and administrative expense",
+         "raw": 1732091.0,
+         "mult": 1
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "da": {
+        "value": 1405967.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 1405967.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sgaExpenses"
+       },
+       "ebitda": {
+        "value": 3153040.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "da"
+       },
+       "opProfit": {
+        "value": 1747073.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": 1747073.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 2240420.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Finance costs",
+         "raw": 2240420.0,
+         "mult": 1
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "profitBeforeTax": {
+        "value": -543927.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Profit (loss) before income tax, continuing operations",
+         "raw": -543927.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "financeCosts"
+       },
+       "taxExpense": {
+        "value": 334219.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Income tax expense, continuing operations",
+         "raw": 334219.0,
+         "mult": 1
+        },
+        "label": "Income Tax Expense",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "profitBeforeTax"
+       },
+       "netProfit": {
+        "value": -878146.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Net Profit / (Loss) for the period",
+         "raw": -878146.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": -0.018,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_AFAI_IncomeStatement_10092026_11_U.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": -0.018,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 680176.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Cash and bank balances",
+         "raw": 680176.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 6680658.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Trade and other current receivables",
+         "raw": 6680658.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "inventories": {
+        "value": 3530837.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Current inventories",
+         "raw": 3530837.0,
+         "mult": 1
+        },
+        "label": "Inventories",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "receivables"
+       },
+       "totalCurrentAssets": {
+        "value": 10891671.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Total current assets",
+         "raw": 10891671.0,
+         "mult": 1
+        },
+        "label": "Total Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "inventories"
+       },
+       "ppe": {
+        "value": 13503381.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 13503381.0,
+         "mult": 1
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "rouAssets": {
+        "value": 48276.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Right-of-use assets",
+         "raw": 48276.0,
+         "mult": 1
+        },
+        "label": "Right-of-Use Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "goodwill": {
+        "value": 22063432.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Goodwill",
+         "raw": 22063432.0,
+         "mult": 1
+        },
+        "label": "Goodwill",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "rouAssets"
+       },
+       "intangibles": {
+        "value": 3451670.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Intangible assets other than goodwill",
+         "raw": 3451670.0,
+         "mult": 1
+        },
+        "label": "Intangible Assets & Goodwill",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "goodwill"
+       },
+       "investmentsAssociates": {
+        "value": 294746.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Investments in associates",
+         "raw": 294746.0,
+         "mult": 1
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "intangibles"
+       },
+       "totalNonCurrentAssets": {
+        "value": 40525925.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Total non-current assets",
+         "raw": 40525925.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "investmentsAssociates"
+       },
+       "assets": {
+        "value": 51417596.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentAssets"
+       },
+       "payables": {
+        "value": 11951402.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Trade and other current payables",
+         "raw": 11951402.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "borrowingsC": {
+        "value": 5945941.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Borrowings, current",
+         "raw": 5945941.0,
+         "mult": 1
+        },
+        "label": "Short-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "payables"
+       },
+       "leaseC": {
+        "value": 11533.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Current lease liabilities",
+         "raw": 11533.0,
+         "mult": 1
+        },
+        "label": "Current Lease Liabilities",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "borrowingsC"
+       },
+       "totalCurrentLiabilities": {
+        "value": 17950534.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Total current liabilities",
+         "raw": 17950534.0,
+         "mult": 1
+        },
+        "label": "Total Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "leaseC"
+       },
+       "borrowingsNC": {
+        "value": 20090822.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Borrowings, non current",
+         "raw": 20090822.0,
+         "mult": 1
+        },
+        "label": "Long-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "leaseNC": {
+        "value": 51283.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Non-current lease liabilities",
+         "raw": 51283.0,
+         "mult": 1
+        },
+        "label": "Non-Current Lease Liabilities",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "borrowingsNC"
+       },
+       "totalNonCurrentLiabilities": {
+        "value": 26957864.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Total non-current liabilities",
+         "raw": 26957864.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "leaseNC"
+       },
+       "liabilities": {
+        "value": 44908398.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentLiabilities"
+       },
+       "shareCapital": {
+        "value": 4933025.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Issued capital",
+         "raw": 4933025.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "sharePremium": {
+        "value": 13550576.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Share premium",
+         "raw": 13550576.0,
+         "mult": 1
+        },
+        "label": "Share Premium",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "reserves": {
+        "value": 579717.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Other reserves",
+         "raw": 579717.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sharePremium"
+       },
+       "retainedEarnings": {
+        "value": -14044692.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": -14044692.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 6509198.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 6509198.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Total equity",
+         "raw": 6509198.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 26099579.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": 25419403.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.132,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_AFAI_BalanceSheet_10092026_11_U.pdf",
+         "line": "Net assets per share",
+         "raw": 0.132,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": -543927.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Profit (loss) before tax",
+         "raw": -543927.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "da": {
+        "value": 1405967.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 1405967.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocfBeforeWc": {
+        "value": 3068756.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Cash flows from (used in) operations before changes in working capit",
+         "raw": 3068756.0,
+         "mult": 1
+        },
+        "label": "Operating Cash Flow Before Working Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "da"
+       },
+       "taxPaid": {
+        "value": -44635.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Income taxes paid (refund), classified as operating activities",
+         "raw": -44635.0,
+         "mult": 1
+        },
+        "label": "Income Taxes Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ocfBeforeWc"
+       },
+       "interestPaid": {
+        "value": -2236984.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Interest paid",
+         "raw": 2236984.0,
+         "mult": 1
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "taxPaid"
+       },
+       "ocf": {
+        "value": -1993650.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": -1993650.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": -3211511.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 3211511.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": -3296507.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": -3296507.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": -5205161.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "debtProceeds": {
+        "value": 2458864.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Proceeds from borrowings",
+         "raw": 2458864.0,
+         "mult": 1
+        },
+        "label": "Proceeds from Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "financing": {
+        "value": 5718065.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": 5718065.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "divPaid"
+       },
+       "netChangeCash": {
+        "value": 427908.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_AFAI_CashFlowStatements_10092026_11_U.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": 427908.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    }
+   },
+   "interim": {
+    "label": "Q1 FY2027",
+    "fiscalYear": "FY2027"
+   }
+  },
+  "BACS": {
+   "years": {
+    "FY2026": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 4604262.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Revenue",
+         "raw": 4604262.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "otherOpInc": {
+        "value": 139242.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Other income",
+         "raw": 139242.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "sgaExpenses": {
+        "value": 3565920.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "da": {
+        "value": 260336.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 260336.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sgaExpenses"
+       },
+       "ebitda": {
+        "value": 1177584.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "da"
+       },
+       "opProfit": {
+        "value": 917248.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": 917248.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "investmentIncome": {
+        "value": 384124.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Investment income",
+         "raw": 384124.0,
+         "mult": 1
+        },
+        "label": "Investment & Dividend Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "impairment": {
+        "value": 38028.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Impairment loss (reversal) of non-financial assets",
+         "raw": 38028.0,
+         "mult": 1
+        },
+        "label": "Impairment / Provisions",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentIncome"
+       },
+       "profitBeforeTax": {
+        "value": 1263344.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": 1263344.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "impairment"
+       },
+       "taxExpense": {
+        "value": 190842.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Income tax expense, continuing operations",
+         "raw": 190842.0,
+         "mult": 1
+        },
+        "label": "Income Tax Expense",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "profitBeforeTax"
+       },
+       "netProfit": {
+        "value": 1072502.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Profit (loss) for period",
+         "raw": 1072502.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": 0.108,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": 0.108,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 1545045.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Cash and bank balances",
+         "raw": 1545045.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 948882.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Trade and other current receivables",
+         "raw": 948882.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "totalCurrentAssets": {
+        "value": 4680105.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Total current assets",
+         "raw": 4680105.0,
+         "mult": 1
+        },
+        "label": "Total Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "receivables"
+       },
+       "ppe": {
+        "value": 2781161.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 2781161.0,
+         "mult": 1
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "investmentSecurities": {
+        "value": 2186178.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Financial assets at fair value through profit or loss, Current",
+         "raw": 2186178.0,
+         "mult": 1
+        },
+        "label": "Investments & Financial Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "investmentsAssociates": {
+        "value": 8533831.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Investments in associates",
+         "raw": 8533831.0,
+         "mult": 1
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentSecurities"
+       },
+       "totalNonCurrentAssets": {
+        "value": 11529812.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Total non-current assets",
+         "raw": 11529812.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "investmentsAssociates"
+       },
+       "assets": {
+        "value": 16209917.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentAssets"
+       },
+       "payables": {
+        "value": 580305.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Trade and other current payables",
+         "raw": 580305.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "totalCurrentLiabilities": {
+        "value": 740148.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Total current liabilities",
+         "raw": 740148.0,
+         "mult": 1
+        },
+        "label": "Total Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "payables"
+       },
+       "totalNonCurrentLiabilities": {
+        "value": 1024078.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Total non-current liabilities",
+         "raw": 1024078.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_ncl"
+       },
+       "liabilities": {
+        "value": 1764226.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentLiabilities"
+       },
+       "shareCapital": {
+        "value": 9900000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Share capital",
+         "raw": 9900000.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "reserves": {
+        "value": 1893401.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Statutory reserve",
+         "raw": 1893401.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "retainedEarnings": {
+        "value": 2695352.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Retained earnings (Accumulated losses)",
+         "raw": 2695352.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 14360367.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 14445691.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Total equity",
+         "raw": 14445691.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 0.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": -1545045.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.145,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_BACS_BalanceSheet_31102026_25.pdf",
+         "line": "Net assets per share",
+         "raw": 0.145,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": 1263344.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Profit for the period before taxation",
+         "raw": 1263344.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "da": {
+        "value": 260336.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 260336.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocfBeforeWc": {
+        "value": 1249134.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Cash flows from (used in) operations before changes in working capit",
+         "raw": 1249134.0,
+         "mult": 1
+        },
+        "label": "Operating Cash Flow Before Working Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "da"
+       },
+       "taxPaid": {
+        "value": -101422.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Income taxes paid (refund)",
+         "raw": -101422.0,
+         "mult": 1
+        },
+        "label": "Income Taxes Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ocfBeforeWc"
+       },
+       "ocf": {
+        "value": 870164.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": 870164.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "taxPaid"
+       },
+       "capex": {
+        "value": -89886.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Purchase of property, plant and equipment",
+         "raw": 89886.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": -122976.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": -122976.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": 780278.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "divPaid": {
+        "value": -648000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Dividends paid to equity holders of",
+         "raw": 648000.0,
+         "mult": 1
+        },
+        "label": "Cash Dividends Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "financing": {
+        "value": -648000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": -648000.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "divPaid"
+       },
+       "netChangeCash": {
+        "value": 99188.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_BACS_CashFlowStatements_31102026_25.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": 99188.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    }
+   }
+  },
+  "OETI": {
+   "years": {
+    "FY2026": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OETI_2026_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2026-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 33489786.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OETI_IncomeStatement_04112026_45.pdf",
+         "line": "Revenue",
+         "raw": 33489786.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "otherOpInc": {
+        "value": 1419903.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OETI_IncomeStatement_04112026_45.pdf",
+         "line": "Other income",
+         "raw": 1419903.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "sgaExpenses": {
+        "value": 18682834.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "da": {
+        "value": 1195282.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 1195282.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sgaExpenses"
+       },
+       "ebitda": {
+        "value": 16226852.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "da"
+       },
+       "opProfit": {
+        "value": 15031570.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OETI_IncomeStatement_04112026_45.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": 15031570.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 5716.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "profitBeforeTax": {
+        "value": 15503901.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OETI_IncomeStatement_04112026_45.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": 15503901.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "financeCosts"
+       },
+       "taxExpense": {
+        "value": 2650415.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OETI_IncomeStatement_04112026_45.pdf",
+         "line": "Income tax expense, continuing operations",
+         "raw": 2650415.0,
+         "mult": 1
+        },
+        "label": "Income Tax Expense",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "profitBeforeTax"
+       },
+       "netProfit": {
+        "value": 12853486.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OETI_IncomeStatement_04112026_45.pdf",
+         "line": "Profit (loss) for period",
+         "raw": 12853486.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": 0.184,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OETI_IncomeStatement_04112026_45.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": 0.184,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 36184525.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Cash and bank balances",
+         "raw": 36184525.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 1642170.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Trade and other current receivables",
+         "raw": 1642170.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "inventories": {
+        "value": 16118.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Current inventories",
+         "raw": 16118.0,
+         "mult": 1
+        },
+        "label": "Inventories",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "receivables"
+       },
+       "totalCurrentAssets": {
+        "value": 37842813.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Total current assets",
+         "raw": 37842813.0,
+         "mult": 1
+        },
+        "label": "Total Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "inventories"
+       },
+       "ppe": {
+        "value": 30592011.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 30592011.0,
+         "mult": 1
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "rouAssets": {
+        "value": 87898.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Right-of-use assets",
+         "raw": 87898.0,
+         "mult": 1
+        },
+        "label": "Right-of-Use Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "totalNonCurrentAssets": {
+        "value": 30679909.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Total non-current assets",
+         "raw": 30679909.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Assets",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "rouAssets"
+       },
+       "assets": {
+        "value": 68522722.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentAssets"
+       },
+       "payables": {
+        "value": 10487492.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Trade and other current payables",
+         "raw": 10487492.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "totalCurrentLiabilities": {
+        "value": 13677272.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Total current liabilities",
+         "raw": 13677272.0,
+         "mult": 1
+        },
+        "label": "Total Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "payables"
+       },
+       "leaseNC": {
+        "value": 100895.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Non-current lease liabilities",
+         "raw": 100895.0,
+         "mult": 1
+        },
+        "label": "Non-Current Lease Liabilities",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "totalNonCurrentLiabilities": {
+        "value": 15607425.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Total non-current liabilities",
+         "raw": 15607425.0,
+         "mult": 1
+        },
+        "label": "Total Non-Current Liabilities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "leaseNC"
+       },
+       "liabilities": {
+        "value": 29284697.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "totalNonCurrentLiabilities"
+       },
+       "shareCapital": {
+        "value": 7000000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Share capital",
+         "raw": 7000000.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "reserves": {
+        "value": 6321623.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Other reserves",
+         "raw": 6321623.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "retainedEarnings": {
+        "value": 21485268.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Retained earnings (Accumulated losses)",
+         "raw": 21485268.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 39238025.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 39238025.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Total equity",
+         "raw": 39238025.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 100895.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": -36083630.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.561,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OETI_BalanceSheet_04112026_45.pdf",
+         "line": "Net assets per share",
+         "raw": 0.561,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": 15503901.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Profit for the period before taxation",
+         "raw": 15503901.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "da": {
+        "value": 1195282.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 1195282.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocfBeforeWc": {
+        "value": 15103729.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Cash flows from (used in) operations before changes in working capit",
+         "raw": 15103729.0,
+         "mult": 1
+        },
+        "label": "Operating Cash Flow Before Working Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "da"
+       },
+       "taxPaid": {
+        "value": -1905433.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Income taxes paid (refund)",
+         "raw": -1905433.0,
+         "mult": 1
+        },
+        "label": "Income Taxes Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ocfBeforeWc"
+       },
+       "ocf": {
+        "value": 18057484.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": 18057484.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "taxPaid"
+       },
+       "capex": {
+        "value": -1330489.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Purchase of property, plant and equipment",
+         "raw": 1330489.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": -41644.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": -41644.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": 16726995.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "divPaid": {
+        "value": -7000000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Dividends paid to equity holders of",
+         "raw": 7000000.0,
+         "mult": 1
+        },
+        "label": "Cash Dividends Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "financing": {
+        "value": -7018466.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": -7018466.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "divPaid"
+       },
+       "netChangeCash": {
+        "value": 10997374.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OETI_CashFlowStatements_04112026_45.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": 10997374.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    }
+   }
+  },
+  "OEIO": {
+   "years": {
+    "FY2024": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2024_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2024-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 1682641.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Revenue",
+         "raw": 1682641.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "costOfSales": {
+        "value": 1316874.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Cost of Material consumed and finished goods",
+         "raw": 1316874.0,
+         "mult": 1
+        },
+        "label": "Cost of Sales",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "grossProfit": {
+        "value": 365767.0,
+        "source": {
+         "t": "calc",
+         "f": "Revenue − Cost of Sales"
+        },
+        "label": "Gross Profit",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "costOfSales"
+       },
+       "otherOpInc": {
+        "value": 106339.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Other income",
+         "raw": 106339.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "grossProfit"
+       },
+       "sgaExpenses": {
+        "value": 1548109.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "da": {
+        "value": 374692.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 374692.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sgaExpenses"
+       },
+       "ebitda": {
+        "value": 156875.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "da"
+       },
+       "opProfit": {
+        "value": -217817.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": -217817.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 358038.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Finance costs",
+         "raw": 358038.0,
+         "mult": 1
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "investmentIncome": {
+        "value": 858186.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Income from investments in securities",
+         "raw": 858186.0,
+         "mult": 1
+        },
+        "label": "Investment & Dividend Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "financeCosts"
+       },
+       "impairment": {
+        "value": 600000.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Impairment loss (reversal) of non-financial assets",
+         "raw": 600000.0,
+         "mult": 1
+        },
+        "label": "Impairment / Provisions",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentIncome"
+       },
+       "profitBeforeTax": {
+        "value": 86070.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": 86070.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "impairment"
+       },
+       "taxExpense": {
+        "value": 14564.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Income tax expense, continuing operations",
+         "raw": 14564.0,
+         "mult": 1
+        },
+        "label": "Income Tax Expense",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "profitBeforeTax"
+       },
+       "netProfit": {
+        "value": 71506.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Profit (loss) for period",
+         "raw": 71506.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": 0.003,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": 0.003,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 2155379.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Cash and bank balances",
+         "raw": 2155379.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 1338029.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Trade and other receivables",
+         "raw": 1338029.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "inventories": {
+        "value": 292582.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Inventories",
+         "raw": 292582.0,
+         "mult": 1
+        },
+        "label": "Inventories",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "receivables"
+       },
+       "ppe": {
+        "value": 1758187.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 1758187.0,
+         "mult": 1
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "investmentProperties": {
+        "value": 2702250.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Investment property",
+         "raw": 2702250.0,
+         "mult": 1
+        },
+        "label": "Investment Properties",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "rouAssets": {
+        "value": 358975.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Right-of-use assets",
+         "raw": 358975.0,
+         "mult": 1
+        },
+        "label": "Right-of-Use Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentProperties"
+       },
+       "investmentSecurities": {
+        "value": 13852346.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Investment securities",
+         "raw": 13852346.0,
+         "mult": 1
+        },
+        "label": "Investments & Financial Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "rouAssets"
+       },
+       "investmentsAssociates": {
+        "value": 17049614.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Investments accounted for using equity method",
+         "raw": 17049614.0,
+         "mult": 1
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentSecurities"
+       },
+       "assets": {
+        "value": 39553869.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investmentsAssociates"
+       },
+       "payables": {
+        "value": 2281394.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Trade and other payables",
+         "raw": 2281394.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "borrowingsNC": {
+        "value": 10497505.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Long-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "leaseNC": {
+        "value": 401564.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Non-Current Lease Liabilities",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "borrowingsNC"
+       },
+       "liabilities": {
+        "value": 13681151.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "leaseNC"
+       },
+       "shareCapital": {
+        "value": 12187500.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Issued capital",
+         "raw": 12187500.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "reserves": {
+        "value": 5062733.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Statutory reserve",
+         "raw": 5062733.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "retainedEarnings": {
+        "value": 5533574.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": 5533574.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 22783807.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 25872718.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Total equity",
+         "raw": 25872718.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 10899069.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": 8743690.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.187,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Net assets per share",
+         "raw": 0.187,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": 86070.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Profit (loss) before tax",
+         "raw": 86070.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "da": {
+        "value": 374692.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 374692.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocfBeforeWc": {
+        "value": -669794.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Cash flows from (used in) operations before changes in working capit",
+         "raw": -669794.0,
+         "mult": 1
+        },
+        "label": "Operating Cash Flow Before Working Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "da"
+       },
+       "interestPaid": {
+        "value": -336465.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Interest paid, classified as financing activities",
+         "raw": 336465.0,
+         "mult": 1
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ocfBeforeWc"
+       },
+       "ocf": {
+        "value": -157835.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": -157835.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": -2310.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 2310.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": 1779013.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": 1779013.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "fcf": {
+        "value": -160145.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Cash Flow (OCF) − |CapEx|"
+        },
+        "label": "Free Cash Flow (OCF − CapEx)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investing"
+       },
+       "debtProceeds": {
+        "value": 64022.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Proceeds from borrowings, classified as financing activities",
+         "raw": 64022.0,
+         "mult": 1
+        },
+        "label": "Proceeds from Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "financing": {
+        "value": -859635.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": -859635.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "debtProceeds"
+       },
+       "netChangeCash": {
+        "value": 761543.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": 761543.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    },
+    "FY2023": {
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2024_Yearly%20%28Audited%29_e.zip",
+     "filingType": "FY2024-Annual",
+     "rows": {
+      "incomeStatement": {
+       "revenue": {
+        "value": 2378519.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Revenue",
+         "raw": 2378519.0,
+         "mult": 1
+        },
+        "label": "Revenue",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "sec_rev"
+       },
+       "costOfSales": {
+        "value": 1734005.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Cost of Material consumed and finished goods",
+         "raw": 1734005.0,
+         "mult": 1
+        },
+        "label": "Cost of Sales",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "revenue"
+       },
+       "grossProfit": {
+        "value": 644514.0,
+        "source": {
+         "t": "calc",
+         "f": "Revenue − Cost of Sales"
+        },
+        "label": "Gross Profit",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "costOfSales"
+       },
+       "otherOpInc": {
+        "value": 56832.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Other income",
+         "raw": 56832.0,
+         "mult": 1
+        },
+        "label": "Other Operating Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "grossProfit"
+       },
+       "sgaExpenses": {
+        "value": 1630247.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "General & Administrative Expenses",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "otherOpInc"
+       },
+       "da": {
+        "value": 422540.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 422540.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sgaExpenses"
+       },
+       "ebitda": {
+        "value": 173853.0,
+        "source": {
+         "t": "calc",
+         "f": "Operating Profit (EBIT) + Depreciation & Amortisation"
+        },
+        "label": "EBITDA",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "da"
+       },
+       "opProfit": {
+        "value": -248687.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Profit (loss) from operating activities",
+         "raw": -248687.0,
+         "mult": 1
+        },
+        "label": "Operating Profit (EBIT)",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "ebitda"
+       },
+       "financeCosts": {
+        "value": 297670.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Finance costs",
+         "raw": 297670.0,
+         "mult": 1
+        },
+        "label": "Finance Costs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "investmentIncome": {
+        "value": 680214.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Income from investments in securities",
+         "raw": 680214.0,
+         "mult": 1
+        },
+        "label": "Investment & Dividend Income",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "financeCosts"
+       },
+       "profitBeforeTax": {
+        "value": 401989.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Profit (loss) before income tax",
+         "raw": 401989.0,
+         "mult": 1
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "impairment"
+       },
+       "taxExpense": {
+        "value": 17296.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Income tax expense, continuing operations",
+         "raw": 17296.0,
+         "mult": 1
+        },
+        "label": "Income Tax Expense",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "profitBeforeTax"
+       },
+       "netProfit": {
+        "value": 384693.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Profit (loss) for period",
+         "raw": 384693.0,
+         "mult": 1
+        },
+        "label": "Net Profit for the Period",
+        "fmt": "currency",
+        "style": "total",
+        "after": "sec_bot"
+       },
+       "eps": {
+        "value": 0.001,
+        "source": {
+         "t": "pdf",
+         "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+         "line": "Total basic earnings (loss) per share",
+         "raw": 0.001,
+         "mult": 1
+        },
+        "label": "Basic EPS (OMR / Share)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netProfit"
+       }
+      },
+      "balanceSheet": {
+       "cash": {
+        "value": 1419372.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Cash and bank balances",
+         "raw": 1419372.0,
+         "mult": 1
+        },
+        "label": "Cash & Bank Balances",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ca"
+       },
+       "receivables": {
+        "value": 1307712.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Trade and other receivables",
+         "raw": 1307712.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Receivables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "cash"
+       },
+       "inventories": {
+        "value": 446409.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Inventories",
+         "raw": 446409.0,
+         "mult": 1
+        },
+        "label": "Inventories",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "receivables"
+       },
+       "ppe": {
+        "value": 1993075.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Property, plant and equipment",
+         "raw": 1993075.0,
+         "mult": 1
+        },
+        "label": "Property, Plant & Equipment",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_nca"
+       },
+       "investmentProperties": {
+        "value": 2826450.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Investment property",
+         "raw": 2826450.0,
+         "mult": 1
+        },
+        "label": "Investment Properties",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ppe"
+       },
+       "rouAssets": {
+        "value": 372270.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Right-of-use assets",
+         "raw": 372270.0,
+         "mult": 1
+        },
+        "label": "Right-of-Use Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentProperties"
+       },
+       "investmentSecurities": {
+        "value": 14731511.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Investment securities",
+         "raw": 14731511.0,
+         "mult": 1
+        },
+        "label": "Investments & Financial Assets",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "rouAssets"
+       },
+       "investmentsAssociates": {
+        "value": 16444544.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Investments accounted for using equity method",
+         "raw": 16444544.0,
+         "mult": 1
+        },
+        "label": "Investments in Associates & JVs",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "investmentSecurities"
+       },
+       "assets": {
+        "value": 39602414.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Assets",
+        "fmt": "currency",
+        "style": "total",
+        "after": "investmentsAssociates"
+       },
+       "payables": {
+        "value": 1880155.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Trade and other payables",
+         "raw": 1880155.0,
+         "mult": 1
+        },
+        "label": "Trade & Other Payables",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_cl"
+       },
+       "borrowingsNC": {
+        "value": 7724061.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Long-Term Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_ncl"
+       },
+       "leaseNC": {
+        "value": 400615.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Non-Current Lease Liabilities",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "borrowingsNC"
+       },
+       "liabilities": {
+        "value": 13801202.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Total Liabilities",
+        "fmt": "currency",
+        "style": "total",
+        "after": "leaseNC"
+       },
+       "shareCapital": {
+        "value": 12187500.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Issued capital",
+         "raw": 12187500.0,
+         "mult": 1
+        },
+        "label": "Share Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_eq"
+       },
+       "reserves": {
+        "value": 5062733.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Statutory reserve",
+         "raw": 5062733.0,
+         "mult": 1
+        },
+        "label": "Legal & Other Reserves",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "shareCapital"
+       },
+       "retainedEarnings": {
+        "value": 5170489.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Retained earnings (accumulated Losses)",
+         "raw": 5170489.0,
+         "mult": 1
+        },
+        "label": "Retained Earnings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "reserves"
+       },
+       "equity": {
+        "value": 22420722.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Equity Attributable to Shareholders",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "retainedEarnings"
+       },
+       "totalEquity": {
+        "value": 25801212.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Total equity",
+         "raw": 25801212.0,
+         "mult": 1
+        },
+        "label": "Total Equity",
+        "fmt": "currency",
+        "style": "total",
+        "after": "equity"
+       },
+       "debt": {
+        "value": 8124676.0,
+        "source": {
+         "t": "calc",
+         "f": "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+        },
+        "label": "Total Debt (Borrowings + Leases)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "totalEquity"
+       },
+       "netDebt": {
+        "value": 6705304.0,
+        "source": {
+         "t": "calc",
+         "f": "Total Debt − Cash & Bank Balances"
+        },
+        "label": "Net Debt (Total Debt − Cash)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "debt"
+       },
+       "nav": {
+        "value": 0.184,
+        "source": {
+         "t": "pdf",
+         "pdf": "2_OEIO_BalanceSheet_13032025_33.pdf",
+         "line": "Net assets per share",
+         "raw": 0.184,
+         "mult": 1
+        },
+        "label": "Book Value / NAV per Share (OMR)",
+        "fmt": "perShare",
+        "style": "normal",
+        "after": "netDebt"
+       }
+      },
+      "cashFlow": {
+       "pbtCf": {
+        "value": 401989.0,
+        "source": {
+         "t": "calc",
+         "f": "Derived from MSX XBRL filing"
+        },
+        "label": "Profit Before Tax",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_op"
+       },
+       "da": {
+        "value": 422540.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Adjustments for depreciation and amortisation expense",
+         "raw": 422540.0,
+         "mult": 1
+        },
+        "label": "Depreciation & Amortisation",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "pbtCf"
+       },
+       "ocfBeforeWc": {
+        "value": 195446.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Cash flows from (used in) operations before changes in working capit",
+         "raw": 195446.0,
+         "mult": 1
+        },
+        "label": "Operating Cash Flow Before Working Capital",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "da"
+       },
+       "interestPaid": {
+        "value": -276145.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Interest paid, classified as financing activities",
+         "raw": 276145.0,
+         "mult": 1
+        },
+        "label": "Interest / Finance Costs Paid",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "ocfBeforeWc"
+       },
+       "ocf": {
+        "value": -208385.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net cash flows from (used in) operating activities",
+         "raw": -208385.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Operating Activities (OCF)",
+        "fmt": "currency",
+        "style": "total",
+        "after": "interestPaid"
+       },
+       "capex": {
+        "value": -15398.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Purchase of property, plant and equipment, classified as investing a",
+         "raw": 15398.0,
+         "mult": 1
+        },
+        "label": "Capital Expenditure (CapEx)",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_inv"
+       },
+       "investing": {
+        "value": 2229701.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net cash flows from (used in) investing activities",
+         "raw": 2229701.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Investing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "capex"
+       },
+       "debtProceeds": {
+        "value": 1076084.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Proceeds from borrowings, classified as financing activities",
+         "raw": 1076084.0,
+         "mult": 1
+        },
+        "label": "Proceeds from Borrowings",
+        "fmt": "currency",
+        "style": "normal",
+        "after": "sec_fin"
+       },
+       "financing": {
+        "value": -3204781.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net cash flows from (used in) financing activities",
+         "raw": -3204781.0,
+         "mult": 1
+        },
+        "label": "Net Cash from Financing Activities",
+        "fmt": "currency",
+        "style": "subtotal",
+        "after": "debtProceeds"
+       },
+       "netChangeCash": {
+        "value": -1183465.0,
+        "source": {
+         "t": "pdf",
+         "pdf": "4_OEIO_CashFlowStatements_13032025_33.pdf",
+         "line": "Net increase (decrease) in cash and cash equivalents before effect o",
+         "raw": -1183465.0,
+         "mult": 1
+        },
+        "label": "Net Change in Cash & Equivalents",
+        "fmt": "currency",
+        "style": "total",
+        "after": "financing"
+       }
+      }
+     }
+    }
+   },
+   "interim": {
+    "label": "H1 FY2027",
+    "fiscalYear": "FY2027"
+   },
+   "note": "The year-end moved from December to March. The accounts for January 2025 to March 2026 are not on the MSX."
+  }
+ }
+}

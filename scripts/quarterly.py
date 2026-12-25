@@ -666,7 +666,7 @@ def check(store, notes, company, actions=()):
     for metric, keys in rows.items():
         values = next((page[k] for k in keys if k in page), {})
         for key, label in labels.items():
-            year = key[2:] if label == "FY" else next(p["label"] for p in st["periods"] if p["key"] == key).split()[-1]
+            year = key[2:] if label == "FY" else next(p["label"] for p in st["periods"] if p["key"] == key).split()[-1].replace("FY", "")
             if year < now["quarters"][0][:4]:
                 continue
             views, shown = b.views(metric, f"{year}-{label}"), values.get(key)

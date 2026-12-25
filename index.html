@@ -1032,7 +1032,7 @@
               <span id="fin-template-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Corporate IFRS</span>
             </div>
             <p id="fin-tab-subtitle" class="text-xs text-slate-400 mt-1">
-              Last 4 audited fiscal years and latest interim YTD results extracted from MSX XBRL financial statement filings.
+              Audited fiscal years and latest interim YTD results extracted from MSX XBRL financial statement filings.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -2669,8 +2669,8 @@
 
       document.getElementById("fin-tab-title").innerHTML = `<i data-lucide="table-2" class="w-4 h-4 text-indigo-400"></i> Financial Statements &amp; Key Stats (${cCode})`;
       document.getElementById("fin-tab-subtitle").textContent = currentCurrency === "USD"
-        ? "Last 4 audited fiscal years and latest YTD interim results from MSX XBRL filings, converted to USD at the CBO fixed peg (1 OMR = $2.6008)."
-        : "Last 4 audited fiscal years and latest YTD interim results extracted directly from MSX XBRL financial statement filings in OMR.";
+        ? "Audited fiscal years and latest YTD interim results from MSX XBRL filings, converted to USD at the CBO fixed peg (1 OMR = $2.6008)."
+        : "Audited fiscal years and latest YTD interim results extracted directly from MSX XBRL financial statement filings in OMR.";
       document.getElementById("fin-tab-unit").textContent = isDebtTab
         ? `Unit: ${cCode} Millions • IFRS 7 Debt Notes & msx.om/bonds`
         : currentFinSubTab === "ratios"
@@ -3017,6 +3017,11 @@
       { key: "contract", label: "Contract expiry", group: "Power and water", kinds: ["power"], card: "Contract Expiry" },
     ];
 
+    // `order` names years as if FY2025 were the newest audited year. Moves them on for a company with a newer one
+    function yearOrder(order, periods) {
+      const newest = Math.max(2025, ...periods.filter(p => !p.isYtd).map(p => Number(p.key.slice(2))));
+      return order.map(k => k.startsWith("FY") ? `FY${Number(k.slice(2)) + newest - 2025}` : k);
+    }
     function peerGroup(c) {
       return PEER_GROUPS[c.ticker] || c.sector || "";
     }
@@ -3124,7 +3129,8 @@
         if (key === "roe") return na(/OMR -/.test(sub) ? "Equity is negative" : "Equity is not available in the filings held", "N/A", { open });
         return na("EBITDA is negative or not available", "N/A", { open });
       }
-      const rowKey = spec.rows.find(k => rowOf(k) && spec.order.some(p => rowOf(k).values[p] != null));
+      const order = yearOrder(spec.order, periods);
+      const rowKey = spec.rows.find(k => rowOf(k) && order.some(p => rowOf(k).values[p] != null));
       if (!rowKey) {
         if (!annual) return na("No financial statements in the filings held");
         if (key === "revGrowth" || key === "npGrowth") return na("No usable prior-year figure to compare with");
@@ -3134,7 +3140,7 @@
         return na("Not found in the filings held");
       }
       const row = rowOf(rowKey);
-      const pk = spec.order.find(p => row.values[p] != null);
+      const pk = order.find(p => row.values[p] != null);
       const v = row.values[pk];
       const text = spec.unit === "x" ? `${v.toFixed(2)}x` : row.fmt === "pctFiled" ? `${v}%` : `${v.toFixed(1)}%`;
       const note = rowKey === "opincGrowth" ? "Operating income" : rowKey === "finIncGrowth" ? "Finance income" : null;
@@ -3518,7 +3524,7 @@
 
       const k = dp.kpis || {};
       const pLblMap = Object.fromEntries((company.statements?.periods || []).map(p => [p.key, p.label]));
-      const fmtPLbl = (pk) => pLblMap[pk] || (pk === "Q26_CUR" ? "9M 2026" : pk);
+      const fmtPLbl = (pk) => pLblMap[pk] || pk;
       const latP = fmtPLbl(dp.latestPeriod || "FY2025");
       if (summaryEl) summaryEl.textContent = `${(dp.periodHistory || []).length} Periods • ${(dp.loans || []).length} Loan(s) • ${(dp.bonds || []).length} Bond/Sukuk`;
       if (periodBadgeEl) periodBadgeEl.textContent = latP;
@@ -5520,7 +5526,7 @@
                 <span class="font-mono font-bold text-indigo-400 w-11 shrink-0">${safeT}</span>
                 <span class="text-slate-100 font-medium truncate max-w-[190px]" title="${safeN}">${safeN}</span>
                 ${sc.hasBonds ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="Bond / Sukuk Issuer">BOND</span>' : ''}
-                ${c.oldFinancials ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30" title="Old financials (FY2023)">OLD</span>' : ''}
+                ${c.oldFinancials ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30" title="Old financials: no audited year after 2024 on the MSX">OLD</span>' : ''}
               </div>
             </td>
             <td class="py-2.5 px-2.5 text-slate-400">${escapeHtml(c.sectorGroup || "—")}</td>

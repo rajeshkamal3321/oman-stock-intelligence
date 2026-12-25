@@ -25,6 +25,7 @@ function copyRecursive(src, dest) {
         entry === "historical_ocr_backfill.json" ||
         entry === "debt_profiles.json" ||
         entry === "earnings_transcripts.json" ||
+        entry === "annual_years.json" ||
         entry === "quarterly_notes.json"
       ) continue;
       copyRecursive(path.join(src, entry), path.join(dest, entry));
@@ -250,7 +251,7 @@ if (missing.length) {
 const sectorFigures = JSON.parse(fs.readFileSync(path.join(dataDir, "sector_figures.json"), "utf-8"));
 const compareBlock = htmlSource.match(/\/\/ compare:start[^\n]*\n([\s\S]*?)\/\/ compare:end/)?.[1];
 if (!compareBlock) throw new Error("Publish check failed: the comparison code block is missing from index.html.");
-const cmp = vm.runInNewContext(`${compareBlock}; ({ COMPARE_ROWS, compareFigure, withSectorFigures })`);
+const cmp = vm.runInNewContext(`${compareBlock}; ({ COMPARE_ROWS, compareFigure, withSectorFigures, yearOrder })`);
 let comparedCount = 0;
 for (const c of indexJson.companies) {
   const raw = details[c.ticker];
@@ -258,7 +259,7 @@ for (const c of indexJson.companies) {
   const cardVal = (prefix) => parseCardNum((raw.valuation || []).find((m) => m.label.startsWith(prefix))?.value);
   const stat = (key, ...order) => {
     const v = (raw.statements?.keyStats || []).find((r) => r.key === key)?.values || {};
-    return order.map((p) => v[p]).find((x) => x != null) ?? null;
+    return cmp.yearOrder(order, raw.statements?.periods || []).map((p) => v[p]).find((x) => x != null) ?? null;
   };
   const annualFirst = ["FY2025", "Q26_CUR", "FY2024", "FY2023"];
   const filed = (key) => sectorFigures.banks[c.ticker]?.[key]?.Q26_CUR?.value ?? sectorFigures.banks[c.ticker]?.[key]?.FY2025?.value ?? null;
@@ -295,6 +296,25 @@ for (const c of indexJson.companies) {
   }
 }
 if (comparedCount < 700) throw new Error(`Publish check failed: only ${comparedCount} comparison figures could be checked.`);
+
+// Audited years: every added year is on its page with its own filing, and no page is older than a filing known to the site
+const yearStore = JSON.parse(fs.readFileSync(path.join(dataDir, "annual_years.json"), "utf-8"));
+for (const c of indexJson.companies) {
+  const st = details[c.ticker].statements || {};
+  const bad = (why) => { throw new Error(`Publish check failed: ${c.ticker} audited years: ${why}.`); };
+  const newest = [...(st.periods || [])].reverse().find((p) => !p.isYtd)?.key;
+  for (const [period, e] of Object.entries(yearStore.companies[c.ticker]?.years || {})) {
+    if (st.periodSources?.[period]?.url !== e.url) bad(`${period} does not use the filing in data/annual_years.json`);
+    if (period > newest) bad(`the cards use ${newest}, but ${period} is audited`);
+  }
+  for (const p of st.periods || []) {
+    if (p.isYtd && /_Yearly/.test(st.periodSources?.[p.key]?.url || "")) bad(`${p.label} comes from an annual report`);
+  }
+  for (const m of details[c.ticker].valuation || []) {
+    const year = m.label.match(/\((FY\d{4})\)$/)?.[1];
+    if (year && newest && year !== newest) bad(`the ${m.label} card is not for ${newest}`);
+  }
+}
 
 // Statement corrections: every corrected figure is shown, and the balance sheets add up
 const fixStore = JSON.parse(fs.readFileSync(path.join(dataDir, "statement_corrections.json"), "utf-8"));
@@ -346,7 +366,7 @@ for (const c of indexJson.companies) {
   }
   const rows = ["incomeStatement", "balanceSheet"].flatMap((s) => d.statements?.[s] || []);
   for (const [p, v] of Object.entries(rows.find((r) => r.key === "dps")?.values || {})) {
-    const y = byYear[p === "Q26_CUR" ? "FY2026" : p];
+    const y = byYear[d.statements.periods.find((x) => x.key === p)?.fiscalYear || (p === "Q26_CUR" ? "FY2026" : p)];
     if (y != null && Math.abs(y - (v ?? 0)) > 6e-5) bad(`${p} dividends add up to ${y} but DPS shows ${v}`);
   }
   for (const r of rows.filter((x) => ["eps", "epsCont", "epsDiluted", "nav"].includes(x.key))) {

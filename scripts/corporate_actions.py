@@ -11,6 +11,8 @@ import json
 import os
 import re
 
+from annual_years import fiscal_year
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE_PATH = os.path.join(ROOT, "data", "corporate_actions.json")
 REGISTRY_URL = "https://www.msx.om/dividends.aspx"
@@ -161,7 +163,7 @@ def dividend_for_period(d, period, actions, paid, confirmed=()):
     Cash paid counts only for the years in `confirmed` (cashFlowDividends in the store): elsewhere it can be a
     subsidiary's dividend to its minority shareholders.
     """
-    fy = "FY2026" if period == "Q26_CUR" else period
+    fy = fiscal_year(d, period)
     y = dividends_by_year(actions).get(fy)
     if y:
         src = {"t": "div", "f": "Sum of the cash dividends for this year in the MSX dividends registry", "url": REGISTRY_URL, "raw": y["filed"], "mult": 1}
@@ -400,7 +402,7 @@ def check(store, details):
                         bad(f"{key} {p} is not the filed figure adjusted once")
         dps, years = row(d, "incomeStatement", "dps"), dividends_by_year(acts)
         for p, v in ((dps or {}).get("values") or {}).items():
-            y, src = years.get("FY2026" if p == "Q26_CUR" else p), (dps.get("sources") or {}).get(p) or {}
+            y, src = years.get(fiscal_year(d, p)), (dps.get("sources") or {}).get(p) or {}
             if y and v != y["adjusted"]:
                 bad(f"{p} dividends add up to {y['adjusted']} but DPS shows {v}")
             if not y and not src.get("f"):

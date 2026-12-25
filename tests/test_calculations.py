@@ -10,6 +10,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import annual_years as years  # noqa: E402
 import corporate_actions as ca  # noqa: E402
 import daily_price_refresh as daily  # noqa: E402
 import ipo_tracker as ipo  # noqa: E402
@@ -786,6 +787,57 @@ class StatementCorrections(unittest.TestCase):
         self.assertEqual(calc.net_debt_and_minority(sheet(debt=None, cash=5, totalEquity=300, equity=200, tier1Securities=100), 100), (-5.0, 0.0))  # bonds only
         self.assertEqual(calc.net_debt_and_minority(sheet(debt=9, cash=5, totalEquity=300, equity=200, tier1Securities=40), 100), (4, 60))
         self.assertEqual(calc.net_debt_and_minority(sheet(debt=9, cash=5, totalEquity=300, equity=270, tier1Securities=100), 100), (4, 30))  # bonds inside shareholders' equity
+
+
+class AuditedYears(unittest.TestCase):
+    URL = "https://www.msx.om/MSMDOCS/FinancialReports/AAA_2026_Yearly%20%28Audited%29_e.zip"
+
+    def page(self, last_url="https://www.msx.om/AAA_2026_Q2.zip"):
+        row = lambda key, *v: {"key": key, "label": key, "fmt": "currency", "style": "normal", "values": dict(zip(("FY2024", "FY2025", "Q26_CUR"), v)), "sources": {}}
+        return {"ticker": "AAA", "valuation": [{"label": "P/E Ratio (FY2025)", "value": "1.00x", "sub": "EPS: OMR 0.010"}, {"label": "Net Profit (FY2025)", "value": "OMR 1", "sub": ""}],
+                "statements": {"periods": [{"key": "FY2024", "label": "FY2024"}, {"key": "FY2025", "label": "FY2025"}, {"key": "Q26_CUR", "label": "H1 2026", "isYtd": True}],
+                               "periodSources": {"FY2025": {"url": "https://www.msx.om/AAA_2025_Yearly.zip"}, "Q26_CUR": {"url": last_url}},
+                               "incomeStatement": [row("netProfit", 1, 2, 3), row("eps", 0.01, 0.02, 0.03)], "balanceSheet": [], "cashFlow": [], "keyStats": []}}
+
+    def store(self, **more):
+        rows = {"incomeStatement": {"netProfit": {"value": 9, "source": {"t": "pdf"}}, "eps": {"value": 0.09, "source": {"t": "pdf"}}}}
+        return {"companies": {"AAA": {"years": {"FY2026": {"url": self.URL, "filingType": "FY2026-Annual", "rows": rows}}, **more}}}
+
+    def test_newest_year_goes_before_the_part_year(self):
+        d, store = self.page(), self.store(interim={"label": "H1 FY2027", "fiscalYear": "FY2027"})
+        years.apply(d, store)
+        self.assertEqual([p["label"] for p in d["statements"]["periods"]], ["FY2024", "FY2025", "FY2026", "H1 FY2027"])
+        self.assertEqual([c["label"] for c in d["valuation"]], ["P/E Ratio (FY2026)", "Net Profit (FY2026)"])
+        self.assertEqual(d["valuation"][0]["sub"], "EPS: OMR 0.090")
+        self.assertEqual(years.fiscal_year(d, "Q26_CUR"), "FY2027")  # a dividend for FY2026 is not one for the half year after it
+        once = copy.deepcopy(d)
+        years.apply(d, store)
+        self.assertEqual(d, once)
+
+    def test_annual_report_is_not_a_part_year(self):
+        d = self.page(self.URL)
+        self.assertTrue(any("comes from an annual report" in x[1] for x in years.check({"companies": {}}, {"AAA": d})))
+        years.apply(d, self.store())
+        self.assertEqual([p["key"] for p in d["statements"]["periods"]], ["FY2024", "FY2025", "FY2026"])
+        self.assertNotIn("Q26_CUR", d["statements"]["incomeStatement"][0]["values"])
+        self.assertEqual(years.check(self.store(), {"AAA": d}), [])
+
+    def test_page_older_than_a_known_audited_filing_is_stopped(self):
+        d = self.page()
+        self.assertTrue(years.check({"companies": {}}, {"AAA": d}, {"AAA": {"files": {"2026-FY": {}}}}))
+        self.assertEqual(years.check({"companies": {}}, {"AAA": d}, {"AAA": {"files": {"2025-FY": {}, "2026-Q2": {}}}}), [])
+
+    def test_order_follows_the_newest_audited_year(self):
+        d = self.page()
+        self.assertEqual(years.order(d, ("FY2025", "Q26_CUR", "FY2024")), ("FY2025", "Q26_CUR", "FY2024"))
+        years.apply(d, self.store())
+        self.assertEqual(years.order(d, ("FY2025", "Q26_CUR", "FY2024")), ("FY2026", "Q26_CUR", "FY2025"))
+
+    def test_figures_must_stand_under_the_right_date(self):
+        rows = [("incometaxespaidrefundclassifiedasoperating", {"2025-03-31": -5.0}, 1)]
+        line = "Income taxes paid (refund), classified as operating activities"
+        self.assertEqual(years.under_date(rows, line, "2026-03-31"), [])
+        self.assertEqual(years.under_date(rows, line, "2025-03-31"), [-5.0])
 
 
 class SmallFixes(unittest.TestCase):
