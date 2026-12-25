@@ -2427,5 +2427,2944 @@
     "reason": "The filed quarters of net profit add up to OMR 5,309 more than the filed nine months of 2025"
    }
   ]
+ },
+ "OMVS": {
+  "issued": {
+   "value": 1178996613,
+   "why": "As in the EPS note, the shares due from the mandatory convertible bonds are included"
+  },
+  "bonds": {
+   "2024-Q4": {
+    "interest": 2436000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Year OMR 6,605,000 - nine months OMR 4,169,000",
+    "filing": "2024-FY",
+    "page": 52
+   },
+   "2025-Q1": {
+    "interest": 842000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Three months",
+    "filing": "2025-Q1",
+    "page": 16
+   },
+   "2025-Q2": {
+    "interest": 2427000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Half year OMR 3,269,000 - first quarter OMR 842,000",
+    "filing": "2025-Q2",
+    "page": 17
+   },
+   "2025-Q3": {
+    "interest": 862000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Nine months OMR 4,131,000 - half year OMR 3,269,000",
+    "filing": "2025-Q3",
+    "page": 17
+   },
+   "2025-Q4": {
+    "interest": 2266000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Year OMR 6,397,000 - nine months OMR 4,131,000",
+    "filing": "2025-FY",
+    "page": 55
+   },
+   "2026-Q1": {
+    "interest": 798000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Three months",
+    "filing": "2026-Q1",
+    "page": 16
+   },
+   "2026-Q2": {
+    "interest": 2382000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Half year OMR 3,180,000 - first quarter OMR 798,000",
+    "filing": "2026-Q2",
+    "page": 18
+   },
+   "2026-Q3": {
+    "interest": 932000,
+    "basis": "Interest on perpetual bonds and sukuk is deducted, as in the EPS note. Nine months OMR 4,112,000 - half year OMR 3,180,000",
+    "filing": "2026-Q3",
+    "page": 18
+   }
+  },
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-9M": {
+      "v": 267344000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     },
+     "2024-Q3": {
+      "v": 92728000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-9M": {
+      "v": 24588000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     },
+     "2024-Q3": {
+      "v": 17416000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     }
+    },
+    "attributable": {
+     "2024-9M": {
+      "v": 29025000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     },
+     "2024-Q3": {
+      "v": 14515000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     }
+    },
+    "minority": {
+     "2024-9M": {
+      "v": -4437000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     },
+     "2024-Q3": {
+      "v": 2901000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     }
+    },
+    "eps": {
+     "2024-9M": {
+      "v": 0.037,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     },
+     "2024-Q3": {
+      "v": 0.02,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13112024_34.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": 87062000.0,
+      "line": "Net cash from/(used in) operating activities",
+      "page": 1,
+      "pdf": "4_OMVS_CashFlowStatements_13112024_34.pdf"
+     }
+    }
+   },
+   "2025-Q1": {
+    "revenue": {
+     "2025-Q1": {
+      "v": 103162000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     },
+     "2024-Q1": {
+      "v": 87162000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     }
+    },
+    "netProfit": {
+     "2025-Q1": {
+      "v": 12648000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     },
+     "2024-Q1": {
+      "v": 9886000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     }
+    },
+    "attributable": {
+     "2025-Q1": {
+      "v": 10458000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     },
+     "2024-Q1": {
+      "v": 10115000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     }
+    },
+    "minority": {
+     "2025-Q1": {
+      "v": 2190000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     },
+     "2024-Q1": {
+      "v": -229000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     }
+    },
+    "eps": {
+     "2025-Q1": {
+      "v": 0.014,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     },
+     "2024-Q1": {
+      "v": 0.014,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_13052025_22.pdf"
+     }
+    },
+    "cfo": {
+     "2025-Q1": {
+      "v": -22529000.0,
+      "line": "Net cash from/(used in) operating activities",
+      "page": 1,
+      "pdf": "4_OMVS_CashFlowStatements_13052025_22.pdf"
+     },
+     "2024-Q1": {
+      "v": -18291000.0,
+      "line": "Net cash from/(used in) operating activities",
+      "page": 1,
+      "pdf": "4_OMVS_CashFlowStatements_13052025_22.pdf"
+     }
+    }
+   },
+   "2025-Q2": {
+    "revenue": {
+     "2025-H1": {
+      "v": 216908000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 174616000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2025-Q2": {
+      "v": 113746000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-Q2": {
+      "v": 87454000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     }
+    },
+    "netProfit": {
+     "2025-H1": {
+      "v": 24682000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 7172000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2025-Q2": {
+      "v": 12034000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-Q2": {
+      "v": -2714000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     }
+    },
+    "attributable": {
+     "2025-H1": {
+      "v": 20050000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 14510000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2025-Q2": {
+      "v": 9592000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-Q2": {
+      "v": 4394000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     }
+    },
+    "minority": {
+     "2025-H1": {
+      "v": 4632000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-H1": {
+      "v": -7338000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2025-Q2": {
+      "v": 2442000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-Q2": {
+      "v": -7108000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     }
+    },
+    "eps": {
+     "2025-H1": {
+      "v": 0.021,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 0.014,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2025-Q2": {
+      "v": 0.009,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     },
+     "2024-Q2": {
+      "v": 0.002,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_14082025_14.pdf"
+     }
+    },
+    "cfo": {
+     "2025-H1": {
+      "v": 29686000.0,
+      "line": "Net cash from/(used in) operating activities",
+      "page": 1,
+      "pdf": "4_OMVS_CashFlowStatements_14082025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 987000.0,
+      "line": "Net cash from/(used in) operating activities",
+      "page": 1,
+      "pdf": "4_OMVS_CashFlowStatements_14082025_14.pdf"
+     }
+    }
+   },
+   "2024-FY": {
+    "revenue": {
+     "2024-FY": {
+      "v": 364197000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     },
+     "2023-FY": {
+      "v": 343474000.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-FY": {
+      "v": 35891000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     },
+     "2023-FY": {
+      "v": 43784000.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     }
+    },
+    "attributable": {
+     "2024-FY": {
+      "v": 37160000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     },
+     "2023-FY": {
+      "v": 40122000.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     }
+    },
+    "minority": {
+     "2024-FY": {
+      "v": -1269000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     },
+     "2023-FY": {
+      "v": 3662000.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     }
+    },
+    "eps": {
+     "2024-FY": {
+      "v": 0.044,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     },
+     "2023-FY": {
+      "v": 0.047,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_OMVS_IncomeStatement_11032025_12.pdf"
+     }
+    },
+    "cfo": {
+     "2024-FY": {
+      "v": 83257000.0,
+      "line": "Net cash from/(used in) operating activities",
+      "page": 1,
+      "pdf": "4_OMVS_CashFlowStatements_11032025_12.pdf"
+     },
+     "2023-FY": {
+      "v": -116477000.0,
+      "line": "Net cash from/(used in) operating activities",
+      "page": 1,
+      "pdf": "4_OMVS_CashFlowStatements_11032025_12.pdf"
+     }
+    }
+   }
+  },
+  "scanned": {
+   "2024-FY": "This filing uses the company's own format. The comparatives of the 2025 filing are used"
+  }
+ },
+ "NFCI": {
+  "bonds": {
+   "2024-Q4": {
+    "interest": 1360000,
+    "basis": "Interest on perpetual bonds is deducted when paid. None was paid in the first nine months, so this is the figure of the year",
+    "filing": "2024-FY",
+    "page": 29
+   },
+   "2025-Q1": {
+    "interest": 1353000,
+    "basis": "Interest on perpetual bonds is deducted when paid. As in the EPS note",
+    "filing": "2025-Q1",
+    "page": 3
+   },
+   "2025-Q2": {
+    "interest": 0,
+    "basis": "Interest on perpetual bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q2",
+    "page": 3
+   },
+   "2025-Q3": {
+    "interest": 0,
+    "basis": "Interest on perpetual bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q3",
+    "page": 3
+   },
+   "2025-Q4": {
+    "interest": 1361000,
+    "basis": "Interest on perpetual bonds is deducted when paid. Year OMR 2,713,000 - nine months OMR 1,352,000",
+    "filing": "2025-FY",
+    "page": 29
+   },
+   "2026-Q1": {
+    "interest": 1353000,
+    "basis": "Interest on perpetual bonds is deducted when paid. As in the EPS note",
+    "filing": "2026-Q1",
+    "page": 3
+   },
+   "2026-Q2": {
+    "interest": 0,
+    "basis": "Interest on perpetual bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2026-Q2",
+    "page": 3
+   },
+   "2026-Q3": {
+    "interest": 1360000,
+    "basis": "Interest on perpetual bonds is deducted when paid. As in the EPS note",
+    "filing": "2026-Q3",
+    "page": 3
+   }
+  }
+ },
+ "DIDI": {
+  "shares": {
+   "2024-Q4": {
+    "value": 409246316,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2024-FY",
+    "page": 24,
+    "bondInterest": 0,
+    "newShares": true
+   },
+   "2025-Q1": {
+    "value": 409246316,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2025-Q1",
+    "page": 24,
+    "bondInterest": 0,
+    "newShares": true
+   },
+   "2025-Q2": {
+    "value": 409246316,
+    "basis": "Weighted average shares, from the EPS note",
+    "filing": "2025-Q2",
+    "page": 24,
+    "bondInterest": 0,
+    "newShares": true
+   },
+   "2025-Q3": {
+    "value": null,
+    "reason": "The filings give different average share counts for the shares issued in the merger of 2025 and the company's own shares held by subsidiaries"
+   },
+   "2025-Q4": {
+    "value": null,
+    "reason": "The filings give different average share counts for the shares issued in the merger of 2025 and the company's own shares held by subsidiaries"
+   },
+   "2026-Q1": {
+    "value": null,
+    "reason": "The filings give different average share counts for the shares issued in the merger of 2025 and the company's own shares held by subsidiaries"
+   },
+   "2026-Q2": {
+    "value": null,
+    "reason": "Perpetual bonds were issued in May 2026 and their interest is not disclosed. The filings also give different average share counts"
+   },
+   "2026-Q3": {
+    "value": null,
+    "reason": "Perpetual bonds were issued in May 2026 and their interest is not disclosed. The filings also give different average share counts"
+   }
+  },
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": 60000.0,
+    "reason": "The filed quarters of revenue add up to OMR 60,000 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-H1",
+    "diff": 276517.0,
+    "reason": "The filed quarters of revenue add up to OMR 276,517 more than the filed first half of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": 1000.0,
+    "reason": "The filed quarters of revenue add up to OMR 1,000 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 291500.0,
+    "reason": "The filed quarters of operating profit add up to OMR 291,500 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": 291501.0,
+    "reason": "The filed quarters of net profit add up to OMR 291,501 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": 291501.0,
+    "reason": "The filed quarters of net profit add up to OMR 291,501 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": 277517.0,
+    "reason": "The filed quarters of revenue add up to OMR 277,517 more than the filed nine months of 2026"
+   }
+  ]
+ },
+ "LIVA": {
+  "issued": {
+   "value": 414041009,
+   "why": "As in the EPS note, the shares due from the mandatory convertible bonds are included"
+  },
+  "capital": {
+   "2024-12-31": {
+    "v": 39837434.0,
+    "why": "The full-year balance sheet prints share capital together with the share premium. The interim filings and the note show OMR 39,837,434 (398,374,342 shares)"
+   },
+   "2025-12-31": {
+    "v": 39837434.0,
+    "why": "The full-year balance sheet prints share capital together with the share premium. The interim filings and the note show OMR 39,837,434 (398,374,342 shares)"
+   }
+  },
+  "scanned": {
+   "2024-Q3": "The pages are images. The comparatives of the 2025 filing are used"
+  },
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-Q3": {
+      "v": 84078407.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2024-9M": {
+      "v": 240915652.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-Q3": {
+      "v": 77820901.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-9M": {
+      "v": 229667264.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-Q3": {
+      "v": 5303138.0,
+      "line": "Profit/(Loss) for the period",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2024-9M": {
+      "v": -10640282.0,
+      "line": "Profit/(Loss) for the period",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-Q3": {
+      "v": 1419765.0,
+      "line": "Profit/(Loss) for the period",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-9M": {
+      "v": 344437.0,
+      "line": "Profit/(Loss) for the period",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     }
+    },
+    "eps": {
+     "2024-Q3": {
+      "v": 0.012,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2024-9M": {
+      "v": -0.03,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-Q3": {
+      "v": 0.003,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-9M": {
+      "v": 0,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": -8471076.0,
+      "line": "Net cash (used in) / generated from operating activities",
+      "page": 1,
+      "pdf": "4_LIVA_CashFlowStatements_11112024_1.pdf"
+     },
+     "2023-9M": {
+      "v": -29211089.0,
+      "line": "Net cash (used in) / generated from operating activities",
+      "page": 1,
+      "pdf": "4_LIVA_CashFlowStatements_11112024_1.pdf"
+     }
+    },
+    "attributable": {
+     "2024-Q3": {
+      "v": 4802497.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2024-9M": {
+      "v": -11768751.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-Q3": {
+      "v": 1280980.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-9M": {
+      "v": 96244.0,
+      "line": "Equity holders of the Parent Company (profit attributable to)",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     }
+    },
+    "minority": {
+     "2024-Q3": {
+      "v": 500641.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2024-9M": {
+      "v": 1128469.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-Q3": {
+      "v": 138785.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     },
+     "2023-9M": {
+      "v": 248193.0,
+      "line": "Non-controlling interests",
+      "page": 1,
+      "pdf": "3_LIVA_IncomeStatement_11112024_1.pdf"
+     }
+    }
+   }
+  }
+ },
+ "OMRF": {
+  "issued": {
+   "value": 841719932,
+   "why": "New units issued in October 2026 are not in any quarter yet",
+   "asOf": "2026-09-30"
+  },
+  "shares": {
+   "2024-Q4": {
+    "value": 508631296,
+    "basis": "Units in issue, from the balance sheet. The unit capital did not change in this quarter",
+    "filing": "2024-FY",
+    "page": 1,
+    "bondInterest": 0
+   },
+   "2025-Q1": {
+    "value": 508631296,
+    "basis": "Weighted average units, from the note on earnings per unit",
+    "filing": "2025-Q1",
+    "page": 11,
+    "bondInterest": 0
+   },
+   "2025-Q3": {
+    "value": 648590318,
+    "basis": "Units in issue, from the balance sheet. The unit capital did not change in this quarter",
+    "filing": "2025-Q3",
+    "page": 1,
+    "bondInterest": 0
+   },
+   "2025-Q4": {
+    "value": 648590318,
+    "basis": "Units in issue, from the balance sheet. The unit capital did not change in this quarter",
+    "filing": "2025-FY",
+    "page": 1,
+    "bondInterest": 0
+   },
+   "2025-Q2": {
+    "value": null,
+    "reason": "New units were issued in this quarter, and the average for these three months is not in the filings"
+   },
+   "2026-Q1": {
+    "value": null,
+    "reason": "New units were issued in this quarter, and the average for these three months is not in the filings"
+   },
+   "2026-Q2": {
+    "value": null,
+    "reason": "New units were issued in this quarter, and the average for these three months is not in the filings"
+   }
+  },
+  "gaps": [
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -850.0,
+    "reason": "The filed quarters of net profit add up to OMR 850 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -850.0,
+    "reason": "The filed quarters of net profit add up to OMR 850 less than the filed first half of 2024"
+   }
+  ]
+ },
+ "SOMS": {
+  "issued": {
+   "value": 100000000,
+   "why": "As in the EPS note, the preference shares are included in both profit and shares"
+  }
+ },
+ "DICS": {
+  "scanned": {
+   "2024-Q3": "The pages are images. The comparatives of the 2025 filing are used"
+  },
+  "shares": {
+   "2024-Q4": {
+    "value": null,
+    "reason": "Convertible bonds became shares in 2025, and the filings give only the yearly average share count"
+   },
+   "2025-Q1": {
+    "value": null,
+    "reason": "Convertible bonds became shares in 2025, and the filings give only the yearly average share count"
+   },
+   "2025-Q2": {
+    "value": null,
+    "reason": "Convertible bonds became shares in 2025, and the filings give only the yearly average share count"
+   }
+  },
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-9M": {
+      "v": 65840983.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_DICS_IncomeStatement_31102024_35.pdf"
+     },
+     "2023-9M": {
+      "v": 54871703.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_DICS_IncomeStatement_31102024_35.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-9M": {
+      "v": 2408947.0,
+      "line": "Net profit after tax",
+      "page": 1,
+      "pdf": "3_DICS_IncomeStatement_31102024_35.pdf"
+     },
+     "2023-9M": {
+      "v": 3116661.0,
+      "line": "Net profit after tax",
+      "page": 1,
+      "pdf": "3_DICS_IncomeStatement_31102024_35.pdf"
+     }
+    },
+    "eps": {
+     "2024-9M": {
+      "v": 0.022,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_DICS_IncomeStatement_31102024_35.pdf"
+     },
+     "2023-9M": {
+      "v": 0.03,
+      "line": "Basic earnings per share",
+      "page": 1,
+      "pdf": "3_DICS_IncomeStatement_31102024_35.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": 4627443.0,
+      "line": "Net cash generated from operating activities",
+      "page": 1,
+      "pdf": "4_DICS_CashFlowStatements_31102024_35.pdf"
+     },
+     "2023-9M": {
+      "v": -148731.0,
+      "line": "Net cash generated from operating activities",
+      "page": 1,
+      "pdf": "4_DICS_CashFlowStatements_31102024_35.pdf"
+     }
+    },
+    "capital": {
+     "2024-09-30": {
+      "v": 13000000.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_DICS_BalanceSheet_31102024_35.pdf"
+     }
+    }
+   }
+  }
+ },
+ "GFIC": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": 189803.0,
+    "reason": "The filed quarters of revenue add up to OMR 189,803 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -640727.0,
+    "reason": "The filed quarters of revenue add up to OMR 640,727 less than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-H1",
+    "diff": -321189.0,
+    "reason": "The filed quarters of revenue add up to OMR 321,189 less than the filed first half of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-H1",
+    "diff": -838815.0,
+    "reason": "The filed quarters of revenue add up to OMR 838,815 less than the filed first half of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": -1362311.0,
+    "reason": "The filed quarters of revenue add up to OMR 1,362,311 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -46363.0,
+    "reason": "The filed quarters of operating profit add up to OMR 46,363 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": 809640.0,
+    "reason": "The filed quarters of operating profit add up to OMR 809,640 more than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": -472114.0,
+    "reason": "The filed quarters of operating profit add up to OMR 472,114 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -46362.0,
+    "reason": "The filed quarters of net profit add up to OMR 46,362 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -3.0,
+    "reason": "The filed quarters of net profit add up to OMR 3 less than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 839139.0,
+    "reason": "The filed quarters of net profit add up to OMR 839,139 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -438661.0,
+    "reason": "The filed quarters of net profit add up to OMR 438,661 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 206405.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 206,405 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 1100129.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 1,100,129 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -193520.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 193,520 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": -184586.0,
+    "reason": "The filed quarters of revenue add up to OMR 184,586 less than the filed full year of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": -2201126.0,
+    "reason": "The filed quarters of revenue add up to OMR 2,201,126 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "PRFD": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": -25644.0,
+    "reason": "The filed quarters of revenue add up to OMR 25,644 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -330750.0,
+    "reason": "The filed quarters of revenue add up to OMR 330,750 less than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-H1",
+    "diff": 25645.0,
+    "reason": "The filed quarters of revenue add up to OMR 25,645 more than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -115158.0,
+    "reason": "The filed quarters of net profit add up to OMR 115,158 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": -115158.0,
+    "reason": "The filed quarters of net profit add up to OMR 115,158 less than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": 7501.0,
+    "reason": "The filed quarters of net profit add up to OMR 7,501 more than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": 7501.0,
+    "reason": "The filed quarters of net profit add up to OMR 7,501 more than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -255732.0,
+    "reason": "The filed quarters of net profit add up to OMR 255,732 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -255732.0,
+    "reason": "The filed quarters of net profit add up to OMR 255,732 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": -115159.0,
+    "reason": "The filed quarters of net profit add up to OMR 115,159 less than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": -115159.0,
+    "reason": "The filed quarters of net profit add up to OMR 115,159 less than the filed full year of 2025"
+   }
+  ]
+ },
+ "TFCI": {
+  "bonds": {
+   "2024-Q4": {
+    "interest": 312500,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. None was paid in the first nine months, so this is the figure of the year",
+    "filing": "2024-FY",
+    "page": 1
+   },
+   "2025-Q1": {
+    "interest": 0,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. None was paid in this quarter",
+    "filing": "2025-Q1",
+    "page": 1
+   },
+   "2025-Q2": {
+    "interest": 934931,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. None was paid in the first quarter, so this is the half-year figure",
+    "filing": "2025-Q2",
+    "page": 1
+   },
+   "2025-Q3": {
+    "interest": 0,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. None was paid in this quarter",
+    "filing": "2025-Q3",
+    "page": 1
+   },
+   "2025-Q4": {
+    "interest": 940069,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. Year OMR 1,875,000 - nine months OMR 934,931",
+    "filing": "2025-FY",
+    "page": 1
+   },
+   "2026-Q1": {
+    "interest": 0,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. None was paid in this quarter",
+    "filing": "2026-Q1",
+    "page": 1
+   },
+   "2026-Q2": {
+    "interest": 927452,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. None was paid in the first quarter, so this is the half-year figure",
+    "filing": "2026-Q2",
+    "page": 1
+   },
+   "2026-Q3": {
+    "interest": 0,
+    "basis": "Interest on perpetual bonds, from the statement of changes in equity, is deducted when paid. The EPS in the company’s own filings leaves this interest in, so it is higher. None was paid in this quarter",
+    "filing": "2026-Q3",
+    "page": 1
+   }
+  },
+  "gaps": [
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 445.0,
+    "reason": "The filed quarters of net profit add up to OMR 445 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 445.0,
+    "reason": "The filed quarters of net profit add up to OMR 445 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -100.0,
+    "reason": "The filed quarters of net profit add up to OMR 100 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -100.0,
+    "reason": "The filed quarters of net profit add up to OMR 100 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": -100.0,
+    "reason": "The filed quarters of net profit add up to OMR 100 less than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": -100.0,
+    "reason": "The filed quarters of net profit add up to OMR 100 less than the filed full year of 2025"
+   }
+  ]
+ },
+ "OUIC": {
+  "scanned": {
+   "2024-Q3": "This filing uses the company's own format. The comparatives of the 2025 filing are used"
+  },
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-Q3": {
+      "v": 9028162.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2024-9M": {
+      "v": 26525246.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2023-Q3": {
+      "v": 8646871.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2023-9M": {
+      "v": 24314284.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-Q3": {
+      "v": 513869.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2024-9M": {
+      "v": 1071058.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2023-Q3": {
+      "v": 894195.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2023-9M": {
+      "v": 1907841.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     }
+    },
+    "eps": {
+     "2024-Q3": {
+      "v": 0.005,
+      "line": "Earnings per share",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2024-9M": {
+      "v": 0.011,
+      "line": "Earnings per share",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2023-Q3": {
+      "v": 0.009,
+      "line": "Earnings per share",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     },
+     "2023-9M": {
+      "v": 0.019,
+      "line": "Earnings per share",
+      "page": 1,
+      "pdf": "3_OUIC_IncomeStatement_29102024_34.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": -1499372.0,
+      "line": "Net cash used in operating activities",
+      "page": 1,
+      "pdf": "4_OUIC_CashFlowStatements_29102024_34.pdf"
+     },
+     "2023-9M": {
+      "v": -1754087.0,
+      "line": "Net cash used in operating activities",
+      "page": 1,
+      "pdf": "4_OUIC_CashFlowStatements_29102024_34.pdf"
+     }
+    }
+   }
+  }
+ },
+ "OQIC": {
+  "scanned": {
+   "2024-Q3": "This filing uses the company's own format. The comparatives of the 2025 filing are used"
+  },
+  "gaps": [
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 1251010.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,251,010 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 1251010.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,251,010 more than the filed nine months of 2024"
+   }
+  ],
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-9M": {
+      "v": 51128056.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OQIC_IncomeStatement_29102024_18.pdf"
+     },
+     "2023-9M": {
+      "v": 45728420.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_OQIC_IncomeStatement_29102024_18.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-9M": {
+      "v": 1874392.0,
+      "line": "Profit / (loss) for the period after tax",
+      "page": 1,
+      "pdf": "3_OQIC_IncomeStatement_29102024_18.pdf"
+     },
+     "2023-9M": {
+      "v": 2209442.0,
+      "line": "Profit / (loss) for the period after tax",
+      "page": 1,
+      "pdf": "3_OQIC_IncomeStatement_29102024_18.pdf"
+     }
+    },
+    "eps": {
+     "2024-9M": {
+      "v": 0.012,
+      "line": "Earnings / (loss) per share basic",
+      "page": 1,
+      "pdf": "3_OQIC_IncomeStatement_29102024_18.pdf"
+     },
+     "2023-9M": {
+      "v": 0.014,
+      "line": "Earnings / (loss) per share basic",
+      "page": 1,
+      "pdf": "3_OQIC_IncomeStatement_29102024_18.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": 6647626.0,
+      "line": "Net cash generated from / (used in) operating activities",
+      "page": 1,
+      "pdf": "4_OQIC_CashFlowStatements_29102024_18.pdf"
+     },
+     "2023-9M": {
+      "v": 14529749.0,
+      "line": "Net cash generated from / (used in) operating activities",
+      "page": 1,
+      "pdf": "4_OQIC_CashFlowStatements_29102024_18.pdf"
+     }
+    }
+   }
+  }
+ },
+ "SMNP": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 263000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 263,000 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 13000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 13,000 more than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -180000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 180,000 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": -70000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 70,000 less than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -3785000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 3,785,000 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -3862000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 3,862,000 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": -8000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 8,000 less than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": 27000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 27,000 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 1610000.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,610,000 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 1610000.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,610,000 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": 179000.0,
+    "reason": "The filed quarters of net profit add up to OMR 179,000 more than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": 179000.0,
+    "reason": "The filed quarters of net profit add up to OMR 179,000 more than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -81000.0,
+    "reason": "The filed quarters of net profit add up to OMR 81,000 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -81000.0,
+    "reason": "The filed quarters of net profit add up to OMR 81,000 less than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -3856000.0,
+    "reason": "The filed quarters of net profit add up to OMR 3,856,000 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -3856000.0,
+    "reason": "The filed quarters of net profit add up to OMR 3,856,000 less than the filed nine months of 2025"
+   }
+  ],
+  "epsDiffers": "The summary tables print other figures. The notes use the same share count as this page"
+ },
+ "ORIC": {
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-9M": {
+      "v": 37375580.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_31102024_20.pdf"
+     },
+     "2023-9M": {
+      "v": 31825722.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_31102024_20.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-9M": {
+      "v": 1416266.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_31102024_20.pdf"
+     },
+     "2023-9M": {
+      "v": 1856475.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_31102024_20.pdf"
+     }
+    },
+    "eps": {
+     "2024-9M": {
+      "v": 0.004,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_31102024_20.pdf"
+     },
+     "2023-9M": {
+      "v": 0.006,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_31102024_20.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": 4340294.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_31102024_20.pdf"
+     }
+    },
+    "capital": {
+     "2024-09-30": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_31102024_20.pdf"
+     },
+     "2023-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_31102024_20.pdf"
+     }
+    }
+   },
+   "2025-Q1": {
+    "revenue": {
+     "2025-Q1": {
+      "v": 13165561.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_29042025_58.pdf"
+     },
+     "2024-Q1": {
+      "v": 10122325.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_29042025_58.pdf"
+     }
+    },
+    "netProfit": {
+     "2025-Q1": {
+      "v": 1101400.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_29042025_58.pdf"
+     },
+     "2024-Q1": {
+      "v": 976854.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_29042025_58.pdf"
+     }
+    },
+    "eps": {
+     "2025-Q1": {
+      "v": 0.003,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_29042025_58.pdf"
+     },
+     "2024-Q1": {
+      "v": 0.003,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_29042025_58.pdf"
+     }
+    },
+    "cfo": {
+     "2025-Q1": {
+      "v": -159116.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_29042025_58.pdf"
+     },
+     "2024-Q1": {
+      "v": 505839.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_29042025_58.pdf"
+     }
+    },
+    "capital": {
+     "2025-03-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_29042025_58.pdf"
+     },
+     "2024-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_29042025_58.pdf"
+     }
+    }
+   },
+   "2025-Q2": {
+    "revenue": {
+     "2025-H1": {
+      "v": 26460344.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_24072025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 24514049.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_24072025_14.pdf"
+     }
+    },
+    "netProfit": {
+     "2025-H1": {
+      "v": 2211977.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_24072025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 1069130.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_24072025_14.pdf"
+     }
+    },
+    "eps": {
+     "2025-H1": {
+      "v": 0.007,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_24072025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 0.003,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_24072025_14.pdf"
+     }
+    },
+    "cfo": {
+     "2025-H1": {
+      "v": 1679782.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_24072025_14.pdf"
+     },
+     "2024-H1": {
+      "v": 993105.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_24072025_14.pdf"
+     }
+    },
+    "capital": {
+     "2025-06-30": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_24072025_14.pdf"
+     },
+     "2024-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_24072025_14.pdf"
+     }
+    }
+   },
+   "2025-Q3": {
+    "revenue": {
+     "2025-9M": {
+      "v": 40245510.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_30102025_46.pdf"
+     },
+     "2024-9M": {
+      "v": 37375580.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_30102025_46.pdf"
+     }
+    },
+    "netProfit": {
+     "2025-9M": {
+      "v": 3216375.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_30102025_46.pdf"
+     },
+     "2024-9M": {
+      "v": 1416266.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_30102025_46.pdf"
+     }
+    },
+    "eps": {
+     "2025-9M": {
+      "v": 0.01,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_30102025_46.pdf"
+     },
+     "2024-9M": {
+      "v": 0.004,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_30102025_46.pdf"
+     }
+    },
+    "cfo": {
+     "2025-9M": {
+      "v": 4165429.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_30102025_46.pdf"
+     },
+     "2024-9M": {
+      "v": 4340294.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_30102025_46.pdf"
+     }
+    },
+    "capital": {
+     "2025-09-30": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_30102025_46.pdf"
+     },
+     "2024-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_30102025_46.pdf"
+     }
+    }
+   },
+   "2025-FY": {
+    "revenue": {
+     "2025-FY": {
+      "v": 54276238.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26022026_16.pdf"
+     },
+     "2024-FY": {
+      "v": 49894863.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26022026_16.pdf"
+     }
+    },
+    "netProfit": {
+     "2025-FY": {
+      "v": 4648934.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26022026_16.pdf"
+     },
+     "2024-FY": {
+      "v": 3011199.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26022026_16.pdf"
+     }
+    },
+    "eps": {
+     "2025-FY": {
+      "v": 0.0141,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26022026_16.pdf"
+     },
+     "2024-FY": {
+      "v": 0.0091,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26022026_16.pdf"
+     }
+    },
+    "cfo": {
+     "2025-FY": {
+      "v": 7248590.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_26022026_16.pdf"
+     },
+     "2024-FY": {
+      "v": 9232005.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_26022026_16.pdf"
+     }
+    },
+    "capital": {
+     "2025-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf"
+     },
+     "2024-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf"
+     }
+    }
+   },
+   "2026-Q1": {
+    "revenue": {
+     "2026-Q1": {
+      "v": 13683150.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27042026_59.pdf"
+     },
+     "2025-Q1": {
+      "v": 13165561.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27042026_59.pdf"
+     }
+    },
+    "netProfit": {
+     "2026-Q1": {
+      "v": 1756639.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27042026_59.pdf"
+     },
+     "2025-Q1": {
+      "v": 1101400.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27042026_59.pdf"
+     }
+    },
+    "eps": {
+     "2026-Q1": {
+      "v": 0.005,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27042026_59.pdf"
+     },
+     "2025-Q1": {
+      "v": 0.003,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27042026_59.pdf"
+     }
+    },
+    "cfo": {
+     "2026-Q1": {
+      "v": 467568.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_27042026_59.pdf"
+     },
+     "2025-Q1": {
+      "v": -159116.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_27042026_59.pdf"
+     }
+    },
+    "capital": {
+     "2026-03-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_27042026_59.pdf"
+     },
+     "2025-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_27042026_59.pdf"
+     }
+    }
+   },
+   "2026-Q2": {
+    "revenue": {
+     "2026-H1": {
+      "v": 27464778.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26072026_39.pdf"
+     },
+     "2025-H1": {
+      "v": 26460344.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26072026_39.pdf"
+     }
+    },
+    "netProfit": {
+     "2026-H1": {
+      "v": 3306064.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26072026_39.pdf"
+     },
+     "2025-H1": {
+      "v": 2211977.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26072026_39.pdf"
+     }
+    },
+    "eps": {
+     "2026-H1": {
+      "v": 0.01,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26072026_39.pdf"
+     },
+     "2025-H1": {
+      "v": 0.007,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_26072026_39.pdf"
+     }
+    },
+    "cfo": {
+     "2026-H1": {
+      "v": 2345225.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_26072026_39.pdf"
+     },
+     "2025-H1": {
+      "v": 1679782.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_26072026_39.pdf"
+     }
+    },
+    "capital": {
+     "2026-06-30": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_26072026_39.pdf"
+     },
+     "2025-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_26072026_39.pdf"
+     }
+    }
+   },
+   "2026-Q3": {
+    "revenue": {
+     "2026-9M": {
+      "v": 41131778.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27102026_3.pdf"
+     },
+     "2025-9M": {
+      "v": 40245510.0,
+      "line": "Reinsurance revenue",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27102026_3.pdf"
+     }
+    },
+    "netProfit": {
+     "2026-9M": {
+      "v": 5092821.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27102026_3.pdf"
+     },
+     "2025-9M": {
+      "v": 3216375.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27102026_3.pdf"
+     }
+    },
+    "eps": {
+     "2026-9M": {
+      "v": 0.015,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27102026_3.pdf"
+     },
+     "2025-9M": {
+      "v": 0.01,
+      "line": "Earnings per share - basic and diluted",
+      "page": 1,
+      "pdf": "3_ORIC_IncomeStatement_27102026_3.pdf"
+     }
+    },
+    "cfo": {
+     "2026-9M": {
+      "v": 4091305.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf"
+     },
+     "2025-9M": {
+      "v": 4165429.0,
+      "line": "Net cash generated from / (utilized in) operating activities",
+      "page": 1,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf"
+     }
+    },
+    "capital": {
+     "2026-09-30": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_27102026_3.pdf"
+     },
+     "2025-12-31": {
+      "v": 32615926.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_ORIC_BalanceSheet_27102026_3.pdf"
+     }
+    }
+   }
+  }
+ },
+ "AFIC": {
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-9M": {
+      "v": 16758494.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_AFIC_IncomeStatement_31102024_4.pdf"
+     },
+     "2023-9M": {
+      "v": 15288511.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_AFIC_IncomeStatement_31102024_4.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-9M": {
+      "v": 1145437.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_AFIC_IncomeStatement_31102024_4.pdf"
+     },
+     "2023-9M": {
+      "v": 919517.0,
+      "line": "Net profit after tax for the period",
+      "page": 1,
+      "pdf": "3_AFIC_IncomeStatement_31102024_4.pdf"
+     }
+    },
+    "eps": {
+     "2024-9M": {
+      "v": 0.011,
+      "line": "Basic and diluted earnings per share",
+      "page": 1,
+      "pdf": "3_AFIC_IncomeStatement_31102024_4.pdf"
+     },
+     "2023-9M": {
+      "v": 0.009,
+      "line": "Basic and diluted earnings per share",
+      "page": 1,
+      "pdf": "3_AFIC_IncomeStatement_31102024_4.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": 138965.0,
+      "line": "Net cash generated from operating activities",
+      "page": 1,
+      "pdf": "4_AFIC_CashFlowStatements_31102024_4.pdf"
+     },
+     "2023-9M": {
+      "v": 315718.0,
+      "line": "Net cash generated from operating activities",
+      "page": 1,
+      "pdf": "4_AFIC_CashFlowStatements_31102024_4.pdf"
+     }
+    },
+    "capital": {
+     "2024-09-30": {
+      "v": 10330166.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_AFIC_BalanceSheet_31102024_4.pdf"
+     }
+    }
+   }
+  }
+ },
+ "AMAT": {
+  "entered": {
+   "2025-Q1": {
+    "netProfit": {
+     "2025-Q1": {
+      "v": 286825.0,
+      "line": "Profit/(loss) for the period, Shareholders",
+      "page": 1,
+      "pdf": "3_AMAT_IncomeStatement_30042025_59.pdf"
+     },
+     "2024-Q1": {
+      "v": -82647.0,
+      "line": "Profit/(loss) for the period, Shareholders",
+      "page": 1,
+      "pdf": "3_AMAT_IncomeStatement_30042025_59.pdf"
+     }
+    },
+    "eps": {
+     "2025-Q1": {
+      "v": 0.002,
+      "line": "Earnings Per Share (EPS) Shareholder",
+      "page": 1,
+      "pdf": "3_AMAT_IncomeStatement_30042025_59.pdf"
+     },
+     "2024-Q1": {
+      "v": 0,
+      "line": "Earnings Per Share (EPS) Shareholder",
+      "page": 1,
+      "pdf": "3_AMAT_IncomeStatement_30042025_59.pdf"
+     }
+    },
+    "cfo": {
+     "2025-Q1": {
+      "v": -393638.0,
+      "line": "Net cash used in/generated from operating activities",
+      "page": 1,
+      "pdf": "4_AMAT_CashFlowStatements_30042025_59.pdf"
+     },
+     "2024-Q1": {
+      "v": 6365768.0,
+      "line": "Net cash used in/generated from operating activities",
+      "page": 1,
+      "pdf": "4_AMAT_CashFlowStatements_30042025_59.pdf"
+     }
+    },
+    "capital": {
+     "2025-03-31": {
+      "v": 17500000.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_AMAT_BalanceSheet_30042025_59.pdf"
+     }
+    }
+   }
+  },
+  "gaps": [
+   {
+    "metric": "cfo",
+    "period": "2025-FY",
+    "diff": 172240.0,
+    "reason": "The filed quarters of operating cash flow add up to OMR 172,240 more than the filed full year of 2025"
+   }
+  ]
+ },
+ "TAOI": {
+  "entered": {
+   "2025-Q1": {
+    "revenue": {
+     "2025-Q1": {
+      "v": 2543189.0,
+      "line": "Total income in the statement of shareholders' comprehensive income",
+      "page": 1,
+      "pdf": "3_TAOI_IncomeStatement_29042025_48.pdf"
+     },
+     "2024-Q1": {
+      "v": 923670.0,
+      "line": "Total income in the statement of shareholders' comprehensive income",
+      "page": 1,
+      "pdf": "3_TAOI_IncomeStatement_29042025_48.pdf"
+     }
+    },
+    "netProfit": {
+     "2025-Q1": {
+      "v": 590104.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_TAOI_IncomeStatement_29042025_48.pdf"
+     },
+     "2024-Q1": {
+      "v": -697227.0,
+      "line": "Profit for the period",
+      "page": 1,
+      "pdf": "3_TAOI_IncomeStatement_29042025_48.pdf"
+     }
+    },
+    "cfo": {
+     "2025-Q1": {
+      "v": -1023990.0,
+      "line": "Net cash used in operating activities (shareholders’ fund)",
+      "page": 1,
+      "pdf": "4_TAOI_CashFlowStatements_29042025_12.pdf"
+     },
+     "2024-Q1": {
+      "v": 352507.0,
+      "line": "Net cash used in operating activities (shareholders’ fund)",
+      "page": 1,
+      "pdf": "4_TAOI_CashFlowStatements_29042025_12.pdf"
+     }
+    }
+   }
+  },
+  "bonds": {
+   "2024-Q4": {
+    "interest": 0,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. The year and the nine months both show OMR 510,000",
+    "filing": "2024-FY",
+    "page": 1
+   },
+   "2025-Q1": {
+    "interest": 255000,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. Profit and other expenses paid on perpetual sukuk",
+    "filing": "2025-Q1",
+    "page": 1
+   },
+   "2025-Q2": {
+    "interest": 0,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. The half year and the first quarter both show OMR 255,000",
+    "filing": "2025-Q2",
+    "page": 1
+   },
+   "2025-Q3": {
+    "interest": 255000,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. Nine months OMR 510,000 - half year OMR 255,000",
+    "filing": "2025-Q3",
+    "page": 1
+   },
+   "2025-Q4": {
+    "interest": 0,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. The year and the nine months both show OMR 510,000",
+    "filing": "2025-FY",
+    "page": 1
+   },
+   "2026-Q1": {
+    "interest": 365000,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. Three months",
+    "filing": "2026-Q1",
+    "page": 1
+   },
+   "2026-Q2": {
+    "interest": 8000,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. Half year OMR 373,000 - first quarter OMR 365,000",
+    "filing": "2026-Q2",
+    "page": 1
+   },
+   "2026-Q3": {
+    "interest": 202500,
+    "basis": "Profit paid on perpetual sukuk, from the cash flow statement, is deducted when paid. The EPS in the company’s own filings does not deduct it. Nine months OMR 575,500 - half year OMR 373,000",
+    "filing": "2026-Q3",
+    "page": 1
+   }
+  },
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": -16494.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 16,494 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -16494.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 16,494 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -16494.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 16,494 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -19686.0,
+    "reason": "The filed quarters of net profit add up to OMR 19,686 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": -19686.0,
+    "reason": "The filed quarters of net profit add up to OMR 19,686 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -30730.0,
+    "reason": "The filed quarters of net profit add up to OMR 30,730 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -30730.0,
+    "reason": "The filed quarters of net profit add up to OMR 30,730 less than the filed first half of 2024"
+   }
+  ]
+ },
+ "MFCI": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 12000.0,
+    "reason": "The filed quarters of revenue add up to OMR 12,000 more than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": 25000.0,
+    "reason": "The filed quarters of revenue add up to OMR 25,000 more than the filed nine months of 2025"
+   }
+  ]
+ },
+ "AMAN": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2026-H1",
+    "diff": -23959.0,
+    "reason": "The filed quarters of revenue add up to OMR 23,959 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 100.0,
+    "reason": "The filed quarters of net profit add up to OMR 100 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 100.0,
+    "reason": "The filed quarters of net profit add up to OMR 100 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": -21169.0,
+    "reason": "The filed quarters of net profit add up to OMR 21,169 less than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": -21169.0,
+    "reason": "The filed quarters of net profit add up to OMR 21,169 less than the filed first half of 2026"
+   }
+  ]
+ },
+ "DTCS": {
+  "gaps": [
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -2486.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,486 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": -2486.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,486 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": -2486.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 2,486 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": -11030.0,
+    "reason": "The filed quarters of operating profit add up to OMR 11,030 less than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 151358.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 151,358 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": 151358.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 151,358 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": 151358.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 151,358 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": -1104.0,
+    "reason": "The filed quarters of operating profit add up to OMR 1,104 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -11029.0,
+    "reason": "The filed quarters of net profit add up to OMR 11,029 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -11029.0,
+    "reason": "The filed quarters of net profit add up to OMR 11,029 less than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 9599.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,599 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 9599.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,599 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": 9599.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,599 more than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": 9599.0,
+    "reason": "The filed quarters of net profit add up to OMR 9,599 more than the filed nine months of 2026"
+   }
+  ]
+ },
+ "SIHC": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": -50149.0,
+    "reason": "The filed quarters of revenue add up to OMR 50,149 less than the filed nine months of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 29294.0,
+    "reason": "The filed quarters of revenue add up to OMR 29,294 more than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-H1",
+    "diff": 76306.0,
+    "reason": "The filed quarters of revenue add up to OMR 76,306 more than the filed first half of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": -71066.0,
+    "reason": "The filed quarters of revenue add up to OMR 71,066 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-H1",
+    "diff": 35543.0,
+    "reason": "The filed quarters of revenue add up to OMR 35,543 more than the filed first half of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": -78639.0,
+    "reason": "The filed quarters of revenue add up to OMR 78,639 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 14236.0,
+    "reason": "The filed quarters of operating profit add up to OMR 14,236 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 24243.0,
+    "reason": "The filed quarters of operating profit add up to OMR 24,243 more than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-H1",
+    "diff": -111.0,
+    "reason": "The filed quarters of operating profit add up to OMR 111 less than the filed first half of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -18637.0,
+    "reason": "The filed quarters of operating profit add up to OMR 18,637 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-H1",
+    "diff": -79.0,
+    "reason": "The filed quarters of operating profit add up to OMR 79 less than the filed first half of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": -7935.0,
+    "reason": "The filed quarters of operating profit add up to OMR 7,935 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 10931.0,
+    "reason": "The filed quarters of net profit add up to OMR 10,931 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 10931.0,
+    "reason": "The filed quarters of net profit add up to OMR 10,931 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -29878.0,
+    "reason": "The filed quarters of net profit add up to OMR 29,878 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": -29878.0,
+    "reason": "The filed quarters of net profit add up to OMR 29,878 less than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": -455.0,
+    "reason": "The filed quarters of net profit add up to OMR 455 less than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": -455.0,
+    "reason": "The filed quarters of net profit add up to OMR 455 less than the filed first half of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -18493.0,
+    "reason": "The filed quarters of net profit add up to OMR 18,493 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -18493.0,
+    "reason": "The filed quarters of net profit add up to OMR 18,493 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": 1148.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,148 more than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 1148.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,148 more than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -1930.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,930 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -1930.0,
+    "reason": "The filed quarters of net profit add up to OMR 1,930 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -782.0,
+    "reason": "The filed quarters of net profit add up to OMR 782 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -782.0,
+    "reason": "The filed quarters of net profit add up to OMR 782 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "MCTI": {
+  "entered": {
+   "2024-Q3": {
+    "revenue": {
+     "2024-Q3": {
+      "v": 5338722.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2023-Q3": {
+      "v": 6335075.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2024-9M": {
+      "v": 15975004.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2023-9M": {
+      "v": 14997408.0,
+      "line": "Insurance revenue",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     }
+    },
+    "netProfit": {
+     "2024-Q3": {
+      "v": -20404.0,
+      "line": "(Loss) / profit for the period",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2023-Q3": {
+      "v": -173666.0,
+      "line": "(Loss) / profit for the period",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2024-9M": {
+      "v": 68264.0,
+      "line": "(Loss) / profit for the period",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2023-9M": {
+      "v": -570131.0,
+      "line": "(Loss) / profit for the period",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     }
+    },
+    "eps": {
+     "2024-Q3": {
+      "v": -0.002,
+      "line": "Basic and diluted (loss) / earnings per share",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2023-Q3": {
+      "v": -0.016,
+      "line": "Basic and diluted (loss) / earnings per share",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2024-9M": {
+      "v": 0.006,
+      "line": "Basic and diluted (loss) / earnings per share",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     },
+     "2023-9M": {
+      "v": -0.052,
+      "line": "Basic and diluted (loss) / earnings per share",
+      "page": 1,
+      "pdf": "3_MCTI_IncomeStatement_30102024_55.pdf"
+     }
+    },
+    "cfo": {
+     "2024-9M": {
+      "v": -2101204.0,
+      "line": "Net cash (used in) / generated from operating activities",
+      "page": 1,
+      "pdf": "4_MCTI_CashFlowStatements_30102024_55.pdf"
+     },
+     "2023-9M": {
+      "v": 1325390.0,
+      "line": "Net cash (used in) / generated from operating activities",
+      "page": 1,
+      "pdf": "4_MCTI_CashFlowStatements_30102024_55.pdf"
+     }
+    },
+    "capital": {
+     "2024-09-30": {
+      "v": 11025046.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_MCTI_BalanceSheet_30102024_55.pdf"
+     },
+     "2023-12-31": {
+      "v": 11025046.0,
+      "line": "Share capital",
+      "page": 1,
+      "pdf": "2_MCTI_BalanceSheet_30102024_55.pdf"
+     }
+    }
+   }
+  },
+  "gaps": [
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -25162.0,
+    "reason": "The filed quarters of net profit add up to OMR 25,162 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -25162.0,
+    "reason": "The filed quarters of net profit add up to OMR 25,162 less than the filed nine months of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": -25161.0,
+    "reason": "The filed quarters of net profit add up to OMR 25,161 less than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": -25161.0,
+    "reason": "The filed quarters of net profit add up to OMR 25,161 less than the filed full year of 2025"
+   }
+  ]
+ },
+ "FINC": {
+  "shares": {
+   "2026-Q3": {
+    "value": null,
+    "reason": "Unverified: the nine-month filing gives three different EPS figures"
+   }
+  },
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": -507717.0,
+    "reason": "The filed quarters of revenue add up to OMR 507,717 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": 210409.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 210,409 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 210409.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 210,409 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 210409.0,
+    "reason": "The filed quarters of operating profit and net profit add up to OMR 210,409 more than the filed nine months of 2024"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -100000.0,
+    "reason": "The filed quarters of operating profit add up to OMR 100,000 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": 499638.0,
+    "reason": "The filed quarters of operating profit add up to OMR 499,638 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2026-9M",
+    "diff": -423139.0,
+    "reason": "The filed quarters of operating profit add up to OMR 423,139 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -400084.0,
+    "reason": "The filed quarters of net profit add up to OMR 400,084 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "FSCI": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 12987.0,
+    "reason": "The filed quarters of revenue add up to OMR 12,987 more than the filed first half of 2025"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-H1",
+    "diff": -11.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 11 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-H1",
+    "diff": -11.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 11 less than the filed first half of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": -11.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 11 less than the filed first half of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": 38005.0,
+    "reason": "The filed quarters of net profit add up to OMR 38,005 more than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-H1",
+    "diff": 38005.0,
+    "reason": "The filed quarters of net profit add up to OMR 38,005 more than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-H1",
+    "diff": 137.0,
+    "reason": "The filed quarters of net profit add up to OMR 137 more than the filed first half of 2024"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-H1",
+    "diff": 137.0,
+    "reason": "The filed quarters of net profit add up to OMR 137 more than the filed first half of 2024"
+   },
+   {
+    "metric": "revenue",
+    "period": "2026-9M",
+    "diff": -11.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 11 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2026-9M",
+    "diff": -11.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 11 less than the filed nine months of 2026"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-9M",
+    "diff": -11.0,
+    "reason": "The filed quarters of revenue and net profit add up to OMR 11 less than the filed nine months of 2026"
+   }
+  ]
+ },
+ "DBIH": {
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -76.0,
+    "reason": "The filed quarters of revenue, operating profit and net profit add up to OMR 76 less than the filed first half of 2025"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": -76.0,
+    "reason": "The filed quarters of revenue, operating profit and net profit add up to OMR 76 less than the filed first half of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-H1",
+    "diff": -76.0,
+    "reason": "The filed quarters of revenue, operating profit and net profit add up to OMR 76 less than the filed first half of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": 1533.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 1,533 more than the filed nine months of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2026-H1",
+    "diff": 22340.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 22,340 more than the filed first half of 2026"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": 76.0,
+    "reason": "The filed quarters of revenue add up to OMR 76 more than the filed full year of 2025"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": 22073.0,
+    "reason": "The filed quarters of net profit add up to OMR 22,073 more than the filed full year of 2025"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": 18851.0,
+    "reason": "The filed quarters of profit of shareholders add up to OMR 18,851 more than the filed full year of 2025"
+   }
+  ]
  }
 }

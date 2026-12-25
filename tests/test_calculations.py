@@ -3,6 +3,7 @@
 import copy
 import datetime
 import json
+import re
 import os
 import sys
 import unittest
@@ -516,6 +517,33 @@ class Quarterly(unittest.TestCase):
         lines[2] = (80, [("Revenue", 50), ("1", 300)])
         self.assertIsNone(quarterly.line_of(quarterly.tables(self.page(*lines)), "revenue"))  # a missing group figure is never guessed
 
+    def test_header_dates_with_a_title_between_them(self):
+        lines = [(90, [("-01/07/2026", 200), ("-01/01/2026", 300)]), (86, [("Statement of comprehensive income", 100)]), (82, [("30/09/2026", 200), ("30/09/2026", 300)]), (70, [("Insurance revenue", 60), ("10", 200), ("30", 300)])]
+        own = quarterly.LAYOUTS["insurance"]["lines"]["revenue"]
+        self.assertEqual(quarterly.line_of(quarterly.tables(self.page(*lines)), "revenue", own)[0], {"2026-Q3": 10, "2026-9M": 30})
+
+    def test_policyholders_money_is_left_out(self):
+        lines = [(90, [("01/01/2026-30/09/2026", 80)]), (80, [("Takaful", 330), ("Institution", 361), ("Family", 390), ("General", 431), ("Total", 494)]),
+                 (70, [("Net cash flows from (used in) operating activities", 200), ("5", 365), ("70", 400), ("75", 512)]),
+                 (60, [("Issued capital", 60), ("9", 400), ("9", 512)])]
+        tabs = quarterly.takaful_tables(self.page(*lines))
+        self.assertEqual(quarterly.line_of(tabs, "cfo")[0], {"2026-9M": 5})
+        self.assertIsNone(quarterly.line_of(tabs, "capital"))  # only the policyholders have a figure
+
+    def test_layout_decides_the_rows(self):
+        filed = {m: {p: {"first": {"v": v * k, "filing": p, "line": m, "page": 1, "pdf": "x.pdf"}} for p, v in {"2025-Q1": 1, "2025-H1": 3, "2025-9M": 6, "2025-FY": 10}.items()}
+                 for m, k in (("revenue", 100), ("netProfit", 10), ("attributable", 10), ("cfo", 1))}
+        store = lambda layout: {"filed": filed, "files": {"2025-FY": {"unit": 1}}, "layout": layout}
+        rows = quarterly.build(store({"noEbitda": "No line"}), {}, False)["rows"]
+        self.assertNotIn("ebitda", rows)
+        # filings with year-to-date totals only: Q2 to Q4 are subtracted
+        self.assertEqual([rows["revenue"][f"2025-Q{n}"]["v"] for n in (1, 2, 3, 4)], [100, 200, 300, 400])
+        self.assertEqual(rows["netMargin"]["2025-Q4"]["v"], 10)
+        self.assertEqual(quarterly.build(store({"noEbitda": "x", "noMargin": "Mixed"}), {}, False)["rows"]["netMargin"]["2025-Q4"], {"v": None, "reason": "Mixed"})
+        tickers = [t for x in quarterly.LAYOUTS.values() for t in x["tickers"]]
+        self.assertEqual(len(tickers), len(set(tickers)))
+        self.assertIsNone(quarterly.layout_of("BKMB"))
+
     def test_quarters_that_contradict_the_filed_total_are_not_shown(self):
         x = lambda v: {"first": {"v": v, "line": "Revenue", "page": 1, "pdf": "x", "filing": "2025-Q2"}}
         make = lambda q1: quarterly.Builder({"files": {"2025-Q2": {"unit": 1}}, "filed": {"revenue": {"2025-Q1": x(q1), "2025-Q2": x(100), "2025-H1": x(200)}}}, {})
@@ -741,6 +769,17 @@ class StatementCorrections(unittest.TestCase):
             self.values(section, key)["FY2025"] = wrong
             self.assertTrue(fixes.check(self.store, {"AAA": self.d}, {"AAA": self.sc}), key)
         self.assertTrue(fixes.check(self.store, {"AAA": good}, {"AAA": {**self.sc, "revenueOmr": 1}}))
+
+    def test_insurance_service_result_is_after_reinsurance(self):
+        lines = ["Insurance service result from insurance contracts issued 900 800", "Insurance service result before reinsurance contracts held 900 800", "Insurance service result 100 90"]
+        self.assertEqual([x for x in lines if any(re.search(rx, x, re.I) for rx in sync.IS_PATTERNS["insuranceServiceResult"])], lines[2:])
+        self.apply()
+        rows = self.d["statements"]["incomeStatement"]
+        rows += [{"key": k, "fmt": "currency", "values": {"FY2025": v}, "sources": {}} for k, v in (("insuranceServiceExp", 600000), ("insuranceServiceResult", 900000))]
+        problem = lambda: [x for x in fixes.statement_problems(self.d, self.store) if "before reinsurance" in x]
+        self.assertTrue(problem())
+        rows[-1]["values"]["FY2025"] = 100000
+        self.assertEqual(problem(), [])
 
     def test_minority_interest_leaves_out_perpetual_bonds(self):
         sheet = lambda **v: {"statements": {"periods": [{"key": "FY2025"}], "balanceSheet": [{"key": k, "values": {"FY2025": x}} for k, x in v.items()]}}

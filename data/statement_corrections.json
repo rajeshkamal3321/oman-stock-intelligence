@@ -325,6 +325,37 @@
       "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
       "page": 1,
       "line": "Net assets per share"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 186238.0,
+      "was": 8144880.0,
+      "pdf": "3_AFIC_IncomeStatement_27102026_13.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AFIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 793698.0,
+      "was": 6008329.0,
+      "pdf": "3_AFIC_IncomeStatement_02032026_23_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AFIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 1538506.0,
+      "was": 10333344.0,
+      "pdf": "3_AFIC_IncomeStatement_02032026_23_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
      }
     }
    }
@@ -1317,6 +1348,37 @@
       "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
       "page": 1,
       "line": "Net assets per share"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 597509.0,
+      "was": 12125516.0,
+      "pdf": "3_DICS_IncomeStatement_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DICS_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 3718333.0,
+      "was": 39349374.0,
+      "pdf": "3_DICS_IncomeStatement_08032026_57_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DICS_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 3464055.0,
+      "was": 35155758.0,
+      "pdf": "3_DICS_IncomeStatement_08032026_57_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
      }
     }
    }
@@ -1863,6 +1925,37 @@
       "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
       "page": 1,
       "line": "Net assets per share"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 14341692.0,
+      "was": 42355045.0,
+      "pdf": "3_LIVA_IncomeStatement_08112026_15.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": -5644211.0,
+      "was": -22824921.0,
+      "pdf": "3_LIVA_IncomeStatement_26022026_0.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 13728135.0,
+      "was": 61383189.0,
+      "pdf": "3_LIVA_IncomeStatement_26022026_0.pdf",
+      "page": 1,
+      "line": "Insurance service result"
      }
     }
    }
@@ -2155,6 +2248,37 @@
       "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
       "page": 1,
       "line": "Net assets per share"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": -449529.0,
+      "was": 4797874.0,
+      "pdf": "3_MCTI_IncomeStatement_27102026_51.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MCTI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": -986889.0,
+      "was": 10129278.0,
+      "pdf": "3_MCTI_IncomeStatement_10032026_35_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MCTI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": -734889.0,
+      "was": 8381682.0,
+      "pdf": "3_MCTI_IncomeStatement_10032026_35_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
      }
     }
    }
@@ -3113,6 +3237,37 @@
       "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
       "page": 1,
       "line": "Net assets per share"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": -329475.0,
+      "was": 14454762.0,
+      "pdf": "3_OQIC_IncomeStatement_29102026_50.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 1824798.0,
+      "was": 39186321.0,
+      "pdf": "3_OQIC_IncomeStatement_27022026_4.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 281828.0,
+      "was": 44562332.0,
+      "pdf": "3_OQIC_IncomeStatement_27022026_4.pdf",
+      "page": 1,
+      "line": "Insurance service result"
      }
     }
    }
@@ -3618,6 +3773,37 @@
       "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
       "page": 1,
       "line": "Net assets per share"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 140739.0,
+      "was": 3545938.0,
+      "pdf": "3_OUIC_IncomeStatement_29102026_13.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OUIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 864760.0,
+      "was": 3332983.0,
+      "pdf": "3_OUIC_IncomeStatement_02032026_55_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OUIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 643836.0,
+      "was": 20194773.0,
+      "pdf": "3_OUIC_IncomeStatement_02032026_55_U.pdf",
+      "page": 1,
+      "line": "Insurance service result"
      }
     }
    }

@@ -1569,7 +1569,7 @@
       "marketCapFmt": "OMR 135.05M",
       "isFlagship": false,
       "screener": {
-        "pe": 9.97,
+        "pe": 10.94,
         "pb": 1.14,
         "evToEbitda": null,
         "divYieldPct": 2.95,
@@ -1615,7 +1615,7 @@
       },
       "dataFile": "data/LIVA.json",
       "securityType": "ordinary",
-      "pe": 9.97,
+      "pe": 10.94,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-22"
     },

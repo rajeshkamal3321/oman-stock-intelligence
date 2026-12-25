@@ -2876,7 +2876,7 @@
           nimAssets: [`(NII${afTxt}) ÷ Total Assets × 100`, "nii", "assets", "pct"],
           nonIntShare: ["(Operating Income − NII) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), nii = getStmtVal("nii", periodKey); return (oi != null && nii != null) ? (oi - nii) : null; }, "opInc", "pct"],
           preProvMargin: ["(Operating Income − Operating Expenses excl. Impairment) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), ox = getStmtVal("opEx", periodKey), im = getStmtVal("impairment", periodKey); return (oi != null && ox != null && im != null) ? (oi - Math.abs(ox) + im) : null; }, "opInc", "pct"],
-          insMargin: ["Insurance Service Result ÷ Insurance Revenue × 100", "insuranceServiceResult", "revenue", "pct"],
+          insMargin: ["Insurance Service Result (after reinsurance) ÷ Insurance Revenue × 100", "insuranceServiceResult", "revenue", "pct"],
           invIncShare: ["Net Investment Income ÷ Insurance Revenue × 100", "investmentIncome", "revenue", "pct"],
           roa: [`(Net Profit${afTxt}) ÷ Ending Total Assets × 100`, "netProfit", "assets", "pct"],
           ocfToEbitda: ["Operating Cash Flow ÷ EBITDA × 100", "ocf", "ebitda", "pct"],
@@ -4648,7 +4648,7 @@
       }
     }
 
-    const quarterlyLabel = (s, key) => key === "revenue" && s.bank ? "Total Operating Income" : Q_LABELS[key].replace("OMR", currCode());
+    const quarterlyLabel = (s, key) => key === "revenue" && s.layout ? s.layout.label : key === "revenue" && s.bank ? "Total Operating Income" : Q_LABELS[key].replace("OMR", currCode());
 
     // [row key, part of the cell, format]
     function quarterlyRows(s) {
@@ -4711,6 +4711,7 @@
       }).join("");
       footEl.innerHTML = [
         ...quarterlyNotes(s).map(([head, text]) => `<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed"><strong>${escapeHtml(head)}:</strong> ${escapeHtml(dealText(text))}</div>`),
+        s.layout?.noEbitda ? `<div class="text-slate-400">${escapeHtml(s.layout.noEbitda)}</div>` : "",
         `<div class="text-slate-400">Results without a label are reported by the filing. Click any figure, or N/A, for its source or reason.</div>`,
       ].join("");
       const wrap = document.getElementById("fin-stmt-table-wrap");
@@ -4786,6 +4787,7 @@
         lines.push(line([quarterlyLabel(s, key), ...s.quarters.map((q) => quarterlyText(s.rows[key][q], part, fmt))]));
         if (part === "v" && fmt === "currency") lines.push(line([`${quarterlyLabel(s, key)}: basis`, ...s.quarters.map((q) => s.rows[key][q].v == null ? s.rows[key][q].reason : quarterlyTags(s.rows[key][q]).join(", ") || "Reported")]));
       }
+      if (s.layout?.noEbitda) lines.push(line(["EBITDA", s.layout.noEbitda]));
       quarterlyNotes(s).forEach(([head, text]) => lines.push(line([head, dealText(text)])));
       lines.push(line(["Source", "Financial statement filings on msx.om"]), line([EXPORT_DISCLAIMER]));
       const a = document.createElement("a");
