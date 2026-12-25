@@ -673,6 +673,12 @@ class StatementCorrections(unittest.TestCase):
 
 
 class SmallFixes(unittest.TestCase):
+    def test_net_profit_includes_discontinued_operations(self):
+        import re
+        lines = ["Profit (loss) from continuing operations  8,662,811  7,398,983", "Net Profit / (Loss) for the period  7,606,803  6,614,983"]
+        first = next(line for rx in sync.IS_PATTERNS["netProfit"] for line in lines if re.search(rx, line, re.I))
+        self.assertEqual(first, lines[1])
+
     def test_cash_paid_is_a_dividend_only_for_confirmed_years(self):
         d = {"ticker": "AAA", "sharesOutRaw": 1000}
         self.assertIsNone(ca.dividend_for_period(d, "FY2024", [], -50)[0])

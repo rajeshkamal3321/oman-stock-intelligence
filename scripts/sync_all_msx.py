@@ -742,6 +742,7 @@ IS_PATTERNS = {
         r"^Profit\s*(?:\(loss\)\s+)?for\s+(?:the\s+)?(?:period|year)\b",
         r"^\(Loss\)/profit\s+for\s+the\s+(?:year|period)\b",
         r"^Net\s+profit\s+after\s+tax\b",
+        r"^Net\s+[Pp]rofit\s*/\s*\(Loss\)\s*for\s+the\s+(?:period|year)\b",  # before "continuing operations", which leaves out discontinued ones
         r"^Profit\s*\(loss\)\s+from\s+continuing\s+operations\b",
         r"^Profit\s*\(loss\),\s*attributable\s+to\s+owners\b",
         r"^Profit\s*\(loss\)\s+[\(\-\d]",

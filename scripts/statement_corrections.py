@@ -192,7 +192,7 @@ def recalculate(d, store, touched):
                 r["values"][p] = None
                 r.setdefault("sources", {})[p] = {"t": "none", "f": e["noGrowth"]}
             elif key in GROWTH and period.get("isYtd"):
-                if e.get("prior"):
+                if GROWTH[key] in (e.get("prior") or {}):
                     r["values"][p] = ratio(d, key, period, e["prior"])
             elif key not in GROWTH or period is not st["periods"][0]:  # the year before the first one is not on the page
                 r["values"][p] = ratio(d, key, period)
@@ -423,7 +423,7 @@ def statement_problems(d, store):
         e = _entry(d, store, p) or {}
         for r in st.get("keyStats") or []:
             key = r.get("key")
-            if key not in RATIOS and key not in GROWTH and key != "netMargin" or key in GROWTH and (i == 0 or e.get("noGrowth") or period.get("isYtd") and not e.get("prior")):
+            if key not in RATIOS and key not in GROWTH and key != "netMargin" or key in GROWTH and (i == 0 or e.get("noGrowth") or period.get("isYtd") and GROWTH[key] not in (e.get("prior") or {})):
                 continue
             if not near(r["values"].get(p), ratio(d, key, period, e.get("prior")), 0.1001):
                 out.append(f"{key} {p} is {r['values'].get(p)} but the statements give {ratio(d, key, period, e.get('prior'))}")
