@@ -15,7 +15,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Phase 5: Standalone quarterly results | `feature/quarterly-results` | First five companies live, 25 December 2026 |
 | Phase 5, batch A: 58 more companies | `feature/quarterly-batch-a` | Done, 25 December 2026 |
 | Phase 5, batch B: 28 insurers, finance, investment and property companies, and new layouts | `feature/quarterly-batch-b` | Done, 25 December 2026 |
-| Fix: seven pages used an outdated financial year (`AAIC`, `AFAI`, `AMII`, `BACS`, `NBII`, `OEIO`, `OETI`) | `fix/latest-audited-year` | Done, awaiting merge |
+| Fix: seven pages used an outdated financial year (`AAIC`, `AFAI`, `AMII`, `BACS`, `NBII`, `OEIO`, `OETI`) | `fix/latest-audited-year` | Done, 25 December 2026 |
 | Phase 5, batch C: 8 companies whose year does not end in December (`AAIC`, `AFAI`, `AMII`, `BACS`, `NBII`, `OEIO`, `OETI`, `SAHS`) | | Not started |
 | Wrong statement figures (found by the outside review) | `fix/wrong-figures` | Done, 25 December 2026: 39 companies corrected, publish check 20 added |
 | Insurance service result before reinsurance (`LIVA`, `DICS`, `OUIC`, `OQIC`, `AFIC`, `MCTI`) | `fix/insurance-service-result` | Done, 25 December 2026 |
