@@ -5067,7 +5067,7 @@
       if (reported) blocks.push(["Source", `${d.label}, ${d.date}, ${d.web ? "web page" : `PDF page ${f.page}`}${site(d)}`]);
       showSourceModal({
         badge: f.value == null ? ipoTermText(o, key) : f.basis, reported: f.value == null ? null : reported, title, subtitle: `${o.ticker} • Displayed: ${ipoTermText(o, key)}`, blocks,
-        links: reported ? [doc(d)] : f.formula ? [doc(o.docs[o.facts.offerPrice.doc]), doc(o.docs.prospectus)] : [doc(o.docs.prospectus)],
+        links: reported ? [doc(d), ...(f.also || []).map(n => doc(o.docs[n]))] : f.formula ? [doc(o.docs[o.facts.offerPrice.doc]), doc(o.docs.prospectus)] : [doc(o.docs.prospectus)],
       });
     }
 

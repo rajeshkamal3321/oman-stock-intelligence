@@ -323,6 +323,8 @@ class IpoTracker(unittest.TestCase):
         o["facts"]["offerPrice"]["doc"] = "results"
         self.assertTrue(any("only be the source" in why for *_, why in self.fails(store)))
         o["facts"]["offerPrice"]["doc"] = "listing"
+        o["facts"]["subscription"]["also"] = ["missing"]
+        self.assertTrue(any("second source" in why for *_, why in self.fails(store)))
         o["docs"]["results"]["url"] = "https://example.com/a.pdf"
         self.assertTrue(any("approved source" in why for *_, why in self.fails(store)))
 

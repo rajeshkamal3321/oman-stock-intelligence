@@ -552,6 +552,7 @@ for (const o of ipoStore.ipos) {
   }
   for (const [k, x] of Object.entries(f)) {
     if (x.value == null ? !x.reason : x.basis === "Reported" ? !(o.docs[x.doc] && x.page) : !x.formula) bad(`${k} has no source, formula or reason`);
+    if ((x.also || []).some((n) => !o.docs[n])) bad(`${k} names a second source that is not listed`);
   }
   if (f.amountRaised.gross != null) {
     const full = f.offerPrice.value * f.sharesOffered.value, least = f.retailPrice.value * f.sharesOffered.value, raised = f.amountRaised.value;

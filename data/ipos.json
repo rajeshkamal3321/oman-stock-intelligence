@@ -523,6 +523,12 @@
      "label": "OQ Annual Report 2024",
      "date": "2025-04-13",
      "url": "https://assets.oq.com/-/media/oq/files/reports/english-oq-annual-report-2024---media_compressed.pdf"
+    },
+    "fsa": {
+     "label": "FSA announcement of the allocation",
+     "date": "2024-12-09",
+     "url": "https://fsa.gov.om/Home/News/10674",
+     "web": true
     }
    },
    "facts": {
@@ -598,7 +604,10 @@
      "basis": "Reported",
      "doc": "results",
      "page": 14,
-     "note": "Stated by OQ, the parent company. The report prints no publication date, so the date shown is that of the file."
+     "note": "Stated by OQ, the parent company. The report prints no publication date, so the date shown is that of the file. The FSA states total demand of OMR 387,000,000: small individual investors asked for 1.15 times the shares set aside for them, large individual investors for 1.37 times and institutions for 4.2 times.",
+     "also": [
+      "fsa"
+     ]
     },
     "priceRange": {
      "value": [
@@ -795,6 +804,12 @@
      "label": "OQEP offer price and demand announcement",
      "date": "2024-10-17",
      "url": "https://oqep.om/files/Price_and_Demand_EN.pdf"
+    },
+    "fsa": {
+     "label": "FSA announcement of the allocation",
+     "date": "2024-10-17",
+     "url": "https://fsa.gov.om/Home/News/10669",
+     "web": true
     }
    },
    "facts": {
@@ -862,11 +877,14 @@
      "note": "Rounded by the company, after the 10% discount for Omani individuals. Before the discount it was OMR 780,000,000, the offer price × shares offered."
     },
     "subscription": {
-     "value": 2.7,
+     "value": 2.4,
      "basis": "Reported",
-     "doc": "results",
+     "doc": "fsa",
      "page": 1,
-     "note": "The company states about 2.7 times, including anchor investors, on demand of about OMR 2,100,000,000. The 2024 annual report of its parent, OQ, states 2.4 times (PDF page 14)."
+     "also": [
+      "results"
+     ],
+     "note": "Total demand was OMR 1,814,311,661. Small individual investors asked for 1.269 times the shares set aside for them, large individual investors for 3.067 times and institutions for 3.36 times; anchor investors took exactly their share. The company's own announcement states about 2.7 times, on demand of about OMR 2,100,000,000."
     },
     "priceRange": {
      "value": [
@@ -1394,6 +1412,12 @@
      "label": "Offer price and subscription results",
      "date": "2023-10-15",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/scan.pdf"
+    },
+    "fsa": {
+     "label": "Regulator's announcement of the allocation",
+     "date": "2023-10-12",
+     "url": "https://fsa.gov.om/Home/News/9598",
+     "web": true
     }
    },
    "facts": {
@@ -1470,7 +1494,11 @@
      "value": 13.7,
      "basis": "Reported",
      "doc": "pricing",
-     "page": 2
+     "page": 2,
+     "also": [
+      "fsa"
+     ],
+     "note": "The regulator states about 14 times: individual investors asked for 6.1 times the shares set aside for them, and institutions for 28.9 times."
     },
     "priceRange": {
      "value": [
