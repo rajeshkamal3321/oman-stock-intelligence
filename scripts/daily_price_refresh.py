@@ -34,6 +34,7 @@ import corporate_actions  # noqa: E402
 import ipo_tracker  # noqa: E402
 import market_home  # noqa: E402
 import quarterly  # noqa: E402
+import payout_ratio
 import return_on_equity  # noqa: E402
 import statement_corrections  # noqa: E402
 import sync_all_msx as s  # noqa: E402
@@ -366,6 +367,7 @@ def run_publish_checks(idx):
     if old:
         print("REMINDER: newest audited year ended over 16 months ago, look for a newer filing:", ", ".join(sorted(old)))
     fails += return_on_equity.check(return_on_equity.load_store(), details)
+    fails += payout_ratio.check(return_on_equity.load_store(), details, actions.get("noteShares"))
     claims_store = load_claims()
     for tk, d in details.items():
         fails += [(tk, "enterprise value", x) for x in check_senior_claims(d, claims_store, details.get(claims_store["preference"].get(tk)))]
@@ -459,6 +461,7 @@ def refresh(local=False):
         statement_corrections.apply(d, fixes)
         corporate_actions.apply(d, store)
         return_on_equity.apply(d, roe_store)
+        payout_ratio.apply(d, roe_store, store.get("noteShares"))
         statement_corrections.update_cards(d, fixes)
         sc = entry.setdefault("screener", {})
         statement_corrections.update_screener(sc, d)

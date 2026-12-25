@@ -11005,5 +11005,25 @@
   "LIVA": {
    "FY2024": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 145,434 paid, but the statement of changes in equity lists it under other changes, not as a dividend to shareholders."
   }
+ },
+ "noteShares": {
+  "AMAN": {
+   "FY2023": {
+    "shares": 200000000,
+    "line": "Weighted average number of units outstanding during the year",
+    "pdf": "6_AMAN_Notes_11032024_22.pdf",
+    "page": 7,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMAN_2023_Yearly%20%28Audited%29_e.zip",
+    "why": "The filing prints 0.009, cut off after three decimals"
+   },
+   "FY2025": {
+    "shares": 200000000,
+    "line": "Weighted average number of units during the year",
+    "pdf": "6_AMAN_Notes_19052026_5.pdf",
+    "page": 6,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMAN_2025_Yearly%20%28Audited%29_e.zip",
+    "why": "The filing prints 0.002, rounded up"
+   }
+  }
  }
 }

@@ -2808,6 +2808,11 @@
       if (k === "roe") {
         const s = (row.sources || {})[periodKey] || {};
         if (s.roe) calc = roeCalculation(s, fCur, formattedResult);
+      } else if (k === "payout") {
+        // Figures stored by scripts/payout_ratio.py, never recalculated here
+        const x = ((row.sources || {})[periodKey] || {}).payout;
+        const per = v => `${cCode} ${(v * rate).toFixed(6).replace(/(\.\d{3}\d*?)0+$/, "$1")}`;
+        if (x) calc = `${per(x.dps)} ÷ ${per(x.eps)}${x.exact ? " (before rounding)" : ""} × 100 = ${formattedResult}`;
       } else if (k === "grossProfit") {
         const rev = getStmtVal("revenue", periodKey), cos = getStmtVal("costOfSales", periodKey);
         formula = "Revenue − Cost of Sales";
@@ -2891,7 +2896,6 @@
           ldr: ["Net Loans & Financing ÷ Customer Deposits × 100", "loans", "deposits", "pct"],
           loansToAssets: ["Net Loans & Financing ÷ Total Assets × 100", "loans", "assets", "pct"],
           eqToAssets: ["Total Equity ÷ Total Assets × 100", () => getStmtVal("totalEquity", periodKey) ?? getStmtVal("equity", periodKey), "assets", "pct"],
-          payout: ["Cash Dividends Paid / Declared ÷ Net Profit × 100", () => { const dp = getStmtVal("divPaid", periodKey); return dp != null ? Math.abs(dp) : null; }, "netProfit", "pct"],
         };
         const spec = ratioMap[k];
         if (spec) {
@@ -3433,7 +3437,7 @@
         if (derived.calc) {
           detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Calculation (${cCode})</div><div class="font-mono text-emerald-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(derived.calc)}</div></div>`);
         }
-        const notes = rowKey === "roe" ? roeNotes(src) : [];
+        const notes = ["roe", "payout"].includes(rowKey) ? roeNotes(src) : [];
         if (notes.length) detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Read from the filing</div><div class="font-mono text-slate-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2 break-words">${notes.map(escapeHtml).join("<br>")}</div></div>`);
       } else {
         const exactVal = (row.fmt === "currency" && rawVal != null)
@@ -3907,7 +3911,7 @@
       canvas.classList.toggle("invisible", !years.length);
       emptyEl.classList.toggle("hidden", Boolean(years.length));
       emptyEl.textContent = `No approved cash dividends in the MSX dividends registry for ${company.ticker} since 2021.`;
-      document.getElementById("div-chart-note").textContent = `Approved cash dividends per share by financial year (${currCode()}), adjusted for later changes in the share count. Payout ratio = dividends ÷ net profit.`;
+      document.getElementById("div-chart-note").textContent = `Approved cash dividends per share by financial year (${currCode()}), adjusted for later changes in the share count. Payout ratio = dividend per share ÷ basic earnings per share.`;
       if (!years.length || typeof Chart === "undefined") return;
       const palette = getChartPalette();
       const mono = "'JetBrains Mono', Consolas, monospace";

@@ -444,6 +444,26 @@ for (const c of indexJson.companies) {
   const shown = card.value === "N/A" ? null : parseFloat(card.value);
   if (shown !== (row.values[annual] ?? null) || shown !== (c.screener.roePct ?? null)) bad(`differs between the card (${card.value}), the ratio table (${row.values[annual]}) and the screener (${c.screener.roePct})`);
 }
+// Dividend payout ratio: dividend per share over EPS, both as shown on the page, and the same in the dividend chart
+let payoutCount = 0;
+for (const c of indexJson.companies) {
+  const d = details[c.ticker], row = (d.statements?.keyStats || []).find((r) => r.key === "payout");
+  if (!row) continue;
+  const bad = (why) => { throw new Error(`Publish check failed: ${c.ticker} payout ratio ${why}.`); };
+  const line = (key, p) => (d.statements.incomeStatement.find((r) => r.key === key)?.values || {})[p];
+  for (const { key: p } of d.statements.periods) {
+    const v = row.values[p], src = row.sources?.[p] || {}, x = src.payout;
+    if (v == null) { if (!src.f) bad(`${p} is N/A without a reason`); continue; }
+    if (!x || Math.abs((x.dps / x.eps) * 100 - v) > 0.0501) bad(`${p} is ${v} but its figures do not give that`);
+    if (Math.abs(x.dps - line("dps", p)) > 6e-5) bad(`${p} uses a dividend that the page does not show`);
+    // The unrounded EPS may differ from the printed one by rounding only
+    if (Math.abs(x.eps - line("eps", p)) > (x.exact ? (src.note ? 0.001 : 0.005) : 1e-6)) bad(`${p} uses an EPS that the page does not show`);
+    payoutCount += 1;
+  }
+  for (const y of d.dividendHistory || []) if ((y.payout ?? null) !== (row.values[y.fy] ?? null)) bad(`${y.fy} differs between the dividend chart and the ratio table`);
+}
+if (payoutCount < 200) throw new Error(`Publish check failed: only ${payoutCount} payout ratios were found.`);
+
 if (roeCount < 440) throw new Error(`Publish check failed: only ${roeCount} Return on Equity figures were found.`);
 
 if (adjustedCount < 80) throw new Error(`Publish check failed: only ${adjustedCount} adjusted figures were found.`);

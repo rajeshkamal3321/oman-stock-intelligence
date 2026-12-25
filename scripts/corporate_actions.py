@@ -104,16 +104,15 @@ def dividends_by_year(actions):
 
 
 def dividend_history(d, actions):
-    """Approved cash dividends by financial year, newest first, with each payment filed and adjusted."""
+    """Approved cash dividends by financial year, newest first, with each payment filed and adjusted. payout_ratio.py fills the payout."""
     steps, years = share_steps(actions), {}
-    payout = ((row(d, "keyStats", "payout") or {}).get("values")) or {}
     for a in actions or []:
         if a["type"] != "cash" or a.get("status") not in DONE or not a.get("fy"):
             continue
         f, _ = factor_since(steps, a["recordDate"], include_day=True) if a.get("recordDate") else (1.0, [])
         years.setdefault(a["fy"], []).append({"id": a["id"], "kind": a.get("kind") or "Not stated", "filed": a["cash"], "adjusted": round(a["cash"] / f, 5)})
     totals = dividends_by_year(actions)
-    return [{"fy": y, **totals[y], "payout": payout.get(y), "parts": years[y]} for y in sorted(years, reverse=True) if y >= "FY2021"]  # FY2020 payments before 2021 are not on record
+    return [{"fy": y, **totals[y], "payout": None, "parts": years[y]} for y in sorted(years, reverse=True) if y >= "FY2021"]  # FY2020 payments before 2021 are not on record
 
 
 SHARE_ACTIONS = ("bonus", "split", "rights", "conversion", "reduction", "merger", "issue")
@@ -245,8 +244,6 @@ def apply(d, store):
 
     dps, paid = row(d, "incomeStatement", "dps"), row(d, "cashFlow", "divPaid")
     st = d.get("statements") or {}
-    np_row, payout = row(d, "incomeStatement", "netProfit"), row(d, "keyStats", "payout")
-    shares = float(d.get("sharesOutRaw") or 0)
     table = {t.get("period"): t for t in (d.get("financials") or {}).get("tableRows") or []}
     for p in [x["key"] for x in st.get("periods") or []]:
         v, src = dividend_for_period(d, p, actions, ((paid or {}).get("values") or {}).get(p), (store.get("cashFlowDividends") or {}).get(tk) or ())
@@ -256,9 +253,6 @@ def apply(d, store):
             dps["sources"][p] = src or {"t": "none", "f": ((store.get("dividendNotes") or {}).get(tk) or {}).get(p) or "No dividend for this year in the MSX dividends registry"}
         if p in table:
             table[p]["dps"] = v
-        if payout and p != "Q26_CUR":
-            np_v = ((np_row or {}).get("values") or {}).get(p)
-            payout["values"][p] = round(v * shares / np_v * 100, 1) if v and np_v and np_v > 0 and shares else None
     years = [x["key"] for x in st.get("periods") or [] if not x.get("isYtd")]
     fy = years[-1] if years else None
     for flag in ((store.get("unverified") or {}).get(tk) or []):
@@ -383,7 +377,7 @@ def check(store, details):
         acts = store["companies"].get(tk) or []
         if (d.get("corporateActions") or []) != acts:
             bad("the company page's actions differ from data/corporate_actions.json")
-        if (d.get("dividendHistory") or []) != dividend_history(d, acts):
+        if [{**y, "payout": None} for y in d.get("dividendHistory") or []] != dividend_history(d, acts):  # payout_ratio.check covers the payout
             bad("the dividend history differs from the approved dividends")
         for msg in eps_problems(d, (store.get("epsCorrections") or {}).get(tk)):
             bad(msg)
