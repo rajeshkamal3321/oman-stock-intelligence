@@ -30,6 +30,7 @@ sys.path.insert(0, SCRIPTS_DIR)
 import corporate_actions  # noqa: E402
 import ipo_tracker  # noqa: E402
 import market_home  # noqa: E402
+import quarterly  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
     calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures,
@@ -325,6 +326,7 @@ def run_publish_checks(idx):
         fails += check_sector_figures(json.load(f), details)
     actions = corporate_actions.load_store()
     fails += corporate_actions.check(actions, details)
+    fails += quarterly.check_all(details)
     fails += market_home.check(market_home.load(), idx["companies"], details)
     fails += ipo_tracker.check(ipo_tracker.load(ipo_tracker.IPO_PATH), ipo_tracker.load(ipo_tracker.INDEX_PATH), actions, details)
     if fails:

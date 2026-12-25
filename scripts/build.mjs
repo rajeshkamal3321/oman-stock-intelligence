@@ -24,7 +24,8 @@ function copyRecursive(src, dest) {
         entry === "shareholder_translations.json" ||
         entry === "historical_ocr_backfill.json" ||
         entry === "debt_profiles.json" ||
-        entry === "earnings_transcripts.json"
+        entry === "earnings_transcripts.json" ||
+        entry === "quarterly_notes.json"
       ) continue;
       copyRecursive(path.join(src, entry), path.join(dest, entry));
     }
@@ -329,6 +330,56 @@ for (const c of indexJson.companies) {
   }
 }
 if (adjustedCount < 80) throw new Error(`Publish check failed: only ${adjustedCount} adjusted figures were found.`);
+
+// Quarterly results: rebuilt here from the figures shown as sources, and tied to the company page's full years
+const quarterlyDir = path.join(dataDir, "quarterly");
+const quarterlyList = JSON.parse(fs.readFileSync(path.join(dataDir, "quarterly_list.json"), "utf-8"));
+if (JSON.stringify(fs.readdirSync(quarterlyDir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort()) !== JSON.stringify(quarterlyList)) throw new Error("Publish check failed: quarterly_list.json does not match data/quarterly.");
+for (const tk of quarterlyList) {
+  const s = JSON.parse(fs.readFileSync(path.join(quarterlyDir, `${tk}.json`), "utf-8"));
+  const bad = (why) => { throw new Error(`Publish check failed: ${tk} quarterly results: ${why}.`); };
+  const tol = 2 * Math.max(...Object.values(s.files).map((f) => f.unit));
+  const near = (a, b, t = tol) => Math.abs(a - b) <= t;
+  if (s.quarters.length !== 8) bad("eight quarters are expected");
+  const changed = (metric, filing) => s.changes.filter((c) => c.metrics.includes(metric)).map((c) => { const n = (k) => Number(k.slice(0, 4)) * 4 + ["Q1", "Q2", "Q3", "FY"].indexOf(k.slice(5)); return n(filing) >= n(c.from); }).join();
+  const filedPart = (metric, p) => {
+    if (!s.files[p.filing]?.url.startsWith("https://www.msx.om/MSMDOCS/FinancialReports/") || !p.line || !p.page) bad(`${metric} ${p.period} has no filing, line or page`);
+    if (!Object.values(s.filed[metric][p.period]).some((x) => x.filing === p.filing && x.v === p.v)) bad(`${metric} ${p.period} differs from the filed figure`);
+  };
+  const value = (metric, q, x) => {
+    x.parts.forEach((p) => filedPart(metric, p));
+    if (x.parts.length === 1) { if (x.basis !== "Reported" || x.parts[0].period !== q || x.v !== x.parts[0].v) bad(`${metric} ${q} is not the reported quarter`); return; }
+    const want = { Q2: ["H1", "Q1"], Q3: ["9M", "H1"], Q4: ["FY", "9M"] }[q.slice(5)].map((e) => `${q.slice(0, 4)}-${e}`);
+    if (x.basis !== "Calculated" || x.parts.map((p) => p.period).join() !== want.join() || !near(x.v, x.parts[0].v - x.parts[1].v, 0.01)) bad(`${metric} ${q} is not ${want.join(" - ")}`);
+    if (changed(metric, x.parts[0].filing) !== changed(metric, x.parts[1].filing)) bad(`${metric} ${q} subtracts figures from before and after an accounting change`);
+  };
+  for (const [metric, row] of Object.entries(s.rows)) {
+    for (const q of s.quarters) {
+      const x = row[q];
+      if (x.v == null) { if (!x.reason) bad(`${metric} ${q} is N/A without a reason`); continue; }
+      if (metric === "eps") { if (!near(x.v, (s.rows.attributable[q].v - x.bondInterest) / x.shares, 6e-6)) bad(`EPS ${q} is wrong`); continue; }
+      if (metric.endsWith("Margin")) { if (!near(x.v, (s.rows[metric === "netMargin" ? "netProfit" : "ebitda"][q].v / s.rows.revenue[q].v) * 100, 0.051)) bad(`${metric} ${q} is wrong`); continue; }
+      if (metric === "ebitda") { value("opProfit", q, x.parts[0]); value("da", q, x.parts[1]); if (!near(x.v, x.parts[0].v + x.parts[1].v, 0.01)) bad(`EBITDA ${q} is wrong`); }
+      else value(metric, q, x);
+      for (const g of ["qoq", "yoy"]) {
+        if (!x[g]) continue;
+        if (x[g].pct == null ? !x[g].reason : !near(x[g].pct, (x.v / x[g].base - 1) * 100, 0.051)) bad(`${metric} ${q} change is wrong or has no reason`);
+      }
+    }
+  }
+  // Each complete year equals the full year on the company page, or the stated gap
+  const st = details[tk].statements;
+  for (const [metric, keys] of [["revenue", ["revenue", "opInc"]], ["netProfit", ["netProfit"]]]) {
+    const line = st.incomeStatement.find((r) => keys.includes(r.key));
+    for (const p of st.periods.filter((x) => x.label.startsWith("FY"))) {
+      const qs = [1, 2, 3, 4].map((n) => s.rows[metric][`${p.label.slice(2)}-Q${n}`]);
+      if (qs.some((x) => !x || x.v == null)) continue;
+      const diff = qs.reduce((t, x) => t + x.v, 0) - line.values[p.key];
+      const gap = s.gaps.find((g) => g.metric === metric && g.period === `${p.label.slice(2)}-FY`);
+      if (!near(diff, 0) && !(gap?.reason && near(diff, gap.diff))) bad(`${metric}: four quarters differ from ${p.label} on the company page by ${Math.round(diff)}`);
+    }
+  }
+}
 
 // Market home page: every figure is recalculated here from the company pages. A delayed version only has to say so
 const market = JSON.parse(fs.readFileSync(path.join(dataDir, "market.json"), "utf-8"));

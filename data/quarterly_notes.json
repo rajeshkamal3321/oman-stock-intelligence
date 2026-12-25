@@ -1,0 +1,413 @@
+{
+ "BKMB": {
+  "changes": [],
+  "gaps": [],
+  "shares": {
+   "2024-Q4": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. Interest = year OMR 23,621,000 - nine months OMR 11,539,000",
+    "filing": "2024-FY",
+    "page": 46,
+    "bondInterest": 12082000
+   },
+   "2025-Q1": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2025-Q1",
+    "page": 17,
+    "bondInterest": 0
+   },
+   "2025-Q2": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid",
+    "filing": "2025-Q2",
+    "page": 17,
+    "bondInterest": 11929000
+   },
+   "2025-Q3": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid: the half-year and nine-month totals are the same, although the filing's three-month column repeats the half-year amount",
+    "filing": "2025-Q3",
+    "page": 19,
+    "bondInterest": 0
+   },
+   "2025-Q4": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. Interest = year OMR 24,011,000 - nine months OMR 11,929,000",
+    "filing": "2025-FY",
+    "page": 46,
+    "bondInterest": 12082000
+   },
+   "2026-Q1": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid in this quarter",
+    "filing": "2026-Q1",
+    "page": 17,
+    "bondInterest": 0
+   },
+   "2026-Q2": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid",
+    "filing": "2026-Q2",
+    "page": 19,
+    "bondInterest": 11929000
+   },
+   "2026-Q3": {
+    "value": 7506397000,
+    "basis": "Weighted average shares; interest on perpetual Tier 1 bonds is deducted when paid. None was paid: the half-year and nine-month totals are the same, although the filing's three-month column repeats the half-year amount",
+    "filing": "2026-Q3",
+    "page": 19,
+    "bondInterest": 0
+   }
+  }
+ },
+ "OTEL": {
+  "changes": [
+   {
+    "from": "2025-FY",
+    "metrics": [
+     "revenue",
+     "opProfit",
+     "da",
+     "netProfit",
+     "attributable",
+     "cfo"
+    ],
+    "title": "Hyperinflation accounting for Sudan",
+    "reason": "Omantel applied hyperinflation accounting (IAS 29) to its Sudan operations in its 2025 full-year results. The quarters of 2025 were restated a year later; those of 2024 were not",
+    "evidence": "2026-Q3",
+    "page": 29
+   }
+  ],
+  "gaps": [],
+  "shares": {
+   "2024-Q4": {
+    "value": null,
+    "reason": "The 2024 filing gives only the yearly average share count, which includes treasury shares"
+   },
+   "2025-Q1": {
+    "value": 750000000,
+    "basis": "Weighted average shares, as restated in the Q1 2026 filing",
+    "filing": "2026-Q1",
+    "page": 20
+   },
+   "2025-Q2": {
+    "value": 750000000,
+    "basis": "Weighted average shares",
+    "filing": "2025-Q2",
+    "page": 13
+   },
+   "2025-Q3": {
+    "value": 750000000,
+    "basis": "Weighted average shares",
+    "filing": "2025-Q3",
+    "page": 14
+   },
+   "2025-Q4": {
+    "value": null,
+    "reason": "The 2025 filing gives only the yearly average share count, which includes treasury shares"
+   },
+   "2026-Q1": {
+    "value": 750000000,
+    "basis": "Weighted average shares",
+    "filing": "2026-Q1",
+    "page": 20
+   },
+   "2026-Q2": {
+    "value": 750000000,
+    "basis": "Weighted average shares of the half year, equal to all shares in issue",
+    "filing": "2026-Q2",
+    "page": 20
+   },
+   "2026-Q3": {
+    "value": 750000000,
+    "basis": "Weighted average shares of the nine months, equal to all shares in issue",
+    "filing": "2026-Q3",
+    "page": 20
+   }
+  }
+ },
+ "OQEP": {
+  "changes": [
+   {
+    "from": "2025-FY",
+    "metrics": [
+     "revenue",
+     "opProfit"
+    ],
+    "title": "Income tax shown inside revenue",
+    "reason": "From its 2025 full-year results, OQEP counts the income tax that the government pays on its behalf in both revenue and tax expense. Net profit is unchanged. The quarters of 2025 were restated a year later; those of 2024 were not",
+    "evidence": "2026-Q3",
+    "page": 4
+   }
+  ],
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": 2553000,
+    "reason": "The restated Q1 and Q2 2025 add up to OMR 2,553,000 more than the restated half year. Net profit is not affected"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-H1",
+    "diff": 2552000,
+    "reason": "The restated Q1 and Q2 2025 add up to OMR 2,553,000 more than the restated half year. Net profit is not affected"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": 2553000,
+    "reason": "The restated Q1 and Q2 2025 add up to OMR 2,553,000 more than the restated half year. Net profit is not affected"
+   },
+   {
+    "metric": "revenue",
+    "period": "2024-9M",
+    "diff": 685000,
+    "reason": "The 2025 filings repeat the half year and nine months of 2024 on slightly different bases. These quarters are not on the page"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2024-9M",
+    "diff": -1785000,
+    "reason": "The 2025 filings repeat the half year and nine months of 2024 on slightly different bases. These quarters are not on the page"
+   },
+   {
+    "metric": "da",
+    "period": "2024-9M",
+    "diff": -2621000,
+    "reason": "The 2025 filings repeat the half year and nine months of 2024 on slightly different bases. These quarters are not on the page"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2024-9M",
+    "diff": 1565000,
+    "reason": "The 2025 filings repeat the half year and nine months of 2024 on slightly different bases. These quarters are not on the page"
+   },
+   {
+    "metric": "attributable",
+    "period": "2024-9M",
+    "diff": 1565000,
+    "reason": "The 2025 filings repeat the half year and nine months of 2024 on slightly different bases. These quarters are not on the page"
+   }
+  ],
+  "shares": {
+   "2024-Q4": {
+    "value": 8000000000,
+    "basis": "Weighted average shares: the same for the nine months and the full year",
+    "filing": "2024-FY",
+    "page": 81
+   },
+   "2025-Q1": {
+    "value": 8000000000,
+    "basis": "Weighted average shares",
+    "filing": "2026-Q1",
+    "page": 41
+   },
+   "2025-Q2": {
+    "value": 8000000000,
+    "basis": "Weighted average shares",
+    "filing": "2025-Q2",
+    "page": 72
+   },
+   "2025-Q3": {
+    "value": 7996516000,
+    "basis": "Weighted average shares, as restated in the Q3 2026 filing",
+    "filing": "2026-Q3",
+    "page": 17
+   },
+   "2025-Q4": {
+    "value": null,
+    "reason": "The 2025 filing gives only the yearly average share count, which includes treasury shares"
+   },
+   "2026-Q1": {
+    "value": 7970092000,
+    "basis": "Weighted average shares",
+    "filing": "2026-Q1",
+    "page": 41
+   },
+   "2026-Q2": {
+    "value": 7968981000,
+    "basis": "Weighted average shares of the half year; the filing gives no separate average for the quarter",
+    "filing": "2026-Q2",
+    "page": 63
+   },
+   "2026-Q3": {
+    "value": 7968229000,
+    "basis": "Weighted average shares",
+    "filing": "2026-Q3",
+    "page": 17
+   }
+  }
+ },
+ "OCAI": {
+  "changes": [],
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-H1",
+    "diff": -750172,
+    "reason": "Q1 and Q2 2025 as filed add up to OMR 750,172 less than the filed half year. Cost of sales differs by the same amount, so profit is not affected"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": -750172,
+    "reason": "The four quarters are OMR 750,172 below the filed year, because Q1 and Q2 do not add up to the filed half year. Profit is not affected"
+   }
+  ],
+  "shares": {
+   "2024-Q4": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2024-FY",
+    "page": 1
+   },
+   "2025-Q1": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2025-Q1",
+    "page": 1
+   },
+   "2025-Q2": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2025-Q2",
+    "page": 1
+   },
+   "2025-Q3": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2025-Q3",
+    "page": 1
+   },
+   "2025-Q4": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2025-FY",
+    "page": 1
+   },
+   "2026-Q1": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2026-Q1",
+    "page": 1
+   },
+   "2026-Q2": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2026-Q2",
+    "page": 1
+   },
+   "2026-Q3": {
+    "value": 89700000,
+    "basis": "Issued capital of OMR 8,970,000 ÷ face value of OMR 0.100; unchanged in every filing since 2024",
+    "filing": "2026-Q3",
+    "page": 1
+   }
+  }
+ },
+ "VOES": {
+  "changes": [],
+  "gaps": [
+   {
+    "metric": "revenue",
+    "period": "2025-9M",
+    "diff": -561,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   },
+   {
+    "metric": "opProfit",
+    "period": "2025-9M",
+    "diff": -11328,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   },
+   {
+    "metric": "da",
+    "period": "2025-9M",
+    "diff": -79180,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-9M",
+    "diff": -6141,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-9M",
+    "diff": -6140,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   },
+   {
+    "metric": "revenue",
+    "period": "2025-FY",
+    "diff": -561,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   },
+   {
+    "metric": "netProfit",
+    "period": "2025-FY",
+    "diff": -6143,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   },
+   {
+    "metric": "attributable",
+    "period": "2025-FY",
+    "diff": -6142,
+    "reason": "The filed Q3 2025 column does not add up to the filed nine months. The figures are shown as filed"
+   }
+  ],
+  "shares": {
+   "2024-Q4": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   },
+   "2025-Q1": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   },
+   "2025-Q2": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   },
+   "2025-Q3": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   },
+   "2025-Q4": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   },
+   "2026-Q1": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   },
+   "2026-Q2": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   },
+   "2026-Q3": {
+    "value": 1000000000,
+    "basis": "Shares in issue after the bonus shares of 2025 and 2026 and the 10-for-1 split of June 2026, applied to every quarter",
+    "filing": "2026-Q3",
+    "page": 5
+   }
+  }
+ }
+}

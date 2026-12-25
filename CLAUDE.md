@@ -11,7 +11,7 @@ Features:
 - Landing page with company search and the **market home page** (MSX 30, movers, most traded, 52-week highs and lows, sectors, latest disclosures), and full-page **Screener**
 - **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button in the Financials tab
 - **IPO Tracker** (`?view=ipos`): offer terms and returns against the offer price for MSX offers listed since January 2022, next to the MSX 30
-- Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
+- Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Quarterly for the companies in `data/quarterly_list.json`, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
 - Source inspection modal for financial cells & Overview KPI cards (links to period-specific `msx.om` filings; raw XBRL vs. calculated formula breakdowns)
 - Light & Dark mode, 1-page PDF export, CSV/JSON exports (all carrying the short disclaimer), About & Full Disclaimer modal, and `Report an error` mailto link
 
@@ -27,6 +27,7 @@ Features:
 │   ├── build.mjs                     # Static bundle builder -> dist/ + strict publish checks
 │   ├── shared_calc.py                # Shared formulas: calendar returns, bank cost-to-income, and their checks
 │   ├── corporate_actions.py          # Splits, bonus shares and dividends: the only place figures are adjusted
+│   ├── quarterly.py                  # Standalone quarters from the filings: the only place they are calculated (run by hand, Mac only)
 │   ├── market_home.py                # Builds data/market.json for the home page during the daily refresh
 │   ├── ipo_tracker.py                # IPO returns and their checks: the only place they are calculated
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
@@ -42,6 +43,8 @@ Features:
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
+│   ├── quarterly/<TICKER>.json       # Quarterly results and the filed figures behind them (built, never edited by hand)
+│   ├── quarterly_notes.json          # Accounting changes, share counts and mismatches in the filings (entered by hand)
 │   ├── market.json                   # Home page figures of the last session (built, never edited by hand)
 │   ├── ipos.json                     # IPO offer terms (entered by hand), closes used and results
 │   ├── indices.json                  # Official MSX 30 and total return closes since December 2021
@@ -95,6 +98,14 @@ A full sync does not touch them. **Add a new offer by hand from its prospectus a
 - Returns start from the price individual investors paid (`retailPrice`). Offer price, closes and dividends are adjusted for later splits and bonus shares. Dividends are added, not reinvested.
 - `undatedDividends`: dividends without an ex-date, and between which dates a return including dividends is N/A.
 - `indices.json`: `MSX30` and `MSXTR` (`dates`, `values`) from `msx.om/performance-chart-data.aspx?i=`. The index starts from its last close before the listing day.
+
+### `data/quarterly/<TICKER>.json` and `data/quarterly_notes.json`
+Built by `python3 scripts/quarterly.py <TICKER> ...` from the MSX filings. **Run it by hand after each results season**: delete the current year's `.msx_cache/quarterly/<TICKER>_<YEAR>.json` first, and add the new quarter's share count to `quarterly_notes.json`. The daily refresh only checks the files.
+- `files` (filing name, link, unit), `filed.<metric>.<period>` with `first` (as first filed) and `later` (the comparative a year later), `quarters` (last eight), `rows`, `years`, `changes`, `gaps`. Periods are `2025-Q2` (three months), `2025-H1`, `2025-9M`, `2025-FY`.
+- Q1 to Q3 income figures are Reported; Q4 = full year − nine months; Q2 to Q4 cash flow is subtracted. The restated figure is shown when there is one.
+- **Never mix accounting bases.** `changes` lists the first filing on a new basis, the lines it affects and the note that says so. A subtraction or growth rate across it is `N/A`. A nine-month figure restated without a listed change makes Q4 `N/A`.
+- `shares`: weighted average shares and any interest on perpetual bonds, per quarter, with filing and page, or a `reason` for `N/A`.
+- `gaps`: filed quarters that do not add up, each with the exact difference and a reason. Any other difference fails the check.
 
 ### `data/market.json`
 Built by `market_home.refresh` at the end of the daily refresh. The page only displays it.
@@ -163,6 +174,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 15. **Comparison:** every compared figure equals the company page and the screener and has a period; every gap has a reason.
 16. **IPO tracker:** every term has a dated msx.om document and page, a formula or a reason; offer price × shares equals the amount raised (by investor group when prices differ); sellers and groups add up to the shares offered; returns follow from the stored closes; the latest close equals the company page; index closes are in order.
 17. **Market home page:** every mover, high, low and sector equals the company pages, no larger mover is missing, the MSX 30 is for the same date and its level, change and percentage agree, and there are 10 dated disclosures. A delayed version is only checked for its reason.
+18. **Quarterly results:** every quarter is rebuilt from the filed figures; no subtraction crosses an accounting change; four quarters equal the audited year on the company page, or a gap with its exact amount and reason; every `N/A` has a reason; the share count is within 2% of the company page.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -183,6 +195,8 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Preference shares (`securityType: "preference"`):** `GECP`, `AJSP`, `OOMP`, `SOMP`. **Liquidation (`securityType: "liquidation"`):** `ABHS`, `ABMI`, `HECI`, `KPCS`, `OMCI`, `OSCI`.
 - **`AJSS`, `GECS`, `OMVS` book value:** `totalEquity` includes preference shares (`AJSS`/`GECS`) or perpetual Tier-1 securities (`OMVS`, `OMR 110.72M`). Displayed BVPS uses ordinary-shareholder equity (`0.196`, `0.095`, `0.225`).
 - **`OQGN` CapEx:** property purchases plus "Purchase of other long-term assets" (`FY2025` `OMR 109.42M`), never net investing cash flow. The filed lines are in `capexParts` in `generate_data.py`.
+- **Quarterly restatements:** from their FY2025 results `OTEL` applies hyperinflation accounting to Sudan and `OQEP` counts income tax paid by the government in revenue. Their first-filed nine months of 2025 must never be subtracted from FY2025 (it would double `OQEP`'s Q4 revenue). `OTEL` Q4 2024 uses the original pair, labelled "Before restatement".
+- **`BKMB` quarterly EPS** deducts perpetual bond interest when it is paid (Q2 and Q4). Its Q3 filings repeat the half-year interest in the three-month column.
 - **Contract expiries:** `SUWP`, `BATP` (31 Mar 2043) and `PHPC` (31 Mar 2044) use the contracts signed in April 2026, not the older dates in their FY2025 reports. `BWPC` is `N/A`: its filings give the term but no start or end date.
 - **`OQIC`:** Corrupt `Q26_CUR.nav` (held P/B `0.76`) cleared to `null`; uses FY2025 BVPS (`0.2525`).
 - **`FINC` / `SHPS`:** `Q26_CUR.nav` corrected from attributable equity / shares (`0.084` / `0.298`). Never hardcode `SHPS` `0.298` — read from `statements.balanceSheet` `nav`.
@@ -205,6 +219,8 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Unexplained capital changes:** `DIDI` (2026), `OMRF` (2023, 2024), `AOFS` (2023, 2024), `DICS` (2023 to 2025) and `AMII` (2023) have no matching msx.om notice. The company page says so.
 - **Corporate action dates:** MSX does not publish payment dates, so `Paid` means the year's cash flow statement shows the same total. Not every dividend has a matching notice (coverage is weakest for 2021 to 2023).
 - **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.
+- **Filed EPS that looks wrong on the company page** (not changed, for the owner to decide): `OTEL` 9M 2026 shows `0.001` (another line of the same filing says `0.113`), and `VOES` FY2025 shows `0.0143`, from a filing table that divides total group profit; the audited note's `0.130` would be about `0.0122`.
+- **Quarterly results cover five companies** (`BKMB`, `OTEL`, `OQEP`, `OCAI`, `VOES`). Q4 EPS is `N/A` for `OTEL` and for `OQEP` 2025 because only yearly average share counts are filed. A new bonus issue or split needs new share counts in `quarterly_notes.json`. Only calendar financial years are supported so far.
 - **No market index line on company charts:** the old "MSX 30" line was home-made and has been removed. Official closes are now in `data/indices.json`. MSX can add a day late, so an index return may end a day before the share price.
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
 - **`OFCI` P/B** (7.00x) uses FY2025 book value (`0.003`); its 9M 2026 book value is negative (`-0.005`). Not changed; for the owner to decide.
