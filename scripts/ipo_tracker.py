@@ -16,6 +16,9 @@ from corporate_actions import DONE, factor_since, share_steps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IPO_PATH = os.path.join(ROOT, "data", "ipos.json")
 INDEX_PATH = os.path.join(ROOT, "data", "indices.json")
+MSX_DOCS = "https://www.msx.om/MSM"
+# The regulator and the companies' own sites, for the subscription level and a stated amount raised only.
+RESULT_DOCS = ("https://fsa.gov.om/", "https://oqep.om/files/", "https://assets.oq.com/-/media/oq/files/")
 INDEX_URL = "https://www.msx.om/performance-chart-data.aspx?i="
 INDICES = ("MSX30", "MSXTR")  # price index, total return index
 HORIZONS = (("first", 0), ("1m", 1), ("6m", 6), ("1y", 12), ("latest", None))
@@ -173,9 +176,11 @@ def check(store, indices, action_store, details):
     for ipo in store["ipos"]:
         bad = lambda why: fails.append((ipo["ticker"], "ipo", why))
         facts, docs = ipo["facts"], ipo["docs"]
-        for d in docs.values():
-            if not d["url"].startswith("https://www.msx.om/MSM") or not d.get("date"):
-                bad(f"{d['label']} is not a dated msx.om document")
+        for name, d in docs.items():
+            if not d["url"].startswith((MSX_DOCS, *RESULT_DOCS)) or not d.get("date"):
+                bad(f"{d['label']} is not a dated document from an approved source")
+            elif not d["url"].startswith(MSX_DOCS) and any(f.get("doc") == name for k, f in facts.items() if k not in ("subscription", "amountRaised")):
+                bad(f"{d['label']} may only be the source of the subscription level or amount raised")
         for k in FACTS:
             f = facts.get(k)
             if not f or (f.get("value") is None and not f.get("reason")):
@@ -197,9 +202,16 @@ def check(store, indices, action_store, details):
         groups = ipo.get("tranches") or []
         if groups and sum(g["shares"] for g in groups) != v("sharesOffered"):
             bad("investor groups do not add up to the shares offered")
-        if v("retailPrice") != v("offerPrice") and not groups and v("amountRaised") is not None:
+        gross = facts["amountRaised"].get("gross")
+        if gross is not None:
+            # The seller states the total after a discount, but not the split between investor groups.
+            if facts["amountRaised"].get("basis") != "Reported" or groups or abs(gross - v("offerPrice") * v("sharesOffered")) > 1:
+                bad("amount before the discount is not offer price x shares offered")
+            if not v("retailPrice") * v("sharesOffered") < v("amountRaised") < gross:
+                bad("amount raised is outside what the two prices allow")
+        elif v("retailPrice") != v("offerPrice") and not groups and v("amountRaised") is not None:
             bad("amount raised needs the split between investor groups")
-        if v("amountRaised") is not None:
+        elif v("amountRaised") is not None:
             want = sum(g["shares"] * g["price"] for g in groups) if groups else v("offerPrice") * v("sharesOffered")
             if abs(want - v("amountRaised")) > 1:
                 bad(f"offer price x shares gives {want:.0f}, not {v('amountRaised'):.0f}")

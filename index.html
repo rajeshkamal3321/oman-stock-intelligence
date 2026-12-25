@@ -4986,7 +4986,9 @@
       const [kind, period] = key.split(":");
       const px = (v) => `${currCode()} ${(v * fxRate()).toFixed(4).replace(/0$/, "")}`;
       const history = { label: "MSX Price History", url: `https://www.msx.om/snapshot.aspx?s=${encodeURIComponent(o.ticker)}` };
-      const doc = (d) => ({ label: d.label, url: d.url });
+      // Documents that are not from MSX, MCD or the FSA name the website they come from
+      const site = (d) => { const h = new URL(d.url).hostname.replace(/^www\./, ""); return /(^|\.)(msx\.om|mcd\.om|fsa\.gov\.om)$/.test(h) ? "" : ` (source: ${h}, company website)`; };
+      const doc = (d) => ({ label: d.label + site(d), url: d.url });
       if (kind === "return" || kind === "close") {
         const r = o.results[period], c = o.closes[period], label = IPO_PERIODS.find(p => p[0] === period)[1];
         const target = c.date && c.date !== c.target ? ` (last close on or before ${c.target})` : "";
@@ -5025,8 +5027,8 @@
       if (key === "sellers" && f.value) f.value.forEach(s => blocks.push([s.name, `${ipoCount(s.shares)} shares`]));
       if (key === "pctSold") blocks.push(["Shares", `${ipoCount(o.facts.sharesOffered.value)} of ${ipoCount(o.facts.totalShares.value)}`]);
       if (key === "offerPrice" && o.facts.priceRange) blocks.push(["Price range offered", o.facts.priceRange.value.map(px).join(" to ")]);
-      if (f.note) blocks.push(["Note", f.note]);
-      if (reported) blocks.push(["Source", `${d.label}, ${d.date}, PDF page ${f.page}`]);
+      if (f.note) blocks.push(["Note", dealText(f.note)]);
+      if (reported) blocks.push(["Source", `${d.label}, ${d.date}, PDF page ${f.page}${site(d)}`]);
       showSourceModal({
         badge: f.value == null ? ipoTermText(o, key) : f.basis, reported: f.value == null ? null : reported, title, subtitle: `${o.ticker} • Displayed: ${ipoTermText(o, key)}`, blocks,
         links: reported ? [doc(d)] : f.formula ? [doc(o.docs[o.facts.offerPrice.doc]), doc(o.docs.prospectus)] : [doc(o.docs.prospectus)],

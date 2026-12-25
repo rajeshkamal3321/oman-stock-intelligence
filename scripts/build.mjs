@@ -473,11 +473,18 @@ if (ipoStore.ipos.length < 9) throw new Error(`Publish check failed: only ${ipoS
 for (const o of ipoStore.ipos) {
   const bad = (why) => { throw new Error(`Publish check failed: IPO ${o.ticker}: ${why}.`); };
   const f = o.facts;
-  for (const doc of Object.values(o.docs)) if (!/^https:\/\/www\.msx\.om\/MSM/i.test(doc.url)) bad(`${doc.label} is not on msx.om`);
+  for (const [name, doc] of Object.entries(o.docs)) {
+    if (/^https:\/\/www\.msx\.om\/MSM/i.test(doc.url)) continue;
+    if (!/^https:\/\/(fsa\.gov\.om\/|oqep\.om\/files\/|assets\.oq\.com\/-\/media\/oq\/files\/)/.test(doc.url)) bad(`${doc.label} is not from an approved source`);
+    if (Object.entries(f).some(([k, x]) => !["subscription", "amountRaised"].includes(k) && x.doc === name)) bad(`${doc.label} may only be the source of the subscription level or amount raised`);
+  }
   for (const [k, x] of Object.entries(f)) {
     if (x.value == null ? !x.reason : x.basis === "Reported" ? !(o.docs[x.doc] && x.page) : !x.formula) bad(`${k} has no source, formula or reason`);
   }
-  if (f.amountRaised.value != null) {
+  if (f.amountRaised.gross != null) {
+    const full = f.offerPrice.value * f.sharesOffered.value, least = f.retailPrice.value * f.sharesOffered.value, raised = f.amountRaised.value;
+    if (f.amountRaised.basis !== "Reported" || o.tranches || Math.abs(f.amountRaised.gross - full) > 1 || !(raised > least && raised < full)) bad("stated amount raised does not fit the offer prices");
+  } else if (f.amountRaised.value != null) {
     const sum = o.tranches ? o.tranches.reduce((m, g) => m + g.shares * g.price, 0) : f.offerPrice.value * f.sharesOffered.value;
     if (Math.abs(sum - f.amountRaised.value) > 1) bad("offer price x shares offered does not equal the amount raised");
   }

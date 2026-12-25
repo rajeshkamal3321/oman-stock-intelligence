@@ -95,7 +95,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     },
     "priceRange": {
      "value": [
@@ -307,7 +307,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     },
     "priceRange": {
      "value": [
@@ -500,6 +500,11 @@
      "label": "MSX listing decision",
      "date": "2024-12-12",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-2024.pdf"
+    },
+    "results": {
+     "label": "OQ Annual Report 2024",
+     "date": "2025-04-13",
+     "url": "https://assets.oq.com/-/media/oq/files/reports/english-oq-annual-report-2024---media_compressed.pdf"
     }
    },
    "facts": {
@@ -571,8 +576,11 @@
      "formula": "Offer price × shares offered"
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "value": 2.1,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 14,
+     "note": "Stated by OQ, the parent company. The report prints no publication date, so the date shown is that of the file."
     },
     "priceRange": {
      "value": [
@@ -764,6 +772,11 @@
      "label": "MSX listing decision",
      "date": "2024-10-27",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/27102024-53-D-116-2024.pdf"
+    },
+    "results": {
+     "label": "OQEP offer price and demand announcement",
+     "date": "2024-10-17",
+     "url": "https://oqep.om/files/Price_and_Demand_EN.pdf"
     }
    },
    "facts": {
@@ -823,12 +836,19 @@
      "page": 42
     },
     "amountRaised": {
-     "value": null,
-     "reason": "The final split between investor groups was not found on msx.om. At the full offer price the shares were worth OMR 780,000,000. Omani individuals paid 10% less"
+     "value": 750000000,
+     "gross": 780000000,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 2,
+     "note": "Rounded by the company, after the 10% discount for Omani individuals. Before the discount it was OMR 780,000,000, the offer price × shares offered."
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "value": 2.7,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 1,
+     "note": "The company states about 2.7 times, including anchor investors, on demand of about OMR 2,100,000,000. The 2024 annual report of its parent, OQ, states 2.4 times (PDF page 14)."
     },
     "priceRange": {
      "value": [
@@ -1084,7 +1104,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     }
    },
    "note": "A property fund that is not one of the 113 companies on this site: figures are per unit. The offer price includes 2 baisas of issue expenses.",
@@ -1999,7 +2019,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     }
    },
    "note": "A property fund: figures are per unit. The offer price includes 2 baisas of offer expenses. Its units were first registered on the Third Market on 25 April 2022, before the public offer.",
@@ -2183,6 +2203,11 @@
      "label": "MSX listing decision",
      "date": "2022-02-24",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%2030.pdf"
+    },
+    "fsa": {
+     "label": "FSA Annual Report 2022",
+     "date": "2023-08-09",
+     "url": "https://fsa.gov.om/Home/AnnualReportFileDownlad/16"
     }
    },
    "facts": {
@@ -2258,8 +2283,10 @@
      "formula": "Offer price × shares offered"
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "value": 2.72,
+     "basis": "Reported",
+     "doc": "fsa",
+     "page": 24
     },
     "priceRange": {
      "value": [
