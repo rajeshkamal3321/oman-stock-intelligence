@@ -417,6 +417,8 @@ for (const tk of quarterlyList) {
   const tol = 2 * Math.max(...Object.values(s.files).map((f) => f.unit));
   const near = (a, b, t = tol) => Math.abs(a - b) <= t;
   if (s.quarters.length !== 8) bad("eight quarters are expected");
+  if (Boolean(s.rows.ebitda) === Boolean(s.bank || s.layout?.noEbitda)) bad("EBITDA is shown without an operating profit line, or missing without a reason");
+  if (s.layout?.name === "takaful" && Object.values(s.filed.revenue).some((x) => Object.values(x).some((y) => !y.line.includes("shareholders")))) bad("revenue includes money of the policyholders");
   const changed = (metric, filing) => s.changes.filter((c) => c.metrics.includes(metric)).map((c) => { const n = (k) => Number(k.slice(0, 4)) * 4 + ["Q1", "Q2", "Q3", "FY"].indexOf(k.slice(5)); return n(filing) >= n(c.from); }).join();
   const filedPart = (metric, p) => {
     if (!s.files[p.filing]?.url.startsWith("https://www.msx.om/MSMDOCS/FinancialReports/") || !p.line || !p.page) bad(`${metric} ${p.period} has no filing, line or page`);
@@ -450,8 +452,9 @@ for (const tk of quarterlyList) {
   }
   // Each complete year equals the full year on the company page, or the stated gap
   const st = details[tk].statements;
-  for (const [metric, keys] of [["revenue", ["revenue", "opInc"]], ["netProfit", ["netProfit"]]]) {
+  for (const [metric, keys] of [["revenue", s.layout?.page || ["revenue", "opInc"]], ["netProfit", ["netProfit"]]]) {
     const line = st.incomeStatement.find((r) => keys.includes(r.key));
+    if (!line) bad(`${metric} has no matching row on the company page`);
     for (const p of st.periods.filter((x) => x.label.startsWith("FY"))) {
       const qs = [1, 2, 3, 4].map((n) => s.rows[metric][`${p.label.slice(2)}-Q${n}`]);
       if (qs.some((x) => !x || x.v == null)) continue;
