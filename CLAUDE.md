@@ -32,6 +32,7 @@ Features:
 │   ├── return_on_equity.py           # Return on Equity: the only place it is calculated; also reads shareholders' profit from filings (Mac only)
 │   ├── statement_corrections.py      # Statement figures read wrongly from a filing, and the totals and ratios built from them
 │   ├── annual_years.py               # Audited years the full sync misses (year-ends other than December): the only place they are added
+│   ├── payout_ratio.py               # Dividend payout ratio: the only place it is calculated
 │   ├── ipo_tracker.py                # IPO returns and their checks: the only place they are calculated
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
@@ -127,6 +128,7 @@ The source of truth for corporate actions; a full sync does not touch it. The da
 - `factor` = new shares per old share. It is set only for bonus shares, splits and reductions that cancel shares without paying cash, and it is what adjusts older figures. Rights issues and reductions that pay cash have no factor.
 - `epsCorrections.<TICKER>.<period>`: EPS that the filing's summary table gets wrong, with the figure from the EPS note (`value`, `basis`, `was`, `why`, `pdf`, `page`, `url`). Applied on every refresh and full sync, but only while the page uses the same filing. **When a new filing replaces it, the check stops the publish: read the new EPS note and update or remove the entry.**
 - `cashFlowDividends`: the only years for which a dividend per share is calculated from cash paid (`OQEP`, `OMIF`, `ASCO`, `DGEN`). Elsewhere cash paid can be a subsidiary's dividend to its minority shareholders (`NGCI`, `AFAI`); `dividendNotes` gives the reason shown.
+- `noteShares.<TICKER>.<period>`: the share count from the EPS note, where the filing rounds its EPS wrongly (`AMAN` 2025: 0.00126 printed as 0.002). Used for the payout ratio only, and tied to its filing: a new filing stops the publish.
 - `basis`: figures whose filing used a different share count than its date suggests, each with the reason. `unverified`: filed figures hidden as "Unverified". `periodEnds`: financial years that do not end in December.
 
 ### `data/ipos.json` and `data/indices.json`
@@ -221,6 +223,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 17. **Market home page:** every mover, high, low and sector equals the company pages, no larger mover is missing, the MSX 30 is for the same date and its level, change and percentage agree, and there are 10 dated disclosures. A delayed version is only checked for its reason.
 18. **Quarterly results:** every quarter is rebuilt from the filed figures and share capital; a figure 100 times larger or smaller than its later comparative is rejected (wrong unit); EPS must be within 0.8 to 1.25 times the EPS printed in the filings, or the reason is stated; no subtraction crosses an accounting change; four quarters equal the audited year on the company page, or a gap with its exact amount and reason; every `N/A` has a reason; the share count is within 2% of the company page.
 19. **Return on Equity:** EPS leaves out the perpetual bond interest that ROE deducts; every figure is recalculated from the profit, interest and equity in its popup, which must equal the filed figures; card, ratio table and screener are identical; group profit is never used when there are minority interests or perpetual bonds; every `N/A` has a reason.
+    **Payout ratio** = dividend per share ÷ basic EPS, so minority profit and bond interest are left out and each year uses its own share count. When profit for ordinary shareholders ÷ today's shares rounds to the printed EPS, the unrounded figure is used. The check recalculates every ratio, compares it with the dividend chart, and wants a reason for every `N/A`.
 20. **Statements:** every correction is on the page and belongs to the filing in use; assets = liabilities + equity; no part is larger than its total; debt = borrowings + leases and net debt = debt − cash; no note numbers in money rows; an insurance service result is never the one before reinsurance; no year repeats another; every ratio, card and screener figure is recalculated from the statements; Enterprise Value uses the latest debt, cash and minority interests.
 21. **Audited years:** every year in `annual_years.json` is on its page with its own filing; cards use the newest audited year; no annual report is labelled as a part-year; no page is older than an audited filing in the quarterly files.
 
@@ -292,7 +295,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.
 - **Signs of costs and tax** follow each filing, so the same row can show a cost as positive in one year and negative in another (e.g. `NBII`, `MCTI`).
 - **`LIVA` FY2024 dividend:** the cash flow statement shows OMR 145,434 paid, listed under other changes in equity. The registry has no dividend, so it is `N/A`.
-- **Dividend payout** divides by the whole net profit, before interest on perpetual bonds, for every company including the banks.
+- **Dividend payout when the share count changes within the year:** EPS uses the year's average shares, while the dividend goes to the shares at the record date. The ratio then differs from cash paid ÷ profit (`OQIC` 2022, `OQBI` 2024, `AJSS` 2024 and 2025, `BKSB` 2022).
 - **`DIDI`** does not disclose the interest on the bonds it issued in May 2026, so its 2026 EPS is as filed.
 - **Quarterly results cover 99 companies** (`data/quarterly_list.json`); the roadmap lists the rest. Many small companies' filings contradict themselves (three-month figures against half-year totals), so those quarters are `N/A`. `OMIF` listed in 2026 and has only its last two filings on the MSX. Q4 EPS is `N/A` for `OTEL` and for `OQEP` 2025 because only yearly average share counts are filed. A new bonus issue or split needs new share counts in `quarterly_notes.json`.
 - **No market index line on company charts:** the old "MSX 30" line was home-made and has been removed. Official closes are now in `data/indices.json`. MSX can add a day late, so an index return may end a day before the share price.

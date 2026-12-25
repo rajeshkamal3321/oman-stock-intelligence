@@ -16,6 +16,7 @@ import daily_price_refresh as daily  # noqa: E402
 import ipo_tracker as ipo  # noqa: E402
 import market_home as market  # noqa: E402
 import quarterly  # noqa: E402
+import payout_ratio  # noqa: E402
 import return_on_equity as roe  # noqa: E402
 import shared_calc as calc  # noqa: E402
 import statement_corrections as fixes  # noqa: E402
@@ -210,7 +211,8 @@ class CorporateActions(unittest.TestCase):
         self.assertEqual(eps["values"]["Q26_CUR"], 0.0085)  # after the split
         self.assertAlmostEqual(d["dpsOmr"], 0.07 / 10.682, places=4)
         before = copy.deepcopy(d)
-        self.assertEqual(ca.apply(ca.apply(d, self.store), self.store), before)  # running it again changes nothing
+        again = payout_ratio.apply(ca.apply(ca.apply(d, self.store), self.store), roe.load_store(), self.store["noteShares"])
+        self.assertEqual(again, before)  # running it again changes nothing
 
     def test_same_day_bonus_applies_to_the_dividend(self):
         self.assertEqual(ca.dividends_by_year(self.ACTS), {"FY2025": {"filed": 0.07, "adjusted": 0.0066, "count": 1}})
@@ -946,6 +948,62 @@ class OrdinaryShareholderFigures(unittest.TestCase):
             for p, c in store[tk].items():
                 entry = held[p]
                 self.assertAlmostEqual(c["value"] / ((entry["profit"] - entry["deduct"]["value"]) / load(tk)["sharesOutRaw"]), 1, delta=0.1, msg=f"{tk} {p}")
+
+
+class PayoutRatio(unittest.TestCase):
+    """Dividend per share over basic EPS, both for ordinary shareholders."""
+
+    def company(self, eps, dps, profit=1000.0, shares=1000, src=None):
+        inc = [{"key": "eps", "values": {"FY2025": eps}, "sources": {"FY2025": src or {}}}, {"key": "dps", "values": {"FY2025": dps}}, {"key": "netProfit", "values": {"FY2025": profit}}]
+        return {"ticker": "TEST", "sharesOutRaw": shares, "statements": {"periods": [{"key": "FY2025"}], "periodSources": {"FY2025": {"url": "u"}}, "incomeStatement": inc,
+                "balanceSheet": [], "keyStats": [{"key": "payout", "values": {}}]}}
+
+    def payout(self, d, entry=None, noted=None):
+        return payout_ratio.payout_for(d, {"key": "FY2025"}, entry, noted)
+
+    def test_rounded_eps_is_replaced_by_the_exact_figure(self):
+        value, src = self.payout(self.company(0.003, 0.0016, profit=2.7))  # 0.0027 is printed as 0.003
+        self.assertEqual((value, src["payout"]["exact"]), (59.3, True))
+
+    def test_other_share_count_uses_the_filed_eps(self):
+        value, src = self.payout(self.company(0.034, 0.02, profit=26.9))  # 0.0269 on today's higher share count
+        self.assertEqual((value, src["payout"]["exact"]), (58.8, False))
+
+    def test_minorities_and_bond_interest_are_left_out(self):
+        entry = {"profit": 600.0, "deduct": {"value": 100.0}}
+        self.assertEqual(self.payout(self.company(0.5, 0.25), entry)[0], 50.0)
+        self.assertEqual(payout_ratio.ordinary_profit(self.company(0.5, 0.25), {"reason": "x"}, "FY2025"), None)
+
+    def test_adjusted_eps_is_compared_with_its_filed_figure(self):
+        d = self.company(0.0122, 0.0066, profit=12.2, src={"adj": {"filed": 0.13, "factor": 10.682}})
+        self.assertTrue(self.payout(d)[1]["payout"]["exact"])
+
+    def test_share_count_from_the_note(self):
+        noted = {"shares": 1000, "url": "u", "line": "l", "pdf": "p", "page": 1, "why": "rounded up"}
+        d = self.company(0.002, 0.00416, profit=1.26)
+        self.assertEqual(self.payout(d, None, noted)[0], 330.2)
+        self.assertEqual(self.payout(d, None, {**noted, "url": "older filing"})[0], 208.0)
+
+    def test_missing_ratios_have_a_reason(self):
+        for eps, dps, word in ((0.01, None, "No dividend"), (-0.01, 0.01, "Loss"), (None, 0.01, "not available")):
+            value, src = self.payout(self.company(eps, dps))
+            self.assertIsNone(value)
+            self.assertIn(word, src["f"])
+
+    def test_check_finds_an_old_ratio(self):
+        d, store = self.company(0.5, 0.25), {"companies": {}}
+        payout_ratio.apply(d, store)
+        self.assertEqual(payout_ratio.check(store, {"TEST": d}), [])
+        d["statements"]["keyStats"][0]["values"]["FY2025"] = 25.0
+        self.assertTrue(payout_ratio.check(store, {"TEST": d}))
+
+    def test_companies_paying_out_their_preference_dividends_match_the_cash_paid(self):
+        """The dividend for a year, as a share of profit, is what the next year's cash flow statement shows."""
+        for tk in ("OOMS", "SOMS"):
+            d, get = load(tk), lambda s, k, p: ca.row(d, s, k)["values"][p]
+            for y in (2022, 2023, 2024):
+                paid = abs(get("cashFlow", "divPaid", f"FY{y + 1}")) / get("incomeStatement", "netProfit", f"FY{y}") * 100
+                self.assertAlmostEqual(get("keyStats", "payout", f"FY{y}"), paid, delta=1.5, msg=f"{tk} FY{y}")
 
 
 class SmallFixes(unittest.TestCase):
