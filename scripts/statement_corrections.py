@@ -13,6 +13,7 @@ import math
 import re
 from pathlib import Path
 
+import annual_years
 from shared_calc import net_debt_and_minority
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -307,7 +308,7 @@ def update_cards(d, store):
     """Rewrite the overview cards of a corrected company, and the book value on every company's cards. Run it last."""
     if not (d.get("statements") or {}).get("periods"):
         return
-    corrected = any(_entry(d, store, p["key"]) for p in d["statements"]["periods"])
+    corrected = any(_entry(d, store, p["key"]) for p in d["statements"]["periods"]) or d["ticker"] in annual_years.load_store()["companies"]
     for c in d.get("valuation") or []:
         text = card_text(d, c["label"]) if corrected else None
         if text:
@@ -340,12 +341,13 @@ def update_screener(sc, d):
     held, stats = rows(d), {r["key"]: r["values"] for r in d["statements"].get("keyStats") or [] if "values" in r}
     pick = lambda vals, order: next((vals[p] for p in order if vals.get(p) is not None), None)
     val = lambda k: (held.get(k) or {"values": {}})["values"]
-    annual, grown = ("FY2025", "FY2024", "FY2023"), ("FY2025", "Q26_CUR", "FY2024")
+    years = lambda *wanted: annual_years.order(d, wanted)
+    annual, grown, mixed = years("FY2025", "FY2024", "FY2023"), years("FY2025", "Q26_CUR", "FY2024"), years("FY2025", "FY2024", "Q26_CUR")
     k = (d.get("debtProfile") or {}).get("kpis") or {}
     sc.update(revenueOmr=pick(val("revenue") or val("opInc"), annual), netProfitOmr=pick(val("netProfit"), annual),
-              netMarginPct=pick(stats.get("netMargin") or {}, ("FY2025", "FY2024", "Q26_CUR")), roaPct=pick(stats.get("roa") or {}, ("FY2025", "FY2024", "Q26_CUR")),
+              netMarginPct=pick(stats.get("netMargin") or {}, mixed), roaPct=pick(stats.get("roa") or {}, mixed),
               revGrowthPct=pick(stats.get("revGrowth") or {}, grown), npGrowthPct=pick(stats.get("npGrowth") or {}, grown),
-              debtToEquity=pick(stats.get("debtToEquity") or {}, ("Q26_CUR", "FY2025", "FY2024")),
+              debtToEquity=pick(stats.get("debtToEquity") or {}, years("Q26_CUR", "FY2025", "FY2024")),
               totalDebtOmr=k.get("totalDebtOmr"), netDebtOmr=k.get("netDebtOmr"), debtToEbitda=k.get("debtToEbitda"), interestCoverage=k.get("interestCoverage"),
               hasBonds=bool((d.get("debtProfile") or {}).get("bonds")))
 

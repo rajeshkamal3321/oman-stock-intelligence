@@ -178,7 +178,7 @@
     "page": 1,
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2025_Yearly%20%28Audited%29_e.zip"
    },
-   "Q26_CUR": {
+   "FY2026": {
     "profit": 1069304.0,
     "line": "Profit (loss), attributable to owners of parent",
     "pdf": "3_BACS_IncomeStatement_31102026_25.pdf",
@@ -934,9 +934,16 @@
    "FY2023": {
     "profit": 179933.0,
     "line": "Profit (loss), attributable to owners of parent",
-    "pdf": "3_OEIO_IncomeStatement_12032024_40_U.pdf",
+    "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
     "page": 1,
-    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2023_Yearly%20%28Audited%29_e.zip"
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2024_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "profit": 363085.0,
+    "line": "Profit (loss), attributable to owners of parent",
+    "pdf": "3_OEIO_IncomeStatement_13032025_33.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEIO_2024_Yearly%20%28Audited%29_e.zip"
    },
    "Q26_CUR": {
     "profit": -1608405.0,
