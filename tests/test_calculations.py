@@ -493,6 +493,46 @@ class Quarterly(unittest.TestCase):
         with self.assertRaises(ValueError):
             quarterly.period_of(("2025-04-01", "2026-03-31"))
 
+    def test_financial_years_that_do_not_end_in_december(self):
+        for end, quarter, months, name, last in ((3, "2027-Q2", "Jul–Sep 2026", "Q2 FY2027", "2026-09-30"), (6, "2026-Q3", "Jan–Mar 2026", "Q3 FY2026", "2026-03-31"),
+                                                 (8, "2026-Q2", "Dec 2025–Feb 2026", "Q2 FY2026", "2026-02-28"), (11, "2024-Q1", "Dec 2023–Feb 2024", "Q1 FY2024", "2024-02-29"),
+                                                 (12, "2026-Q3", "Jul–Sep 2026", "Q3 FY2026", "2026-09-30")):
+            self.assertEqual(quarterly.period_names(quarter, end), [months, name])
+            self.assertEqual(quarterly.quarter_end(quarter, end), last)
+        self.assertEqual(quarterly.period_of(("2025-04-01", "2026-03-31"), 3), "2026-FY")
+        self.assertEqual(quarterly.period_of(("2025-07-01", "2025-12-31"), 6), "2026-H1")
+        self.assertEqual(quarterly.period_of(("2025-09-01", "2025-11-30"), 8), "2026-Q1")
+        self.assertEqual(quarterly.period_of(("2024-12-01", "2025-08-31"), 11), "2025-9M")
+        with self.assertRaises(ValueError):
+            quarterly.period_of(("2022-07-01", "2023-03-31"), 3)  # nine months that end a financial year
+
+    def test_company_that_moved_its_year_end(self):
+        moved = ("2026-04-01", 3)
+        self.assertEqual(quarterly.period_of(("2026-04-01", "2026-09-30"), 12, moved), "2026-6M")
+        self.assertEqual(quarterly.period_names("2026-6M", 12, moved), ["Apr–Sep 2026", "H1 FY2027"])
+        self.assertEqual(quarterly.period_names("2026-Q3", 12, moved), ["Jul–Sep 2026", "Q2 FY2027"])
+        self.assertEqual(quarterly.period_names("2025-Q3", 12, moved), ["Jul–Sep 2025", "Q3 FY2025"])
+        self.assertEqual(quarterly.period_names("2026-Q1", 12, moved)[1], "Change of year-end")
+        ref = lambda v: {"first": {"v": v, "filing": "2026-Q3", "line": "x", "page": 1, "pdf": "x.pdf"}}
+        b = quarterly.Builder({"filed": {"cfo": {"2026-6M": ref(90), "2026-Q2": ref(40)}}, "files": {"2026-Q3": {"unit": 1}}}, {})
+        self.assertEqual([p["period"] for p in b.options("cfo", "2026-Q3")[0]["parts"]], ["2026-6M", "2026-Q2"])
+        self.assertEqual(b.options("cfo", "2026-Q3")[0]["v"], 50)
+
+    def test_wrong_filed_quarter_is_calculated_from_the_half_year(self):
+        notes = {**self.notes, "unusable": [{"period": "2025-Q2", "metrics": ["revenue"], "reason": "printed wrongly"}]}
+        b = self.builder(notes)
+        x = b.options("revenue", "2025-Q2")[0]
+        self.assertEqual((x["v"], x["basis"], [p["period"] for p in x["parts"]]), (110, "Calculated", ["2025-H1", "2025-Q1"]))
+        self.assertEqual(b.not_used("revenue", "2025-Q2"), "printed wrongly")
+        self.assertIn("2025-Q2", self.metric)  # the filed figure stays in the file
+
+    def test_bonus_after_the_last_balance_sheet_does_not_hide_an_earlier_one(self):
+        cap = lambda v: {"v": v, "filing": "2026-FY", "page": 1}
+        store = {"yearEnd": 8, "filed": {"revenue": {}, "netProfit": {"2026-Q3": {}}}, "capital": {"2026-02-28": cap(100), "2026-05-31": cap(110), "2026-08-31": cap(110)}}
+        bonus = lambda day, f: {"type": "bonus", "factor": f, "status": "Approved", "exDate": day}
+        got = quarterly.share_counts(store, {}, {"sharesOutRaw": 1155}, [bonus("2026-04-01", 1.1), bonus("2026-12-01", 1.05)])
+        self.assertEqual([got[q]["value"] for q in ("2026-Q3", "2026-Q4")], [1155, 1155])
+
     @staticmethod
     def page(*lines):
         """Words with positions, as read from a statement: [(y, [(text, right edge), ...]), ...]."""
@@ -618,7 +658,8 @@ class Quarterly(unittest.TestCase):
             if "2025-FY" not in store["filed"]["netProfit"]:
                 continue  # OMIF listed in 2026
             broken = copy.deepcopy(store)
-            broken["filed"]["netProfit"]["2025-FY"]["first"]["v"] += 5e6
+            for version in broken["filed"]["netProfit"]["2025-FY"].values():
+                version["v"] += 5e6
             self.assertTrue(any("company page" in f[2] for f in check(broken)))
 
     def test_share_count_that_disagrees_with_the_printed_eps_is_caught(self):

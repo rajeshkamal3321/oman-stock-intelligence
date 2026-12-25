@@ -444,10 +444,13 @@ for (const tk of quarterlyList) {
     if (!s.files[p.filing]?.url.startsWith("https://www.msx.om/MSMDOCS/FinancialReports/") || !p.line || !p.page) bad(`${metric} ${p.period} has no filing, line or page`);
     if (!Object.values(s.filed[metric][p.period]).some((x) => x.filing === p.filing && x.v === p.v)) bad(`${metric} ${p.period} differs from the filed figure`);
   };
+  const dropped = (metric, p) => (s.unusable || []).some((u) => u.period === p.period && u.metrics.includes(metric) && (!u.slot || s.filed[metric][p.period][u.slot]?.filing === p.filing));
   const value = (metric, q, x) => {
     x.parts.forEach((p) => filedPart(metric, p));
+    if (x.parts.some((p) => dropped(metric, p))) bad(`${metric} ${q} uses a filed figure that is known to be wrong`);
     if (x.parts.length === 1) { if (x.basis !== "Reported" || x.parts[0].period !== q || x.v !== x.parts[0].v) bad(`${metric} ${q} is not the reported quarter`); return; }
-    const want = { Q1: ["H1", "Q2"], Q2: ["H1", "Q1"], Q3: ["9M", "H1"], Q4: ["FY", "9M"] }[q.slice(5)].map((e) => `${q.slice(0, 4)}-${e}`);
+    const half = q.endsWith("Q3") && x.parts[0].period.endsWith("6M"); // a company that moved its year-end: April to September less April to June
+    const want = (half ? ["6M", "Q2"] : { Q1: ["H1", "Q2"], Q2: ["H1", "Q1"], Q3: ["9M", "H1"], Q4: ["FY", "9M"] }[q.slice(5)]).map((e) => `${q.slice(0, 4)}-${e}`);
     if (x.basis !== "Calculated" || x.parts.map((p) => p.period).join() !== want.join() || !near(x.v, x.parts[0].v - x.parts[1].v, 0.01)) bad(`${metric} ${q} is not ${want.join(" - ")}`);
     if (changed(metric, x.parts[0].filing) !== changed(metric, x.parts[1].filing)) bad(`${metric} ${q} subtracts figures from before and after an accounting change`);
   };
@@ -469,6 +472,17 @@ for (const tk of quarterlyList) {
         if (x[g].pct == null ? !x[g].reason : !near(x[g].pct, (x.v / x[g].base - 1) * 100, 0.051)) bad(`${metric} ${q} change is wrong or has no reason`);
       }
     }
+  }
+  // Real months and financial-year names, for companies whose year does not end in December
+  const ends = Object.entries(actionStore.periodEnds[tk] || {}).filter(([p]) => /^FY202[4-9]$/.test(p));
+  if ((ends.length > 0 || tk === "OEIO") !== Boolean(s.names)) bad("names of the quarters are missing or not needed");
+  for (const q of s.names ? s.quarters : []) {
+    if (!/^[A-Z][a-z]{2}( \d{4})?–[A-Z][a-z]{2} \d{4}$/.test(s.names[q]?.[0]) || !/^(Q[1-4] FY\d{4}|Change of year-end)$/.test(s.names[q][1])) bad(`${q} has no readable name`);
+  }
+  for (const [p, day] of ends) {
+    const last = s.names[`${p.slice(2)}-Q4`]?.[0];
+    const month = new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+    if (last && !last.endsWith(`–${month}`)) bad(`${p} ends in ${month}, but its fourth quarter is ${last}`);
   }
   // Each complete year equals the full year on the company page, or the stated gap
   const st = details[tk].statements;
