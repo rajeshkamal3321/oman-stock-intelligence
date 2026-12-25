@@ -1051,6 +1051,49 @@
     }
    }
   },
+  "DFIN": {
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.netProfit": {
+      "value": -4175000,
+      "was": -1323000.0,
+      "pdf": "3_DFIN_IncomeStatement_03032026_20_U.pdf",
+      "page": 1,
+      "line": "Net Profit / (Loss) for the period",
+      "mult": 1000
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.netProfit": {
+      "value": 231000,
+      "was": 1780000.0,
+      "pdf": "3_DFIN_IncomeStatement_03032026_20_U.pdf",
+      "page": 1,
+      "line": "Net Profit / (Loss) for the period",
+      "mult": 1000
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.netProfit": {
+      "value": 2943000,
+      "pdf": "3_DFIN_IncomeStatement_12112026_57.pdf",
+      "page": 1,
+      "line": "Net Profit / (Loss) for the period",
+      "mult": 1000
+     }
+    },
+    "prior": {
+     "netProfit": -444000
+    }
+   }
+  },
   "DGEN": {
    "FY2024": {
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/DGEN_2025_Yearly%20%28Audited%29_e.zip",
@@ -1315,6 +1358,24 @@
       "page": 1,
       "line": "Net assets per share"
      }
+    }
+   }
+  },
+  "GECS": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GECS_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.netProfit": {
+      "value": 3800000,
+      "was": 3897000.0,
+      "pdf": "3_GECS_IncomeStatement_11112026_32.pdf",
+      "page": 1,
+      "line": "Net Profit / (Loss) for the period",
+      "mult": 1000
+     }
+    },
+    "prior": {
+     "netProfit": 790000
     }
    }
   },
@@ -2605,6 +2666,47 @@
       "why": "Blank in the filing for this period. The 2,600,000 shown before belongs to 2022-12-31.",
       "pdf": "3_OFCI_IncomeStatement_17032024_34_U.pdf"
      }
+    }
+   }
+  },
+  "OFMI": {
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.netProfit": {
+      "value": 6614983,
+      "was": 7398983.0,
+      "pdf": "3_OFMI_IncomeStatement_04032026_42.pdf",
+      "page": 1,
+      "line": "Net Profit / (Loss) for the period"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.netProfit": {
+      "value": 7606803,
+      "was": 8662811.0,
+      "pdf": "3_OFMI_IncomeStatement_04032026_42.pdf",
+      "page": 1,
+      "line": "Net Profit / (Loss) for the period"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.netProfit": {
+      "value": 8669606,
+      "was": 8167638.0,
+      "pdf": "3_OFMI_IncomeStatement_10112026_50.pdf",
+      "page": 1,
+      "line": "Net Profit / (Loss) for the period"
+     }
+    },
+    "prior": {
+     "netProfit": 6115674
     }
    }
   },

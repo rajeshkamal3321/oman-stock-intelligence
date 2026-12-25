@@ -14,6 +14,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Phase 4: Market home page | `feature/market-home` | Done, 25 December 2026 |
 | Phase 5: Standalone quarterly results | `feature/quarterly-results` | First five companies live, 25 December 2026; the other 108 not started |
 | Wrong statement figures (found by the outside review) | `fix/wrong-figures` | Done, 25 December 2026: 39 companies corrected, publish check 20 added |
+| Net profit without discontinued operations (`OFMI`, `DFIN`, `GECS`) | `fix/discontinued-operations` | Ready for review, 25 December 2026 |
 
 ## Step 0 findings (2026-12-24)
 
