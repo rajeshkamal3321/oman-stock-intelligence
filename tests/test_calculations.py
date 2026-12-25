@@ -16,6 +16,7 @@ import market_home as market  # noqa: E402
 import quarterly  # noqa: E402
 import return_on_equity as roe  # noqa: E402
 import shared_calc as calc  # noqa: E402
+import statement_corrections as fixes  # noqa: E402
 import sync_all_msx as sync  # noqa: E402
 
 
@@ -596,6 +597,101 @@ class MarketHome(unittest.TestCase):
             m = copy.deepcopy(good)
             change(m)
             self.assertTrue(market.check(m, self.companies, self.details))
+
+
+class StatementCorrections(unittest.TestCase):
+    URL = "https://www.msx.om/a.zip"
+
+    def setUp(self):
+        cur = lambda key, *v: {"key": key, "fmt": "currency", "values": dict(zip(("FY2024", "FY2025"), v)), "sources": {}}
+        self.d = {"ticker": "AAA", "marketCapOmr": 5000000, "valuation": [{"label": "Revenue (FY2025)", "value": "OMR 9", "sub": "YoY Growth: +9.0%"}, {"label": "Return on Equity (FY2025)", "value": "5.0%", "sub": "Book Value/Sh: OMR 0.900"}],
+                  "debtProfile": {"kpis": {}, "bonds": [], "periodHistory": []},
+                  "statements": {"template": "corporate", "periods": [{"key": "FY2024", "label": "FY2024"}, {"key": "FY2025", "label": "FY2025"}], "periodSources": {p: {"url": self.URL} for p in ("FY2024", "FY2025")},
+                                 "incomeStatement": [cur("revenue", 1000000, 9), cur("opProfit", 200000, 300000), cur("netProfit", 100000, 150000)],
+                                 "balanceSheet": [cur("cash", 50000, 60000), cur("borrowingsC", 100000, 200000), cur("borrowingsNC", 300000, 400000), cur("leaseC", None, 10000), cur("leaseNC", None, 20000), cur("debt", 400000, 600000), cur("netDebt", 350000, 540000),
+                                                  cur("assets", 2000000, 2100000), cur("liabilities", 900000, 900000), cur("equity", 1100000, 1200000), cur("totalEquity", 1100000, 1200000), {"key": "nav", "fmt": "num3", "values": {"FY2024": 1.1, "FY2025": 1.2}, "sources": {}}],
+                                 "cashFlow": [], "keyStats": [{"key": "revGrowth", "values": {}}, {"key": "netMargin", "values": {}}]}}
+        self.store = {"companies": {"AAA": {"FY2025": {"url": self.URL, "figures": {"incomeStatement.revenue": {"value": 1500000, "was": 9, "pdf": "3.pdf", "page": 1, "line": "Revenue"}}}}}}
+
+    def values(self, section, key):
+        return next(r for r in self.d["statements"][section] if r["key"] == key)["values"]
+
+    def apply(self):
+        fixes.apply(self.d, self.store)
+        fixes.update_cards(self.d, self.store)
+        self.d["evNumeric"], (self.d["netDebtNumeric"], self.d["minorityInterestNumeric"]) = 1, calc.net_debt_and_minority(self.d, 5000000)
+        self.sc = {}
+        fixes.update_screener(self.sc, self.d)
+        return fixes.check(self.store, {"AAA": self.d}, {"AAA": self.sc})
+
+    def test_corrected_figure_reaches_ratios_cards_and_screener(self):
+        self.assertEqual(self.apply(), [])
+        self.assertEqual(self.values("incomeStatement", "revenue")["FY2025"], 1500000)
+        self.assertEqual((self.values("keyStats", "revGrowth")["FY2025"], self.values("keyStats", "netMargin")["FY2025"]), (50.0, 10.0))
+        self.assertEqual((self.d["valuation"][0]["value"], self.d["valuation"][0]["sub"]), ("OMR 1.50M", "YoY Growth: +50.0%"))
+        self.assertIn("OMR 1.200", self.d["valuation"][1]["sub"])
+        self.assertEqual((self.sc["revenueOmr"], self.sc["revGrowthPct"]), (1500000, 50.0))
+
+    def test_debt_includes_leases(self):
+        self.apply()
+        self.assertEqual((self.values("balanceSheet", "debt")["FY2025"], self.values("balanceSheet", "netDebt")["FY2025"]), (630000, 570000))
+        last = self.d["debtProfile"]["periodHistory"][-1]
+        self.assertEqual((last["shortTerm"], last["longTerm"], last["leases"], last["totalDebt"]), (200000, 400000, 30000, 630000))
+        self.assertEqual(calc.net_debt_and_minority(self.d, 5000000), (570000, 0.0))
+
+    def test_applying_twice_changes_nothing(self):
+        self.apply()
+        once = copy.deepcopy(self.d)
+        self.apply()
+        self.assertEqual(self.d, once)
+
+    def test_missing_figure_has_a_reason(self):
+        self.store["companies"]["AAA"]["FY2025"]["figures"]["balanceSheet.cash"] = {"value": None, "was": 60000, "why": "Not filed", "pdf": "2.pdf"}
+        self.assertEqual(self.apply(), [])
+        row = next(r for r in self.d["statements"]["balanceSheet"] if r["key"] == "cash")
+        self.assertEqual((row["values"]["FY2025"], row["sources"]["FY2025"]["f"]), (None, "Not filed"))
+
+    def test_new_filing_must_be_checked(self):
+        self.apply()
+        self.d["statements"]["periodSources"]["FY2025"]["url"] = "https://www.msx.om/new.zip"
+        self.assertTrue(any("no longer used" in x[1] for x in fixes.check(self.store, {"AAA": self.d}, {"AAA": self.sc})))
+
+    def test_check_finds_wrong_figures(self):
+        self.apply()
+        good = copy.deepcopy(self.d)
+        for section, key, wrong in (("incomeStatement", "revenue", 9), ("incomeStatement", "opProfit", 5), ("balanceSheet", "assets", 3000000), ("balanceSheet", "debt", 600000), ("balanceSheet", "netDebt", 1), ("balanceSheet", "cash", 9000000), ("balanceSheet", "nav", 0.5), ("keyStats", "netMargin", 44)):
+            self.d = copy.deepcopy(good)
+            self.values(section, key)["FY2025"] = wrong
+            self.assertTrue(fixes.check(self.store, {"AAA": self.d}, {"AAA": self.sc}), key)
+        self.assertTrue(fixes.check(self.store, {"AAA": good}, {"AAA": {**self.sc, "revenueOmr": 1}}))
+
+    def test_minority_interest_leaves_out_perpetual_bonds(self):
+        sheet = lambda **v: {"statements": {"periods": [{"key": "FY2025"}], "balanceSheet": [{"key": k, "values": {"FY2025": x}} for k, x in v.items()]}}
+        self.assertEqual(calc.net_debt_and_minority(sheet(debt=None, cash=5, totalEquity=300, equity=200, tier1Securities=100), 100), (-5.0, 0.0))  # bonds only
+        self.assertEqual(calc.net_debt_and_minority(sheet(debt=9, cash=5, totalEquity=300, equity=200, tier1Securities=40), 100), (4, 60))
+        self.assertEqual(calc.net_debt_and_minority(sheet(debt=9, cash=5, totalEquity=300, equity=270, tier1Securities=100), 100), (4, 30))  # bonds inside shareholders' equity
+
+
+class SmallFixes(unittest.TestCase):
+    def test_cash_paid_is_a_dividend_only_for_confirmed_years(self):
+        d = {"ticker": "AAA", "sharesOutRaw": 1000}
+        self.assertIsNone(ca.dividend_for_period(d, "FY2024", [], -50)[0])
+        self.assertEqual(ca.dividend_for_period(d, "FY2024", [], -50, ["FY2024"])[0], 0.05)
+
+    def test_last_volume_bar_is_the_whole_day(self):
+        d = {"volumeRaw": 900, "price": 0.5, "series": {"volumes": [10, 5], "prices": [0.4, 0.5]}}
+        daily.fix_last_volume(d)
+        self.assertEqual(d["series"]["volumes"], [10, 900])
+        old = {"volumeRaw": 900, "price": 0.7, "series": {"volumes": [10, 5], "prices": [0.4, 0.5]}}  # the chart has not reached today
+        daily.fix_last_volume(old)
+        self.assertEqual(old["series"]["volumes"], [10, 5])
+
+    def test_holders_are_valued_at_the_current_price(self):
+        d = {"ownership": {"majorInvestors": [{"shares": 1000000, "valueOmr": 1}]}}
+        daily.value_holders(d, 0.5)
+        self.assertEqual(d["ownership"]["majorInvestors"][0]["valueOmr"], 500000)
+        daily.value_holders(d, 0.0)
+        self.assertEqual(d["ownership"]["majorInvestors"][0], {"shares": 1000000, "valueOmr": None, "value": "N/A"})
 
 
 if __name__ == "__main__":

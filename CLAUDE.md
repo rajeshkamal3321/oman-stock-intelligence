@@ -30,6 +30,7 @@ Features:
 │   ├── quarterly.py                  # Standalone quarters from the filings: the only place they are calculated (run by hand, Mac only)
 │   ├── market_home.py                # Builds data/market.json for the home page during the daily refresh
 │   ├── return_on_equity.py           # Return on Equity: the only place it is calculated; also reads shareholders' profit from filings (Mac only)
+│   ├── statement_corrections.py      # Statement figures read wrongly from a filing, and the totals and ratios built from them
 │   ├── ipo_tracker.py                # IPO returns and their checks: the only place they are calculated
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
@@ -42,6 +43,7 @@ Features:
 │   ├── index.json                    # Master 113-company index + `screener` block
 │   ├── <TICKER>.json                 # Per-company JSON (113 active SAOGs + legacy files)
 │   ├── shareholder_profit.json       # Shareholders' profit, perpetual bond interest and ordinary equity behind ROE, by filing
+│   ├── statement_corrections.json    # The filed figure for each corrected statement cell, by filing
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
@@ -94,11 +96,19 @@ A full sync does not touch it. Only for companies with minority interests, perpe
 - **ROE = (shareholders' profit − perpetual bond interest) × annualisation ÷ shareholders' equity at period end.** All other companies use net profit and equity from the statements.
 - Each entry is tied to its filing. **After new filings, run `python3 scripts/return_on_equity.py <TICKER> ...` and enter perpetual bond interest by hand**; until then the check stops the publish.
 
+### `data/statement_corrections.json`
+Statement figures that the full sync reads from the wrong column, line or note number (39 companies). Applied first, on every refresh and full sync, by `scripts/statement_corrections.py`, which then recalculates debt, net debt, free cash flow, EBITDA, the ratio table, the Debt & Borrowings tab, the cards, the PDF table and the screener.
+- `companies.<TICKER>.<period>`: `url` (the filing) and `figures.<section>.<key>` with `value` (or `null` with a `why`), `was`, `why` (the lines added together, or the reason), `calculated`, `pdf`, `page`, `line`, `mult`, and `split` (short-term, long-term, leases) for insurers' debt. `prior` holds last year's figures for part-year growth; `noGrowth` explains a year that cannot be compared.
+- `differences`: figures that look wrong but are what the filing prints (tiny amounts, `BKNZ`'s investment account holders). `notOwnDebt`: bonds a company owns, which are not its debt.
+- **Each entry is tied to its filing. When a new filing replaces it, the check stops the publish: read the new filing, then update or remove the entry.**
+- After editing this or another store, run `python3 scripts/daily_price_refresh.py --local`: it recalculates every page and runs the checks without downloading anything.
+
 ### `data/corporate_actions.json`
 The source of truth for corporate actions; a full sync does not touch it. The daily refresh adds new dividends and bonus shares from the MSX dividends registry (best effort). **Add rights issues, reductions, mergers, splits, notice links and payment confirmations by hand from msx.om disclosures.**
 - `companies.<TICKER>[]`: `id`, `type` (`cash` | `bonus` | `split` | `rights` | `conversion` | `reduction` | `merger` | `issue`), `status` (`Proposed` | `Upcoming` | `Approved` | `Paid` | `Completed` | `Cancelled`), `cash` or `ratio`/`factor` or `amountText`, `kind` (Final / Interim / Special, only when the filing says so), `fy`, `announced`, `approved`, `recordDate`, `effectiveDate`, `exDate` (calculated: first trading day after the record date), `payDate`, `payNote`, `note`, `links[]`
 - `factor` = new shares per old share. It is set only for bonus shares, splits and reductions that cancel shares without paying cash, and it is what adjusts older figures. Rights issues and reductions that pay cash have no factor.
 - `epsCorrections.<TICKER>.<period>`: EPS that the filing's summary table gets wrong, with the figure from the EPS note (`value`, `basis`, `was`, `why`, `pdf`, `page`, `url`). Applied on every refresh and full sync, but only while the page uses the same filing. **When a new filing replaces it, the check stops the publish: read the new EPS note and update or remove the entry.**
+- `cashFlowDividends`: the only years for which a dividend per share is calculated from cash paid (`OQEP`, `OMIF`, `ASCO`, `DGEN`). Elsewhere cash paid can be a subsidiary's dividend to its minority shareholders (`NGCI`, `AFAI`); `dividendNotes` gives the reason shown.
 - `basis`: figures whose filing used a different share count than its date suggests, each with the reason. `unverified`: filed figures hidden as "Unverified". `periodEnds`: financial years that do not end in December.
 
 ### `data/ipos.json` and `data/indices.json`
@@ -148,6 +158,8 @@ Built by `market_home.refresh` at the end of the daily refresh. The page only di
      - `https://www.msx.om/performance-chart-data.aspx?i=MSX30` and `MSXTR`, plus the `JREF` chart, for the IPO tracker (best effort)
      - `https://www.msx.om/api.aspx/MarketToday` and `MarketTodayDateTime` (MSX 30, market totals and their date), and `snapshot.aspx/SnapNews` for each company (4 latest notices), for the home page (best effort)
      - Best-effort `mcd.om` `ListedInstrumentsInfo` share-count check: a difference is only flagged on the company page. Market cap keeps the stored count until the owner reviews it.
+   - `--local` recalculates all pages from the stored data without any download.
+   - The newest volume bar is the day's total from the quote: MSX's chart gives only the last trade's size.
    - Runs `npm test` (every deploying workflow does) and **all publish checks** in both `daily_price_refresh.py` and `scripts/build.mjs`.
    - Commits updated `data/` back to `main` (`permissions: contents: write`) and deploys `dist/` to Cloudflare Pages.
    - Shares `concurrency: { group: msx-deploy, cancel-in-progress: false, queue: max }` with all other workflows (`queue: max` keeps every waiting run).
@@ -185,6 +197,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 17. **Market home page:** every mover, high, low and sector equals the company pages, no larger mover is missing, the MSX 30 is for the same date and its level, change and percentage agree, and there are 10 dated disclosures. A delayed version is only checked for its reason.
 18. **Quarterly results:** every quarter is rebuilt from the filed figures; no subtraction crosses an accounting change; four quarters equal the audited year on the company page, or a gap with its exact amount and reason; every `N/A` has a reason; the share count is within 2% of the company page.
 19. **Return on Equity:** every figure is recalculated from the profit, interest and equity in its popup, which must equal the filed figures; card, ratio table and screener are identical; group profit is never used when there are minority interests or perpetual bonds; every `N/A` has a reason.
+20. **Statements:** every correction is on the page and belongs to the filing in use; assets = liabilities + equity; no part is larger than its total; debt = borrowings + leases and net debt = debt − cash; no note numbers in money rows; no year repeats another; every ratio, card and screener figure is recalculated from the statements; Enterprise Value uses the latest debt, cash and minority interests.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -211,7 +224,10 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Quarterly restatements:** from their FY2025 results `OTEL` applies hyperinflation accounting to Sudan and `OQEP` counts income tax paid by the government in revenue. Their first-filed nine months of 2025 must never be subtracted from FY2025 (it would double `OQEP`'s Q4 revenue). `OTEL` Q4 2024 uses the original pair, labelled "Before restatement".
 - **`BKMB` quarterly EPS** deducts perpetual bond interest when it is paid (Q2 and Q4). Its Q3 filings repeat the half-year interest in the three-month column.
 - **Contract expiries:** `SUWP`, `BATP` (31 Mar 2043) and `PHPC` (31 Mar 2044) use the contracts signed in April 2026, not the older dates in their FY2025 reports. `BWPC` is `N/A`: its filings give the term but no start or end date.
-- **`OQIC`:** Corrupt `Q26_CUR.nav` (held P/B `0.76`) cleared to `null`; uses FY2025 BVPS (`0.2525`).
+- **`OQIC`:** its September 2026 filing prints net assets per share of `0.787`, which does not match its own equity. The page shows equity ÷ shares (`0.259`).
+- **Takaful companies (`TAOI`, `AMAT`):** only the shareholders' columns count. The policyholders' fund is not the shareholders' money, so its lines are left out or `N/A`. `TAOI`'s ROE leaves out its perpetual sukuk (OMR 6M, and 12M at the end of 2025) and the profit paid on it.
+- **Minority interest in EV** = total equity − shareholders' equity − perpetual bonds, unless the bonds are already inside shareholders' equity (`OMVS`, `DIDI`). See `net_debt_and_minority` in `shared_calc.py`.
+- **`NBII` FY2023** covers nine months (July 2022 to March 2023). Growth for FY2023 and FY2024 is `N/A` and the page says why.
 - **`FINC` / `SHPS`:** `Q26_CUR.nav` corrected from attributable equity / shares (`0.084` / `0.298`). Never hardcode `SHPS` `0.298` — read from `statements.balanceSheet` `nav`.
 - **`SHPS` & `OFCI` outliers:** `SHPS` (`P/E 0.31x`, `ROE 520%`, extraordinary profit) and `OFCI` (`ROE -400.1%`, near-zero/eroded equity) display **`Not meaningful`** and are `null` in `screener`.
 - **`HMCI`:** its EV/EBITDA was `Not meaningful` (negative EV). While it is dormant, price-based cards show `N/A` with `No current price: last traded 2011-07-11` (all dormant shares work this way).
@@ -232,8 +248,9 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Unexplained capital changes:** `DIDI` (2026), `OMRF` (2023, 2024), `AOFS` (2023, 2024), `DICS` (2023 to 2025) and `AMII` (2023) have no matching msx.om notice. The company page says so.
 - **Corporate action dates:** MSX does not publish payment dates, so `Paid` means the year's cash flow statement shows the same total. Not every dividend has a matching notice (coverage is weakest for 2021 to 2023).
 - **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.
-- **`GICI` H1 2026** income statement holds the second quarter only (revenue `517,891`; the half year is `927,584`). ROE uses the half year.
-- **`OMVS` perpetual bonds** for FY2022 and FY2023 are missing or wrong in the balance sheet table (filed: OMR 111.6M and 113.8M). ROE uses the filed figures.
+- **Signs of costs and tax** follow each filing, so the same row can show a cost as positive in one year and negative in another (e.g. `NBII`, `MCTI`).
+- **`LIVA` FY2024 dividend:** the cash flow statement shows OMR 145,434 paid, listed under other changes in equity. The registry has no dividend, so it is `N/A`.
+- **EV leaves out perpetual bonds.** For the owner to decide.
 - **`TFCI` EPS** is before interest on its perpetual bonds, as in its filing. ROE deducts it. For the owner to decide.
 - **Quarterly results cover five companies** (`BKMB`, `OTEL`, `OQEP`, `OCAI`, `VOES`). Q4 EPS is `N/A` for `OTEL` and for `OQEP` 2025 because only yearly average share counts are filed. A new bonus issue or split needs new share counts in `quarterly_notes.json`. Only calendar financial years are supported so far.
 - **No market index line on company charts:** the old "MSX 30" line was home-made and has been removed. Official closes are now in `data/indices.json`. MSX can add a day late, so an index return may end a day before the share price.

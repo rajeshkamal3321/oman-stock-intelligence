@@ -155,8 +155,12 @@ def fill_ex_dates(store, market_days):
                     a["exDate"] = nxt
 
 
-def dividend_for_period(d, period, actions, paid):
-    """(value, source) for a period's dividend per share. Never borrows another period's payment."""
+def dividend_for_period(d, period, actions, paid, confirmed=()):
+    """(value, source) for a period's dividend per share. Never borrows another period's payment.
+
+    Cash paid counts only for the years in `confirmed` (cashFlowDividends in the store): elsewhere it can be a
+    subsidiary's dividend to its minority shareholders.
+    """
     fy = "FY2026" if period == "Q26_CUR" else period
     y = dividends_by_year(actions).get(fy)
     if y:
@@ -167,10 +171,10 @@ def dividend_for_period(d, period, actions, paid):
     year = fy[2:]
     shares = float(d.get("sharesOutRaw") or 0)
     in_year = any(a["type"] == "cash" and (a.get("recordDate") or "")[:4] == year for a in actions or [])
-    if period != "Q26_CUR" and paid and shares > 0 and not in_year:
+    if period in confirmed and paid and shares > 0 and not in_year:
         v = round(abs(paid) / shares, 4)
         if 0 < v < 5:
-            return v, {"t": "calc", "f": "Cash dividends paid in the year ÷ current shares (not in the MSX dividends registry; can include payments to minority shareholders)"}
+            return v, {"t": "calc", "f": "Cash dividends paid in the year ÷ current shares (not in the MSX dividends registry)"}
     return None, None
 
 
@@ -243,11 +247,11 @@ def apply(d, store):
     shares = float(d.get("sharesOutRaw") or 0)
     table = {t.get("period"): t for t in (d.get("financials") or {}).get("tableRows") or []}
     for p in [x["key"] for x in st.get("periods") or []]:
-        v, src = dividend_for_period(d, p, actions, ((paid or {}).get("values") or {}).get(p))
+        v, src = dividend_for_period(d, p, actions, ((paid or {}).get("values") or {}).get(p), (store.get("cashFlowDividends") or {}).get(tk) or ())
         if dps:
             dps["values"][p] = v
             dps.setdefault("sources", {}).pop(p, None)
-            dps["sources"][p] = src or {"t": "none", "f": "No dividend for this year in the MSX dividends registry"}
+            dps["sources"][p] = src or {"t": "none", "f": ((store.get("dividendNotes") or {}).get(tk) or {}).get(p) or "No dividend for this year in the MSX dividends registry"}
         if p in table:
             table[p]["dps"] = v
         if payout and p != "Q26_CUR":

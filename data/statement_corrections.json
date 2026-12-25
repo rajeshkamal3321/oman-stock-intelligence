@@ -1,0 +1,4285 @@
+{
+ "_readme": "Statement figures that were read from the wrong place in a filing, with the figure the filing prints. Used by scripts/statement_corrections.py. Each period is tied to the filing in `url`: when a new filing replaces it, check the figures again and update or remove the entry. `was` is the figure shown before; `why` explains a sum, a calculated figure or an N/A; `prior` holds last year's figures for a part-year growth rate. A full sync does not touch this file. `differences` lists figures that look wrong but are what the filing prints. `notOwnDebt` lists bonds a company owns, which must not appear under its debt.",
+ "differences": {
+  "BKNZ": {
+   "balance": "An Islamic bank: the equity of investment account holders is filed between liabilities and equity"
+  },
+  "DBIH": {
+   "totalNonCurrentAssets.FY2023": "The filing prints negative current assets, because its bank overdraft is deducted from cash"
+  },
+  "SPFI": {
+   "intangibles.FY2024": "The filing prints this small amount",
+   "intangibles.FY2025": "The filing prints this small amount",
+   "intangibles.Q26_CUR": "The filing prints this small amount"
+  },
+  "AMAT": {
+   "otherOpInc.FY2024": "The filing prints this small amount",
+   "otherOpInc.Q26_CUR": "The filing prints this small amount"
+  },
+  "DTCS": {
+   "investing.FY2022": "The filing prints this small amount",
+   "otherOpInc.FY2025": "The filing prints this small amount"
+  },
+  "AMAN": {
+   "cash.FY2022": "The filing prints this small amount",
+   "netChangeCash.FY2025": "The filing prints this small amount",
+   "netChangeCash.Q26_CUR": "The filing prints this small amount"
+  },
+  "UBAR": {
+   "debtProceeds.FY2024": "The filing prints this small amount",
+   "debtProceeds.FY2025": "The filing prints this small amount"
+  },
+  "SIHC": {
+   "investing.FY2023": "The filing prints this small amount",
+   "capex.Q26_CUR": "The filing prints this small amount",
+   "investing.Q26_CUR": "The filing prints this small amount"
+  },
+  "NRED": {
+   "financeCosts.FY2022": "The filing prints this small amount",
+   "financeCosts.FY2023": "The filing prints this small amount"
+  },
+  "CMII": {
+   "taxExpense.Q26_CUR": "The filing prints this small amount"
+  },
+  "NMWI": {
+   "investmentIncome.FY2025": "The filing prints this small amount"
+  },
+  "NAPI": {
+   "financeIncome.FY2022": "The filing prints this small amount",
+   "financeIncome.FY2023": "The filing prints this small amount"
+  }
+ },
+ "notOwnDebt": {
+  "MCTI": [
+   "Investment in International Government Bonds"
+  ]
+ },
+ "companies": {
+  "AACT": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AACT_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.debtProceeds": {
+      "value": 4123421.0,
+      "was": null,
+      "pdf": "4_AACT_CashFlowStatements_28022024_17.pdf",
+      "page": 1,
+      "line": "Proceeds from borrowings"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AACT_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.debtProceeds": {
+      "value": null,
+      "was": 4123421.0,
+      "why": "Blank in the filing for this period. The 4,123,421 shown before belongs to 2022-12-31.",
+      "pdf": "4_AACT_CashFlowStatements_28022024_17.pdf"
+     }
+    }
+   }
+  },
+  "AAIC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AAIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.taxExpense": {
+      "value": 1000.0,
+      "was": null,
+      "pdf": "3_AAIC_IncomeStatement_04062023_39_U.pdf",
+      "page": 1,
+      "line": "Income tax expense, continuing operations",
+      "mult": 1000
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AAIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.taxExpense": {
+      "value": null,
+      "was": 1000.0,
+      "why": "Blank in the filing for this period. The 1 shown before belongs to 2022-03-31.",
+      "pdf": "3_AAIC_IncomeStatement_04062023_39_U.pdf",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "ABRJ": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABRJ_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 22569000,
+      "was": 4120000.0,
+      "pdf": "2_ABRJ_BalanceSheet_12032024_35_U.pdf",
+      "page": 1,
+      "line": "Cash and bank balances",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "AFIC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AFIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.debt": {
+      "value": 109819,
+      "why": "Lease liabilities 109,819; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 109819
+      },
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.cash": {
+      "value": 4309951.0,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.receivables": {
+      "value": 954656.0,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.ppe": {
+      "value": 218593.0,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 30613211,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.payables": {
+      "value": 735079.0,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Other payables and accruals"
+     },
+     "balanceSheet.reserves": {
+      "value": 9196013,
+      "why": "Share premium 1,749,442 + Legal reserve 1,336,819 + contingency reserve 5,989,391 + fair value reserve 120,361",
+      "calculated": true,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 316408.0,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Retained earnings"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 19842587.0,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Total shareholders' equity"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AFIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.debt": {
+      "value": 26328,
+      "why": "Lease liabilities 26,328; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 26328
+      },
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 10236623,
+      "was": 10236627.0,
+      "why": "At fair value through profit or loss 2,530,150 + at fair value through other comprehensive income 7,706,473",
+      "calculated": true,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Investments at fair value through profit or loss"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 34201053,
+      "why": "Insurance contract liabilities 31,925,426 + reinsurance contract liabilities 2,275,627",
+      "calculated": true,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 9589345,
+      "why": "Share premium 1,749,442 + Legal reserve 1,410,978 + contingency reserve 6,305,987 + fair value reserve 387,439 + insurance finance reserve (264,501)",
+      "calculated": true,
+      "pdf": "2_AFIC_BalanceSheet_06032024_37.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AFIC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 2903477,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 50299319,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 24793472,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 1674378,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.ppe": {
+      "value": 81772,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 80595065,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.liabilities": {
+      "value": 57158878,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.shareCapital": {
+      "value": 10330166,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Share capital"
+     },
+     "balanceSheet.reserves": {
+      "value": 3443388,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 1207092,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Accumulated profit/ losses"
+     },
+     "balanceSheet.equity": {
+      "value": 23436187,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 23436187,
+      "was": null,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.nav": {
+      "value": 0.227,
+      "was": 0.22,
+      "pdf": "2_AFIC_BalanceSheet_27102026_13.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "AMAT": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMAT_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 37877.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "3_AMAT_IncomeStatement_26022024_8.pdf"
+     },
+     "balanceSheet.cash": {
+      "value": 1043047,
+      "was": 11304687.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Cash and cash equivalents"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 8636499,
+      "was": 1016796.0,
+      "why": "857,080 + 2,068,442 + 5,710,977 (three investment lines)",
+      "calculated": true,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 602830,
+      "was": 3361983.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Trade and other receivables"
+     },
+     "balanceSheet.ppe": {
+      "value": 611927,
+      "was": 572233.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Property, plant and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 24187496,
+      "was": 123238735.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.payables": {
+      "value": 1725552,
+      "was": 12761963.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Accounts and other payables"
+     },
+     "balanceSheet.liabilities": {
+      "value": 2257920,
+      "was": 101339793.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 1273697,
+      "was": 1401361.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 2,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 1460271,
+      "was": 1384250.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Retained earnings (Accumulated losses)"
+     },
+     "balanceSheet.equity": {
+      "value": 21929576,
+      "was": 21890762.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 2,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 21929576,
+      "was": 21890762.0,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 2,
+      "line": "Total equity attributable to owners of parent"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMAT_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 280950.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "3_AMAT_IncomeStatement_26022024_8.pdf"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 5341342,
+      "was": 1016796.0,
+      "why": "1,016,796 + 1,755,180 + 2,569,366 (three investment lines)",
+      "calculated": true,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf"
+     },
+     "balanceSheet.assets": {
+      "value": 24422076,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.liabilities": {
+      "value": 2531314,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.equity": {
+      "value": 21890762,
+      "pdf": "2_AMAT_BalanceSheet_26022024_8.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMAT_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 10697296,
+      "was": 4509814.0,
+      "pdf": "3_AMAT_IncomeStatement_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total income for shareholders"
+     },
+     "incomeStatement.financeCosts": {
+      "value": null,
+      "was": 31124.0,
+      "why": "The filing shows no finance cost for this year.",
+      "pdf": "3_AMAT_IncomeStatement_01032026_3_U.pdf"
+     },
+     "incomeStatement.profitBeforeTax": {
+      "value": 803927,
+      "was": 4327005.0,
+      "pdf": "3_AMAT_IncomeStatement_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Profit (loss) before zakah and tax"
+     },
+     "cashFlow.pbtCf": {
+      "value": 803927,
+      "was": 4327005.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Profit (loss) before tax"
+     },
+     "balanceSheet.cash": {
+      "value": 552905,
+      "was": 12978255.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Cash and cash equivalents"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 8839197,
+      "was": 2069970.0,
+      "why": "1,641,819 + 2,526,794 + 4,670,584 (three investment lines)",
+      "calculated": true,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "was": 27291933.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "was": 41373060.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 1920988,
+      "was": 2386631.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 4920000,
+      "was": 4670000.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Investment property"
+     },
+     "balanceSheet.ppe": {
+      "value": 485935,
+      "was": 704781.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Property, plant and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 23273826,
+      "was": 85961165.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.payables": {
+      "value": 2188713,
+      "was": 10165432.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Accounts and other payables"
+     },
+     "balanceSheet.debt": {
+      "value": 0,
+      "was": 572145.0,
+      "why": "No borrowings or lease liabilities",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": null
+      },
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 3393977,
+      "was": 60242212.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 1548785,
+      "was": 1948931.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": -858803,
+      "was": 1517508.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Retained earnings (Accumulated losses)"
+     },
+     "balanceSheet.equity": {
+      "value": 19879849,
+      "was": 22926683.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Total Shareholders' equity"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 19879849,
+      "was": 22926683.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Total Shareholders' equity"
+     },
+     "balanceSheet.nav": {
+      "value": 0.114,
+      "was": 0.131,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Net assets per share attributable to shareholders"
+     },
+     "cashFlow.da": {
+      "value": 99258,
+      "was": 232688.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Adjustments for depreciation and amortisation expense"
+     },
+     "cashFlow.taxPaid": {
+      "value": -257507,
+      "was": -277829.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Income taxes paid (refund), classified as operating activities"
+     },
+     "cashFlow.ocf": {
+      "value": 1736178,
+      "was": 6346325.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Net cash flows from (used in) operating activities"
+     },
+     "cashFlow.capex": {
+      "value": -12985,
+      "was": -313110.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Purchase of property, plant and equipment, classified as investing activities"
+     },
+     "cashFlow.investing": {
+      "value": -3396765,
+      "was": -412260.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Net cash flows from (used in) investing activities"
+     },
+     "cashFlow.financing": {
+      "value": -1225000,
+      "was": -1381200.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Dividends paid"
+     },
+     "cashFlow.netChangeCash": {
+      "value": -2885587,
+      "was": 4552865.0,
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf",
+      "page": 2,
+      "line": "Net increase (decrease) in cash and cash equivalents before effect of exchange rate changes"
+     },
+     "cashFlow.interestPaid": {
+      "value": null,
+      "was": -156200.0,
+      "why": "The filing shows no interest paid for this year.",
+      "pdf": "4_AMAT_CashFlowStatements_01032026_3_U.pdf"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMAT_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 12982393,
+      "was": 36406286.0,
+      "pdf": "3_AMAT_IncomeStatement_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total income for shareholders"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 10563952,
+      "was": 2069970.0,
+      "why": "2,069,970 + 3,302,874 + 5,191,108 (three investment lines)",
+      "calculated": true,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "was": 3311314.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "was": 4182297.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 1982875,
+      "was": 2386631.0,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.assets": {
+      "value": 28044277,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.liabilities": {
+      "value": 5117594,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.equity": {
+      "value": 22926683,
+      "pdf": "2_AMAT_BalanceSheet_01032026_3_U.pdf",
+      "page": 1,
+      "line": "Total Shareholders' equity"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMAT_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.investmentSecurities": {
+      "value": 11221771,
+      "was": 2056758.0,
+      "why": "2,056,758 + 3,016,696 + 6,148,317 (three investment lines)",
+      "calculated": true,
+      "pdf": "2_AMAT_BalanceSheet_26102026_35.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "was": 2647977.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_26102026_35.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "was": 6446375.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_AMAT_BalanceSheet_26102026_35.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 2382692,
+      "was": 1095715.0,
+      "pdf": "2_AMAT_BalanceSheet_26102026_35.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.assets": {
+      "value": 28464359,
+      "pdf": "2_AMAT_BalanceSheet_26102026_35.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.liabilities": {
+      "value": 4853843,
+      "pdf": "2_AMAT_BalanceSheet_26102026_35.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.equity": {
+      "value": 23610516,
+      "pdf": "2_AMAT_BalanceSheet_26102026_35.pdf",
+      "page": 1,
+      "line": "Total Shareholders' equity"
+     }
+    },
+    "prior": {
+     "revenue": 8816445,
+     "netProfit": 2367251
+    }
+   }
+  },
+  "AMCI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsC": {
+      "value": 600000.0,
+      "was": null,
+      "pdf": "2_AMCI_BalanceSheet_06032024_55.pdf",
+      "page": 1,
+      "line": "Borrowings, current"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsC": {
+      "value": null,
+      "was": 600000.0,
+      "why": "Blank in the filing for this period. The 600,000 shown before belongs to 2022-12-31.",
+      "pdf": "2_AMCI_BalanceSheet_06032024_55.pdf"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMCI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.financeIncome": {
+      "value": 13889.0,
+      "was": null,
+      "pdf": "3_AMCI_IncomeStatement_05032026_28_U.pdf",
+      "page": 1,
+      "line": "Finance income"
+     },
+     "cashFlow.taxPaid": {
+      "value": -140857.0,
+      "was": null,
+      "pdf": "4_AMCI_CashFlowStatements_05032026_28_U.pdf",
+      "page": 1,
+      "line": "Income taxes paid (refund), classified as operating activities"
+     },
+     "cashFlow.divPaid": {
+      "value": -825000.0,
+      "was": null,
+      "pdf": "4_AMCI_CashFlowStatements_05032026_28_U.pdf",
+      "page": 1,
+      "line": "Dividends paid"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMCI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.financeIncome": {
+      "value": null,
+      "was": 13889.0,
+      "why": "Blank in the filing for this period. The 13,889 shown before belongs to 2024-12-31.",
+      "pdf": "3_AMCI_IncomeStatement_05032026_28_U.pdf"
+     },
+     "cashFlow.taxPaid": {
+      "value": null,
+      "was": -140857.0,
+      "why": "Blank in the filing for this period. The 140,857 shown before belongs to 2024-12-31.",
+      "pdf": "4_AMCI_CashFlowStatements_05032026_28_U.pdf"
+     },
+     "cashFlow.divPaid": {
+      "value": null,
+      "was": -825000.0,
+      "why": "Blank in the filing for this period. The 825,000 shown before belongs to 2024-12-31.",
+      "pdf": "4_AMCI_CashFlowStatements_05032026_28_U.pdf"
+     }
+    }
+   }
+  },
+  "AMII": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMII_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.taxExpense": {
+      "value": 17136.0,
+      "was": null,
+      "pdf": "3_AMII_IncomeStatement_28052023_41_U.pdf",
+      "page": 1,
+      "line": "Income tax expense, continuing operations"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AMII_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.taxExpense": {
+      "value": null,
+      "was": 17136.0,
+      "why": "Blank in the filing for this period. The 17,136 shown before belongs to 2022-03-31.",
+      "pdf": "3_AMII_IncomeStatement_28052023_41_U.pdf"
+     }
+    }
+   }
+  },
+  "ASCO": {
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ASCO_2024_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 0.0818,
+      "was": 3.408,
+      "why": "Shareholders' equity 425,905,111 ÷ 5,208,744,280 shares. The filing prints 3.408 on the 130,218,607 shares before the 40-for-1 split",
+      "calculated": true,
+      "pdf": "2_ASCO_BalanceSheet_16032025_34_U.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ASCO_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.totalEquity": {
+      "value": 469289000,
+      "was": 450767697.0,
+      "pdf": "2_ASCO_BalanceSheet_24022026_27.pdf",
+      "page": 1,
+      "line": "Total equity",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "BACS": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.divPaid": {
+      "value": -1305000.0,
+      "was": null,
+      "pdf": "4_BACS_CashFlowStatements_12112023_53.pdf",
+      "page": 1,
+      "line": "Dividends paid to equity holders of"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BACS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.divPaid": {
+      "value": null,
+      "was": -1305000.0,
+      "why": "Blank in the filing for this period. The 1,305,000 shown before belongs to 2022-08-31.",
+      "pdf": "4_BACS_CashFlowStatements_12112023_53.pdf"
+     }
+    }
+   }
+  },
+  "BATP": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BATP_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.divPaid": {
+      "value": -4724000.0,
+      "was": null,
+      "pdf": "4_BATP_CashFlowStatements_18022024_15_U.pdf",
+      "page": 1,
+      "line": "Dividends paid to equity holders of",
+      "mult": 1000
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BATP_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.divPaid": {
+      "value": null,
+      "was": -4724000.0,
+      "why": "Blank in the filing for this period. The 4,724 shown before belongs to 2022-12-31.",
+      "pdf": "4_BATP_CashFlowStatements_18022024_15_U.pdf",
+      "mult": 1000
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BATP_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsNC": {
+      "value": null,
+      "was": 35912000.0,
+      "why": "Blank in the filing for this period. The 35,912 shown before belongs to 2025-09-30.",
+      "pdf": "2_BATP_BalanceSheet_28102026_25.pdf",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "BWPC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BWPC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsNC": {
+      "value": 14578699.0,
+      "was": null,
+      "pdf": "2_BWPC_BalanceSheet_18022024_20.pdf",
+      "page": 1,
+      "line": "Borrowings, non-current"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BWPC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsNC": {
+      "value": null,
+      "was": 14578699.0,
+      "why": "Blank in the filing for this period. The 14,578,699 shown before belongs to 2022-12-31.",
+      "pdf": "2_BWPC_BalanceSheet_18022024_20.pdf"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BWPC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "cashFlow.debtProceeds": {
+      "value": null,
+      "was": 7131200.0,
+      "why": "Blank in the filing for this period. The 7,131,200 shown before belongs to 2025-09-30.",
+      "pdf": "4_BWPC_CashFlowStatements_21102026_17.pdf"
+     }
+    }
+   }
+  },
+  "CMII": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/CMII_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "cashFlow.debtProceeds": {
+      "value": null,
+      "was": 247121.0,
+      "why": "Blank in the filing for this period. The 247,121 shown before belongs to 2025-09-30.",
+      "pdf": "4_CMII_CashFlowStatements_28102026_26.pdf"
+     }
+    }
+   }
+  },
+  "DBCI": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBCI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsNC": {
+      "value": null,
+      "was": 409875.0,
+      "why": "Blank in the filing for this period. The 409,875 shown before belongs to 2025-12-31.",
+      "pdf": "2_DBCI_BalanceSheet_26102026_30.pdf"
+     }
+    }
+   }
+  },
+  "DGEN": {
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DGEN_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.otherOpInc": {
+      "value": 11857.0,
+      "was": null,
+      "pdf": "3_DGEN_IncomeStatement_18022026_2.pdf",
+      "page": 1,
+      "line": "Other income"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DGEN_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 11857.0,
+      "why": "Blank in the filing for this period. The 11,857 shown before belongs to 2024-12-31.",
+      "pdf": "3_DGEN_IncomeStatement_18022026_2.pdf"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DGEN_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "cashFlow.capex": {
+      "value": null,
+      "was": -27833.0,
+      "why": "Blank in the filing for this period. The 27,833 shown before belongs to 2025-09-30.",
+      "pdf": "4_DGEN_CashFlowStatements_20102026_31.pdf"
+     }
+    }
+   }
+  },
+  "DICS": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DICS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.reinsuranceAssets": {
+      "value": 47795795,
+      "was": 55111079.0,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.cash": {
+      "value": 12354923,
+      "was": 12354929.0,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 84003197,
+      "why": "Insurance contract liabilities 83,932,763 + reinsurance contract liabilities 70,434",
+      "calculated": true,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.shareCapital": {
+      "value": 11000000.0,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Share capital"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 29422500.0,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "TOTAL SHAREHOLDERS' EQUITY"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DICS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 70374317.0,
+      "pdf": "3_DICS_IncomeStatement_01032024_32.pdf",
+      "page": 1,
+      "line": "Insurance revenue"
+     },
+     "incomeStatement.investmentIncome": {
+      "value": 7733181.0,
+      "pdf": "3_DICS_IncomeStatement_01032024_32.pdf",
+      "page": 1,
+      "line": "Net investment income"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 24085662,
+      "why": "At fair value through profit or loss 3,495,482 + at fair value through other comprehensive income 6,838,637 + at amortised cost 13,751,543",
+      "calculated": true,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Investments at fair value through"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 90535539,
+      "why": "Insurance contract liabilities 89,514,265 + reinsurance contract liabilities 1,021,274",
+      "calculated": true,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.payables": {
+      "value": 2301222.0,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Other payables"
+     },
+     "balanceSheet.reserves": {
+      "value": 15541182,
+      "why": "Legal reserve 2,016,457 + contingency reserve 12,000,000 + fair value reserve 963,275 + revaluation reserve 561,450",
+      "calculated": true,
+      "pdf": "2_DICS_BalanceSheet_01032024_32.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DICS_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 9723768,
+      "was": 14685017.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 90554504,
+      "was": 74366641.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 36040475,
+      "was": 30643758.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 4211988,
+      "was": 2709059.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 6523448,
+      "was": 6271000.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Investment property"
+     },
+     "balanceSheet.ppe": {
+      "value": 1763602,
+      "was": 1842497.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 161408494,
+      "was": 140072342.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 104404334,
+      "was": 90863454.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 109780236,
+      "was": 98055978.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 3446792,
+      "was": 2775845.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 16928043,
+      "was": 9103825.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Accumulated profit/ losses"
+     },
+     "balanceSheet.equity": {
+      "value": 51628258,
+      "was": 42016364.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 51628258,
+      "was": 42016364.0,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.nav": {
+      "value": 0.444,
+      "was": 0.361,
+      "pdf": "2_DICS_BalanceSheet_30102026_48_U.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "DIDI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DIDI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 1363226,
+      "was": null,
+      "pdf": "2_DIDI_BalanceSheet_17032024_9_U.pdf",
+      "page": 1,
+      "line": "Cash and balances, including balances with central bank"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DIDI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 1155672,
+      "was": null,
+      "pdf": "2_DIDI_BalanceSheet_17032024_9_U.pdf",
+      "page": 1,
+      "line": "Cash and balances, including balances with central bank"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DIDI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 0.3131,
+      "was": 0.363,
+      "why": "Equity 181,756,953 less perpetual bonds 26,429,469 ÷ 496,056,141 shares. The filing prints 0.363, which includes the bonds",
+      "calculated": true,
+      "pdf": "2_DIDI_BalanceSheet_14112026_40.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "GFIC": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.leaseC": {
+      "value": null,
+      "was": 12656.0,
+      "why": "Blank in the filing for this period. The 12,656 shown before belongs to 2025-12-31.",
+      "pdf": "2_GFIC_BalanceSheet_15112026_42.pdf"
+     }
+    }
+   }
+  },
+  "GHOS": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GHOS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 6.98,
+      "was": 0.007,
+      "pdf": "2_GHOS_BalanceSheet_25022024_59.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 1000.0,
+      "was": null,
+      "pdf": "2_GHOS_BalanceSheet_25022024_59.pdf",
+      "page": 1,
+      "line": "Financial assets at fair value through profit or loss, Current"
+     },
+     "balanceSheet.borrowingsNC": {
+      "value": 799389.0,
+      "was": null,
+      "pdf": "2_GHOS_BalanceSheet_25022024_59.pdf",
+      "page": 1,
+      "line": "Borrowings, non-current"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GHOS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 7.175,
+      "was": 0.0072,
+      "pdf": "2_GHOS_BalanceSheet_25022024_59.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": null,
+      "was": 1000.0,
+      "why": "Blank in the filing for this period. The 1,000 shown before belongs to 2022-12-31.",
+      "pdf": "2_GHOS_BalanceSheet_25022024_59.pdf"
+     },
+     "balanceSheet.borrowingsNC": {
+      "value": null,
+      "was": 799389.0,
+      "why": "Blank in the filing for this period. The 799,389 shown before belongs to 2022-12-31.",
+      "pdf": "2_GHOS_BalanceSheet_25022024_59.pdf"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GHOS_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 7.33,
+      "was": 0.0073,
+      "pdf": "2_GHOS_BalanceSheet_18022026_17.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GHOS_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 7.35,
+      "was": 0.0073,
+      "pdf": "2_GHOS_BalanceSheet_18022026_17.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GHOS_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 7.089,
+      "was": 7.0885,
+      "pdf": "2_GHOS_BalanceSheet_22102026_41.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "cashFlow.taxPaid": {
+      "value": null,
+      "was": -20751.0,
+      "why": "Blank in the filing for this period. The 20,751 shown before belongs to 2025-09-30.",
+      "pdf": "4_GHOS_CashFlowStatements_22102026_41.pdf"
+     },
+     "cashFlow.debtProceeds": {
+      "value": null,
+      "was": 2396843.0,
+      "why": "Blank in the filing for this period. The 2,396,843 shown before belongs to 2025-09-30.",
+      "pdf": "4_GHOS_CashFlowStatements_22102026_41.pdf"
+     }
+    }
+   }
+  },
+  "GICI": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GICI_2026_Q2%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 927584,
+      "was": 517891.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Revenue"
+     },
+     "incomeStatement.costOfSales": {
+      "value": 608719,
+      "was": 330677.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Cost of sales"
+     },
+     "incomeStatement.grossProfit": {
+      "value": 318865,
+      "was": 187214.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Gross profit"
+     },
+     "incomeStatement.otherOpInc": {
+      "value": 24532,
+      "was": 12066.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Other income"
+     },
+     "incomeStatement.sgaExpenses": {
+      "value": 228902,
+      "was": 74074.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "General and administrative expense"
+     },
+     "incomeStatement.opProfit": {
+      "value": 27112,
+      "was": 25680.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Profit (loss) from operating activities"
+     },
+     "incomeStatement.financeIncome": {
+      "value": 32324,
+      "was": 15987.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Finance income"
+     },
+     "incomeStatement.financeCosts": {
+      "value": 274,
+      "was": 100.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Finance costs"
+     },
+     "incomeStatement.profitBeforeTax": {
+      "value": 59162,
+      "was": 41567.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Profit (loss) before income tax, continuing operations"
+     },
+     "incomeStatement.taxExpense": {
+      "value": 10750,
+      "was": 8000.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Income tax expense, continuing operations"
+     },
+     "incomeStatement.netProfit": {
+      "value": 48412,
+      "was": 33567.0,
+      "pdf": "3_GICI_IncomeStatement_15082026_13.pdf",
+      "page": 1,
+      "line": "Profit (loss) from continuing operations"
+     },
+     "cashFlow.capex": {
+      "value": null,
+      "was": -491.0,
+      "why": "Blank in the filing for this period. The 491 shown before belongs to 2025-06-30.",
+      "pdf": "4_GICI_CashFlowStatements_15082026_13.pdf"
+     }
+    },
+    "prior": {
+     "revenue": 799386,
+     "grossProfit": 271373,
+     "ebitda": 42246,
+     "opProfit": 31760,
+     "netProfit": 49174
+    }
+   }
+  },
+  "GMPI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GMPI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.leaseNC": {
+      "value": 8575.0,
+      "was": null,
+      "pdf": "2_GMPI_BalanceSheet_25022024_37.pdf",
+      "page": 1,
+      "line": "Non-current lease liabilities"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GMPI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.leaseNC": {
+      "value": null,
+      "was": 8575.0,
+      "why": "Blank in the filing for this period. The 8,575 shown before belongs to 2022-12-31.",
+      "pdf": "2_GMPI_BalanceSheet_25022024_37.pdf"
+     }
+    }
+   }
+  },
+  "LIVA": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 216979060.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Insurance revenue"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 5479432.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     },
+     "incomeStatement.investmentIncome": {
+      "value": 6775686.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Investment income - net"
+     },
+     "incomeStatement.financeCosts": {
+      "value": 1579248.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Finance cost"
+     },
+     "incomeStatement.profitBeforeTax": {
+      "value": 4002269.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Profit before tax"
+     },
+     "incomeStatement.taxExpense": {
+      "value": -921294.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Income tax expense"
+     },
+     "incomeStatement.netProfit": {
+      "value": 3080975.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Profit for the year"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 158196596,
+      "why": "Insurance contract liabilities 152,273,176 + reinsurance contract liabilities 5,923,420",
+      "calculated": true,
+      "pdf": "2_LIVA_BalanceSheet_03032024_21.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 29509628,
+      "why": "Legal reserve 9,199,031 + contingency reserve 17,531,397 + revaluation reserve 352,345 + fair value reserve 2,472,315 + exchange translation reserve (45,460)",
+      "calculated": true,
+      "pdf": "2_LIVA_BalanceSheet_03032024_21.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "cashFlow.interestPaid": {
+      "value": -1579248.0,
+      "pdf": "4_LIVA_CashFlowStatements_03032024_21.pdf",
+      "page": 1,
+      "line": "Finance costs paid"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.insuranceServiceResult": {
+      "value": 9042845.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Insurance service result"
+     },
+     "incomeStatement.investmentIncome": {
+      "value": 12873120.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Investment income - net"
+     },
+     "incomeStatement.otherOpInc": {
+      "value": 4752583.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Other operating income - net"
+     },
+     "incomeStatement.financeCosts": {
+      "value": 4449163.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Finance cost"
+     },
+     "incomeStatement.profitBeforeTax": {
+      "value": 7501122.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Profit before tax"
+     },
+     "incomeStatement.taxExpense": {
+      "value": -1124613.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Income tax expense"
+     },
+     "incomeStatement.netProfit": {
+      "value": 6376509.0,
+      "pdf": "3_LIVA_IncomeStatement_03032024_21.pdf",
+      "page": 1,
+      "line": "Profit for the year"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 161794668,
+      "why": "Insurance contract liabilities 148,595,008 + reinsurance contract liabilities 13,199,660",
+      "calculated": true,
+      "pdf": "2_LIVA_BalanceSheet_03032024_21.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 30978968,
+      "was": 30978967.0,
+      "why": "Legal reserve 9,775,095 + contingency reserve 17,576,121 + revaluation reserve 352,345 + fair value reserve 3,336,100 + exchange translation reserve (60,693)",
+      "calculated": true,
+      "pdf": "2_LIVA_BalanceSheet_03032024_21.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "cashFlow.divPaid": {
+      "value": 0.0,
+      "pdf": "4_LIVA_CashFlowStatements_03032024_21.pdf",
+      "page": 1,
+      "line": "Dividends paid"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/LIVA_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 27775044,
+      "was": 40783412.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 363457679,
+      "was": 293624071.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 44736943,
+      "was": 53185698.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 23826418,
+      "was": 21064816.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.ppe": {
+      "value": 5584508,
+      "was": 6583581.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 496831634,
+      "was": 445352233.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 241816913,
+      "was": 203679612.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.debt": {
+      "value": 63605193,
+      "was": 63127287.0,
+      "why": "Borrowings 62,053,288 + lease liabilities 1,551,905",
+      "calculated": true,
+      "split": {
+       "shortTerm": null,
+       "longTerm": 62053288,
+       "leases": 1551905
+      },
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 354745288,
+      "was": 307146955.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 11762660,
+      "was": 11023636.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 11356087,
+      "was": 7297806.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Accumulated profit/ losses"
+     },
+     "balanceSheet.equity": {
+      "value": 118294267,
+      "was": 117104691.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 142086346,
+      "was": 138205278.0,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.nav": {
+      "value": 0.2969,
+      "was": 0.294,
+      "why": "Shareholders' equity 118,294,267 ÷ 398,374,340 shares",
+      "calculated": true,
+      "pdf": "2_LIVA_BalanceSheet_08112026_15.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "MCTI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MCTI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.debt": {
+      "value": 19877,
+      "why": "Lease liabilities 19,877; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 19877
+      },
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 9160926,
+      "was": 11207936.0,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "cashFlow.taxPaid": {
+      "value": -549225,
+      "was": -184655.0,
+      "pdf": "4_MCTI_CashFlowStatements_28022024_24.pdf",
+      "page": 1,
+      "line": "Tax paid"
+     },
+     "cashFlow.capex": {
+      "value": -12934,
+      "was": -9939.0,
+      "pdf": "4_MCTI_CashFlowStatements_28022024_24.pdf",
+      "page": 1,
+      "line": "Additions to property and equipment"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": -286660.0,
+      "pdf": "3_MCTI_IncomeStatement_28022024_24.pdf",
+      "page": 1,
+      "line": "Net insurance service result"
+     },
+     "incomeStatement.netProfit": {
+      "value": 846303.0,
+      "pdf": "3_MCTI_IncomeStatement_28022024_24.pdf",
+      "page": 1,
+      "line": "(Loss)/profit for the year"
+     },
+     "balanceSheet.cash": {
+      "value": 2104332.0,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 7909264,
+      "was": 7909270.0,
+      "why": "At fair value through profit or loss 4,921,476 + at fair value through other comprehensive income 744,610 + at amortised cost 2,243,178",
+      "calculated": true,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Investments at fair value through profit or loss"
+     },
+     "balanceSheet.ppe": {
+      "value": 1079026.0,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.reserves": {
+      "value": 7346224,
+      "why": "Legal reserve 3,568,332 + contingency reserve 3,438,652 + capital reserve 25,207 + fair value reserve 314,033",
+      "calculated": true,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": -100232.0,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Accumulated losses"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MCTI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.debt": {
+      "value": 28812,
+      "why": "Lease liabilities 28,812; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 28812
+      },
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 8463502,
+      "was": 20.0,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Investment properties"
+     },
+     "balanceSheet.payables": {
+      "value": 5855856,
+      "was": 5855851.0,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Other payables"
+     },
+     "cashFlow.taxPaid": {
+      "value": -35763,
+      "was": -43363.0,
+      "pdf": "4_MCTI_CashFlowStatements_28022024_24.pdf",
+      "page": 1,
+      "line": "Tax paid"
+     },
+     "balanceSheet.ppe": {
+      "value": 1011704,
+      "was": 1011703.0,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": -995221.0,
+      "pdf": "3_MCTI_IncomeStatement_28022024_24.pdf",
+      "page": 1,
+      "line": "Net insurance service result"
+     },
+     "incomeStatement.taxExpense": {
+      "value": 58131.0,
+      "pdf": "3_MCTI_IncomeStatement_28022024_24.pdf",
+      "page": 1,
+      "line": "Income tax credit/(expense)"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 5400900,
+      "was": 5400895.0,
+      "why": "At fair value through profit or loss 2,685,299 + at fair value through other comprehensive income 744,610 + at amortised cost 1,970,991",
+      "calculated": true,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Investments at fair value through profit or loss"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 19913380,
+      "why": "Insurance contract liabilities 17,286,465 + reinsurance contract liabilities 2,626,915",
+      "calculated": true,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 7346224,
+      "why": "Legal reserve 3,568,332 + contingency reserve 3,438,652 + capital reserve 25,207 + fair value reserve 314,033",
+      "calculated": true,
+      "pdf": "2_MCTI_BalanceSheet_28022024_24.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MCTI_2026_Q3%20%28Reviewed%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 6900407,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 17958849,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 9573610,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 1460389,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 7572779,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Investment property"
+     },
+     "balanceSheet.ppe": {
+      "value": 860996,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 45018108,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 17654920,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.debt": {
+      "value": 23144,
+      "was": 0.0,
+      "why": "Lease liabilities 23,144; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 23144
+      },
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 24706085,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.shareCapital": {
+      "value": 11025046,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Share capital"
+     },
+     "balanceSheet.reserves": {
+      "value": 3851538,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 694392,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Accumulated profit/ losses"
+     },
+     "balanceSheet.equity": {
+      "value": 20312023,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 20312023,
+      "was": null,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.nav": {
+      "value": 1.842,
+      "was": 1.687,
+      "pdf": "2_MCTI_BalanceSheet_27102026_51.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "MFCI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.investmentSecurities": {
+      "value": 1001000.0,
+      "was": null,
+      "pdf": "2_MFCI_BalanceSheet_20032024_23.pdf",
+      "page": 1,
+      "line": "Financial assets at fair value through profit or loss",
+      "mult": 1000
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.investmentSecurities": {
+      "value": null,
+      "was": 1001000.0,
+      "why": "Blank in the filing for this period. The 1,001 shown before belongs to 2022-12-31.",
+      "pdf": "2_MFCI_BalanceSheet_20032024_23.pdf",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "MTMI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MTMI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.divPaid": {
+      "value": -43763.0,
+      "was": null,
+      "pdf": "4_MTMI_CashFlowStatements_06022024_55_U.pdf",
+      "page": 1,
+      "line": "Dividends paid"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MTMI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "cashFlow.divPaid": {
+      "value": null,
+      "was": -43763.0,
+      "why": "Blank in the filing for this period. The 43,763 shown before belongs to 2022-12-31.",
+      "pdf": "4_MTMI_CashFlowStatements_06022024_55_U.pdf"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MTMI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsC": {
+      "value": 12737.0,
+      "was": null,
+      "pdf": "2_MTMI_BalanceSheet_05022026_53.pdf",
+      "page": 1,
+      "line": "Borrowings, current"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MTMI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsC": {
+      "value": null,
+      "was": 12737.0,
+      "why": "Blank in the filing for this period. The 12,737 shown before belongs to 2024-12-31.",
+      "pdf": "2_MTMI_BalanceSheet_05022026_53.pdf"
+     }
+    }
+   }
+  },
+  "NBII": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBII_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 229448,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.receivables": {
+      "value": 3452662,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.ppe": {
+      "value": 5868942,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.payables": {
+      "value": 4895691,
+      "was": 169968.0,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Other payables"
+     },
+     "balanceSheet.borrowingsC": {
+      "value": 86919,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Bank borrowings"
+     },
+     "balanceSheet.leaseC": {
+      "value": 10670,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Current portion of lease liabilities"
+     },
+     "balanceSheet.leaseNC": {
+      "value": 314636,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Non-current portion of lease liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 5827194,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.shareCapital": {
+      "value": 1000000,
+      "was": 0.0,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Share capital"
+     },
+     "balanceSheet.reserves": {
+      "value": 333333,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.nav": {
+      "value": 7.575,
+      "was": 0.0076,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "incomeStatement.otherOpInc": {
+      "value": 130648,
+      "was": null,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "Other income"
+     },
+     "incomeStatement.sgaExpenses": {
+      "value": 1323328,
+      "was": null,
+      "why": "General and administration 673,708 + selling and distribution 649,620",
+      "calculated": true,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "General and administration; Selling and distribution"
+     },
+     "incomeStatement.netProfit": {
+      "value": 234027,
+      "was": null,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "Net profit and total comprehensive income for the period / year"
+     },
+     "incomeStatement.eps": {
+      "value": 0.234,
+      "was": null,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "Basic earnings per share"
+     },
+     "incomeStatement.da": {
+      "value": 373542,
+      "was": null,
+      "why": "Depreciation 328,804 + 22,586 + amortisation 22,152",
+      "calculated": true,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Depreciation and amortisation"
+     },
+     "cashFlow.da": {
+      "value": 373542,
+      "was": null,
+      "why": "Depreciation 328,804 + 22,586 + amortisation 22,152",
+      "calculated": true,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Depreciation and amortisation"
+     },
+     "incomeStatement.opProfit": {
+      "value": 309030,
+      "was": null,
+      "why": "Profit before tax 274,461 + finance charges 34,569",
+      "calculated": true,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "Operating Profit (EBIT)"
+     },
+     "cashFlow.ocfBeforeWc": {
+      "value": 665302,
+      "was": 65.3,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Operating profit before working capital changes"
+     },
+     "cashFlow.ocf": {
+      "value": -801516,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net cash generated from / (used in) operating activities"
+     },
+     "cashFlow.investing": {
+      "value": 872797,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net cash (used in) / generated from investing activities"
+     },
+     "cashFlow.financing": {
+      "value": -178560,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net cash used in financing activities"
+     },
+     "cashFlow.netChangeCash": {
+      "value": -107279,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net increase / (decrease) in cash and cash equivalents"
+     },
+     "cashFlow.interestPaid": {
+      "value": -13753,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Finance charges paid"
+     },
+     "cashFlow.taxPaid": {
+      "value": -148573,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Tax paid"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBII_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 408960,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.receivables": {
+      "value": 4271532,
+      "was": 10.0,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.inventories": {
+      "value": 2537542,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Inventories"
+     },
+     "balanceSheet.borrowingsC": {
+      "value": 230283,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Bank borrowings"
+     },
+     "balanceSheet.leaseC": {
+      "value": 18564,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Current portion of lease liabilities"
+     },
+     "balanceSheet.leaseNC": {
+      "value": 300602,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Non-current portion of lease liabilities"
+     },
+     "balanceSheet.totalNonCurrentLiabilities": {
+      "value": 832640,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Total non-current liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 6713476,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.shareCapital": {
+      "value": 1000000,
+      "was": 0.0,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Share capital"
+     },
+     "balanceSheet.reserves": {
+      "value": 333333,
+      "was": 13.0,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 6184073,
+      "was": null,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Retained earnings"
+     },
+     "balanceSheet.nav": {
+      "value": 7.517,
+      "was": 0.0075,
+      "pdf": "2_NBII_BalanceSheet_06062023_0.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "incomeStatement.sgaExpenses": {
+      "value": 1125150,
+      "was": null,
+      "why": "General and administration 537,472 + selling and distribution 587,678",
+      "calculated": true,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "General and administration; Selling and distribution"
+     },
+     "incomeStatement.netProfit": {
+      "value": 192810,
+      "was": null,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "Net profit and total comprehensive income for the period / year"
+     },
+     "incomeStatement.eps": {
+      "value": 0.193,
+      "was": null,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "Basic earnings per share"
+     },
+     "incomeStatement.da": {
+      "value": 323078,
+      "was": null,
+      "why": "Depreciation 289,349 + 16,933 + amortisation 16,796",
+      "calculated": true,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Depreciation and amortisation"
+     },
+     "cashFlow.da": {
+      "value": 323078,
+      "was": null,
+      "why": "Depreciation 289,349 + 16,933 + amortisation 16,796",
+      "calculated": true,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Depreciation and amortisation"
+     },
+     "incomeStatement.opProfit": {
+      "value": 280534,
+      "was": null,
+      "why": "Profit before tax 240,141 + finance charges 40,393",
+      "calculated": true,
+      "pdf": "3_NBII_IncomeStatement_06062023_0.pdf",
+      "page": 1,
+      "line": "Operating Profit (EBIT)"
+     },
+     "cashFlow.ocf": {
+      "value": 582311,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net cash generated from / (used in) operating activities"
+     },
+     "cashFlow.investing": {
+      "value": -274744,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net cash (used in) / generated from investing activities"
+     },
+     "cashFlow.financing": {
+      "value": -271419,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net cash used in financing activities"
+     },
+     "cashFlow.netChangeCash": {
+      "value": 36148,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Net increase / (decrease) in cash and cash equivalents"
+     },
+     "cashFlow.interestPaid": {
+      "value": -25114,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Finance charges paid"
+     },
+     "cashFlow.taxPaid": {
+      "value": -45357,
+      "was": null,
+      "pdf": "4_NBII_CashFlowStatements_06062023_0.pdf",
+      "page": 1,
+      "line": "Tax paid"
+     }
+    },
+    "noGrowth": "FY2023 covers nine months (July 2022 to March 2023) because the company changed its year end, so growth is not comparable."
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBII_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 7.99,
+      "was": 0.008,
+      "pdf": "2_NBII_BalanceSheet_02062025_13.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    },
+    "noGrowth": "FY2023 covers nine months (July 2022 to March 2023) because the company changed its year end, so growth is not comparable."
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBII_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 8.656,
+      "was": 0.0087,
+      "pdf": "2_NBII_BalanceSheet_02062025_13.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "OEFI": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OEFI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsC": {
+      "value": null,
+      "was": 2868000.0,
+      "why": "Blank in the filing for this period. The 2,868 shown before belongs to 2025-09-30.",
+      "pdf": "2_OEFI_BalanceSheet_26102026_47.pdf"
+     }
+    }
+   }
+  },
+  "OFCI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.investmentIncome": {
+      "value": 2600000.0,
+      "was": null,
+      "pdf": "3_OFCI_IncomeStatement_17032024_34_U.pdf",
+      "page": 1,
+      "line": "Net investment income"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.investmentIncome": {
+      "value": null,
+      "was": 2600000.0,
+      "why": "Blank in the filing for this period. The 2,600,000 shown before belongs to 2022-12-31.",
+      "pdf": "3_OFCI_IncomeStatement_17032024_34_U.pdf"
+     }
+    }
+   }
+  },
+  "OMVS": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OMVS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.tier1Securities": {
+      "value": 111631000,
+      "was": null,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Perpetual bonds/sukuks",
+      "mult": 1000
+     },
+     "balanceSheet.sharePremium": {
+      "value": 5778000,
+      "was": null,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Share premium",
+      "mult": 1000
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 8481000,
+      "was": null,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Investment properties",
+      "mult": 1000
+     },
+     "balanceSheet.investmentsAssociates": {
+      "value": 157463000,
+      "was": null,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Investments in associates",
+      "mult": 1000
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 131653000,
+      "was": null,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Retained earnings",
+      "mult": 1000
+     },
+     "balanceSheet.shareCapital": {
+      "value": 66837000.0,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Share capital",
+      "mult": 1000
+     },
+     "cashFlow.pbtCf": {
+      "value": 50744000.0,
+      "pdf": "4_OMVS_CashFlowStatements_07042024_24.pdf",
+      "page": 1,
+      "line": "Profit before tax",
+      "mult": 1000
+     },
+     "cashFlow.netChangeCash": {
+      "value": 43398000.0,
+      "pdf": "4_OMVS_CashFlowStatements_07042024_24.pdf",
+      "page": 1,
+      "line": "Net change in cash and cash equivalents",
+      "mult": 1000
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OMVS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.tier1Securities": {
+      "value": 113761000,
+      "was": 3761000.0,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Perpetual bonds/sukuks",
+      "mult": 1000
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 358757000,
+      "was": 158757000.0,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Investments",
+      "mult": 1000
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 90226000,
+      "was": null,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Retained earnings",
+      "mult": 1000
+     },
+     "balanceSheet.intangibles": {
+      "value": 51955000.0,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Intangible assets",
+      "mult": 1000
+     },
+     "balanceSheet.shareCapital": {
+      "value": 66837000.0,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Share capital",
+      "mult": 1000
+     },
+     "balanceSheet.reserves": {
+      "value": 22279000.0,
+      "pdf": "2_OMVS_BalanceSheet_07042024_24.pdf",
+      "page": 1,
+      "line": "Legal reserve",
+      "mult": 1000
+     },
+     "cashFlow.divPaid": {
+      "value": -10025000.0,
+      "pdf": "4_OMVS_CashFlowStatements_07042024_24.pdf",
+      "page": 1,
+      "line": "Dividends paid (note",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "OPCI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OPCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsNC": {
+      "value": 505000.0,
+      "was": null,
+      "pdf": "2_OPCI_BalanceSheet_11022024_33_U.pdf",
+      "page": 1,
+      "line": "Borrowings, non current"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OPCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsNC": {
+      "value": null,
+      "was": 505000.0,
+      "why": "Blank in the filing for this period. The 505,000 shown before belongs to 2022-12-31.",
+      "pdf": "2_OPCI_BalanceSheet_11022024_33_U.pdf"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OPCI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.borrowingsC": {
+      "value": null,
+      "was": 300000.0,
+      "why": "Blank in the filing for this period. The 300,000 shown before belongs to 2025-09-30.",
+      "pdf": "2_OPCI_BalanceSheet_29102026_12.pdf"
+     }
+    }
+   }
+  },
+  "OQGN": {
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQGN_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.nav": {
+      "value": 0.1445,
+      "was": 0.0069,
+      "why": "Equity 625,829,861 ÷ 4,330,623,920 shares. The filing prints 6.920, a misprint",
+      "calculated": true,
+      "pdf": "2_OQGN_BalanceSheet_06032026_2.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "OQIC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.reinsuranceAssets": {
+      "value": 25081276,
+      "was": 29385179.0,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 3471163,
+      "was": 918968.0,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Retained earnings"
+     },
+     "balanceSheet.reserves": {
+      "value": 7492960,
+      "was": 1521020.0,
+      "why": "Legal 1,808,438 + contingency 5,943,523 + two negative reserves (82,758) and (176,243)",
+      "calculated": true,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 32800861,
+      "was": 32370000.0,
+      "why": "Insurance contract liabilities 32,369,457 + reinsurance contract liabilities 431,404",
+      "calculated": true,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "incomeStatement.investmentIncome": {
+      "value": 3027318.0,
+      "pdf": "3_OQIC_IncomeStatement_29022024_13.pdf",
+      "page": 1,
+      "line": "Investment income"
+     },
+     "balanceSheet.cash": {
+      "value": 3813089.0,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Cash and cash equivalents"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 18990074,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Financial investments"
+     },
+     "balanceSheet.ppe": {
+      "value": 84135.0,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.investmentIncome": {
+      "value": 2879317.0,
+      "pdf": "3_OQIC_IncomeStatement_29022024_13.pdf",
+      "page": 1,
+      "line": "Investment income"
+     },
+     "balanceSheet.cash": {
+      "value": 4015636.0,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Cash and cash equivalents"
+     },
+     "balanceSheet.ppe": {
+      "value": 589923.0,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 61970808,
+      "why": "Insurance contract liabilities 60,870,825 + reinsurance contract liabilities 1,099,983",
+      "calculated": true,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 12973576,
+      "was": 12973577.0,
+      "why": "Legal reserve 2,211,694 + contingency reserve 10,940,396 + fair value reserve 15,131 + insurance finance reserve (193,645)",
+      "calculated": true,
+      "pdf": "2_OQIC_BalanceSheet_29022024_13.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQIC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 12102544,
+      "was": 3399748.0,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 70190178,
+      "was": null,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 39885190,
+      "was": null,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 2248307,
+      "was": 626386.0,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 518693,
+      "was": 348945.0,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Investment property"
+     },
+     "balanceSheet.ppe": {
+      "value": 297562,
+      "was": 541123.0,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 126929820,
+      "was": null,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 77981578,
+      "was": null,
+      "why": "Insurance contract liabilities 76,217,204 + reinsurance contract liabilities 1,764,374",
+      "calculated": true,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.debt": {
+      "value": 20639,
+      "was": 102196.0,
+      "why": "Lease liabilities 20,639; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 20639
+      },
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 85169224,
+      "was": null,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.shareCapital": {
+      "value": 21998840,
+      "was": null,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Share capital"
+     },
+     "balanceSheet.reserves": {
+      "value": 2780143,
+      "was": 2436138.0,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 3947497,
+      "was": 3582791.0,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Accumulated profit/ losses"
+     },
+     "balanceSheet.equity": {
+      "value": 41760596,
+      "was": null,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 41760596,
+      "was": null,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.nav": {
+      "value": 0.259,
+      "was": null,
+      "why": "Equity 41,760,596 ÷ 161,218,570 shares. The filing prints 0.787, which does not match its own equity",
+      "calculated": true,
+      "pdf": "2_OQIC_BalanceSheet_29102026_50.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "ORIC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.reinsuranceAssets": {
+      "value": 16799697,
+      "was": 13560243.0,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 29829319,
+      "why": "At fair value through profit or loss 637,539 + at fair value through other comprehensive income 29,191,780",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Investments at fair value through profit or loss"
+     },
+     "balanceSheet.reserves": {
+      "value": 5086539,
+      "was": 5086538.0,
+      "why": "Legal reserve 691,082 + fair value reserve (1,732,631) + contingency reserve 6,128,088",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.assets": {
+      "value": 118722275,
+      "was": 80084358.0,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.liabilities": {
+      "value": 86513362,
+      "was": 47875445.0,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 22525002,
+      "was": 17.0,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 271991,
+      "was": 1285422.0,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 86155978,
+      "was": 47518061.0,
+      "why": "Reinsurance contract liabilities 69,771,731 + retrocession contract liabilities 16,384,247",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 38408534,
+      "was": 60573060.0,
+      "why": "Two investment lines added: 195,406 + 38,213,128",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.nav": {
+      "value": 0.0974,
+      "was": 0.097,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "incomeStatement.investmentIncome": {
+      "value": 2697789.0,
+      "pdf": "3_ORIC_IncomeStatement_07032024_35.pdf",
+      "page": 1,
+      "line": "Investment and other income, net"
+     },
+     "balanceSheet.reserves": {
+      "value": 8882064,
+      "why": "Legal reserve 946,652 + fair value reserve (492,801) + contingency reserve 8,428,213",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_07032024_35.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.investmentSecurities": {
+      "value": 50277729,
+      "why": "At fair value through profit or loss 2,195,444 + at fair value through other comprehensive income 48,082,285",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf",
+      "page": 1,
+      "line": "Investments at fair value through profit or loss"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 63364557,
+      "why": "Reinsurance contract liabilities 62,401,126 + retrocession contract liabilities 963,431",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf",
+      "page": 1,
+      "line": "Reinsurance contract liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 12482091,
+      "why": "Legal reserve 1,247,772 + fair value reserve 96,027 + contingency reserve 11,138,292",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORIC_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.investmentSecurities": {
+      "value": 61842081,
+      "why": "At fair value through profit or loss 5,769,989 + at fair value through other comprehensive income 56,072,092",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf",
+      "page": 1,
+      "line": "Investments at fair value through profit or loss"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 66685290,
+      "why": "Reinsurance contract liabilities 64,271,617 + retrocession contract liabilities 2,413,673",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf",
+      "page": 1,
+      "line": "Reinsurance contract liabilities"
+     },
+     "balanceSheet.reserves": {
+      "value": 19231121,
+      "why": "Legal reserve 1,712,665 + fair value reserve 2,196,123 + contingency reserve 15,322,333",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_26022026_16.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ORIC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.investmentSecurities": {
+      "value": 64506505,
+      "was": 5728653.0,
+      "why": "Two investment lines added: 5,728,653 + 58,777,852",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_27102026_3.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.receivables": {
+      "value": 884996,
+      "was": null,
+      "pdf": "2_ORIC_BalanceSheet_27102026_3.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 70294013,
+      "was": 67204172.0,
+      "why": "Reinsurance contract liabilities 67,204,172 + retrocession contract liabilities 3,089,841",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_27102026_3.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.payables": {
+      "value": 1010387,
+      "was": 16.0,
+      "pdf": "2_ORIC_BalanceSheet_27102026_3.pdf",
+      "page": 1,
+      "line": "Other payables"
+     },
+     "balanceSheet.reserves": {
+      "value": 16094966,
+      "was": 1712665.0,
+      "why": "Legal reserve 1,712,665 + fair value reserve (940,032) + contingency reserve 15,322,333",
+      "calculated": true,
+      "pdf": "2_ORIC_BalanceSheet_27102026_3.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 3805405,
+      "was": null,
+      "pdf": "3_ORIC_IncomeStatement_27102026_3.pdf",
+      "page": 1,
+      "line": "Reinsurance service results"
+     },
+     "cashFlow.da": {
+      "value": 59813,
+      "was": null,
+      "why": "Depreciation 49,670 + amortisation 10,143",
+      "calculated": true,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf",
+      "page": 1,
+      "line": "Depreciation and amortisation"
+     },
+     "cashFlow.ocf": {
+      "value": 4091305,
+      "was": null,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf",
+      "page": 1,
+      "line": "Net cash generated from / (used in) operating activities"
+     },
+     "cashFlow.capex": {
+      "value": -62298,
+      "was": -862.0,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf",
+      "page": 1,
+      "line": "Additions to property and equipment"
+     },
+     "cashFlow.investing": {
+      "value": -3890949,
+      "was": null,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf",
+      "page": 1,
+      "line": "Net cash (used in) / generated from investing activities"
+     },
+     "cashFlow.financing": {
+      "value": 0,
+      "was": null,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf",
+      "page": 1,
+      "line": "Net cash used in financing activities"
+     },
+     "cashFlow.netChangeCash": {
+      "value": 200356,
+      "was": null,
+      "pdf": "4_ORIC_CashFlowStatements_27102026_3.pdf",
+      "page": 1,
+      "line": "Net increase / (decrease) in cash and cash equivalents"
+     }
+    }
+   }
+  },
+  "OUIC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OUIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 519077,
+      "was": 25031897.0,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 32349473,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 1185312,
+      "was": 32349474.0,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 2020658,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Investment properties"
+     },
+     "balanceSheet.debt": {
+      "value": 503385,
+      "why": "Bank overdraft 181,071 + lease liabilities 322,314",
+      "calculated": true,
+      "split": {
+       "shortTerm": 181071,
+       "longTerm": null,
+       "leases": 322314
+      },
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 250771.0,
+      "pdf": "3_OUIC_IncomeStatement_27022024_52.pdf",
+      "page": 1,
+      "line": "Insurance service results"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 8541558,
+      "why": "At fair value through profit or loss 7,781,983 + at fair value through other comprehensive income 759,575",
+      "calculated": true,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Financial assets at fair value through other"
+     },
+     "balanceSheet.reserves": {
+      "value": 12071015,
+      "why": "Share premium 871,519 + Legal reserve 3,333,334 + general reserve 100,000 + contingency reserve 10,000,000 + fair value reserve (2,125,748) + insurance finance reserve (108,090)",
+      "calculated": true,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OUIC_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 587808,
+      "was": 9522424.0,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 21977127,
+      "was": 4961263.0,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 1198004,
+      "was": 21977127.0,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.debt": {
+      "value": 1234647,
+      "was": 1010127.0,
+      "why": "Bank overdraft 922,963 + lease liabilities 311,684",
+      "calculated": true,
+      "split": {
+       "shortTerm": 922963,
+       "longTerm": null,
+       "leases": 311684
+      },
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "incomeStatement.insuranceServiceResult": {
+      "value": 726274.0,
+      "pdf": "3_OUIC_IncomeStatement_27022024_52.pdf",
+      "page": 1,
+      "line": "Insurance service results"
+     },
+     "balanceSheet.reserves": {
+      "value": 11201629,
+      "why": "Share premium 871,519 + Legal reserve 3,333,334 + general reserve 100,000 + contingency reserve 10,000,000 + fair value reserve (1,956,023) + insurance finance reserve (1,147,201)",
+      "calculated": true,
+      "pdf": "2_OUIC_BalanceSheet_27022024_52.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OUIC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.cash": {
+      "value": 1952936,
+      "was": 456919.0,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Cash and bank balances"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 69690905,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": 25354771,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Reinsurance contract assets"
+     },
+     "balanceSheet.receivables": {
+      "value": 1744393,
+      "was": 1758293.0,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 2131909,
+      "was": 2184422.0,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Investment property"
+     },
+     "balanceSheet.ppe": {
+      "value": 548583,
+      "was": 577631.0,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 107483592,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": 62657497,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Insurance contract liabilities"
+     },
+     "balanceSheet.debt": {
+      "value": 162138,
+      "was": 791223.0,
+      "why": "Lease liabilities 162,138; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 162138
+      },
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 75388606,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.shareCapital": {
+      "value": 10500000,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Share capital"
+     },
+     "balanceSheet.reserves": {
+      "value": 3500000,
+      "was": 3333334.0,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": 7798410,
+      "was": 5555609.0,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Accumulated profit/ losses"
+     },
+     "balanceSheet.equity": {
+      "value": 32094986,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 32094986,
+      "was": null,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Net equity"
+     },
+     "balanceSheet.nav": {
+      "value": 0.306,
+      "was": 0.286,
+      "pdf": "2_OUIC_BalanceSheet_29102026_13.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   }
+  },
+  "SAHS": {
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SAHS_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.rouAssets": {
+      "value": 20634.0,
+      "was": null,
+      "pdf": "2_SAHS_BalanceSheet_22012026_58.pdf",
+      "page": 1,
+      "line": "Right-of-use assets"
+     },
+     "balanceSheet.leaseC": {
+      "value": 23347.0,
+      "was": null,
+      "pdf": "2_SAHS_BalanceSheet_22012026_58.pdf",
+      "page": 1,
+      "line": "Current lease liabilities"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SAHS_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.rouAssets": {
+      "value": null,
+      "was": 20634.0,
+      "why": "Blank in the filing for this period. The 20,634 shown before belongs to 2024-11-30.",
+      "pdf": "2_SAHS_BalanceSheet_22012026_58.pdf"
+     },
+     "balanceSheet.leaseC": {
+      "value": null,
+      "was": 23347.0,
+      "why": "Blank in the filing for this period. The 23,347 shown before belongs to 2024-11-30.",
+      "pdf": "2_SAHS_BalanceSheet_22012026_58.pdf"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SAHS_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.rouAssets": {
+      "value": null,
+      "was": 5171.0,
+      "why": "Blank in the filing for this period. The 5,171 shown before belongs to 2025-08-31.",
+      "pdf": "2_SAHS_BalanceSheet_29092026_40.pdf"
+     },
+     "balanceSheet.leaseC": {
+      "value": null,
+      "was": 5950.0,
+      "why": "Blank in the filing for this period. The 5,950 shown before belongs to 2025-08-31.",
+      "pdf": "2_SAHS_BalanceSheet_29092026_40.pdf"
+     }
+    }
+   }
+  },
+  "SHPS": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SHPS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.inventories": {
+      "value": 817000.0,
+      "was": null,
+      "pdf": "2_SHPS_BalanceSheet_11032024_56.pdf",
+      "page": 1,
+      "line": "Current inventories",
+      "mult": 1000
+     },
+     "balanceSheet.leaseC": {
+      "value": 63000.0,
+      "was": null,
+      "pdf": "2_SHPS_BalanceSheet_11032024_56.pdf",
+      "page": 1,
+      "line": "Current lease liabilities",
+      "mult": 1000
+     },
+     "balanceSheet.leaseNC": {
+      "value": 16000.0,
+      "was": null,
+      "pdf": "2_SHPS_BalanceSheet_11032024_56.pdf",
+      "page": 1,
+      "line": "Non-current lease liabilities",
+      "mult": 1000
+     },
+     "incomeStatement.revenue": {
+      "value": 11436000.0,
+      "was": null,
+      "pdf": "3_SHPS_IncomeStatement_11032024_56.pdf",
+      "page": 1,
+      "line": "Revenue",
+      "mult": 1000
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SHPS_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.inventories": {
+      "value": null,
+      "was": 817000.0,
+      "why": "Blank in the filing for this period. The 817 shown before belongs to 2022-12-31.",
+      "pdf": "2_SHPS_BalanceSheet_11032024_56.pdf",
+      "mult": 1000
+     },
+     "balanceSheet.leaseC": {
+      "value": null,
+      "was": 63000.0,
+      "why": "Blank in the filing for this period. The 63 shown before belongs to 2022-12-31.",
+      "pdf": "2_SHPS_BalanceSheet_11032024_56.pdf",
+      "mult": 1000
+     },
+     "balanceSheet.leaseNC": {
+      "value": null,
+      "was": 16000.0,
+      "why": "Blank in the filing for this period. The 16 shown before belongs to 2022-12-31.",
+      "pdf": "2_SHPS_BalanceSheet_11032024_56.pdf",
+      "mult": 1000
+     },
+     "incomeStatement.revenue": {
+      "value": null,
+      "was": 11436000.0,
+      "why": "Blank in the filing for this period. The 11,436 shown before belongs to 2022-12-31.",
+      "pdf": "3_SHPS_IncomeStatement_11032024_56.pdf",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "SOMS": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SOMS_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "cashFlow.debtProceeds": {
+      "value": null,
+      "was": 3000000.0,
+      "why": "Blank in the filing for this period. The 3,000 shown before belongs to 2025-09-30.",
+      "pdf": "4_SOMS_CashFlowStatements_26102026_54.pdf",
+      "mult": 1000
+     }
+    }
+   }
+  },
+  "TAOI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 165394.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "3_TAOI_IncomeStatement_28022024_31.pdf",
+      "mult": 1000
+     },
+     "balanceSheet.cash": {
+      "value": 440756,
+      "was": 2395093.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Cash and cash equivalents"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 3950835,
+      "was": 440368.0,
+      "why": "Fair value 450,835 + amortised cost 3,500,000",
+      "calculated": true,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 1656233,
+      "was": 2205236.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Trade and other receivables"
+     },
+     "balanceSheet.ppe": {
+      "value": 582599,
+      "was": 453374.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Property, plant and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 25792576,
+      "was": 65567303.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.payables": {
+      "value": 743444,
+      "was": 4414469.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Accounts and other payables"
+     },
+     "balanceSheet.debt": {
+      "value": 6722119,
+      "was": 2348131.0,
+      "why": "Borrowings 5,644,746 + lease liabilities 1,077,373",
+      "calculated": true,
+      "split": {
+       "shortTerm": null,
+       "longTerm": 5644746,
+       "leases": 1077373
+      },
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 7515312,
+      "was": 56139987.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": -5178678,
+      "was": -6995161.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Retained earnings (Accumulated losses)"
+     },
+     "balanceSheet.equity": {
+      "value": 18277264,
+      "was": 16478995.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 18277264,
+      "was": 16478995.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.nav": {
+      "value": 0.0491,
+      "was": 0.042,
+      "why": "Equity 18,277,264 less sukuk 6,000,000 ÷ 250,000,000 shares. The filing prints 0.042",
+      "calculated": true,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 552799.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "3_TAOI_IncomeStatement_28022024_31.pdf"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 2000000,
+      "was": 0.0,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Financial assets at amortised cost"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf"
+     },
+     "balanceSheet.assets": {
+      "value": 19436400,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.debt": {
+      "value": 2348131,
+      "why": "Borrowings 1,470,296 + lease liabilities 877,835",
+      "calculated": true,
+      "split": {
+       "shortTerm": null,
+       "longTerm": 1470296,
+       "leases": 877835
+      },
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 2994822,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.equity": {
+      "value": 16441578,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.nav": {
+      "value": 0.0418,
+      "was": 0.042,
+      "why": "Equity 16,441,578 less sukuk 6,000,000 ÷ 250,000,000 shares",
+      "calculated": true,
+      "pdf": "2_TAOI_BalanceSheet_28022024_31.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 5658942,
+      "was": 12719555.0,
+      "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total income for shareholders"
+     },
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 366767.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf"
+     },
+     "incomeStatement.profitBeforeTax": {
+      "value": -1764866,
+      "was": 532177.0,
+      "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Profit (loss) before zakah and tax"
+     },
+     "incomeStatement.financeCosts": {
+      "value": 175235,
+      "was": 7719.0,
+      "why": "Finance costs added back in the cash flow statement",
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Finance Costs"
+     },
+     "balanceSheet.cash": {
+      "value": 1240209,
+      "was": 5136753.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Cash and cash equivalents"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 2000000,
+      "was": 6721414.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Financial assets at amortised cost"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "was": 20324865.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "was": 50945983.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 895359,
+      "was": 1265104.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.investmentProperties": {
+      "value": 1800000,
+      "was": 1725000.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Investment property"
+     },
+     "balanceSheet.ppe": {
+      "value": 398648,
+      "was": 396302.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Property, plant and equipment"
+     },
+     "balanceSheet.assets": {
+      "value": 16798139,
+      "was": 68955145.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.payables": {
+      "value": 286996,
+      "was": 2218027.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Accounts and other payables"
+     },
+     "balanceSheet.debt": {
+      "value": 1655846,
+      "was": 1585646.0,
+      "why": "Borrowings 1,504,345 + lease liabilities 151,501",
+      "calculated": true,
+      "split": {
+       "shortTerm": null,
+       "longTerm": 1504345,
+       "leases": 151501
+      },
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 3263875,
+      "was": 55684474.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.retainedEarnings": {
+      "value": -10359414,
+      "was": -11654704.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Retained earnings (Accumulated losses)"
+     },
+     "balanceSheet.reserves": {
+      "value": 1436739,
+      "was": 1494138.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Legal reserve"
+     },
+     "balanceSheet.equity": {
+      "value": 13534264,
+      "was": 18232623.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.totalEquity": {
+      "value": 13534264,
+      "was": 18232623.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.nav": {
+      "value": 0.0301,
+      "was": 0.038,
+      "why": "Equity 13,534,264 less sukuk 6,000,000 ÷ 250,000,000 shares",
+      "calculated": true,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "cashFlow.pbtCf": {
+      "value": -1764866,
+      "was": 532177.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Profit (loss) before tax"
+     },
+     "cashFlow.da": {
+      "value": 354400,
+      "was": 320636.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Adjustments for depreciation and amortisation expense"
+     },
+     "cashFlow.ocf": {
+      "value": -610602,
+      "was": 9335015.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Net cash flows from (used in) operating activities"
+     },
+     "cashFlow.capex": {
+      "value": -105590,
+      "was": -137622.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Purchase of property, plant and equipment, classified as investing activities"
+     },
+     "cashFlow.investing": {
+      "value": 2535749,
+      "was": -11379476.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 2,
+      "line": "Net cash flows from (used in) investing activities"
+     },
+     "cashFlow.interestPaid": {
+      "value": -751997,
+      "was": -1566825.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 2,
+      "line": "Finance cost paid"
+     },
+     "cashFlow.financing": {
+      "value": -1162425,
+      "was": 4071298.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 2,
+      "line": "Net cash flows from (used in) financing activities"
+     },
+     "cashFlow.netChangeCash": {
+      "value": 762722,
+      "was": 2026837.0,
+      "pdf": "4_TAOI_CashFlowStatements_26022026_53_U.pdf",
+      "page": 2,
+      "line": "Net increase (decrease) in cash and cash equivalents before effect of exchange rate changes"
+     }
+    }
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2025_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 10329700,
+      "was": 21717122.0,
+      "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total income for shareholders"
+     },
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 366767.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf"
+     },
+     "incomeStatement.profitBeforeTax": {
+      "value": 532177,
+      "pdf": "3_TAOI_IncomeStatement_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Profit (loss) before zakah and tax"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 2968379,
+      "was": 3698258.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Financial assets at amortised cost"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "was": 15394941.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "was": 34312437.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 151494,
+      "was": 1265104.0,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.assets": {
+      "value": 20040454,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.debt": {
+      "value": 81301,
+      "was": 1585646.0,
+      "why": "Lease liabilities 81,301; no borrowings",
+      "split": {
+       "shortTerm": null,
+       "longTerm": null,
+       "leases": 81301
+      },
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total Debt & Lease Liabilities"
+     },
+     "balanceSheet.liabilities": {
+      "value": 1807831,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.equity": {
+      "value": 18232623,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.nav": {
+      "value": 0.0249,
+      "was": 0.038,
+      "why": "Equity 18,232,623 less sukuk 12,000,000 ÷ 250,000,000 shares (note 27)",
+      "calculated": true,
+      "pdf": "2_TAOI_BalanceSheet_26022026_53_U.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     }
+    }
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "incomeStatement.revenue": {
+      "value": 8103441,
+      "was": 16723270.0,
+      "pdf": "3_TAOI_IncomeStatement_27102026_40.pdf",
+      "page": 1,
+      "line": "Total income for shareholders"
+     },
+     "incomeStatement.otherOpInc": {
+      "value": null,
+      "was": 70571.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "3_TAOI_IncomeStatement_27102026_40.pdf"
+     },
+     "incomeStatement.profitBeforeTax": {
+      "value": 348010,
+      "pdf": "3_TAOI_IncomeStatement_27102026_40.pdf",
+      "page": 1,
+      "line": "Profit (loss) before zakah and tax"
+     },
+     "balanceSheet.investmentSecurities": {
+      "value": 6400455,
+      "was": 286000.0,
+      "why": "Fair value 286,000 + amortised cost 6,114,455",
+      "calculated": true,
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf",
+      "page": 1,
+      "line": "Investments"
+     },
+     "balanceSheet.reinsuranceAssets": {
+      "value": null,
+      "was": 18753235.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf"
+     },
+     "balanceSheet.insuranceLiabilities": {
+      "value": null,
+      "was": 46841846.0,
+      "why": "Held in the policyholders' funds, not by the shareholders. This page shows the shareholders' figures.",
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf"
+     },
+     "balanceSheet.receivables": {
+      "value": 498613,
+      "was": 2138682.0,
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf",
+      "page": 1,
+      "line": "Other receivables and prepayments"
+     },
+     "balanceSheet.assets": {
+      "value": 13483941,
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf",
+      "page": 1,
+      "line": "Total assets"
+     },
+     "balanceSheet.liabilities": {
+      "value": 2013820,
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf",
+      "page": 1,
+      "line": "Total liabilities"
+     },
+     "balanceSheet.equity": {
+      "value": 11470121,
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf",
+      "page": 1,
+      "line": "Total equity attributable to owners of parent"
+     },
+     "balanceSheet.nav": {
+      "value": 0.0219,
+      "was": 0.0459,
+      "why": "Equity 11,470,121 less sukuk 6,000,000 ÷ 250,000,000 shares",
+      "calculated": true,
+      "pdf": "2_TAOI_BalanceSheet_27102026_40.pdf",
+      "page": 1,
+      "line": "Net assets per share"
+     },
+     "cashFlow.divPaid": {
+      "value": null,
+      "was": -606886.0,
+      "why": "The filing prints 606,886 on this line, but no dividend was declared and the amount equals the new borrowings in the balance sheet.",
+      "pdf": "4_TAOI_CashFlowStatements_27102026_40.pdf"
+     }
+    },
+    "prior": {
+     "revenue": 7750830,
+     "netProfit": 515918
+    }
+   }
+  },
+  "UBAR": {
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/UBAR_2026_Q3%20%28Un-Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.ppe": {
+      "value": 8505178,
+      "was": null,
+      "why": "The filing prints this on its \"Goodwill\" line, but it continues property, plant and equipment (8,748,905 in December 2025)",
+      "pdf": "2_UBAR_BalanceSheet_28102026_39.pdf",
+      "page": 1,
+      "line": "Property and equipment"
+     },
+     "balanceSheet.goodwill": {
+      "value": null,
+      "was": 8505178.0,
+      "why": "The 8,505,178 on this line of the filing is property, plant and equipment.",
+      "pdf": "2_UBAR_BalanceSheet_28102026_39.pdf"
+     }
+    }
+   }
+  },
+  "UFCI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/UFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.sharePremium": {
+      "value": 528402.0,
+      "was": null,
+      "pdf": "2_UFCI_BalanceSheet_14032024_24.pdf",
+      "page": 1,
+      "line": "Share premium"
+     }
+    }
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/UFCI_2023_Yearly%20%28Audited%29_e.zip",
+    "figures": {
+     "balanceSheet.sharePremium": {
+      "value": null,
+      "was": 528402.0,
+      "why": "Blank in the filing for this period. The 528,402 shown before belongs to 2022-12-31.",
+      "pdf": "2_UFCI_BalanceSheet_14032024_24.pdf"
+     }
+    }
+   }
+  }
+ }
+}

@@ -62,6 +62,7 @@ ARABIC_HOLDER_ENGLISH = {
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corporate_actions  # noqa: E402
 import return_on_equity  # noqa: E402
+import statement_corrections  # noqa: E402
 from shared_calc import bank_cost_to_income, bank_pre_provision_margin, calendar_returns  # noqa: E402
 try:
     from generate_data import COMPANY_VERIFIED as FLAGSHIP_VERIFIED
@@ -3635,6 +3636,7 @@ def main():
         if sym not in records:
             continue
         comp_obj, idx_entry = build_company_json(records[sym], synced_stamp)
+        statement_corrections.apply(comp_obj, statement_corrections.load_store())
         corporate_actions.apply(comp_obj, corporate_actions.load_store())  # then run daily_price_refresh.py for the cards
         return_on_equity.apply(comp_obj, return_on_equity.load_store())
         company_objs[sym] = comp_obj

@@ -13,6 +13,8 @@ Fixes:
   company page. It never changes the share count or market cap: the owner reviews each flag.
 - Logs missing quote/history tickers and leaves their `lastUpdated` unchanged so they show delayed.
 - Runs ALL publish checks before returning 0.
+
+`--local` recalculates every page from the stored data without downloading anything (after a correction).
 """
 
 import datetime
@@ -32,9 +34,10 @@ import ipo_tracker  # noqa: E402
 import market_home  # noqa: E402
 import quarterly  # noqa: E402
 import return_on_equity  # noqa: E402
+import statement_corrections  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
-    calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures,
+    calendar_returns, check_bank_ratios, check_compared_cards, check_returns, check_sector_figures, net_debt_and_minority,
 )
 
 EXPECTED_MIN_COMPANIES = 113
@@ -216,6 +219,20 @@ def blank_price_cards(d):
             c["sub"] = re.sub(r"P/B:\s*[\d.]+x", "P/B: N/A", c.get("sub") or "")
 
 
+def value_holders(d, price):
+    """Value the major shareholders' stakes at the current price (nothing for a share without one)."""
+    for h in (d.get("ownership") or {}).get("majorInvestors") or []:
+        v = round(h["shares"] * price, 2) if price > 0 and h.get("shares") else None
+        h["valueOmr"], h["value"] = v, fmt_omr_large(v) if v else "N/A"
+
+
+def fix_last_volume(d):
+    """MSX's chart shows only the last trade's size for the newest day; use the day's total from the quote."""
+    volumes, prices = (d.get("series") or {}).get("volumes"), (d.get("series") or {}).get("prices")
+    if volumes and prices and (d.get("volumeRaw") or 0) > (volumes[-1] or 0) and abs(prices[-1] - (d.get("price") or 0)) < 0.0005:
+        volumes[-1] = d["volumeRaw"]
+
+
 def set_screener_1y(sc, returns):
     """Copy the page's 1Y return (or the reason it is missing) into the screener."""
     sc["perf1yPct"] = returns["1y"]["pct"]
@@ -310,6 +327,9 @@ def run_publish_checks(idx):
             exp_ev = d["marketCapOmr"] + d["netDebtNumeric"] + (d.get("minorityInterestNumeric") or 0)
             if abs(exp_ev - d["evNumeric"]) > max(1000, 0.01 * abs(exp_ev)):
                 fails.append((c["ticker"], "EV mismatch", d["evNumeric"], exp_ev))
+        bars = (d.get("series") or {}).get("volumes") or [0]
+        if not d.get("dormant") and (d.get("volumeRaw") or 0) > bars[-1] and abs(d["series"]["prices"][-1] - d["price"]) < 0.0005:
+            fails.append((c["ticker"], "last volume bar is not the day's volume", bars[-1], d["volumeRaw"]))
         fails += [(c["ticker"], "returns", x) for x in check_returns(d, sc)]
         fails += [(c["ticker"], "bank ratio", x) for x in check_bank_ratios(d)]
         fails += [(c["ticker"], "comparison", x) for x in check_compared_cards(d, sc)]
@@ -328,6 +348,7 @@ def run_publish_checks(idx):
     actions = corporate_actions.load_store()
     fails += corporate_actions.check(actions, details)
     fails += return_on_equity.check(return_on_equity.load_store(), details)
+    fails += statement_corrections.check(statement_corrections.load_store(), details, {c["ticker"]: c.get("screener") or {} for c in idx["companies"]})
     fails += quarterly.check_all(details)
     fails += market_home.check(market_home.load(), idx["companies"], details)
     fails += ipo_tracker.check(ipo_tracker.load(ipo_tracker.IPO_PATH), ipo_tracker.load(ipo_tracker.INDEX_PATH), actions, details)
@@ -337,7 +358,7 @@ def run_publish_checks(idx):
         raise SystemExit(f"ABORT: {len(fails)} publish check failure(s).")
 
 
-def main():
+def main(local=False):
     """Refresh in place, but restore every file if the refresh or a publish check fails."""
     idx_path = os.path.join(DATA_DIR, "index.json")
     with open(idx_path, encoding="utf-8") as f:
@@ -350,7 +371,7 @@ def main():
         with open(path, encoding="utf-8") as f:
             originals[path] = f.read()
     try:
-        refresh()
+        refresh(local)
     except BaseException:
         for path, text in originals.items():
             with open(path, "w", encoding="utf-8") as f:
@@ -359,13 +380,15 @@ def main():
         raise
 
 
-def refresh():
+def refresh(local=False):
     idx_path = os.path.join(DATA_DIR, "index.json")
     idx = json.load(open(idx_path, encoding="utf-8"))
     tickers = [c["ticker"] for c in idx["companies"]]
 
-    mcd_shares = fetch_mcd_shares()
-    if mcd_shares:
+    mcd_shares = {} if local else fetch_mcd_shares()
+    if local:
+        print("Local run: nothing is downloaded, prices stay as stored.")
+    elif mcd_shares:
         print(f"Loaded {len(mcd_shares)} issued share counts from mcd.om.")
     else:
         print("Note: mcd.om share-count registry unavailable; using stored share counts (will alert if mismatch).")
@@ -373,7 +396,7 @@ def refresh():
     quotes = {}
     hists = {}
     with ThreadPoolExecutor(max_workers=4) as ex:
-        for tk, q, h in [f.result() for f in as_completed([ex.submit(fetch_quote_and_hist, t) for t in tickers])]:
+        for tk, q, h in [f.result() for f in as_completed([ex.submit(fetch_quote_and_hist, t) for t in ([] if local else tickers)])]:
             if q:
                 quotes[tk] = q
             if h:
@@ -383,11 +406,11 @@ def refresh():
     missing_hists = sorted(set(tickers) - set(hists.keys()))
     print(f"Fetched live quotes for {len(quotes)}/{len(tickers)} companies.")
     print(f"Fetched chart histories for {len(hists)}/{len(tickers)} companies.")
-    if missing_quotes:
+    if missing_quotes and not local:
         print("MISSING QUOTES:", ", ".join(missing_quotes))
-    if missing_hists:
+    if missing_hists and not local:
         print("MISSING HISTORIES:", ", ".join(missing_hists))
-    if len(quotes) < int(EXPECTED_MIN_COMPANIES * 0.9):
+    if not local and len(quotes) < int(EXPECTED_MIN_COMPANIES * 0.9):
         raise SystemExit(f"ABORT: only {len(quotes)}/{len(tickers)} quotes returned from msx.om.")
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
@@ -395,7 +418,8 @@ def refresh():
     now_gst = now_gst_dt.strftime("%Y-%m-%d %H:%M GST")
     today_date = now_gst_dt.date()
     ipo_store = ipo_tracker.load(ipo_tracker.IPO_PATH)
-    store = update_action_store(tickers, today_date, ipo_store)
+    store = corporate_actions.load_store() if local else update_action_store(tickers, today_date, ipo_store)
+    fixes = statement_corrections.load_store()
     roe_store = return_on_equity.load_store()
 
     market_days = set()
@@ -405,9 +429,12 @@ def refresh():
         raw_h = hists.get(tk)
         path = os.path.join(ROOT, entry["dataFile"])
         d = json.load(open(path, encoding="utf-8"))
+        statement_corrections.apply(d, fixes)
         corporate_actions.apply(d, store)
         return_on_equity.apply(d, roe_store)
+        statement_corrections.update_cards(d, fixes)
         sc = entry.setdefault("screener", {})
+        statement_corrections.update_screener(sc, d)
         st = d.get("statements") or {}
         ps = st.get("periods") or []
         lat = ps[-1]["key"] if ps else "FY2025"
@@ -494,6 +521,7 @@ def refresh():
             sc["pe"] = sc["pb"] = sc["evToEbitda"] = None
             entry["pe"] = None
             blank_price_cards(d)
+            value_holders(d, 0.0)
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
             continue
@@ -555,29 +583,9 @@ def refresh():
         new_mcap = (new_p * shares) if (new_p > 0 and shares > 0) else 0.0
         d["marketCapOmr"] = new_mcap
         d["marketCapFmt"] = fmt_omr_large(new_mcap) if new_mcap > 0 else "—"
+        value_holders(d, new_p)
 
-        # Read raw numeric netDebt & NCI
-        q_debt = get_row_val(bs, "totalDebt", lat)
-        a_debt = get_row_val(bs, "totalDebt", fy)
-        debt_v = q_debt if (isinstance(q_debt, (int, float)) and q_debt > 0) else (a_debt if isinstance(a_debt, (int, float)) else 0.0)
-        q_cash = get_row_val(bs, "cash", lat)
-        a_cash = get_row_val(bs, "cash", fy)
-        cash_v = q_cash if (isinstance(q_cash, (int, float)) and q_cash > 0) else (a_cash if isinstance(a_cash, (int, float)) else 0.0)
-        raw_nd_lat = get_row_val(bs, "netDebt", lat)
-        raw_nd_fy = get_row_val(bs, "netDebt", fy)
-        if isinstance(raw_nd_lat, (int, float)):
-            nd_v = raw_nd_lat
-        elif isinstance(raw_nd_fy, (int, float)):
-            nd_v = raw_nd_fy
-        else:
-            nd_v = debt_v - cash_v
-
-        teq_fy = get_row_val(bs, "totalEquity", fy)
-        eq_fy = get_row_val(bs, "equity", fy)
-        t1_fy = get_row_val(bs, "tier1Securities", fy) or 0.0
-        nci_v = max(0.0, (teq_fy or 0.0) - (eq_fy or 0.0) - t1_fy) if (isinstance(teq_fy, (int, float)) and isinstance(eq_fy, (int, float)) and new_mcap > 0) else 0.0
-        if nci_v <= 0.05 * new_mcap:
-            nci_v = 0.0
+        nd_v, nci_v = net_debt_and_minority(d, new_mcap)
 
         eps_fy = get_row_val(inc, "eps", fy)
         eb_fy = get_row_val(inc, "ebitda", fy)
@@ -638,6 +646,7 @@ def refresh():
                 for h in d["highlights"]
             ]
 
+        fix_last_volume(d)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 
@@ -686,6 +695,13 @@ def refresh():
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 
+    if local:
+        with open(idx_path, "w", encoding="utf-8") as f:
+            json.dump(idx, f, indent=2, ensure_ascii=False)
+        run_publish_checks(idx)
+        print(f"OK! Recalculated {len(idx['companies'])} companies (0 publish check failures).")
+        return
+
     update_ipos(ipo_store, store, hists, {c["ticker"]: (c.get("lastTradeDate") or "")[:10] for c in idx["companies"]}, market_days, today_date, now_gst_dt.hour)
 
     idx["generatedAt"] = now_gst
@@ -703,4 +719,4 @@ def refresh():
 
 
 if __name__ == "__main__":
-    main()
+    main(local="--local" in sys.argv[1:])

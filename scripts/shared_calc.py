@@ -199,3 +199,24 @@ def check_compared_cards(d, screener):
         if (num is None) != (shown is None) or (num is not None and abs(num - shown) > 0.0501):
             out.append(f"{prefix} is {card['value']} on the page but {shown} in the screener")
     return out
+
+
+def net_debt_and_minority(d, market_cap):
+    """Net debt and minority interests behind Enterprise Value: (net debt, minority interest).
+
+    Net debt is the latest balance sheet's debt and leases less cash; a period without a cash figure is skipped.
+    Minority interest is total equity less shareholders' equity and any perpetual bonds filed outside it, at the
+    year end. It is left out up to 5% of market cap.
+    """
+    st = d.get("statements") or {}
+    periods = st.get("periods") or []
+    held = {r["key"]: r["values"] for r in st.get("balanceSheet") or [] if "values" in r}
+    get = lambda key, p: held.get(key, {}).get(p)
+    net = next(((get("debt", p["key"]) or 0.0) - get("cash", p["key"]) for p in reversed(periods) if get("cash", p["key"]) is not None), 0.0)
+    year = next((p["key"] for p in reversed(periods) if not p.get("isYtd")), None)
+    total, own, bonds = get("totalEquity", year), get("equity", year), get("tier1Securities", year) or 0.0
+    if total is None or own is None or market_cap <= 0:
+        return net, 0.0
+    gap = total - own
+    minority = gap - bonds if gap >= bonds * 0.98 else gap  # a smaller gap means the bonds are inside shareholders' equity
+    return net, minority if minority > 0.05 * market_cap else 0.0

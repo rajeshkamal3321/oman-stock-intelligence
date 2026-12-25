@@ -10822,5 +10822,36 @@
     "url": "https://www.msx.om/MSMDOCS/FinancialReports/UBAR_2025_Yearly%20%28Audited%29_e.zip"
    }
   }
+ },
+ "cashFlowDividends": {
+  "OQEP": [
+   "FY2023"
+  ],
+  "OMIF": [
+   "FY2024",
+   "FY2025"
+  ],
+  "ASCO": [
+   "FY2023"
+  ],
+  "DGEN": [
+   "FY2022",
+   "FY2023"
+  ]
+ },
+ "dividendNotes": {
+  "NGCI": {
+   "FY2024": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 172,077 paid to minority shareholders of a subsidiary, not to this company's shareholders.",
+   "FY2025": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 201,514 paid to minority shareholders of a subsidiary, not to this company's shareholders."
+  },
+  "AFAI": {
+   "FY2022": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 62,295 paid to minority shareholders of a subsidiary, not to this company's shareholders.",
+   "FY2023": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 62,295 paid to minority shareholders of a subsidiary, not to this company's shareholders.",
+   "FY2024": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 70,044 paid to minority shareholders of a subsidiary, not to this company's shareholders.",
+   "FY2025": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 67,005 paid to minority shareholders of a subsidiary, not to this company's shareholders."
+  },
+  "LIVA": {
+   "FY2024": "No dividend for this year in the MSX dividends registry. The cash flow statement shows OMR 145,434 paid, but the statement of changes in equity lists it under other changes, not as a dividend to shareholders."
+  }
  }
 }
