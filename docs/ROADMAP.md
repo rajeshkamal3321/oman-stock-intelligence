@@ -11,7 +11,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Phase 1: Peer comparison | `feature/peer-comparison` | Done 2026-12-24 |
 | Phase 2: Corporate actions and dividend history | `feature/corporate-actions` | Built and approved |
 | Phase 3: IPO tracker | `feature/ipo-tracker` | Done, 24 December 2026. Nine offers. Oman Re (`ORIC`) was dropped: it listed on 2 November 2021 |
-| Phase 4: Market home page | `feature/market-home` | Built, waiting for review |
+| Phase 4: Market home page | `feature/market-home` | Done, 25 December 2026 |
 | Phase 5: Standalone quarterly results | — | Not started |
 
 ## Step 0 findings (2026-12-24)
