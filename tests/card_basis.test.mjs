@@ -67,12 +67,14 @@ test("OQGN CapEx shows the two filing lines it adds up", () => {
 });
 
 test("the unofficial MSX 30 line is gone", () => {
-  // Only the IPO tracker may name the index, and only from the official MSX closes
-  const rest = html.replace(/<!-- IPO TRACKER VIEW -->[\s\S]*?<!-- VIEW 3/, "").replace(/\/\/ IPO TRACKER VIEW[\s\S]*?\/\/ PEER COMPARISON VIEW/, "");
-  assert.ok(html.length - rest.length > 10000 && html.length - rest.length < 40000);
+  // Only the IPO tracker and the market home page may name the index, and only from official MSX figures
+  const rest = html.replace(/\/\/ MARKET HOME:[\s\S]*?\/\/ IPO TRACKER VIEW/, "// IPO TRACKER VIEW").replace(/<!-- IPO TRACKER VIEW -->[\s\S]*?<!-- VIEW 3/, "").replace(/\/\/ IPO TRACKER VIEW[\s\S]*?\/\/ PEER COMPARISON VIEW/, "");
+  assert.ok(html.length - rest.length > 10000 && html.length - rest.length < 60000);
   assert.ok(!/MSX 30|MSX30|toggle-benchmark/.test(rest));
   assert.ok(!/benchmarkIndexed/.test(html));
   const indices = JSON.parse(fs.readFileSync(new URL("../data/indices.json", import.meta.url), "utf-8"));
+  const market = read("data/market.json").index;
+  assert.deepEqual([market.basis, market.source], ["Reported", "https://www.msx.om/"]);
   assert.match(indices.source, /^https:\/\/www\.msx\.om\/performance-chart-data\.aspx/);
   for (const d of companies) assert.ok(!("benchmarkIndexed" in d.series), d.ticker);
 });
