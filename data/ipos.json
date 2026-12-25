@@ -95,7 +95,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     },
     "priceRange": {
      "value": [
@@ -307,7 +307,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     },
     "priceRange": {
      "value": [
@@ -572,7 +572,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     },
     "priceRange": {
      "value": [
@@ -828,7 +828,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     },
     "priceRange": {
      "value": [
@@ -1084,7 +1084,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     }
    },
    "note": "A property fund that is not one of the 113 companies on this site: figures are per unit. The offer price includes 2 baisas of issue expenses.",
@@ -1999,7 +1999,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
     }
    },
    "note": "A property fund: figures are per unit. The offer price includes 2 baisas of offer expenses. Its units were first registered on the Third Market on 25 April 2022, before the public offer.",
@@ -2183,6 +2183,11 @@
      "label": "MSX listing decision",
      "date": "2022-02-24",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%2030.pdf"
+    },
+    "fsa": {
+     "label": "FSA Annual Report 2022",
+     "date": "2023-08-09",
+     "url": "https://fsa.gov.om/Home/AnnualReportFileDownlad/16"
     }
    },
    "facts": {
@@ -2258,8 +2263,10 @@
      "formula": "Offer price × shares offered"
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om"
+     "value": 2.72,
+     "basis": "Reported",
+     "doc": "fsa",
+     "page": 24
     },
     "priceRange": {
      "value": [

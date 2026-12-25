@@ -197,6 +197,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Unverified EPS:** `BACS` 9M 2026 (the filing prints `0.108`; profit ÷ shares is about `0.011`) and `SHPS` FY2022/FY2023 (the EPS line holds net assets per share). Listed under `unverified` in `corporate_actions.json`.
 - **Registry errors:** `SMNP` lists its FY2025 dividend twice (see `ignored`); `AMAN` December 2024 is `0.00367`, not `0.00387`; the second `OQEP` row dated 28 August 2025 is the Q3 2025 dividend; `PHPC`'s "January 2027" dividend was cancelled by the meeting of 7 October 2026.
 - **IPO list:** a company belongs to it when its public offer was listed on the MSX from 1 January 2022. `ORIC` listed on 2 November 2021, so it is not on it. `JREF` is on the IPO page only. `ASCO`'s October 2026 follow-on offer is a note.
+- **IPO subscription levels:** `BRDE` comes from the FSA annual report 2022 (page 24). The 2023 to 2025 reports give none. The FSA news pages were not checked: on 25 December 2026 the server reset automated requests, so look there by hand.
 - **`OQEP` IPO:** the amount raised is `N/A` because the final split between investor groups, who paid 0.390 or 0.351, was not found. Its Q3 2025 dividend has no clear ex-date, so the 1-year return with dividends is `N/A`.
 - **`OQGN` listing decision** wrongly says all 4,330,623,920 shares were offered; the prospectus and price notice say 2,122,005,720. `ABRJ`'s listing circular now opens another company's file, so its price notice is the source.
 - **`BRDE` November 2026 dividend:** the registry says "up to 12 baisas"; the board set 6 baisas with a record date of 5 November 2026 (see `ignored`).
@@ -254,7 +255,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 
 ## 8. Mandatory Rules
 1. **Never guess figures.** Verify against the official MSX/MCD filing or show `N/A` / `Not meaningful` / `Unverified`.
-2. **Official sources only.** Primary data must come from `msx.om`, `mcd.om`, or official company websites/filings. Do not use proxies or disguised requests to bypass restrictions.
+2. **Official sources only.** Primary data must come from `msx.om`, `mcd.om`, or official company websites/filings. The owner also allows `fsa.gov.om` (the regulator) for IPO subscription levels. Do not use proxies or disguised requests to bypass restrictions.
 3. **Never push between `15:40` and `16:15` Oman time (`GST`, `UTC+4`)** on Sun–Thu, so the scheduled `15:45 GST` `daily-price-refresh.yml` run executes cleanly without git race conditions.
 4. **Always run publish checks** before deploying. Do not deploy or push if any check fails.
 5. **Never commit passwords, tokens, API keys, or secrets.**

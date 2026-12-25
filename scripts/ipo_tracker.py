@@ -174,8 +174,8 @@ def check(store, indices, action_store, details):
         bad = lambda why: fails.append((ipo["ticker"], "ipo", why))
         facts, docs = ipo["facts"], ipo["docs"]
         for d in docs.values():
-            if not d["url"].startswith("https://www.msx.om/MSM") or not d.get("date"):
-                bad(f"{d['label']} is not a dated msx.om document")
+            if not d["url"].startswith(("https://www.msx.om/MSM", "https://fsa.gov.om/")) or not d.get("date"):
+                bad(f"{d['label']} is not a dated msx.om or fsa.gov.om document")
         for k in FACTS:
             f = facts.get(k)
             if not f or (f.get("value") is None and not f.get("reason")):

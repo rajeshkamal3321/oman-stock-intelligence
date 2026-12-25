@@ -473,7 +473,7 @@ if (ipoStore.ipos.length < 9) throw new Error(`Publish check failed: only ${ipoS
 for (const o of ipoStore.ipos) {
   const bad = (why) => { throw new Error(`Publish check failed: IPO ${o.ticker}: ${why}.`); };
   const f = o.facts;
-  for (const doc of Object.values(o.docs)) if (!/^https:\/\/www\.msx\.om\/MSM/i.test(doc.url)) bad(`${doc.label} is not on msx.om`);
+  for (const doc of Object.values(o.docs)) if (!/^https:\/\/(www\.msx\.om\/MSM|fsa\.gov\.om\/)/i.test(doc.url)) bad(`${doc.label} is not on msx.om or fsa.gov.om`);
   for (const [k, x] of Object.entries(f)) {
     if (x.value == null ? !x.reason : x.basis === "Reported" ? !(o.docs[x.doc] && x.page) : !x.formula) bad(`${k} has no source, formula or reason`);
   }
