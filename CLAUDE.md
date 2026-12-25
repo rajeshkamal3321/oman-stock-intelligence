@@ -9,7 +9,7 @@ Guidance for coding agents working in this repository.
 
 Features:
 - Google-style landing page with company search and full-page **Screener**
-- **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button on company pages
+- **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button in the Financials tab
 - **IPO Tracker** (`?view=ipos`): offer terms and returns against the offer price for MSX offers listed since January 2022, next to the MSX 30
 - Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
 - Source inspection modal for financial cells & Overview KPI cards (links to period-specific `msx.om` filings; raw XBRL vs. calculated formula breakdowns)
@@ -219,7 +219,8 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 7. **One phase at a time.** Show a plan and wait for the owner's approval before coding. Use one branch per phase, never commit directly to `main`, and never merge without explicit approval.
 8. **Never run `sync_all_msx.py` against the real `data/` folder.** Test on a copy.
 9. **Label every new figure:** value, unit, period or date, source URL, and "Reported" or "Calculated" (with a formula popup). Show `N/A` with the reason when a figure is missing.
-10. **One shared calculation** for page, screener and comparison. Add tests and publish checks for each feature, and never weaken a check to make a build pass.
-11. **Request MSX and MCD pages slowly** and cache downloads. If access is limited, stop and tell the owner.
-12. **No ratings, price targets, forecasts or sentiment.**
-13. **Ask before changing** GitHub permissions, secrets, schedules or Cloudflare settings.
+10. **Tests must not contain prices, or ratios and dates that depend on them.** The daily refresh runs `npm test` on new prices, so such a test blocks the update (it did on 24 December 2026). Compare with the data instead.
+11. **One shared calculation** for page, screener and comparison. Add tests and publish checks for each feature, and never weaken a check to make a build pass.
+12. **Request MSX and MCD pages slowly** and cache downloads. If access is limited, stop and tell the owner.
+13. **No ratings, price targets, forecasts or sentiment.**
+14. **Ask before changing** GitHub permissions, secrets, schedules or Cloudflare settings.

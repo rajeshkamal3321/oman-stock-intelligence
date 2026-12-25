@@ -80,8 +80,13 @@ test("the address keeps two to five known, different companies", () => {
 
 test("special cases stay out of the comparison figures", () => {
   assert.equal(fig("SHPS", "pe").text, "Not meaningful");
-  assert.match(fig("UBAR", "price").reason, /last traded 2022-03-30/);
-  assert.equal(fig("OMIF", "evEbitda").value, 7.58);
+  // Read prices and trading dates from the data: they change with every refresh
+  const dormant = index.map((c) => load(c.ticker)).filter((d) => d.dormant);
+  assert.ok(dormant.length > 0);
+  for (const d of dormant) assert.ok(m.compareFigure(d, "price").reason.includes(`last traded ${d.priceDate}`), d.ticker);
+  const omif = index.find((c) => c.ticker === "OMIF").screener.evToEbitda;
+  assert.ok(omif > 0);
+  assert.equal(fig("OMIF", "evEbitda").value, omif);
   assert.equal(fig("BKMB", "evEbitda").text, "—");
   assert.equal(fig("OFCI", "pb").period, "FY2025"); // its latest equity is negative
 });
