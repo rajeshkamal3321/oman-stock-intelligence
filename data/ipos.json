@@ -836,15 +836,19 @@
      "page": 42
     },
     "amountRaised": {
-     "value": null,
-     "reason": "The final split between investor groups was not found on msx.om. At the full offer price the shares were worth OMR 780,000,000. Omani individuals paid 10% less"
+     "value": 750000000,
+     "gross": 780000000,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 2,
+     "note": "Rounded by the company, after the 10% discount for Omani individuals. Before the discount it was OMR 780,000,000, the offer price × shares offered."
     },
     "subscription": {
      "value": 2.7,
      "basis": "Reported",
      "doc": "results",
      "page": 1,
-     "note": "The company states about 2.7 times, including anchor investors, on demand of about OMR 2.1 billion. The 2024 annual report of its parent, OQ, states 2.4 times (PDF page 14)."
+     "note": "The company states about 2.7 times, including anchor investors, on demand of about OMR 2,100,000,000. The 2024 annual report of its parent, OQ, states 2.4 times (PDF page 14)."
     },
     "priceRange": {
      "value": [

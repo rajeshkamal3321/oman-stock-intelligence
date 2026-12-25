@@ -323,6 +323,12 @@ class IpoTracker(unittest.TestCase):
         o["docs"]["results"]["url"] = "https://example.com/a.pdf"
         self.assertTrue(any("approved source" in why for *_, why in self.fails(store)))
 
+    def test_stated_amount_raised_must_fit_the_offer_prices(self):
+        for change in ({"value": 781e6}, {"value": 700e6}, {"gross": 790e6}, {"basis": "Calculated", "formula": "x"}):
+            store = load("ipos")
+            next(o for o in store["ipos"] if o["ticker"] == "OQEP")["facts"]["amountRaised"].update(change)
+            self.assertTrue(any("amount" in why for *_, why in self.fails(store)), change)
+
     def test_period_that_has_not_passed_is_not_due(self):
         c = self.listing({"2025-01-02": 0.12, "2025-06-30": 0.2}, "2025-06-30")["closes"]
         self.assertEqual(c["6m"]["reason"], "Not due until 2025-07-02")
@@ -357,7 +363,7 @@ class IpoTracker(unittest.TestCase):
         self.assertEqual(self.fails(store), [])
         f = {o["ticker"]: o["facts"] for o in store["ipos"]}
         self.assertEqual((f["ABRJ"]["offerPrice"]["value"], f["ABRJ"]["retailPrice"]["value"], f["ABRJ"]["amountRaised"]["value"]), (0.249, 0.224, 90669869.5))
-        self.assertEqual((f["OQEP"]["retailPrice"]["value"], f["OQEP"]["amountRaised"]["value"]), (0.351, None))
+        self.assertEqual((f["OQEP"]["retailPrice"]["value"], f["OQEP"]["amountRaised"]["value"]), (0.351, 750000000))
         self.assertNotIn("ORIC", f)
 
     def test_check_finds_wrong_terms_and_returns(self):
