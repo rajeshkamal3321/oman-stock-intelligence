@@ -27,7 +27,7 @@
     "results": {
      "label": "FSA announcement of the allocation",
      "date": "2026-07-01",
-     "url": "https://fsa.gov.om/Home/PrintNews/10788",
+     "url": "https://fsa.gov.om/Home/News/10788",
      "web": true
     }
    },
@@ -104,7 +104,7 @@
      "basis": "Reported",
      "doc": "results",
      "page": 1,
-     "note": "Total demand was OMR 4,690,000,000. Individual investors asked for 3.909 times the shares set aside for them, and institutions for 27.4 times."
+     "note": "Total demand was OMR 4,690,000,000. Individual investors asked for 3.909 times the shares set aside for them (small investors 2.206 times, large investors 5.612 times), and institutions for 27.4 times."
     },
     "priceRange": {
      "value": [
@@ -256,7 +256,7 @@
     "results": {
      "label": "FSA announcement of the allocation",
      "date": "2025-03-05",
-     "url": "https://fsa.gov.om/Home/PrintNews/10687",
+     "url": "https://fsa.gov.om/Home/News/10687",
      "web": true
     }
    },
