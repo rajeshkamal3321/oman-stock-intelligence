@@ -13,7 +13,8 @@
      "line": "AT1 interest paid during the period",
      "pdf": "6_ABOB_Notes_10032024_36.pdf",
      "page": 38
-    }
+    },
+    "avgShares": 2049336000
    },
    "FY2023": {
     "profit": 36452000.0,
@@ -26,7 +27,8 @@
      "line": "AT1 interest paid during the period",
      "pdf": "6_ABOB_Notes_10032024_36.pdf",
      "page": 38
-    }
+    },
+    "avgShares": 2146426000
    },
    "FY2024": {
     "profit": 41662000.0,
@@ -373,7 +375,8 @@
      "line": "Interest paid on perpetual Tier 1 securities",
      "pdf": "6_BKSB_Notes_14032024_38_U.pdf",
      "page": 41
-    }
+    },
+    "avgShares": 3439914000
    },
    "FY2023": {
     "profit": 70335000.0,
@@ -386,7 +389,8 @@
      "line": "Interest paid on perpetual Tier 1 securities",
      "pdf": "6_BKSB_Notes_14032024_38_U.pdf",
      "page": 41
-    }
+    },
+    "avgShares": 4917143000
    },
    "FY2024": {
     "profit": 100181000.0,
@@ -1276,8 +1280,21 @@
   },
   "TAOI": {
    "FY2022": {
-    "reason": "The filing does not show how much profit was paid to the perpetual sukuk holders in 2022",
-    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2023_Yearly%20%28Audited%29_e.zip"
+    "profit": -854553,
+    "line": "Net profit for the period (no minority interests)",
+    "pdf": "3_TAOI_IncomeStatement_28022024_31.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/TAOI_2023_Yearly%20%28Audited%29_e.zip",
+    "deduct": {
+     "value": 510699,
+     "line": "Loss for the year attributable to ordinary shareholders, less the loss for the year",
+     "pdf": "6_TAOI_Notes_28022024_31.pdf",
+     "page": 15
+    },
+    "equity": 12277264,
+    "equityWhy": "The filing's equity includes perpetual sukuk of OMR 6,000,000, which are left out.",
+    "note": "The sukuk profit is the difference between the loss of the year, OMR 854,553, and the loss for ordinary shareholders in the EPS note, OMR 1,365,252.",
+    "avgShares": 181780822
    },
    "FY2023": {
     "profit": -1306483,
@@ -1293,7 +1310,7 @@
     },
     "equity": 10441578,
     "equityWhy": "The filing's equity includes perpetual sukuk of OMR 6,000,000, which are left out.",
-    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
+    "note": "The filing's EPS note deducts the sukuk profit too."
    },
    "FY2024": {
     "profit": -1845830,
@@ -1309,7 +1326,7 @@
     },
     "equity": 7534264,
     "equityWhy": "The filing's equity includes perpetual sukuk of OMR 6,000,000, which are left out.",
-    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
+    "note": "The filing's own EPS leaves the sukuk profit in; the EPS on this page deducts it."
    },
    "FY2025": {
     "profit": 573988,
@@ -1325,7 +1342,7 @@
     },
     "equity": 6232623,
     "equityWhy": "The filing's equity includes perpetual sukuk of OMR 12,000,000, which are left out.",
-    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
+    "note": "The filing's own EPS leaves the sukuk profit in; the EPS on this page deducts it."
    },
    "Q26_CUR": {
     "profit": -225002,
@@ -1341,7 +1358,7 @@
     },
     "equity": 5470121,
     "equityWhy": "The filing's equity includes perpetual sukuk of OMR 6,000,000, which are left out.",
-    "note": "The filing's EPS does not deduct the sukuk profit, so ROE is lower than EPS suggests."
+    "note": "The filing's own EPS leaves the sukuk profit in; the EPS on this page deducts it."
    }
   },
   "TFCI": {
@@ -1357,7 +1374,7 @@
      "pdf": "5_TFCI_StockHolderEquity_14032026_50.pdf",
      "page": 1
     },
-    "note": "The filing's EPS note does not deduct this interest, so ROE is lower than EPS suggests."
+    "note": "The filing's own EPS leaves this interest in; the EPS on this page deducts it."
    },
    "FY2025": {
     "profit": 4169799.0,
@@ -1371,7 +1388,7 @@
      "pdf": "5_TFCI_StockHolderEquity_14032026_50.pdf",
      "page": 1
     },
-    "note": "The filing's EPS note does not deduct this interest, so ROE is lower than EPS suggests."
+    "note": "The filing's own EPS leaves this interest in; the EPS on this page deducts it."
    },
    "Q26_CUR": {
     "profit": 2225319.0,
@@ -1385,7 +1402,7 @@
      "pdf": "5_TFCI_StockHolderEquity_29102026_4.pdf",
      "page": 1
     },
-    "note": "The filing's EPS note does not deduct this interest, so ROE is lower than EPS suggests."
+    "note": "The filing's own EPS leaves this interest in; the EPS on this page deducts it."
    }
   },
   "VOES": {

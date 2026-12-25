@@ -220,3 +220,59 @@ def net_debt_and_minority(d, market_cap):
     gap = total - own
     minority = gap - bonds if gap >= bonds * 0.98 else gap  # a smaller gap means the bonds are inside shareholders' equity
     return net, minority if minority > 0.05 * market_cap else 0.0
+
+
+def senior_claims(d, store, preference=None):
+    """What ranks before ordinary shareholders in Enterprise Value, besides debt and minority interests.
+
+    Returns (perpetual bonds, preference shares, the figures behind them for the popup). Perpetual bonds are the
+    latest balance sheet's; preference shares are valued at their own last MSX price. `preference` is the page data
+    of the company's preference share.
+    """
+    tk, st, parts = d["ticker"], d.get("statements") or {}, {}
+    entry = (store.get("perpetual") or {}).get(tk)
+    held = next((r["values"] for r in st.get("balanceSheet") or [] if r.get("key") == "tier1Securities"), {})
+    if entry:
+        parts["perpetual"] = {"value": float(entry["value"]), **{k: entry[k] for k in ("period", "line", "pdf", "page", "url")}}
+    else:
+        p = next((x["key"] for x in reversed(st.get("periods") or []) if held.get(x["key"]) is not None), None)
+        if p and held[p] > 0:
+            parts["perpetual"] = {"value": float(held[p]), "period": p}
+    if preference:
+        prices, days = preference["series"]["prices"], preference["series"]["fullDates"]
+        price = preference.get("price") or prices[-1]
+        parts["preference"] = {"value": round(price * preference["sharesOutRaw"], 2), "ticker": preference["ticker"], "price": price,
+                               "shares": preference["sharesOutRaw"], "date": days[-1], "url": preference["msxUrl"]}
+    amount = lambda k: parts.get(k, {}).get("value", 0.0)
+    return amount("perpetual"), amount("preference"), parts
+
+
+def check_senior_claims(d, store, preference=None):
+    """Enterprise Value must hold every claim before ordinary shareholders, from the filing and price in use."""
+    if d.get("evNumeric") is None or d.get("dormant"):
+        return []
+    out, (bonds, preferred, parts) = [], senior_claims(d, store, preference)
+    if (d.get("seniorClaims") or {}) != parts:
+        out.append("the perpetual bonds or preference shares in Enterprise Value are not the latest ones")
+    entry = (store.get("perpetual") or {}).get(d["ticker"])
+    if entry:
+        last = d["statements"]["periods"][-1]["key"]
+        if entry["period"] != last or (d["statements"]["periodSources"].get(last) or {}).get("url") != entry["url"]:
+            out.append("a new filing replaced the one behind the perpetual bonds in senior_claims.json: read the new balance")
+    if (store.get("preference") or {}).get(d["ticker"]) and not preferred:
+        out.append("the preference shares have no value")
+    want = d["marketCapOmr"] + d["netDebtNumeric"] + (d.get("minorityInterestNumeric") or 0) + bonds + preferred
+    if abs(want - d["evNumeric"]) > 2:
+        out.append(f"Enterprise Value is {d['evNumeric']:,.0f} but its parts add up to {want:,.0f}")
+    return out
+
+
+def check_negative_book(d, screener):
+    """Price to book has no meaning when the latest book value is zero or negative."""
+    periods = (d.get("statements") or {}).get("periods") or []
+    nav = next((r["values"] for r in (d.get("statements") or {}).get("balanceSheet") or [] if r.get("key") == "nav"), {})
+    book = next((nav[p["key"]] for p in reversed(periods) if nav.get(p["key"]) is not None), None)
+    if book is None or book > 0:
+        return []
+    shown = [c for c in d.get("valuation") or [] if re.search(r"P/B: [\d.]+x", c.get("sub") or "") or c["label"].startswith("Price / Book") and re.match(r"[\d.]+x", c["value"])]
+    return ["is shown although the latest book value is not above zero"] if shown or screener.get("pb") is not None else []

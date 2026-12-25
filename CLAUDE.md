@@ -44,6 +44,7 @@ Features:
 │   ├── index.json                    # Master 113-company index + `screener` block
 │   ├── <TICKER>.json                 # Per-company JSON (113 active SAOGs + legacy files)
 │   ├── shareholder_profit.json       # Shareholders' profit, perpetual bond interest and ordinary equity behind ROE, by filing
+│   ├── senior_claims.json            # Perpetual bonds and preference shares in Enterprise Value that the balance sheet rows do not give
 │   ├── statement_corrections.json    # The filed figure for each corrected statement cell, by filing
 │   ├── annual_years.json             # Audited years added from the MSX filing (built by annual_years.py)
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
@@ -96,7 +97,14 @@ A full sync does not touch it. **Update it when new filings are published.**
 A full sync does not touch it. Only for companies with minority interests, perpetual bonds or preference shares.
 - `companies.<TICKER>.<period>`: `profit` (attributable to the parent's shareholders), `deduct` (interest on perpetual bonds, from the EPS note), `equity` with `equityWhy` (only when the page's equity line is not ordinary equity), `line`, `pdf`, `page`, `url`, `note`; or a `reason` for `N/A`.
 - **ROE = (shareholders' profit − perpetual bond interest) × annualisation ÷ shareholders' equity at period end.** All other companies use net profit and equity from the statements.
+- `avgShares` is the average share count in the EPS note. It is only needed where today's count is so different that a correct EPS looks as if it still holds the bond interest (`ABOB`, `BKSB`, 2022 and 2023).
 - Each entry is tied to its filing. **After new filings, run `python3 scripts/return_on_equity.py <TICKER> ...` and enter perpetual bond interest by hand**; until then the check stops the publish.
+
+### `data/senior_claims.json`
+A full sync does not touch it. **Enterprise Value = market cap + net debt + minority interest + perpetual bonds + preference shares** (`senior_claims` in `shared_calc.py`; the parts are in `seniorClaims` on each page). Perpetual bonds are the latest `tier1Securities` on the balance sheet.
+- `perpetual.<TICKER>`: bonds that the page's balance sheet does not list separately (`TAOI`), tied to their filing. **A new filing stops the publish until the new balance is entered.**
+- `preference.<TICKER>`: the preference share of a company (`AJSS`, `GECS`, `OOMS`, `SOMS`), valued at its own last MSX price × its shares. The refresh handles preference shares first, so the price is the new one. They trade rarely, and the popup shows the date.
+- Banks show no Enterprise Value.
 
 ### `data/annual_years.json`
 A full sync does not touch it. It holds audited years that the full sync misses, because it only takes FY2025 and the newest filing of 2026. Applied before the statement corrections, on every refresh and full sync.
@@ -195,11 +203,11 @@ Built by `market_home.refresh` at the end of the daily refresh. The page only di
 ## 5. Publish Checks (Hard Fail — Blocks Deploy)
 Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 1. **Company count:** `data/index.json.companies.length >= 113` (blocks partial MSX drops like the Dec 22 15-company overwrite).
-2. **Plausible P/B:** `screener.pb <= 50` (catches 1,000x BVPS unit errors).
+2. **Plausible P/B:** `screener.pb <= 50` (catches 1,000x BVPS unit errors), and no P/B when the latest book value is zero or negative.
 3. **Page ↔ Screener parity:** `pe` (tol `0.05`), `roePct` (tol `0.2`), `pb` (tol `0.05`, skipped when `pbUnverified`).
 4. **Price / BVPS consistency:** `|price / displayedBVPS - displayedPB| <= max(0.05, 0.04 * displayedPB)` (skipped when `pbUnverified`).
 5. **52-week range:** For active (`!dormant`) stocks with `price > 0`, `low52w <= price <= high52w`.
-6. **Enterprise Value formula:** For active stocks with raw EV fields, `EV == marketCap + netDebtNumeric + minorityInterestNumeric` (within `max(1000, 1%)`).
+6. **Enterprise Value formula:** For active stocks with raw EV fields, `EV == marketCap + netDebtNumeric + minorityInterestNumeric + perpetual bonds + preference shares` (within OMR 2), with the latest bonds and preference price.
 7. **Returns:** 1M/3M/6M/1Y start from the last close on or before the calendar date (at most 30 days older), match their prices within `0.15`, and equal the screener. Every N/A has a reason, and N/A is rejected when a usable price exists.
 8. **Daily change parity:** For active stocks with `volume > 0`, `price > 0`, `prevClose > 0`, `|round(price - prevClose, 3) - dayChange| <= 0.002`.
 9. **No third-party CDNs** in `index.html` (all vendor JS/fonts self-hosted).
@@ -212,7 +220,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 16. **IPO tracker:** every term has a dated msx.om document and page (the subscription level and a stated amount raised may use an FSA or company document), a formula or a reason; offer price × shares equals the amount raised (by investor group when prices differ); sellers and groups add up to the shares offered; returns follow from the stored closes; the latest close equals the company page; index closes are in order.
 17. **Market home page:** every mover, high, low and sector equals the company pages, no larger mover is missing, the MSX 30 is for the same date and its level, change and percentage agree, and there are 10 dated disclosures. A delayed version is only checked for its reason.
 18. **Quarterly results:** every quarter is rebuilt from the filed figures and share capital; a figure 100 times larger or smaller than its later comparative is rejected (wrong unit); EPS must be within 0.8 to 1.25 times the EPS printed in the filings, or the reason is stated; no subtraction crosses an accounting change; four quarters equal the audited year on the company page, or a gap with its exact amount and reason; every `N/A` has a reason; the share count is within 2% of the company page.
-19. **Return on Equity:** every figure is recalculated from the profit, interest and equity in its popup, which must equal the filed figures; card, ratio table and screener are identical; group profit is never used when there are minority interests or perpetual bonds; every `N/A` has a reason.
+19. **Return on Equity:** EPS leaves out the perpetual bond interest that ROE deducts; every figure is recalculated from the profit, interest and equity in its popup, which must equal the filed figures; card, ratio table and screener are identical; group profit is never used when there are minority interests or perpetual bonds; every `N/A` has a reason.
 20. **Statements:** every correction is on the page and belongs to the filing in use; assets = liabilities + equity; no part is larger than its total; debt = borrowings + leases and net debt = debt − cash; no note numbers in money rows; an insurance service result is never the one before reinsurance; no year repeats another; every ratio, card and screener figure is recalculated from the statements; Enterprise Value uses the latest debt, cash and minority interests.
 21. **Audited years:** every year in `annual_years.json` is on its page with its own filing; cards use the newest audited year; no annual report is labelled as a part-year; no page is older than an audited filing in the quarterly files.
 
@@ -221,7 +229,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 ---
 
 ## 6. Manual Corrections & Special Cases
-- **EPS comes from the EPS note, not the summary table (44 figures, 20 companies):** MSX summary tables often divide the whole group's profit (`VOES`, `GFIC`, `OCHL`, `OFMI`, `LIVA`), leave out perpetual bond interest (`ABOB`, `OAB`, and nine-month figures of `BKMB`, `NBOB`, `BKSB`), print diluted EPS (`BKNZ`) or are misprinted (`OTEL`, `GFIC`, `DBIH`, `NGCI`). EPS must be basic, on shareholders' profit after bond interest. See `epsCorrections`. `FINC` 9M 2026 is `Unverified`: its filing gives three different figures. `LIVA`'s share count (414,041,009) includes the shares due from its mandatory convertible bonds, as its note does.
+- **EPS comes from the EPS note, not the summary table (53 figures, 23 companies):** MSX summary tables often divide the whole group's profit (`VOES`, `GFIC`, `OCHL`, `OFMI`, `LIVA`), leave out perpetual bond interest (`ABOB`, `OAB`, and nine-month figures of `BKMB`, `NBOB`, `BKSB`), print diluted EPS (`BKNZ`) or are misprinted (`OTEL`, `GFIC`, `DBIH`, `NGCI`). The table also leaves out `NFCI`'s bond interest. EPS must be basic, on shareholders' profit after bond interest. See `epsCorrections`. `FINC` 9M 2026 is `Unverified`: its filing gives three different figures. `LIVA`'s share count (414,041,009) includes the shares due from its mandatory convertible bonds, as its note does.
 - **`VOES` (Voltamp):** 10-for-1 split (last day on the old basis 7 June 2026) and bonus shares of 15% (2025) and 6.82% (2026). FY2025 EPS is `0.130` in the audited note and shown as `0.0122` (÷ 10 ÷ 1.0682). Statement values are stored as filed ÷ factor by `corporate_actions.py`; never divide them by hand.
 - **`AMII` capital reduction:** capital was cut from OMR 8.50M to 4.31M on 30 July 2026 to cancel losses, with no cash paid. It works like a reverse split, so older prices and per-share figures are divided by `0.507059`. Reductions that pay cash back (`AJSS`, `AACT`) are listed only.
 - **`BACS` EPS FY2026:** the summary table prints `0.108`; the EPS note says `0.0108` (99,000,000 shares).
@@ -229,7 +237,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Unverified EPS:** `SHPS` FY2022/FY2023 (the EPS line holds net assets per share). Listed under `unverified` in `corporate_actions.json`.
 - **Registry errors:** `SMNP` lists its FY2025 dividend twice (see `ignored`); `AMAN` December 2024 is `0.00367`, not `0.00387`; the second `OQEP` row dated 28 August 2025 is the Q3 2025 dividend; `PHPC`'s "January 2027" dividend was cancelled by the meeting of 7 October 2026.
 - **IPO list:** a company belongs to it when its public offer was listed on the MSX from 1 January 2022. `ORIC` listed on 2 November 2021, so it is not on it. `JREF` is on the IPO page only. `ASCO`'s October 2026 follow-on offer is a note.
-- **IPO subscription levels:** `BRDE` comes from the FSA annual report 2022 (page 24). The 2023 to 2025 reports give none. `OQEP` (2.4x) comes from the FSA news page of 17 October 2024, and its parent's 2024 annual report agrees; its own pricing announcement says about 2.7x, which the popup mentions. When sources differ, use the regulator's figure. `also` on a figure names further documents that the popup links. `OQBI` (2.1x) comes from that annual report, whose date is the file's. `OMIF` (18x, 1 July 2026) and `ASCO` (1.4x, 5 March 2025) come from FSA news pages, marked `web` because they have no PDF pages. FSA and company documents may support the subscription level and a stated amount raised only, and links to company websites name the site. A search of the FSA news pages on 25 December 2026 found nothing for `PRFD` and `JREF` (English and Arabic) or `BRDE` (English only).
+- **IPO subscription levels:** `BRDE` comes from the FSA annual report 2022 (page 24). The 2023 to 2025 reports give none. `OQEP` (2.4x) comes from the FSA news page of 17 October 2024, and its parent's 2024 annual report agrees; its own pricing announcement says about 2.7x, which the popup mentions. When sources differ, use the regulator's figure. The page shows every level with one decimal; the popup gives the exact figure when it differs (`BRDE`, 2.72). `also` on a figure names further documents that the popup links. `OQBI` (2.1x) comes from that annual report, whose date is the file's. `OMIF` (18x, 1 July 2026) and `ASCO` (1.4x, 5 March 2025) come from FSA news pages, marked `web` because they have no PDF pages. FSA and company documents may support the subscription level and a stated amount raised only, and links to company websites name the site. A search of the FSA news pages on 25 December 2026 found nothing for `PRFD` and `JREF` (English and Arabic) or `BRDE` (English only).
 - **`OQEP` IPO:** the amount raised (OMR 750 million, rounded) is the total stated in its own announcement, after the discount for Omani individuals. The FSA gives the shares per investor group, but not how many of the individuals were Omani and paid 0.351 instead of 0.390, so `gross` holds the 780 million before the discount for the check. Its Q3 2025 dividend has no clear ex-date, so the 1-year return with dividends is `N/A`.
 - **`OQGN` listing decision** wrongly says all 4,330,623,920 shares were offered; the prospectus and price notice say 2,122,005,720. `ABRJ`'s listing circular now opens another company's file, so its price notice is the source.
 - **`BRDE` November 2026 dividend:** the registry says "up to 12 baisas"; the board set 6 baisas with a record date of 5 November 2026 (see `ignored`).
@@ -252,7 +260,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`BKMB` quarterly EPS** deducts perpetual bond interest when it is paid (Q2 and Q4). Its Q3 filings repeat the half-year interest in the three-month column.
 - **`ORIC`** files scans that give only year-to-date totals, except the 2024 annual filing. Its figures are entered by hand and Q2 to Q4 are subtracted. The September 2024 filings of `LIVA`, `DICS` and `MCTI` are scans too.
 - **`OMVS` and `LIVA` quarterly EPS** count the shares due from their mandatory convertible bonds, and **`SOMS`** its preference shares, as their EPS notes do. `LIVA`'s annual balance sheet prints share capital together with the share premium.
-- **`TFCI` and `TAOI`:** interest on perpetual bonds or sukuk is deducted from quarterly EPS when paid. Their own EPS leaves it in.
+- **`TFCI` and `TAOI`:** interest on perpetual bonds or sukuk is deducted from every EPS when paid, so EPS is `Calculated`. `TFCI`'s own EPS leaves it in, against its own accounting policy; `TAOI`'s does so since 2024 (its notes for 2022 and 2023 deduct it). `TAOI`'s P/E is very high because almost all its 2025 profit went to the sukuk holders.
 - **`DIDI` quarterly EPS** is `N/A` from Q3 2025: its filings count the merger shares and its own shares differently, and the bond interest is not disclosed. **`DICS`** converted bonds into shares in 2024 and 2025 and gives only yearly averages. **`OMRF`** is `N/A` in quarters with new units.
 - **`SMNP` and `GFIC`** print wrong EPS in their summary tables. Their EPS notes match the quarterly figures.
 - **`TAOI`, `AMAT` and `OQIC`** restated 2025 heavily. Q4 2025 is `N/A` where only the nine months were restated.
@@ -284,12 +292,12 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.
 - **Signs of costs and tax** follow each filing, so the same row can show a cost as positive in one year and negative in another (e.g. `NBII`, `MCTI`).
 - **`LIVA` FY2024 dividend:** the cash flow statement shows OMR 145,434 paid, listed under other changes in equity. The registry has no dividend, so it is `N/A`.
-- **EV leaves out perpetual bonds.** For the owner to decide.
-- **`TFCI` EPS** is before interest on its perpetual bonds, as in its filing. ROE deducts it. For the owner to decide.
+- **Dividend payout** divides by the whole net profit, before interest on perpetual bonds, for every company including the banks.
+- **`DIDI`** does not disclose the interest on the bonds it issued in May 2026, so its 2026 EPS is as filed.
 - **Quarterly results cover 99 companies** (`data/quarterly_list.json`); the roadmap lists the rest. Many small companies' filings contradict themselves (three-month figures against half-year totals), so those quarters are `N/A`. `OMIF` listed in 2026 and has only its last two filings on the MSX. Q4 EPS is `N/A` for `OTEL` and for `OQEP` 2025 because only yearly average share counts are filed. A new bonus issue or split needs new share counts in `quarterly_notes.json`.
 - **No market index line on company charts:** the old "MSX 30" line was home-made and has been removed. Official closes are now in `data/indices.json`. MSX can add a day late, so an index return may end a day before the share price.
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
-- **`OFCI` P/B** (7.00x) uses FY2025 book value (`0.003`); its 9M 2026 book value is negative (`-0.005`). Not changed; for the owner to decide.
+- **`OFCI`, `RCCI`, `NMWI`, `NAPI`:** P/B is `Not meaningful` while their latest equity is negative.
 - **Capital adequacy and bad-loan ratios** start at FY2024. Ahli Bank's notes are page images, so read them by eye.
 - **Home page disclosures are newer than the company pages:** a company's own disclosure list is only collected by the full sync.
 - **GitHub can start the scheduled refresh hours late** (24 December 2026: 21:55 instead of 15:45 Oman time).

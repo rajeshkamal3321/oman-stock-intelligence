@@ -115,6 +115,23 @@ def update_cards(d, r):
             c["sub"] = re.sub(r"^ROE: -?[\d.]+%", f"ROE: {v:.1f}%", c["sub"])
 
 
+def interest_left_in(d, e, p):
+    """True when EPS is closer to profit before the interest on perpetual bonds than after it, unless its note was read.
+
+    `avgShares` is the average share count in the EPS note, needed where today's count is far from it.
+    """
+    interest = ((e or {}).get("deduct") or {}).get("value")
+    eps = _row(d, "incomeStatement", "eps") or {"values": {}}
+    v, src = eps["values"].get(p), (eps.get("sources") or {}).get(p) or {}
+    shares = (e or {}).get("avgShares") or float(d.get("sharesOutRaw") or 0)
+    if not interest or v is None or not shares or src.get("corrected"):
+        return False
+    if e.get("avgShares"):
+        v = (src.get("adj") or {}).get("filed", v)
+    before, after = e["profit"] / shares, (e["profit"] - interest) / shares
+    return interest > 0.01 * abs(e["profit"]) and abs(v - before) < abs(v - after)
+
+
 def check(store, details):
     """Problems with stored figures, missing filings, and every ROE recalculated from its parts."""
     out = []
@@ -148,6 +165,8 @@ def check(store, details):
             want = None if why else return_on_equity(parts["profit"], parts["equity"], parts["deduct"], parts["af"])
             if r["values"].get(p) != want:
                 out.append((tk, f"ROE {p} is {r['values'].get(p)} but its figures give {want}"))
+            if interest_left_in(d, (store["companies"].get(tk) or {}).get(p), p):
+                out.append((tk, f"EPS {p} still holds the interest on perpetual bonds that ROE deducts: check the EPS note and add it to epsCorrections"))
         v = r["values"].get(annual_key(d))
         for c in d.get("valuation") or []:
             if c["label"].startswith("Return on Equity") and c["value"] != "Not meaningful" and c["value"] != ("N/A" if v is None else f"{v:.1f}%"):

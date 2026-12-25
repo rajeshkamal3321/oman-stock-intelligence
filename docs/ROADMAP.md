@@ -20,6 +20,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Wrong statement figures (found by the outside review) | `fix/wrong-figures` | Done, 25 December 2026: 39 companies corrected, publish check 20 added |
 | Insurance service result before reinsurance (`LIVA`, `DICS`, `OUIC`, `OQIC`, `AFIC`, `MCTI`) | `fix/insurance-service-result` | Done, 25 December 2026 |
 | Net profit without discontinued operations (`OFMI`, `DFIN`, `GECS`) | `fix/discontinued-operations` | Done, 25 December 2026 |
+| Figures for ordinary shareholders: EPS after perpetual bond interest (`NFCI`, `TFCI`, `TAOI`), no P/B with negative equity (`OFCI`), and perpetual bonds and preference shares in Enterprise Value (nine companies). IPO subscription levels with one decimal | `fix/ordinary-shareholder-figures` | Done, awaiting merge |
 
 ## Step 0 findings (2026-12-24)
 
