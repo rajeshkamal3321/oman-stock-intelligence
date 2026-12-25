@@ -5064,7 +5064,7 @@
       if (key === "pctSold") blocks.push(["Shares", `${ipoCount(o.facts.sharesOffered.value)} of ${ipoCount(o.facts.totalShares.value)}`]);
       if (key === "offerPrice" && o.facts.priceRange) blocks.push(["Price range offered", o.facts.priceRange.value.map(px).join(" to ")]);
       if (f.note) blocks.push(["Note", dealText(f.note)]);
-      if (reported) blocks.push(["Source", `${d.label}, ${d.date}, PDF page ${f.page}${site(d)}`]);
+      if (reported) blocks.push(["Source", `${d.label}, ${d.date}, ${d.web ? "web page" : `PDF page ${f.page}`}${site(d)}`]);
       showSourceModal({
         badge: f.value == null ? ipoTermText(o, key) : f.basis, reported: f.value == null ? null : reported, title, subtitle: `${o.ticker} • Displayed: ${ipoTermText(o, key)}`, blocks,
         links: reported ? [doc(d)] : f.formula ? [doc(o.docs[o.facts.offerPrice.doc]), doc(o.docs.prospectus)] : [doc(o.docs.prospectus)],

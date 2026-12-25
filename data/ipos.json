@@ -23,6 +23,12 @@
      "label": "MSX listing decision",
      "date": "2026-07-07",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-93-2026.pdf"
+    },
+    "results": {
+     "label": "FSA announcement of the allocation",
+     "date": "2026-07-01",
+     "url": "https://fsa.gov.om/Home/PrintNews/10788",
+     "web": true
     }
    },
    "facts": {
@@ -94,8 +100,11 @@
      "formula": "Offer price × shares offered"
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
+     "value": 18,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 1,
+     "note": "Total demand was OMR 4,690,000,000. Individual investors asked for 3.909 times the shares set aside for them, and institutions for 27.4 times."
     },
     "priceRange": {
      "value": [
@@ -243,6 +252,12 @@
      "label": "MSX listing decision",
      "date": "2025-03-11",
      "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/D-36-2025.pdf"
+    },
+    "results": {
+     "label": "FSA announcement of the allocation",
+     "date": "2025-03-05",
+     "url": "https://fsa.gov.om/Home/PrintNews/10687",
+     "web": true
     }
    },
    "facts": {
@@ -306,8 +321,11 @@
      "formula": "Offer price × shares offered"
     },
     "subscription": {
-     "value": null,
-     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
+     "value": 1.4,
+     "basis": "Reported",
+     "doc": "results",
+     "page": 1,
+     "note": "Total demand was OMR 177,000,000. The announcement values the offer at OMR 127,000,000; offer price × shares offered gives slightly more."
     },
     "priceRange": {
      "value": [
@@ -1104,7 +1122,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
+     "reason": "No official subscription result was found on msx.om, in the FSA annual reports for 2022 to 2025 or in a search of the FSA news pages"
     }
    },
    "note": "A property fund that is not one of the 113 companies on this site: figures are per unit. The offer price includes 2 baisas of issue expenses.",
@@ -2019,7 +2037,7 @@
     },
     "subscription": {
      "value": null,
-     "reason": "No official subscription result was found on msx.om or in the FSA annual reports for 2022 to 2025"
+     "reason": "No official subscription result was found on msx.om, in the FSA annual reports for 2022 to 2025 or in a search of the FSA news pages"
     }
    },
    "note": "A property fund: figures are per unit. The offer price includes 2 baisas of offer expenses. Its units were first registered on the Third Market on 25 April 2022, before the public offer.",
