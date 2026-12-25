@@ -2876,7 +2876,7 @@
           nimAssets: [`(NII${afTxt}) ÷ Total Assets × 100`, "nii", "assets", "pct"],
           nonIntShare: ["(Operating Income − NII) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), nii = getStmtVal("nii", periodKey); return (oi != null && nii != null) ? (oi - nii) : null; }, "opInc", "pct"],
           preProvMargin: ["(Operating Income − Operating Expenses excl. Impairment) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), ox = getStmtVal("opEx", periodKey), im = getStmtVal("impairment", periodKey); return (oi != null && ox != null && im != null) ? (oi - Math.abs(ox) + im) : null; }, "opInc", "pct"],
-          insMargin: ["Insurance Service Result ÷ Insurance Revenue × 100", "insuranceServiceResult", "revenue", "pct"],
+          insMargin: ["Insurance Service Result (after reinsurance) ÷ Insurance Revenue × 100", "insuranceServiceResult", "revenue", "pct"],
           invIncShare: ["Net Investment Income ÷ Insurance Revenue × 100", "investmentIncome", "revenue", "pct"],
           roa: [`(Net Profit${afTxt}) ÷ Ending Total Assets × 100`, "netProfit", "assets", "pct"],
           ocfToEbitda: ["Operating Cash Flow ÷ EBITDA × 100", "ocf", "ebitda", "pct"],

@@ -413,6 +413,9 @@ def statement_problems(d, store):
                 found.append(("debt", f"debt {p} is not borrowings plus leases"))
         if "netDebt" in held and g("debt", p) is not None and g("cash", p) is not None and not near(g("netDebt", p), g("debt", p) - g("cash", p), 2):
             found.append(("netDebt", f"net debt {p} is not debt less cash"))
+        result, revenue, cost = g("insuranceServiceResult", p), g("revenue", p), g("insuranceServiceExp", p)
+        if result is not None and revenue is not None and cost and abs(result - revenue + abs(cost)) <= 2:
+            found.append(("insuranceServiceResult", f"the insurance service result {p} is before reinsurance: use the line after reinsurance"))
         if i:
             q = st["periods"][i - 1]["key"]
             big = [r for r in held.values() if r.get("fmt") == "currency" and r["key"] not in ("shareCapital", "sharePremium")]

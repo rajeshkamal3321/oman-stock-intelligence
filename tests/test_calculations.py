@@ -3,6 +3,7 @@
 import copy
 import datetime
 import json
+import re
 import os
 import sys
 import unittest
@@ -741,6 +742,17 @@ class StatementCorrections(unittest.TestCase):
             self.values(section, key)["FY2025"] = wrong
             self.assertTrue(fixes.check(self.store, {"AAA": self.d}, {"AAA": self.sc}), key)
         self.assertTrue(fixes.check(self.store, {"AAA": good}, {"AAA": {**self.sc, "revenueOmr": 1}}))
+
+    def test_insurance_service_result_is_after_reinsurance(self):
+        lines = ["Insurance service result from insurance contracts issued 900 800", "Insurance service result before reinsurance contracts held 900 800", "Insurance service result 100 90"]
+        self.assertEqual([x for x in lines if any(re.search(rx, x, re.I) for rx in sync.IS_PATTERNS["insuranceServiceResult"])], lines[2:])
+        self.apply()
+        rows = self.d["statements"]["incomeStatement"]
+        rows += [{"key": k, "fmt": "currency", "values": {"FY2025": v}, "sources": {}} for k, v in (("insuranceServiceExp", 600000), ("insuranceServiceResult", 900000))]
+        problem = lambda: [x for x in fixes.statement_problems(self.d, self.store) if "before reinsurance" in x]
+        self.assertTrue(problem())
+        rows[-1]["values"]["FY2025"] = 100000
+        self.assertEqual(problem(), [])
 
     def test_minority_interest_leaves_out_perpetual_bonds(self):
         sheet = lambda **v: {"statements": {"periods": [{"key": "FY2025"}], "balanceSheet": [{"key": k, "values": {"FY2025": x}} for k, x in v.items()]}}

@@ -319,6 +319,9 @@ for (const c of indexJson.companies) {
     const g = (k) => sheet[k]?.[p] ?? null;
     const gap = g("assets") - g("liabilities") - g("totalEquity");
     if (!known.balance && Math.abs(gap) > Math.max(3000, 1e-5 * g("assets"))) bad(`${p} assets are not liabilities plus equity`);
+    const income = (k) => (st.incomeStatement || []).find((r) => r.key === k && r.values)?.values[p] ?? null;
+    const [result, revenue, cost] = ["insuranceServiceResult", "revenue", "insuranceServiceExp"].map(income);
+    if (result != null && revenue != null && cost && Math.abs(result - revenue + Math.abs(cost)) <= 2) bad(`${p} insurance service result is before reinsurance`);
     if (sheet.netDebt && g("debt") != null && g("cash") != null && Math.abs(g("netDebt") - g("debt") + g("cash")) > 2) bad(`${p} net debt is not debt less cash`);
   }
 }
