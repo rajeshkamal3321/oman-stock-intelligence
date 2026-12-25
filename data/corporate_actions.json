@@ -10351,6 +10351,14 @@
     "period": "FY2023",
     "why": "Unverified: the EPS line in the filing equals net assets per share, not earnings per share"
    }
+  ],
+  "FINC": [
+   {
+    "section": "incomeStatement",
+    "key": "eps",
+    "period": "Q26_CUR",
+    "why": "Unverified: the filing gives three different figures. Its summary table prints OMR 0.006, its note 0.004, and shareholders' profit OMR 3,270 ÷ 70M shares is almost zero"
+   }
   ]
  },
  "basis": {
@@ -10358,12 +10366,6 @@
    "nav.FY2022": {
     "day": "2023-12-31",
     "why": "The FY2023 filing restated 2022 book value for the March 2023 bonus: OMR 0.200 = equity ÷ 45.8M shares"
-   }
-  },
-  "VOES": {
-   "eps.FY2024": {
-    "day": "2024-12-31",
-    "why": "Filed EPS 0.075 = profit OMR 6.07M ÷ the 81.4M shares before the March 2025 bonus; not restated"
    }
   },
   "NFCI": {
@@ -10422,5 +10424,403 @@
  "ignored": {
   "SMNP-2025-cash-0.025": "Same dividend as the row dated 30 March 2026: cash paid was OMR 14.6M in 2025 (73 baisas) and OMR 5.0M in 2026 (25 baisas)",
   "BRDE-NOV2026-cash-0.012": "The registry still shows \"up to 12 baisas, Nov 2026\"; the board set 6 baisas with a record date of 5 November 2026 (notice of 28 October 2026)"
+ },
+ "epsCorrections": {
+  "VOES": {
+   "FY2025": {
+    "value": 0.13,
+    "basis": "Reported",
+    "was": 0.153,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit.",
+    "pdf": "6_VOES_Notes_08032026_39_U.pdf",
+    "page": 33,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": 0.056,
+    "basis": "Reported",
+    "was": 0.075,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit. It is restated for the 2025 bonus shares.",
+    "pdf": "6_VOES_Notes_08032026_39_U.pdf",
+    "page": 33,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.0085,
+    "basis": "Calculated",
+    "was": 0.01,
+    "why": "Shareholders' profit OMR 8,512,245 ÷ 1,000,000,000 shares. The filing's 0.010 divides the whole group's profit, including profit that belongs to minority shareholders.",
+    "pdf": "3_VOES_IncomeStatement_01112026_22.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/VOES_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "OTEL": {
+   "Q26_CUR": {
+    "value": 0.113,
+    "basis": "Reported",
+    "was": 0.001,
+    "why": "The filing's \"Total basic earnings per share\" line is misprinted as 0.001. The line above it, and shareholders' profit divided by the shares, give 0.113.",
+    "pdf": "3_OTEL_IncomeStatement_15112026_11_U.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OTEL_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "ABOB": {
+   "FY2025": {
+    "value": 0.013,
+    "basis": "Reported",
+    "was": 0.017,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it.",
+    "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+    "page": 37,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": 0.013,
+    "basis": "Reported",
+    "was": 0.018,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it.",
+    "pdf": "6_ABOB_Notes_04032026_10_U.pdf",
+    "page": 37,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.01,
+    "basis": "Reported",
+    "was": 0.013,
+    "why": "The filing's \"Total\" line leaves out interest on its perpetual Tier 1 bonds. The line for owners deducts it.",
+    "pdf": "3_ABOB_IncomeStatement_29102026_35.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ABOB_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "OAB": {
+   "FY2025": {
+    "value": 0.011,
+    "basis": "Reported",
+    "was": 0.017,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it.",
+    "pdf": "6_OAB_Notes_08032026_44.pdf",
+    "page": 50,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": 0.011,
+    "basis": "Reported",
+    "was": 0.018,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it.",
+    "pdf": "6_OAB_Notes_08032026_44.pdf",
+    "page": 50,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.01,
+    "basis": "Reported",
+    "was": 0.014,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it.",
+    "pdf": "6_OAB_Notes_09112026_42.pdf",
+    "page": 17,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "BKNZ": {
+   "FY2025": {
+    "value": 0.009,
+    "basis": "Reported",
+    "was": 0.008,
+    "why": "The site showed diluted EPS. This is basic EPS.",
+    "pdf": "6_BKNZ_Notes_11032026_44_U.pdf",
+    "page": 35,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.003,
+    "basis": "Reported",
+    "was": 0.002,
+    "why": "The site showed diluted EPS. This is basic EPS.",
+    "pdf": "6_BKNZ_Notes_29102026_33.pdf",
+    "page": 8,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "BKMB": {
+   "Q26_CUR": {
+    "value": 0.026,
+    "basis": "Reported",
+    "was": 0.028,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it.",
+    "pdf": "6_BKMB_Notes_27102026_46.pdf",
+    "page": 19,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "NBOB": {
+   "Q26_CUR": {
+    "value": 0.027,
+    "basis": "Reported",
+    "was": 0.035,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it.",
+    "pdf": "6_NBOB_Notes_01112026_50_U.pdf",
+    "page": 17,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "BKSB": {
+   "Q26_CUR": {
+    "value": 0.0093,
+    "basis": "Reported",
+    "was": 0.01,
+    "why": "The filing's summary table leaves out interest on its perpetual Tier 1 bonds. The note deducts it and prints 9.32 baisa.",
+    "pdf": "6_BKSB_Notes_29102026_53.pdf",
+    "page": 20,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2026_Q3%20%28Un-Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": 0.017,
+    "basis": "Reported",
+    "was": 0.015,
+    "why": "The filing's summary table repeats the 2025 figure for 2024. The note prints 17.02 baisa.",
+    "pdf": "6_BKSB_Notes_17032026_27.pdf",
+    "page": 42,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKSB_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "GFIC": {
+   "FY2025": {
+    "value": 0.046,
+    "basis": "Reported",
+    "was": 0.081,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit.",
+    "pdf": "6_GFIC_Notes_05032026_38_U.pdf",
+    "page": 30,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": 0.026,
+    "basis": "Reported",
+    "was": 0.052,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit.",
+    "pdf": "6_GFIC_Notes_05032026_38_U.pdf",
+    "page": 30,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.0451,
+    "basis": "Reported",
+    "was": 0.761,
+    "why": "The filing's summary table prints 0.761, which its profit does not support. The note uses shareholders' profit.",
+    "pdf": "6_GFIC_Notes_15112026_42.pdf",
+    "page": 27,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2026_Q3%20%28Un-Audited%29_e.zip"
+   },
+   "FY2023": {
+    "value": 0.008,
+    "basis": "Reported",
+    "was": 0.0238,
+    "why": "The site divided the whole group's profit. The note uses shareholders' profit.",
+    "pdf": "6_GFIC_Notes_14032024_10.pdf",
+    "page": 23,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2022": {
+    "value": 0.003,
+    "basis": "Reported",
+    "was": 0.0107,
+    "why": "The site divided the whole group's profit. The note uses shareholders' profit.",
+    "pdf": "6_GFIC_Notes_14032024_10.pdf",
+    "page": 23,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2023_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "DFIN": {
+   "FY2025": {
+    "value": 0.0015,
+    "basis": "Calculated",
+    "was": 0.009,
+    "why": "Shareholders' profit OMR 290,000 ÷ 197,677,000 shares. The note rounds it to 0.001. The site showed continuing operations only (0.009).",
+    "pdf": "6_DFIN_Notes_03032026_20_U.pdf",
+    "page": 35,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": -0.021,
+    "basis": "Reported",
+    "was": -0.007,
+    "why": "The site showed continuing operations only. This includes the discontinued business.",
+    "pdf": "6_DFIN_Notes_03032026_20_U.pdf",
+    "page": 35,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DFIN_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "DBIH": {
+   "FY2025": {
+    "value": -0.002,
+    "basis": "Reported",
+    "was": -0.031,
+    "why": "The filing's summary table prints -0.031, ten times too much. The note divides the loss by 30,000,000 shares.",
+    "pdf": "6_DBIH_Notes_02032026_33_U.pdf",
+    "page": 30,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": -0.004,
+    "basis": "Reported",
+    "was": -0.042,
+    "why": "The filing's summary table prints -0.042, ten times too much. The note divides the loss by 30,000,000 shares.",
+    "pdf": "6_DBIH_Notes_02032026_33_U.pdf",
+    "page": 30,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "OCHL": {
+   "FY2025": {
+    "value": 0.016,
+    "basis": "Reported",
+    "was": 0.022,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit.",
+    "pdf": "6_OCHL_Notes_26022026_51.pdf",
+    "page": 39,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OCHL_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": 0.021,
+    "basis": "Reported",
+    "was": 0.022,
+    "why": "The filing's summary table divides the whole group's profit, including profit that belongs to minority shareholders. The note uses shareholders' profit.",
+    "pdf": "6_OCHL_Notes_26022026_51.pdf",
+    "page": 39,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OCHL_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "ATMI": {
+   "FY2025": {
+    "value": 0.078,
+    "basis": "Reported",
+    "was": 0.077,
+    "why": "The filing's summary table differs from the note by rounding. The note is shown.",
+    "pdf": "6_ATMI_Notes_17022026_56.pdf",
+    "page": 54,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ATMI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.051,
+    "basis": "Reported",
+    "was": 0.048,
+    "why": "The filing's summary table divides total profit after minority losses. The note uses shareholders' profit.",
+    "pdf": "6_ATMI_Notes_28102026_8.pdf",
+    "page": 31,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/ATMI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "AJSS": {
+   "FY2024": {
+    "value": 0.009,
+    "basis": "Reported",
+    "was": 0.012,
+    "why": "The filing's summary table prints 0.012. The note divides profit by the average of 106,131,311 shares.",
+    "pdf": "6_AJSS_Notes_18022026_57.pdf",
+    "page": 29,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AJSS_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "NGCI": {
+   "FY2024": {
+    "value": 0.0001,
+    "basis": "Reported",
+    "was": 0.003,
+    "why": "The filing's summary table repeats the parent company's figure. The note gives the group's.",
+    "pdf": "6_NGCI_Notes_03032026_40_U.pdf",
+    "page": 37,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NGCI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.007,
+    "basis": "Reported",
+    "was": 0.014,
+    "why": "The filing's \"Total basic\" line is misprinted as 0.014. Its diluted total is 0.007, and shareholders' profit divided by the shares agrees.",
+    "pdf": "3_NGCI_IncomeStatement_01112026_33.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NGCI_2026_Q3%20%28Un-Audited%29_e.zip"
+   }
+  },
+  "OFMI": {
+   "FY2025": {
+    "value": 0.052,
+    "basis": "Reported",
+    "was": 0.046,
+    "why": "The filing's summary table divides profit after minority losses. The note uses shareholders' profit.",
+    "pdf": "6_OFMI_Notes_04032026_42.pdf",
+    "page": 26,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": 0.048,
+    "basis": "Reported",
+    "was": 0.042,
+    "why": "The filing's summary table divides profit after minority losses. The note uses shareholders' profit.",
+    "pdf": "6_OFMI_Notes_04032026_42.pdf",
+    "page": 26,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "Q26_CUR": {
+    "value": 0.048,
+    "basis": "Reported",
+    "was": 0.05,
+    "why": "The filing's \"Total\" line prints 0.050. The line above it, and shareholders' profit divided by the shares, give 0.048.",
+    "pdf": "3_OFMI_IncomeStatement_10112026_50.pdf",
+    "page": 1,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2026_Q3%20%28Un-Audited%29_e.zip"
+   },
+   "FY2023": {
+    "value": 0.012,
+    "basis": "Reported",
+    "was": 0.0075,
+    "why": "The site divided the whole group's profit. The note uses shareholders' profit.",
+    "pdf": "6_OFMI_Notes_17042024_43_U.pdf",
+    "page": 24,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2023_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2022": {
+    "value": 0.013,
+    "basis": "Reported",
+    "was": 0.0101,
+    "why": "The site divided the whole group's profit. The note uses shareholders' profit.",
+    "pdf": "6_OFMI_Notes_17042024_43_U.pdf",
+    "page": 24,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2023_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "OQEP": {
+   "FY2024": {
+    "value": 0.0402,
+    "basis": "Reported",
+    "was": 0.041,
+    "why": "The site showed the rounded figure 0.041 from the summary table. The note prints 0.04017.",
+    "pdf": "6_OQEP_Notes_24022026_17.pdf",
+    "page": 73,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/OQEP_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  },
+  "UBAR": {
+   "FY2025": {
+    "value": -0.011,
+    "basis": "Reported",
+    "was": -0.012,
+    "why": "The filing's summary table differs from the note, which uses average shares.",
+    "pdf": "6_UBAR_Notes_22022026_15.pdf",
+    "page": 21,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/UBAR_2025_Yearly%20%28Audited%29_e.zip"
+   },
+   "FY2024": {
+    "value": -0.021,
+    "basis": "Reported",
+    "was": -0.022,
+    "why": "The filing's summary table differs from the note, which uses average shares.",
+    "pdf": "6_UBAR_Notes_22022026_15.pdf",
+    "page": 21,
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/UBAR_2025_Yearly%20%28Audited%29_e.zip"
+   }
+  }
  }
 }

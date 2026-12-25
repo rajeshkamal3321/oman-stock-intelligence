@@ -200,10 +200,10 @@ class CorporateActions(unittest.TestCase):
     def test_voltamp_is_adjusted_once_for_the_split_and_the_bonus(self):
         d = load("VOES")
         eps = ca.row(d, "incomeStatement", "eps")
-        self.assertEqual(eps["sources"]["FY2025"]["raw"], 0.153)
-        self.assertEqual(eps["values"]["FY2025"], round(0.153 / 10 / 1.0682, 4))
-        self.assertEqual(eps["values"]["FY2024"], round(0.075 / 10 / 1.0682 / 1.15, 4))
-        self.assertEqual(eps["values"]["Q26_CUR"], 0.01)  # filed after the split
+        self.assertEqual(eps["sources"]["FY2025"]["adj"]["filed"], 0.130)  # the audited note, on shareholders' profit
+        self.assertEqual(eps["values"]["FY2025"], round(0.130 / 10 / 1.0682, 4))
+        self.assertEqual(eps["values"]["FY2024"], round(0.056 / 10 / 1.0682, 4))  # the note already restates it for the 2025 bonus
+        self.assertEqual(eps["values"]["Q26_CUR"], 0.0085)  # after the split
         self.assertAlmostEqual(d["dpsOmr"], 0.07 / 10.682, places=4)
         before = copy.deepcopy(d)
         self.assertEqual(ca.apply(ca.apply(d, self.store), self.store), before)  # running it again changes nothing
@@ -263,6 +263,26 @@ class CorporateActions(unittest.TestCase):
     def test_published_data_passes_every_corporate_action_check(self):
         details = {c["ticker"]: load(c["ticker"]) for c in load("index")["companies"]}
         self.assertEqual(ca.check(self.store, details), [])
+
+    def test_eps_corrections_survive_a_full_sync_but_not_a_new_filing(self):
+        d, fixes = load("GFIC"), self.store["epsCorrections"]["GFIC"]
+        eps = ca.row(d, "incomeStatement", "eps")
+        eps["values"]["Q26_CUR"], eps["sources"]["Q26_CUR"] = 0.761, {"t": "pdf"}  # what a full sync would bring back
+        self.assertTrue(any("is not the corrected figure" in m for m in ca.eps_problems(d, fixes)))
+        ca.apply(d, self.store)
+        self.assertEqual(ca.eps_problems(d, fixes), [])
+        self.assertEqual(eps["values"]["Q26_CUR"], fixes["Q26_CUR"]["value"])
+        d["statements"]["periodSources"]["Q26_CUR"]["url"] = "https://www.msx.om/new.zip"
+        eps["values"]["Q26_CUR"] = 0.05
+        ca.apply(d, self.store)
+        self.assertEqual(eps["values"]["Q26_CUR"], 0.05)
+        self.assertTrue(any("no longer used" in m for m in ca.eps_problems(d, fixes)))
+
+    def test_new_eps_misprints_are_found(self):
+        for tk, p, wrong in (("OTEL", "Q26_CUR", 0.001), ("GFIC", "Q26_CUR", 0.761), ("DBIH", "FY2024", -0.042)):
+            d = load(tk)
+            ca.row(d, "incomeStatement", "eps")["values"][p] = wrong
+            self.assertTrue(any("check the filing" in m for m in ca.eps_problems(d, {})), tk)
 
     def test_check_finds_double_adjustment(self):
         d = load("OMVS")

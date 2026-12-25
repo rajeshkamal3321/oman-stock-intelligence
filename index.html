@@ -3366,7 +3366,7 @@
         prosp: ["MSX Prospectus / Audited", "bg-amber-500/15 text-amber-300 border-amber-500/35"],
       };
       const stype = src.t || (currentFinSubTab === "ratios" ? "calc" : (pSrc.url ? "pdf" : "calc"));
-      const [badgeTxt, badgeCls] = badgeMap[stype] || badgeMap.pdf;
+      const [badgeTxt, badgeCls] = src.corrected && stype === "pdf" ? ["Reported in the filing", badgeMap.pdf[1]] : badgeMap[stype] || badgeMap.pdf;
 
       const badgeEl = document.getElementById("fin-src-badge");
       badgeEl.textContent = badgeTxt;
@@ -3400,7 +3400,7 @@
           detailRows.push(`<div class="flex justify-between gap-4 py-1.5 border-b border-slate-800/60"><span class="text-slate-400">Raw PDF Figure</span><span class="font-mono text-slate-200">${Number(src.raw).toLocaleString("en-US")} • ${multLabel}</span></div>`);
         }
         if (src.f) {
-          detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Derivation / Rule</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(src.f)}</div></div>`);
+          detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">${src.corrected ? "Why this figure is used" : "Derivation / Rule"}</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(src.f)}</div></div>`);
         }
       }
       if (src.adj) {

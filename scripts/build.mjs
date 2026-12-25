@@ -329,6 +329,22 @@ for (const c of indexJson.companies) {
     }
   }
 }
+for (const [tk, periods] of Object.entries(actionStore.epsCorrections)) {
+  const eps = details[tk].statements.incomeStatement.find((r) => r.key === "eps");
+  for (const [p, c] of Object.entries(periods)) {
+    const src = eps.sources[p] || {};
+    if (src.url !== c.url || src.f !== c.why || Math.abs((src.adj?.filed ?? eps.values[p]) - c.value) > 1e-9) throw new Error(`Publish check failed: ${tk} EPS ${p} is not the corrected figure ${c.value}.`);
+  }
+}
+for (const c of indexJson.companies) {
+  const card = (details[c.ticker].valuation || []).find((x) => x.label.startsWith("P/E Ratio"));
+  const shown = card?.sub?.match(/^EPS: OMR (-?[\d.]+)/), pe = parseFloat(card?.value);
+  if (!shown || !Number.isFinite(pe)) continue;
+  const fy = [...details[c.ticker].statements.periods].reverse().find((p) => !p.isYtd).key;
+  const eps = details[c.ticker].statements.incomeStatement.find((r) => r.key === "eps").values[fy];
+  if (Math.abs(Number(shown[1]) - eps) > 6e-4) throw new Error(`Publish check failed: ${c.ticker} P/E card shows EPS ${shown[1]} but the income statement shows ${eps}.`);
+  if (Math.abs(c.price / eps - pe) > 0.006) throw new Error(`Publish check failed: ${c.ticker} P/E ${pe} is not price ÷ EPS ${eps}.`);
+}
 if (adjustedCount < 80) throw new Error(`Publish check failed: only ${adjustedCount} adjusted figures were found.`);
 
 // Quarterly results: rebuilt here from the figures shown as sources, and tied to the company page's full years

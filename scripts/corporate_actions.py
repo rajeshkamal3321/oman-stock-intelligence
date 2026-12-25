@@ -178,6 +178,39 @@ def row(d, section, key):
     return next((r for r in (d.get("statements") or {}).get(section) or [] if r.get("key") == key and "values" in r), None)
 
 
+def correct_eps(d, corrections):
+    """Replace EPS that a filing's summary table gets wrong with the figure in its note. Only for the filing it was checked in."""
+    r, urls = row(d, "incomeStatement", "eps"), (d.get("statements") or {}).get("periodSources") or {}
+    for p, c in (corrections or {}).items():
+        if r and (urls.get(p) or {}).get("url") == c["url"]:
+            r["values"][p] = c["value"]
+            r.setdefault("sources", {})[p] = {"t": "calc" if c["basis"] == "Calculated" else "pdf", "pdf": c["pdf"], "page": c["page"], "url": c["url"],
+                                              "line": "Basic earnings per share", "f": c["why"], "corrected": True}
+
+
+def eps_problems(d, corrections):
+    """A correction that is missing or out of date, and EPS far from profit divided by shares."""
+    out = []
+    r, urls = row(d, "incomeStatement", "eps"), (d.get("statements") or {}).get("periodSources") or {}
+    for p, c in (corrections or {}).items():
+        src = ((r or {}).get("sources") or {}).get(p) or {}
+        if (urls.get(p) or {}).get("url") != c["url"]:
+            out.append(f"EPS {p} was corrected for a filing that is no longer used: check the new filing's EPS note and update epsCorrections")
+        elif not src.get("corrected") or abs((src.get("adj") or {}).get("filed", r["values"].get(p) or 0) - c["value"]) > 1e-9:
+            out.append(f"EPS {p} is not the corrected figure {c['value']}")
+        if not (c.get("why") and c.get("page") and c["url"].startswith("https://www.msx.om/")):
+            out.append(f"EPS correction {p} has no reason, page or msx.om filing")
+    profit, shares = row(d, "incomeStatement", "netProfit"), float(d.get("sharesOutRaw") or 0)
+    for p, v in ((r or {}).get("values") or {}).items():
+        whole = ((profit or {}).get("values") or {}).get(p)
+        if v is None or whole is None or not shares or p in (corrections or {}):
+            continue
+        per = whole / shares
+        if abs(v - per) > 0.0025 and (v * per < 0 or not 0.2 < v / per < 3):  # minorities, bond interest and average shares stay inside this
+            out.append(f"EPS {p} is {v} but profit divided by the shares is {per:.4f}: check the filing's EPS note")
+    return out
+
+
 def apply(d, store):
     """Restate one company's EPS, book value and dividends per share, and the cards that show them."""
     tk = d["ticker"]
@@ -187,6 +220,7 @@ def apply(d, store):
     if not d["periodEnds"]:
         d.pop("periodEnds")
     steps = share_steps(actions)
+    correct_eps(d, (store.get("epsCorrections") or {}).get(tk))
     for section, keys in PER_SHARE:
         for key in keys:
             r = row(d, section, key)
@@ -246,7 +280,7 @@ def update_cards(d, fy):
         if lbl.startswith("P/E Ratio") and eps is not None and re.match(r"EPS: OMR", sub):
             if eps_src.get("adj"):
                 c["sub"] = f"EPS: OMR {eps:.4f} (Adjusted)"
-            elif "(Adjusted)" in sub:
+            elif "(Adjusted)" in sub or eps_src.get("corrected"):
                 c["sub"] = f"EPS: OMR {eps:.4f}"
         elif "dividend yield" in lbl.lower():
             pre = f"{fy} " if fy and "(FY" in lbl else ""
@@ -345,6 +379,8 @@ def check(store, details):
             bad("the company page's actions differ from data/corporate_actions.json")
         if (d.get("dividendHistory") or []) != dividend_history(d, acts):
             bad("the dividend history differs from the approved dividends")
+        for msg in eps_problems(d, (store.get("epsCorrections") or {}).get(tk)):
+            bad(msg)
         overrides, steps = (store.get("basis") or {}).get(tk), share_steps(acts)
         for section, keys in PER_SHARE:
             for key in keys:
