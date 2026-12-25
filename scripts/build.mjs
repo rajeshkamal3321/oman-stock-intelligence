@@ -346,6 +346,35 @@ for (const c of indexJson.companies) {
   if (Math.abs(Number(shown[1]) - eps) > 6e-4) throw new Error(`Publish check failed: ${c.ticker} P/E card shows EPS ${shown[1]} but the income statement shows ${eps}.`);
   if (Math.abs(c.price / eps - pe) > 0.006) throw new Error(`Publish check failed: ${c.ticker} P/E ${pe} is not price ÷ EPS ${eps}.`);
 }
+// Return on Equity: recalculated from the parts shown in the popup, and those parts traced to the filed figures
+const profitStore = JSON.parse(fs.readFileSync(path.join(dataDir, "shareholder_profit.json"), "utf-8"));
+let roeCount = 0;
+for (const c of indexJson.companies) {
+  const st = details[c.ticker].statements, row = (st?.keyStats || []).find((r) => r.key === "roe");
+  if (!row) continue;
+  const bad = (why) => { throw new Error(`Publish check failed: ${c.ticker} Return on Equity ${why}.`); };
+  const val = (section, key, p) => st[section].find((r) => r.key === key && r.values)?.values[p];
+  for (const { key: p, isYtd, annualizeFactor } of st.periods) {
+    const v = row.values[p], src = row.sources?.[p] || {}, e = profitStore.companies[c.ticker]?.[p];
+    if (v == null) { if (!src.f) bad(`${p} is N/A without a reason`); continue; }
+    const x = src.roe;
+    if (!x) bad(`${p} has no figures behind it`);
+    if (x.af !== (isYtd ? Number(annualizeFactor || 1) : 1)) bad(`${p} is annualised with the wrong factor`);
+    if (Math.abs(((x.profit - x.deduct) * x.af / x.equity) * 100 - v) > 0.0501) bad(`${p} is ${v} but its figures do not give that`);
+    if (e && e.url !== st.periodSources[p]?.url) bad(`${p} uses a filing that is no longer the source`);
+    if (x.profit !== (e ? e.profit : val("incomeStatement", "netProfit", p)) || x.deduct !== (e?.deduct?.value ?? 0) || x.equity !== (e?.equity ?? val("balanceSheet", "equity", p))) bad(`${p} does not use the filed figures`);
+    const eq = val("balanceSheet", "equity", p), total = val("balanceSheet", "totalEquity", p);
+    if (!e && total != null && Math.abs(total - eq) > Math.max(2000, 0.002 * Math.abs(total))) bad(`${p} may include minority interests or perpetual bonds`);
+    roeCount += 1;
+  }
+  const annual = [...st.periods].reverse().find((p) => !p.isYtd)?.key;
+  const card = details[c.ticker].valuation.find((x) => x.label.startsWith("Return on Equity"));
+  if (!card || card.value === "Not meaningful") continue;
+  const shown = card.value === "N/A" ? null : parseFloat(card.value);
+  if (shown !== (row.values[annual] ?? null) || shown !== (c.screener.roePct ?? null)) bad(`differs between the card (${card.value}), the ratio table (${row.values[annual]}) and the screener (${c.screener.roePct})`);
+}
+if (roeCount < 440) throw new Error(`Publish check failed: only ${roeCount} Return on Equity figures were found.`);
+
 if (adjustedCount < 80) throw new Error(`Publish check failed: only ${adjustedCount} adjusted figures were found.`);
 
 // Quarterly results: rebuilt here from the figures shown as sources, and tied to the company page's full years

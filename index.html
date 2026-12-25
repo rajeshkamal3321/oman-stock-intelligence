@@ -2803,7 +2803,10 @@
       let formula = ((row.sources || {})[periodKey] || {}).f || "";
       let calc = "";
 
-      if (k === "grossProfit") {
+      if (k === "roe") {
+        const s = (row.sources || {})[periodKey] || {};
+        if (s.roe) calc = roeCalculation(s, fCur, formattedResult);
+      } else if (k === "grossProfit") {
         const rev = getStmtVal("revenue", periodKey), cos = getStmtVal("costOfSales", periodKey);
         formula = "Revenue − Cost of Sales";
         if (rev != null && cos != null) calc = `${fCur(rev)} − ${fCur(Math.abs(cos))} = ${fCur(rawVal)}`;
@@ -2871,7 +2874,6 @@
           preProvMargin: ["(Operating Income − Operating Expenses excl. Impairment) ÷ Operating Income × 100", () => { const oi = getStmtVal("opInc", periodKey), ox = getStmtVal("opEx", periodKey), im = getStmtVal("impairment", periodKey); return (oi != null && ox != null && im != null) ? (oi - Math.abs(ox) + im) : null; }, "opInc", "pct"],
           insMargin: ["Insurance Service Result ÷ Insurance Revenue × 100", "insuranceServiceResult", "revenue", "pct"],
           invIncShare: ["Net Investment Income ÷ Insurance Revenue × 100", "investmentIncome", "revenue", "pct"],
-          roe: [`(Net Profit${afTxt}) ÷ Ending Shareholders' Equity × 100`, "netProfit", "equity", "pct"],
           roa: [`(Net Profit${afTxt}) ÷ Ending Total Assets × 100`, "netProfit", "assets", "pct"],
           ocfToEbitda: ["Operating Cash Flow ÷ EBITDA × 100", "ocf", "ebitda", "pct"],
           fcfToEbitda: ["Free Cash Flow ÷ EBITDA × 100", "fcf", "ebitda", "pct"],
@@ -2893,7 +2895,7 @@
           const numRaw = typeof spec[1] === "function" ? spec[1]() : getStmtVal(spec[1], periodKey);
           const denRaw = typeof spec[2] === "function" ? spec[2]() : getStmtVal(spec[2], periodKey);
           if (numRaw != null && denRaw != null) {
-            const numDisp = (af !== 1.0 && (k === "roe" || k === "roa" || k === "nimAssets"))
+            const numDisp = (af !== 1.0 && (k === "roa" || k === "nimAssets"))
               ? `${fCur(numRaw)} × ${af.toFixed(2).replace(/\.00$/, "")}`
               : fCur(numRaw);
             const denDisp = (af !== 1.0 && (k === "debtToEbitda" || k === "netDebtToEbitda"))
@@ -2907,6 +2909,22 @@
       const srcParts = ((row.sources || {})[periodKey] || {}).parts;
       if (!calc && Array.isArray(srcParts)) calc = `${srcParts.map(fCur).join(" + ")} = ${fCur(Math.abs(rawVal))}`;
       return { formula: formula || "Derived from MSX XBRL filing", calc };
+    }
+
+    // Return on Equity: the figures stored by scripts/return_on_equity.py, never recalculated here
+    function roeSource(periodKey) {
+      const row = (currentCompanyData?.statements?.keyStats || []).find(r => r.key === "roe");
+      return ((row && row.sources) || {})[periodKey] || {};
+    }
+    function roeCalculation(src, money, result) {
+      const x = src.roe;
+      let top = money(x.profit);
+      if (x.deduct) top = `(${top} − ${money(x.deduct)})`;
+      if (x.af !== 1) top += ` × ${x.af.toFixed(2).replace(/\.00$/, "")}`;
+      return `${top} ÷ ${money(x.equity)} × 100${result ? ` = ${result}` : ""}`;
+    }
+    function roeNotes(src) {
+      return [...(src.from || []).map(f => `${f.line} (${f.pdf}, page ${f.page})`), ...(src.note ? [src.note] : [])];
     }
 
     // card-basis:start (tests/card_basis.test.mjs loads this block)
@@ -3275,12 +3293,9 @@
           if (mcap && ebAnn) calc = `(${fCur(mcap)} + ${fCur(netDebt)}) ÷ ${fCur(ebAnn)} = ${m.value}`;
         }
       } else if (lbl.includes("return on equity")) {
-        const useAttr = epsAnn > 0 && sharesOut > 0 && npAnn != null && Math.abs(epsAnn * sharesOut - npAnn) > 0.05 * Math.abs(npAnn || 1);
-        const numNp = useAttr ? (epsAnn * sharesOut) : npAnn;
-        formula = useAttr
-          ? "Attributable Profit (EPS × Shares) ÷ Ending Shareholders' Equity × 100"
-          : "Latest Audited FY Net Profit ÷ Ending Shareholders' Equity × 100";
-        if (numNp && eqAnn) calc = `${fCur(numNp)} ÷ ${fCur(eqAnn)} × 100 = ${m.value}`;
+        const roeSrc = roeSource(annP && annP.key);
+        formula = roeSrc.f || "Profit for Shareholders ÷ Shareholders' Equity × 100";
+        calc = roeSrc.roe ? roeCalculation(roeSrc, fCur, m.value === "Not meaningful" ? null : m.value) : m.value;
       } else if (lbl.includes("dividend yield")) {
         formula = "Latest Full-Year DPS ÷ Current Share Price × 100";
         if (currentCompanyData.dpsOmr && currentCompanyData.price) calc = `${cCode} ${(currentCompanyData.dpsOmr * rate).toFixed(4)} ÷ ${cCode} ${(currentCompanyData.price * rate).toFixed(3)} × 100 = ${m.value}`;
@@ -3335,6 +3350,12 @@
         blocks.push(["Formula", formula, "text-indigo-300"]);
         blocks.push([`Calculation (${cCode})`, calc, "text-emerald-300"]);
       }
+      if (lbl.includes("return on equity")) {
+        const roeSrc = roeSource(annP && annP.key);
+        if (m.value === "N/A" && roeSrc.f && !m.reason) blocks[0][1] = roeSrc.f;
+        const notes = roeNotes(roeSrc);
+        if (notes.length) blocks.push(["Read from the filing", notes.join("; ")]);
+      }
       const pLbl = basis.period ? (basis.period.label || basis.period.key) : "Key Valuation Metric";
       showSourceModal({
         badge: basis.basis === "Reported" ? "Reported" : basis.basis === "Calculated" ? "Calculated" : "Not available",
@@ -3381,6 +3402,8 @@
         if (derived.calc) {
           detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Calculation (${cCode})</div><div class="font-mono text-emerald-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(derived.calc)}</div></div>`);
         }
+        const notes = rowKey === "roe" ? roeNotes(src) : [];
+        if (notes.length) detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Read from the filing</div><div class="font-mono text-slate-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2 break-words">${notes.map(escapeHtml).join("<br>")}</div></div>`);
       } else {
         const exactVal = (row.fmt === "currency" && rawVal != null)
           ? `${cCode} ${(Number(rawVal) * fxRate()).toLocaleString("en-US", { maximumFractionDigits: 2 })}`

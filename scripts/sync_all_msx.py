@@ -61,6 +61,7 @@ ARABIC_HOLDER_ENGLISH = {
 # Import flagship 8 curated corporate-website overrides & verified narratives from generate_data.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corporate_actions  # noqa: E402
+import return_on_equity  # noqa: E402
 from shared_calc import bank_cost_to_income, bank_pre_provision_margin, calendar_returns  # noqa: E402
 try:
     from generate_data import COMPANY_VERIFIED as FLAGSHIP_VERIFIED
@@ -3635,6 +3636,7 @@ def main():
             continue
         comp_obj, idx_entry = build_company_json(records[sym], synced_stamp)
         corporate_actions.apply(comp_obj, corporate_actions.load_store())  # then run daily_price_refresh.py for the cards
+        return_on_equity.apply(comp_obj, return_on_equity.load_store())
         company_objs[sym] = comp_obj
         index_companies.append(idx_entry)
 

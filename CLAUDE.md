@@ -29,6 +29,7 @@ Features:
 │   ├── corporate_actions.py          # Splits, bonus shares and dividends: the only place figures are adjusted
 │   ├── quarterly.py                  # Standalone quarters from the filings: the only place they are calculated (run by hand, Mac only)
 │   ├── market_home.py                # Builds data/market.json for the home page during the daily refresh
+│   ├── return_on_equity.py           # Return on Equity: the only place it is calculated; also reads shareholders' profit from filings (Mac only)
 │   ├── ipo_tracker.py                # IPO returns and their checks: the only place they are calculated
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
 │   ├── run_daily_refresh.sh          # Local Mac wrapper for daily_price_refresh.py
@@ -40,6 +41,7 @@ Features:
 ├── data/
 │   ├── index.json                    # Master 113-company index + `screener` block
 │   ├── <TICKER>.json                 # Per-company JSON (113 active SAOGs + legacy files)
+│   ├── shareholder_profit.json       # Shareholders' profit, perpetual bond interest and ordinary equity behind ROE, by filing
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
@@ -85,6 +87,12 @@ Features:
 A full sync does not touch it. **Update it when new filings are published.**
 - `banks.<TICKER>.car|npl.<period>`: `value`, `unit`, `basis`, `line`, `pdf`, `page`, `url` (group-level total capital ratio and gross non-performing loan ratio)
 - `contracts.<TICKER>`: `until`, `value` (shown), `basis`, `formula` (if Calculated), `period`, `asOf`, `note`, `pdf`, `page`, `url`; or `until: null` with a `reason`
+
+### `data/shareholder_profit.json`
+A full sync does not touch it. Only for companies with minority interests, perpetual bonds or preference shares.
+- `companies.<TICKER>.<period>`: `profit` (attributable to the parent's shareholders), `deduct` (interest on perpetual bonds, from the EPS note), `equity` with `equityWhy` (only when the page's equity line is not ordinary equity), `line`, `pdf`, `page`, `url`, `note`; or a `reason` for `N/A`.
+- **ROE = (shareholders' profit − perpetual bond interest) × annualisation ÷ shareholders' equity at period end.** All other companies use net profit and equity from the statements.
+- Each entry is tied to its filing. **After new filings, run `python3 scripts/return_on_equity.py <TICKER> ...` and enter perpetual bond interest by hand**; until then the check stops the publish.
 
 ### `data/corporate_actions.json`
 The source of truth for corporate actions; a full sync does not touch it. The daily refresh adds new dividends and bonus shares from the MSX dividends registry (best effort). **Add rights issues, reductions, mergers, splits, notice links and payment confirmations by hand from msx.om disclosures.**
@@ -176,6 +184,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 16. **IPO tracker:** every term has a dated msx.om document and page, a formula or a reason; offer price × shares equals the amount raised (by investor group when prices differ); sellers and groups add up to the shares offered; returns follow from the stored closes; the latest close equals the company page; index closes are in order.
 17. **Market home page:** every mover, high, low and sector equals the company pages, no larger mover is missing, the MSX 30 is for the same date and its level, change and percentage agree, and there are 10 dated disclosures. A delayed version is only checked for its reason.
 18. **Quarterly results:** every quarter is rebuilt from the filed figures; no subtraction crosses an accounting change; four quarters equal the audited year on the company page, or a gap with its exact amount and reason; every `N/A` has a reason; the share count is within 2% of the company page.
+19. **Return on Equity:** every figure is recalculated from the profit, interest and equity in its popup, which must equal the filed figures; card, ratio table and screener are identical; group profit is never used when there are minority interests or perpetual bonds; every `N/A` has a reason.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -193,10 +202,11 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`BRDE` November 2026 dividend:** the registry says "up to 12 baisas"; the board set 6 baisas with a record date of 5 November 2026 (see `ignored`).
 - **Dividend years:** a record date in January to April belongs to the previous financial year. `AMAN` (2023, 2026) and `GICI` (2024) held late annual meetings, so their `fy` is set by hand.
 - **Bank cost-to-income:** filings include impairment in "Total operating expenses". Store the filed total in `opEx`, the impairment in `impairment`, and let `shared_calc.py` subtract it. Never store a cost total that already leaves it out (`BKMB` FY2025 used to).
-- **`OTEL` (Omantel) minority interest:** Consolidated FY2025 net profit (`OMR 371M`) includes ~`OMR 282.6M` belonging to minorities. **P/E** uses `price / Basic EPS` (`0.118`), **ROE** uses `EPS × shares / attributable equity`, **EV** includes Minority Interest (~`OMR 2.27B`), and the Net Profit card is labeled **`Net Profit — Group (FY2025)`**.
+- **`OTEL` (Omantel) minority interest:** Consolidated FY2025 net profit (`OMR 371M`) includes ~`OMR 282.6M` belonging to minorities. **P/E** uses `price / Basic EPS` (`0.118`), **ROE** uses shareholders' profit ÷ attributable equity, **EV** includes Minority Interest (~`OMR 2.27B`), and the Net Profit card is labeled **`Net Profit — Group (FY2025)`**.
 - **Preference shares (`securityType: "preference"`):** `GECP`, `AJSP`, `OOMP`, `SOMP`. **Liquidation (`securityType: "liquidation"`):** `ABHS`, `ABMI`, `HECI`, `KPCS`, `OMCI`, `OSCI`.
 - **`AJSS`, `GECS`, `OMVS` book value:** `totalEquity` includes preference shares (`AJSS`/`GECS`) or perpetual Tier-1 securities (`OMVS`, `OMR 110.72M`). Displayed BVPS uses ordinary-shareholder equity (`0.196`, `0.095`, `0.225`).
 - **`OQGN` CapEx:** property purchases plus "Purchase of other long-term assets" (`FY2025` `OMR 109.42M`), never net investing cash flow. The filed lines are in `capexParts` in `generate_data.py`.
+- **Return on Equity:** `AJSS` and `GECS` include preference shareholders in both profit and equity, as their EPS notes do. `DIDI` issued perpetual bonds in May 2026 and discloses no coupon. `OQEP` FY2022 is `N/A` because the minority share is not in the filings held.
 - **Quarterly restatements:** from their FY2025 results `OTEL` applies hyperinflation accounting to Sudan and `OQEP` counts income tax paid by the government in revenue. Their first-filed nine months of 2025 must never be subtracted from FY2025 (it would double `OQEP`'s Q4 revenue). `OTEL` Q4 2024 uses the original pair, labelled "Before restatement".
 - **`BKMB` quarterly EPS** deducts perpetual bond interest when it is paid (Q2 and Q4). Its Q3 filings repeat the half-year interest in the three-month column.
 - **Contract expiries:** `SUWP`, `BATP` (31 Mar 2043) and `PHPC` (31 Mar 2044) use the contracts signed in April 2026, not the older dates in their FY2025 reports. `BWPC` is `N/A`: its filings give the term but no start or end date.
@@ -206,7 +216,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`HMCI`:** its EV/EBITDA was `Not meaningful` (negative EV). While it is dormant, price-based cards show `N/A` with `No current price: last traded 2011-07-11` (all dormant shares work this way).
 - **`UBAR` unverified P/B:** `pbUnverified: true`; reported BVPS (`0.051`) implies ~54.5M shares vs. MSX's `80.02M`. Marked **`Unverified: share count differs from filing`** and `screener.pb = null` until Q3 2026 filing is verified.
 - **`OEIO` & `HECI` old financials:** Latest audited FY is `FY2023`; flagged `oldFinancials: true`, shown with `OLD` badge in Screener, and **excluded from the High Dividend preset**.
-- **`BKMB` (Bank Muscat) ROE:** Displays **`11.2% (Calc)`** (`Closing eq.`) alongside **`Bank reported: 13.57% (AR 2025)`** (average equity basis).
+- **`BKMB` (Bank Muscat) ROE:** Displays **`11.1% (Calc)`** (`Closing eq.`) alongside **`Bank reported: 13.57% (AR 2025)`** (average equity basis).
 - **Net-cash Enterprise Value (24 companies, e.g. `OMIF`, `OCAI`, `SPSI`, `AJSS`, `HMCI`):** Always compute EV from raw numeric `netDebtNumeric` (never regex-parsing `"-OMR ..."` text). Negative EV displays **`EV/EBITDA: Not meaningful`**.
 - **Dormant & stale shares:** Detection uses `series.fullDates[-1]` (NOT `rawDates`). `ABHS` (`2007-10-02`), `OMCI` (`2017-11-19`), `GSCI` (`2020-09-09`), `HMCI` (`2011-07-11`), `UBAR` (`2022-03-30`), `ORIC` (`2024-05-09`), `CGPI` (`2010-08-15`), `OFII` (`2014-06-12`) show **`Last traded: <date>`** / **`No recent trade`**, `price = 0.0`, `marketCap = —`, and price-based cards (EV, P/E, P/B, EV/EBITDA, yield) show `N/A`. A share that trades again stops being dormant automatically. Zero-volume sessions show `dayChange = 0.0`.
 - **CEO corrections (10 tickers):** Cleared `ceo` to `""` (`"Not disclosed"`) for `DBCI`, `GHOS`, `GICI`, `HECI`, `NRED`, `OEFI`, `OFCI`, `OMRF`, `PRFD`, `SAHS` where the person listed was Board Secretary, CFO, or Interim Management Committee.
@@ -221,7 +231,9 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Unexplained capital changes:** `DIDI` (2026), `OMRF` (2023, 2024), `AOFS` (2023, 2024), `DICS` (2023 to 2025) and `AMII` (2023) have no matching msx.om notice. The company page says so.
 - **Corporate action dates:** MSX does not publish payment dates, so `Paid` means the year's cash flow statement shows the same total. Not every dividend has a matching notice (coverage is weakest for 2021 to 2023).
 - **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.
-- **Return on Equity is inconsistent for about 30 companies:** the stored figures mix group profit (`GFIC`, `OCHL`), EPS from before a bonus or rights issue times today's shares (`VOES`, `NFCI`, `AAIC`, `OMRF`) and profit before Tier 1 interest (`ABOB`, `OAB`). For the owner to decide.
+- **`GICI` H1 2026** income statement holds the second quarter only (revenue `517,891`; the half year is `927,584`). ROE uses the half year.
+- **`OMVS` perpetual bonds** for FY2022 and FY2023 are missing or wrong in the balance sheet table (filed: OMR 111.6M and 113.8M). ROE uses the filed figures.
+- **`TFCI` EPS** is before interest on its perpetual bonds, as in its filing. ROE deducts it. For the owner to decide.
 - **Quarterly results cover five companies** (`BKMB`, `OTEL`, `OQEP`, `OCAI`, `VOES`). Q4 EPS is `N/A` for `OTEL` and for `OQEP` 2025 because only yearly average share counts are filed. A new bonus issue or split needs new share counts in `quarterly_notes.json`. Only calendar financial years are supported so far.
 - **No market index line on company charts:** the old "MSX 30" line was home-made and has been removed. Official closes are now in `data/indices.json`. MSX can add a day late, so an index return may end a day before the share price.
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
