@@ -763,7 +763,7 @@
       "marketCapFmt": "OMR 536.21M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.35,
+        "pe": 14.85,
         "pb": 1.16,
         "evToEbitda": null,
         "divYieldPct": 3.11,
@@ -813,7 +813,7 @@
       },
       "dataFile": "data/ABOB.json",
       "securityType": "ordinary",
-      "pe": 11.35,
+      "pe": 14.85,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -832,7 +832,7 @@
       "marketCapFmt": "OMR 504.06M",
       "isFlagship": false,
       "screener": {
-        "pe": 14.24,
+        "pe": 22.0,
         "pb": 1.04,
         "evToEbitda": null,
         "divYieldPct": 2.07,
@@ -870,7 +870,7 @@
       },
       "dataFile": "data/OAB.json",
       "securityType": "ordinary",
-      "pe": 14.24,
+      "pe": 22.0,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -946,7 +946,7 @@
       "marketCapFmt": "OMR 326.60M",
       "isFlagship": false,
       "screener": {
-        "pe": 18.25,
+        "pe": 16.22,
         "pb": 1.19,
         "evToEbitda": null,
         "divYieldPct": 1.85,
@@ -984,7 +984,7 @@
       },
       "dataFile": "data/BKNZ.json",
       "securityType": "ordinary",
-      "pe": 18.25,
+      "pe": 16.22,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -1243,7 +1243,7 @@
       "marketCapFmt": "OMR 182.00M",
       "isFlagship": false,
       "screener": {
-        "pe": 12.73,
+        "pe": 14.92,
         "pb": 5.35,
         "evToEbitda": 10.19,
         "divYieldPct": 3.63,
@@ -1289,7 +1289,7 @@
       },
       "dataFile": "data/VOES.json",
       "securityType": "ordinary",
-      "pe": 12.73,
+      "pe": 14.92,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -1691,7 +1691,7 @@
       "marketCapFmt": "OMR 109.91M",
       "isFlagship": false,
       "screener": {
-        "pe": 11.43,
+        "pe": 11.28,
         "pb": 1.73,
         "evToEbitda": 11.55,
         "divYieldPct": 4.55,
@@ -1737,7 +1737,7 @@
       },
       "dataFile": "data/ATMI.json",
       "securityType": "ordinary",
-      "pe": 11.43,
+      "pe": 11.28,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -1821,7 +1821,7 @@
       "marketCapFmt": "OMR 100.71M",
       "isFlagship": false,
       "screener": {
-        "pe": 13.24,
+        "pe": 11.72,
         "pb": 1.16,
         "evToEbitda": 9.64,
         "divYieldPct": 4.1,
@@ -1863,7 +1863,7 @@
       },
       "dataFile": "data/OFMI.json",
       "securityType": "ordinary",
-      "pe": 13.24,
+      "pe": 11.72,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -2199,7 +2199,7 @@
       "marketCapFmt": "OMR 72.80M",
       "isFlagship": false,
       "screener": {
-        "pe": 4.49,
+        "pe": 7.91,
         "pb": 1.44,
         "evToEbitda": 3.49,
         "divYieldPct": 4.95,
@@ -2237,7 +2237,7 @@
       },
       "dataFile": "data/GFIC.json",
       "securityType": "ordinary",
-      "pe": 4.49,
+      "pe": 7.91,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-24"
     },
@@ -2525,7 +2525,7 @@
       "marketCapFmt": "OMR 56.34M",
       "isFlagship": false,
       "screener": {
-        "pe": 31.67,
+        "pe": 190.0,
         "pb": 1.19,
         "evToEbitda": 11.57,
         "divYieldPct": 0.0,
@@ -2571,7 +2571,7 @@
       },
       "dataFile": "data/DFIN.json",
       "securityType": "ordinary",
-      "pe": 31.67,
+      "pe": 190.0,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-23"
     },
@@ -4972,7 +4972,7 @@
       "marketCapFmt": "OMR 11.80M",
       "isFlagship": false,
       "screener": {
-        "pe": 7.5,
+        "pe": 10.31,
         "pb": 0.5,
         "evToEbitda": 8.19,
         "divYieldPct": 3.03,
@@ -5022,7 +5022,7 @@
       },
       "dataFile": "data/OCHL.json",
       "securityType": "ordinary",
-      "pe": 7.5,
+      "pe": 10.31,
       "evEbitda": 8.14,
       "oldFinancials": false,
       "lastTradeDate": "2026-12-22"
