@@ -26,6 +26,7 @@ function copyRecursive(src, dest) {
         entry === "debt_profiles.json" ||
         entry === "earnings_transcripts.json" ||
         entry === "annual_years.json" ||
+        entry === "bond_updates.json" ||
         entry === "quarterly_notes.json"
       ) continue;
       copyRecursive(path.join(src, entry), path.join(dest, entry));
@@ -337,6 +338,25 @@ for (const c of indexJson.companies) {
     const year = m.label.match(/\((FY\d{4})\)$/)?.[1];
     if (year && newest && year !== newest) bad(`the ${m.label} card is not for ${newest}`);
   }
+}
+
+// Bonds: closed ones are never listed as outstanding, and each says why it is closed
+const bondStore = JSON.parse(fs.readFileSync(path.join(dataDir, "bond_updates.json"), "utf-8"));
+for (const c of indexJson.companies) {
+  const dp = details[c.ticker].debtProfile || {};
+  const e = bondStore.companies[c.ticker] || {};
+  const live = dp.bonds || [], past = dp.pastBonds || [];
+  const bad = (why) => { throw new Error(`Publish check failed: bonds ${c.ticker}: ${why}.`); };
+  for (const b of live) {
+    if (b.outstandingOmr === 0 || e.closed?.[b.name]) bad(`${b.name} is closed but listed as outstanding`);
+    const due = /20\d\d/.test(b.maturityDate || "") ? new Date(/^20\d\d$/.test(b.maturityDate) ? `${b.maturityDate}-12-31` : b.maturityDate) : null;
+    const monthOnly = /^[A-Za-z]+ 20\d\d$/.test(b.maturityDate || "");
+    if (due && !monthOnly && due < new Date(indexJson.generatedAt.slice(0, 10))) bad(`${b.name} matured on ${b.maturityDate} but is listed as outstanding`);
+  }
+  for (const b of past) if (!b.closed?.status || !b.closed.date || !b.closed.note) bad(`${b.name} has no reason for being closed`);
+  for (const name of Object.keys(e.closed || {})) if (!past.some((b) => b.name === name)) bad(`${name} is missing from the closed bonds`);
+  for (const b of e.issued || []) if (![...live, ...past].some((x) => x.name === b.name)) bad(`${b.name} is missing`);
+  if (Boolean(c.screener?.hasBonds) !== live.length > 0) bad("the screener's bond note does not match the page");
 }
 
 // Statement corrections: every corrected figure is shown, and the balance sheets add up

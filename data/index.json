@@ -1838,7 +1838,7 @@
         "debtToEbitda": 3.94,
         "debtToEquity": 0.82,
         "interestCoverage": 4.14,
-        "hasBonds": true,
+        "hasBonds": false,
         "omaniPct": 97.07,
         "foreignPct": 0.67,
         "majorTotalPct": 61.69,

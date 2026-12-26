@@ -32,6 +32,7 @@ Features:
 │   ├── return_on_equity.py           # Return on Equity: the only place it is calculated; also reads shareholders' profit from filings (Mac only)
 │   ├── statement_corrections.py      # Statement figures read wrongly from a filing, and the totals and ratios built from them
 │   ├── annual_years.py               # Audited years the full sync misses (year-ends other than December): the only place they are added
+│   ├── bond_updates.py               # Closes repaid, converted and matured bonds and adds new issues
 │   ├── payout_ratio.py               # Dividend payout ratio: the only place it is calculated
 │   ├── ipo_tracker.py                # IPO returns and their checks: the only place they are calculated
 │   ├── daily_price_refresh.py        # Lightweight daily live quote, chart history & ratio refresh
@@ -48,6 +49,7 @@ Features:
 │   ├── senior_claims.json            # Perpetual bonds and preference shares in Enterprise Value that the balance sheet rows do not give
 │   ├── statement_corrections.json    # The filed figure for each corrected statement cell, by filing
 │   ├── annual_years.json             # Audited years added from the MSX filing (built by annual_years.py)
+│   ├── bond_updates.json             # Bonds repaid, converted or issued since the last full sync, by filing
 │   ├── sector_figures.json           # Bank capital/bad-loan ratios, finance companies' loan stages and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
@@ -109,6 +111,12 @@ A full sync does not touch it. **Enterprise Value = market cap + net debt + mino
 - `perpetual.<TICKER>`: bonds that the page's balance sheet does not list separately (`TAOI`), tied to their filing. **A new filing stops the publish until the new balance is entered.**
 - `preference.<TICKER>`: the preference share of a company (`AJSS`, `GECS`, `OOMS`, `SOMS`), valued at its own last MSX price × its shares. The refresh handles preference shares first, so the price is the new one. They trade rarely, and the popup shows the date.
 - Banks show no Enterprise Value.
+
+### `data/bond_updates.json`
+A full sync does not touch it. Applied by `scripts/bond_updates.py` on every refresh, full sync and enrichment run.
+- `companies.<TICKER>`: `closed.<bond name>` (`status` Repaid | Redeemed | Converted | Matured, `date`, `note`, `pdf`, `page`, `url`), `issued[]` (new bonds) and `changed.<bond name>` (newer figures). Names must match `debtProfile.bonds`.
+- `debtProfile.bonds` holds only outstanding bonds, and the screener's "Has bonds" note follows it. Closed ones are in `debtProfile.pastBonds`, shown below the table.
+- A bond whose maturity date passes moves there by itself as `Matured`, with "no filing confirms the repayment", and the refresh prints a reminder. **Then read the next filing and enter what happened.** `Repaid` and `Redeemed` need a filing that shows it.
 
 ### `data/annual_years.json`
 A full sync does not touch it. It holds audited years that the full sync misses, because it only takes FY2025 and the newest filing of 2026. Applied before the statement corrections, on every refresh and full sync.
@@ -230,6 +238,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
     **Payout ratio** = dividend per share ÷ basic EPS, so minority profit and bond interest are left out and each year uses its own share count. When profit for ordinary shareholders ÷ today's shares rounds to the printed EPS, the unrounded figure is used. The check recalculates every ratio, compares it with the dividend chart, and wants a reason for every `N/A`.
 20. **Statements:** every correction is on the page and belongs to the filing in use; assets = liabilities + equity; no part is larger than its total; debt = borrowings + leases and net debt = debt − cash; no note numbers in money rows; an insurance service result is never the one before reinsurance; no year repeats another; every ratio, card and screener figure is recalculated from the statements; Enterprise Value uses the latest debt, cash and minority interests.
 21. **Audited years:** every year in `annual_years.json` is on its page with its own filing; cards use the newest audited year; no annual report is labelled as a part-year; no page is older than an audited filing in the quarterly files.
+22. **Bonds:** no matured or fully repaid bond is listed as outstanding; every closed bond has a status, date and reason, and every entry in `bond_updates.json` is on its page; the screener's bond note matches the page.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -288,12 +297,13 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **CEO corrections (10 tickers):** Cleared `ceo` to `""` (`"Not disclosed"`) for `DBCI`, `GHOS`, `GICI`, `HECI`, `NRED`, `OEFI`, `OFCI`, `OMRF`, `PRFD`, `SAHS` where the person listed was Board Secretary, CFO, or Interim Management Committee.
 - **Disclosures & labels:** No `"Bullish"` tags (all neutral), `"Public Float"` renamed **`"Holders Under 5%"`**, no `"Flagship"` / `"Flagship 8"` UI labels, **`Paid above earnings`** flag only when `DPS > EPS * 1.05` (excludes rounding cases like `ASCO`).
 - **Pre-open `dayChange`:** When `volume > 0` and MSX returns `PrevClose == LTP`, compute `prevClose`, `dayChange`, and `dayChangePct` from `series.prices[-2]` → `new_p`.
-- **`NBOB` Tier 1 bonds:** the FY2025 note lists four issues. April 2021 (`OMR 115.5M`) is shown with zero outstanding because the Q3 2026 filing shows it was repaid; the other three match the `OMR 282.8M` Tier 1 balance.
+- **`NBOB` Tier 1 bonds:** the FY2025 note lists four issues. April 2021 (`OMR 115.5M`) is listed as redeemed because the Q3 2026 filing shows it was repaid; the other three match the `OMR 282.8M` Tier 1 balance.
 - **Bank Muscat & BKSB & OQEP discussion links:** `BKMB` links live on `bankmuscat.om/.../presentation.aspx`; `BKSB` uses `me-qr.com` shortlinks resolved in `sync_all_msx.py`; `OQEP` PDFs embed YouTube URLs inside QR codes.
 
 ---
 
 ## 7. Known Problems
+- **Bonds:** `OFMI`'s Islamic commercial paper matured on 9 March 2026, but no 2026 filing mentions it, so it is `Matured`, not `Repaid`. `TFCI`'s bonds fall due by the end of 2026. `BKMB` has OMR 505.3M of perpetual bonds on its balance sheet, but only OMR 375.3M is listed by issue. `BKDB`'s December 2026 issue has no coupon in its notice. "Debt by Currency" still uses the FY2025 notes.
 - **Unexplained capital changes:** `DIDI` (2026), `OMRF` (2023, 2024), `AOFS` (2023, 2024), `DICS` (2023 to 2025) and `AMII` (2023) have no matching msx.om notice. `DICS`'s filings explain its change: convertible bonds became shares. The company page says so.
 - **Corporate action dates:** MSX does not publish payment dates, so `Paid` means the year's cash flow statement shows the same total. Not every dividend has a matching notice (coverage is weakest for 2021 to 2023).
 - **`UBAR` share count:** the 25,000,000-share rights issue of November 2026 explains why MSX shows 80.02M shares against about 55M in the 9M 2026 filing. P/B stays `Unverified` until a filing uses the new count.

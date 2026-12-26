@@ -3793,14 +3793,30 @@
                   <td class="py-2.5 px-3 text-right font-mono text-slate-200 whitespace-nowrap">${b.currentYieldPct !== null && b.currentYieldPct !== undefined ? `${Number(b.currentYieldPct).toFixed(2)}%` : "—"}</td>
                   <td class="py-2.5 px-3 text-right font-mono font-semibold text-indigo-300 whitespace-nowrap">${b.ytmPct !== null && b.ytmPct !== undefined ? `${Number(b.ytmPct).toFixed(2)}%` : (b.maturityDate === "Perpetual" ? "Perp" : "—")}</td>
                   <td class="py-2.5 px-3 font-mono text-slate-300 whitespace-nowrap">${b.maturityDate ? escapeHtml(b.maturityDate) : "—"}</td>
-                  <td class="py-2.5 px-3 text-[11px] text-slate-400 leading-snug">${escapeHtml(b.termsCovenants || b.source || "—")}</td>
+                  <td class="py-2.5 px-3 text-[11px] text-slate-400 leading-snug">${escapeHtml(b.termsCovenants || b.source || "—")}${b.url ? ` <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline whitespace-nowrap">Source</a>` : ""}</td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
         `;
       } else {
-        bondsWrapEl.innerHTML = `<div class="py-6 px-4 text-center text-xs text-slate-400">No listed domestic bonds/sukuk or offshore debt securities disclosed for ${company.ticker}.</div>`;
+        bondsWrapEl.innerHTML = `<div class="py-6 px-4 text-center text-xs text-slate-400">${(dp.pastBonds || []).length ? "No outstanding bonds or sukuk are listed" : "No listed domestic bonds/sukuk or offshore debt securities disclosed"} for ${company.ticker}.</div>`;
+      }
+
+      const past = dp.pastBonds || [];
+      if (past.length > 0) {
+        bondsWrapEl.innerHTML += `
+          <div id="debt-past-bonds" class="border-t border-slate-800 p-3 space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400">No longer counted as outstanding (${past.length})</div>
+            ${past.map(b => `
+              <div class="text-[11px] text-slate-400 leading-snug">
+                <span class="font-semibold text-slate-300">${escapeHtml(b.name)}</span> • ${fmtLarge(b.issueSizeOmr ?? b.outstandingOmr)} •
+                <span class="font-semibold text-slate-300">${escapeHtml(b.closed.status)} ${escapeHtml(b.closed.date)}</span>
+                <div>${escapeHtml(b.closed.note)}${b.closed.url ? ` <a href="${escapeHtml(b.closed.url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">Filing${b.closed.page ? `, page ${b.closed.page}` : ""}</a>` : ""}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
       }
 
       const dNotes = [];
@@ -3825,6 +3841,7 @@
         (dp.byCurrency || []).forEach(c => lines.push(`"Currency","${c.currency}","${fmtLarge(c.amountOmr)} (${Number(c.pct || 0).toFixed(1)}%)"`));
         (dp.loans || []).forEach(l => lines.push(`"Loan","${String(l.facility || "").replace(/"/g, '""')}","${fmtLarge(l.outstandingOmr)} | ${l.interestRate || ""} | ${l.lender || "Undisclosed"}"`));
         (dp.bonds || []).forEach(b => lines.push(`"Bond","${String(b.symbol || b.name || "").replace(/"/g, '""')}","ISIN ${b.isin || "-"} | ${fmtLarge(b.outstandingOmr ?? b.issueSizeOmr)} | Coupon ${b.couponRatePct ?? "-"}% | YTM ${b.ytmPct ?? "-"}% | Mat ${b.maturityDate || "-"}"`));
+        (dp.pastBonds || []).forEach(b => lines.push(`"Closed bond","${String(b.symbol || b.name || "").replace(/"/g, '""')}","${b.closed.status} ${b.closed.date} | ${fmtLarge(b.issueSizeOmr ?? b.outstandingOmr)}"`));
         lines.push(`"Disclaimer","Personal, non-commercial project. Unofficial and not affiliated with MSX, MCD or any listed company. Data is extracted automatically and may be wrong, incomplete or out of date. Not investment advice. Always check the original filing.",""`);
         const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);

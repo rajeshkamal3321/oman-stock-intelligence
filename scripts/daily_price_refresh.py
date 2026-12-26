@@ -36,6 +36,7 @@ import market_home  # noqa: E402
 import quarterly  # noqa: E402
 import payout_ratio
 import return_on_equity  # noqa: E402
+import bond_updates  # noqa: E402
 import statement_corrections  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 from shared_calc import (  # noqa: E402
@@ -373,6 +374,11 @@ def run_publish_checks(idx):
         fails += [(tk, "enterprise value", x) for x in check_senior_claims(d, claims_store, details.get(claims_store["preference"].get(tk)))]
         fails += [(tk, "P/B", x) for x in check_negative_book(d, next(c["screener"] for c in idx["companies"] if c["ticker"] == tk))]
     fails += statement_corrections.check(statement_corrections.load_store(), details, {c["ticker"]: c.get("screener") or {} for c in idx["companies"]})
+    fails += bond_updates.check(bond_updates.load_store(), details, {c["ticker"]: c.get("screener") or {} for c in idx["companies"]},
+                                datetime.date.fromisoformat(idx["generatedAt"][:10]))
+    due = bond_updates.unconfirmed(details)
+    if due:
+        print("REMINDER: matured bonds, look for a filing that shows the repayment:", ", ".join(due))
     fails += quarterly.check_all(details)
     fails += market_home.check(market_home.load(), idx["companies"], details)
     fails += ipo_tracker.check(ipo_tracker.load(ipo_tracker.IPO_PATH), ipo_tracker.load(ipo_tracker.INDEX_PATH), actions, details)
@@ -445,6 +451,7 @@ def refresh(local=False):
     store = corporate_actions.load_store() if local else update_action_store(tickers, today_date, ipo_store)
     fixes = statement_corrections.load_store()
     added = annual_years.load_store()
+    bond_store = bond_updates.load_store()
     roe_store = return_on_equity.load_store()
 
     claims_store = load_claims()
@@ -464,7 +471,9 @@ def refresh(local=False):
         payout_ratio.apply(d, roe_store, store.get("noteShares"))
         statement_corrections.update_cards(d, fixes)
         sc = entry.setdefault("screener", {})
+        bond_updates.apply(d, bond_store, today_date)
         statement_corrections.update_screener(sc, d)
+        sc["hasBonds"] = bool((d.get("debtProfile") or {}).get("bonds"))
         st = d.get("statements") or {}
         ps = st.get("periods") or []
         lat = ps[-1]["key"] if ps else "FY2025"
