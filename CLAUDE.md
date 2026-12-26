@@ -238,7 +238,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
     **Payout ratio** = dividend per share ÷ basic EPS, so minority profit and bond interest are left out and each year uses its own share count. When profit for ordinary shareholders ÷ today's shares rounds to the printed EPS, the unrounded figure is used. The check recalculates every ratio, compares it with the dividend chart, and wants a reason for every `N/A`.
 20. **Statements:** every correction is on the page and belongs to the filing in use; assets = liabilities + equity; no part is larger than its total; debt = borrowings + leases and net debt = debt − cash; no note numbers in money rows; an insurance service result is never the one before reinsurance; no year repeats another; every ratio, card and screener figure is recalculated from the statements; Enterprise Value uses the latest debt, cash and minority interests.
 21. **Audited years:** every year in `annual_years.json` is on its page with its own filing; cards use the newest audited year; no annual report is labelled as a part-year; no page is older than an audited filing in the quarterly files.
-22. **Bonds:** no matured or fully repaid bond is listed as outstanding; every closed bond has a status, date and reason, and every entry in `bond_updates.json` is on its page; the screener's bond note matches the page.
+22. **Bonds:** no matured or fully repaid bond, and no bond that the company owns as an investment, is listed as outstanding; every closed bond has a status, date and reason, and every entry in `bond_updates.json` is on its page; the screener's bond note matches the page.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 

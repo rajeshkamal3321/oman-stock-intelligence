@@ -1070,6 +1070,12 @@ class Bonds(unittest.TestCase):
         kept = next(b for b in d["debtProfile"]["pastBonds"] if b["name"] == "Kept")
         self.assertEqual((kept["closed"]["status"], kept["closed"]["note"]), ("Matured", bonds.UNCONFIRMED))
 
+    def test_bonds_a_company_owns_are_not_its_debt(self):
+        d = {"ticker": "X", "debtProfile": {"bonds": [{"name": "Owned"}, {"name": "Issued"}]}}
+        self.assertTrue(bonds.check({"companies": {}}, {"X": d}, {"X": {"hasBonds": True}}, datetime.date(2026, 1, 1), {"X": ["Owned"]}))
+        fixes.drop_owned_bonds(d, {"notOwnDebt": {"X": ["Owned"]}})
+        self.assertEqual(d["debtProfile"]["bonds"], [{"name": "Issued"}])
+
     def test_check_finds_a_matured_bond_in_the_list(self):
         d = {"X": {"debtProfile": {"bonds": [{"name": "B", "maturityDate": "2026-03-09", "outstandingOmr": 1}]}}}
         self.assertTrue(bonds.check({"companies": {}}, d, {"X": {"hasBonds": True}}, datetime.date(2026, 3, 10)))
