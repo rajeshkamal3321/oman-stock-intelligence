@@ -52,5 +52,11 @@
     "period": "H1 2026",
     "url": "https://edge.media-server.com/mmc/p/o2x9nx65",
     "reason": "ERROR: Unsupported URL: https://edge.media-server.com/mmc/p/o2x9nx65"
+  },
+  {
+    "ticker": "SMNP",
+    "period": "H1 2026",
+    "url": "https://vimeo.com/1221427888?fl=ip&fe=ec",
+    "reason": "ERROR: [vimeo] 1221427888: The web client only works when logged-in. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (vimeo) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wik"
   }
 ]
