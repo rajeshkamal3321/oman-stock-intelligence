@@ -5669,7 +5669,6 @@
               <div class="flex items-center gap-2">
                 <span class="font-mono font-bold text-indigo-400 w-11 shrink-0">${safeT}</span>
                 <span class="text-slate-100 font-medium truncate max-w-[190px]" title="${safeN}">${safeN}</span>
-                ${sc.hasBonds ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="Bond / Sukuk Issuer">BOND</span>' : ''}
                 ${c.oldFinancials ? '<span class="text-[9px] font-mono px-1 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30" title="Old financials: no audited year after 2024 on the MSX">OLD</span>' : ''}
               </div>
             </td>
@@ -5685,7 +5684,7 @@
             <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.roePct, false)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.netMarginPct, false)}</td>
             <td class="py-2.5 px-2.5 text-right font-mono">${fmtPctCell(sc.npGrowthPct, true)}</td>
-            <td class="py-2.5 px-2.5 text-right font-mono text-slate-300">${sc.totalDebtOmr != null && sc.totalDebtOmr > 0 ? fmtLarge(sc.totalDebtOmr) : "<span class='text-slate-500'>—</span>"}</td>
+            <td class="py-2.5 px-2.5 text-right font-mono text-slate-300">${sc.totalDebtOmr != null && sc.totalDebtOmr > 0 ? fmtLarge(sc.totalDebtOmr) : "<span class='text-slate-500'>—</span>"}${sc.hasBonds ? '<span class="block text-[9px] text-slate-400 font-sans font-medium leading-tight whitespace-nowrap" title="The company has issued bonds or sukuk. Every figure in this row is for the company and its shares, not for the bonds.">Has bonds</span>' : ""}</td>
             <td class="py-2.5 px-2.5 text-right font-mono text-slate-300">${fmtMultCell(sc.debtToEbitda)}</td>
             <td class="py-2.5 px-2.5 text-slate-300 max-w-[230px] truncate" title="${escapeHtml(holderTip)}">${holderDisp}</td>
             <td class="py-2.5 px-3 text-right font-mono">${fmtPctCell(sc.foreignPct, false)}</td>
