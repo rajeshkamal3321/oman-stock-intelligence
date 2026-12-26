@@ -375,7 +375,7 @@ def run_publish_checks(idx):
         fails += [(tk, "P/B", x) for x in check_negative_book(d, next(c["screener"] for c in idx["companies"] if c["ticker"] == tk))]
     fails += statement_corrections.check(statement_corrections.load_store(), details, {c["ticker"]: c.get("screener") or {} for c in idx["companies"]})
     fails += bond_updates.check(bond_updates.load_store(), details, {c["ticker"]: c.get("screener") or {} for c in idx["companies"]},
-                                datetime.date.fromisoformat(idx["generatedAt"][:10]))
+                                datetime.date.fromisoformat(idx["generatedAt"][:10]), statement_corrections.load_store().get("notOwnDebt"))
     due = bond_updates.unconfirmed(details)
     if due:
         print("REMINDER: matured bonds, look for a filing that shows the repayment:", ", ".join(due))

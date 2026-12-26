@@ -66,8 +66,11 @@ def apply(d, store, today):
         dp["pastBonds"] = past
 
 
-def check(store, details, screener, as_of):
+def check(store, details, screener, as_of, owned=None):
     out = []
+    for tk, names in (owned or {}).items():
+        dp = (details.get(tk) or {}).get("debtProfile") or {}
+        out += [(tk, "bonds", f"{b['name']} is an investment, not the company's debt") for k in ("bonds", "pastBonds") for b in dp.get(k) or [] if b["name"] in names]
     for tk, entry in store["companies"].items():
         dp = (details.get(tk) or {}).get("debtProfile") or {}
         live, past = ({b["name"]: b for b in dp.get(k) or []} for k in ("bonds", "pastBonds"))

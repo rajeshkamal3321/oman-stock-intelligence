@@ -34,6 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import bond_updates  # noqa: E402
+import statement_corrections  # noqa: E402
 import daily_price_refresh as daily  # noqa: E402
 import sync_all_msx as s  # noqa: E402
 
@@ -223,6 +224,7 @@ def main():
             apply_governance(d, gov_ov[tk], notes)
         if tk in debt:
             apply_debt(d, tk, debt[tk])
+            statement_corrections.drop_owned_bonds(d, statement_corrections.load_store())
             bond_updates.apply(d, bond_updates.load_store(), datetime.date.fromisoformat(idx["generatedAt"][:10]))
         if protected_view(d) != protected_view(old):
             raise SystemExit(f"ABORT: {tk} would change a protected field; nothing was written.")

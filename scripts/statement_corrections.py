@@ -158,6 +158,11 @@ def apply(d, store):
     if note:
         st["periodNote"] = note
     update_table(d)
+    return drop_owned_bonds(d, store)
+
+
+def drop_owned_bonds(d, store):
+    """Bonds that a company owns are investments, not its debt."""
     owned = (store.get("notOwnDebt") or {}).get(d["ticker"])
     if owned and d.get("debtProfile"):
         d["debtProfile"]["bonds"] = [b for b in d["debtProfile"].get("bonds") or [] if b.get("name") not in owned]

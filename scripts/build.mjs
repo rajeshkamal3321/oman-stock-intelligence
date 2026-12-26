@@ -342,6 +342,7 @@ for (const c of indexJson.companies) {
 
 // Bonds: closed ones are never listed as outstanding, and each says why it is closed
 const bondStore = JSON.parse(fs.readFileSync(path.join(dataDir, "bond_updates.json"), "utf-8"));
+const ownedBonds = JSON.parse(fs.readFileSync(path.join(dataDir, "statement_corrections.json"), "utf-8")).notOwnDebt || {};
 for (const c of indexJson.companies) {
   const dp = details[c.ticker].debtProfile || {};
   const e = bondStore.companies[c.ticker] || {};
@@ -353,6 +354,7 @@ for (const c of indexJson.companies) {
     const monthOnly = /^[A-Za-z]+ 20\d\d$/.test(b.maturityDate || "");
     if (due && !monthOnly && due < new Date(indexJson.generatedAt.slice(0, 10))) bad(`${b.name} matured on ${b.maturityDate} but is listed as outstanding`);
   }
+  for (const b of [...live, ...past]) if (ownedBonds[c.ticker]?.includes(b.name)) bad(`${b.name} is an investment, not the company's debt`);
   for (const b of past) if (!b.closed?.status || !b.closed.date || !b.closed.note) bad(`${b.name} has no reason for being closed`);
   for (const name of Object.keys(e.closed || {})) if (!past.some((b) => b.name === name)) bad(`${name} is missing from the closed bonds`);
   for (const b of e.issued || []) if (![...live, ...past].some((x) => x.name === b.name)) bad(`${b.name} is missing`);
