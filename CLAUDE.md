@@ -75,6 +75,7 @@ Features:
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
 - `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
 - Comparison: the code between `// compare:start` and `// compare:end` reads the company page's own cards and rows and never recalculates. `withSectorFigures` adds `data/sector_figures.json` to a company when it loads. Peers are active ordinary shares in the same sub-sector, closest in market cap; `PEER_GROUPS` puts `PHPC` with the power companies and `LIVA` with the insurers. The first company is always the one whose page is open. `addFinanceFigures` is the only place where the leverage and loan stage shares of finance companies are calculated.
+- Light mode is a list of overrides (`html.light .<class>`) in `index.html`. A new dark shade or pale text colour needs its own line there, or it stays dark in light mode.
 - `./assets/` (CSS, Chart.js, Lucide, jsPDF, fonts) exists only after `npm run build`, so previews need Node.
 
 ---
@@ -160,6 +161,7 @@ Built by `market_home.refresh` at the end of the daily refresh. The page only di
 - Only ordinary shares that traded that day count. Gainers and losers also need turnover of OMR 1,000 (`MIN_TURNOVER`). Sector change = market cap ÷ the same shares at their previous close; untraded shares count as unchanged.
 - If the build fails, the last good version stays with `delayed: true` and `delayedReason`, and the price refresh continues.
 - The page shows "Previous session" when `date` is not today in Oman.
+- Side by side, the bottom boxes share one height and only the disclosures that fit are shown (`fitMarketNews`). On a phone all 10 are.
 
 ### `data/<TICKER>.json`
 - Core: `ticker`, `name`, `isin`, `sector`, `sectorGroup`, `market`, `securityType`, `ceo`, `website`, `msxUrl`, `auditor`, `faceValue`, `highlights[]`
