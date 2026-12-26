@@ -561,38 +561,6 @@
       </div>
     </section>
 
-    <!-- PEER COMPARISON VIEW (?compare=BKMB,BKSB) -->
-    <section id="compare-view" class="hidden space-y-4">
-      <div class="glass-card rounded-2xl p-4 sm:p-5 relative z-20">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 shrink-0">
-            <i data-lucide="columns-3" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h2 class="text-lg font-bold text-white">Compare Companies</h2>
-            <p class="text-xs text-slate-400">Two to five companies side by side. Click a figure to see its source.</p>
-          </div>
-        </div>
-        <div class="mt-4 flex flex-wrap items-center gap-2">
-          <div id="cmp-search-wrap" class="relative w-full sm:w-72">
-            <input id="cmp-search" type="text" autocomplete="off" aria-label="Add a company" placeholder="Add a company by name or ticker" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-            <div id="cmp-search-dropdown" class="hidden absolute left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-lg shadow-2xl overflow-hidden z-30"></div>
-          </div>
-          <div id="cmp-suggestions" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
-        </div>
-        <p id="cmp-notice" class="hidden mt-3 text-xs text-amber-400"></p>
-      </div>
-      <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
-        <div class="overflow-x-auto">
-          <table id="cmp-table" class="w-full text-left border-collapse text-xs"></table>
-        </div>
-      </div>
-      <div class="text-[11px] text-slate-500 space-y-1">
-        <p>Median: the middle value of the companies shown. It leaves out N/A and "Not meaningful", and needs at least two figures.</p>
-        <p>"Revenue growth" uses operating income for banks and finance income for finance companies. Returns are price only.</p>
-      </div>
-    </section>
-
     <!-- IPO TRACKER VIEW -->
     <section id="ipos-view" class="hidden space-y-4">
       <div class="glass-card rounded-2xl p-4 sm:p-5">
@@ -1039,9 +1007,6 @@
             <span id="fin-tab-unit" class="text-[11px] font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1.5 rounded-lg">
               Unit: OMR Millions • Per-Share in OMR
             </span>
-            <button id="compare-btn" type="button" title="Compare with companies in the same sub-sector" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 hover:text-white hover:bg-indigo-600/40 transition flex items-center gap-1.5">
-              <i data-lucide="columns-3" class="w-3.5 h-3.5"></i> Compare
-            </button>
             <button id="export-fin-csv-btn" type="button" title="Export active statement table to CSV" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:border-indigo-500 transition flex items-center gap-1.5 text-xs font-mono">
               <i data-lucide="download" class="w-3.5 h-3.5 text-indigo-400"></i>
               <span>Export CSV</span>
@@ -1049,7 +1014,7 @@
           </div>
         </div>
 
-        <!-- 4 Sub-Tabs -->
+        <!-- Sub-Tabs -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800/80">
           <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-900/80 border border-slate-800/90" role="tablist">
             <button data-fin-subtab="income" class="fin-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
@@ -1068,13 +1033,17 @@
               <i data-lucide="banknote" class="w-3.5 h-3.5"></i>
               <span>Cash Flow Statement</span>
             </button>
+            <button data-fin-subtab="debt" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+              <span>Debt &amp; Borrowings</span>
+            </button>
             <button data-fin-subtab="ratios" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
               <i data-lucide="percent" class="w-3.5 h-3.5"></i>
               <span>Key Stats &amp; Ratios</span>
             </button>
-            <button data-fin-subtab="debt" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
-              <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
-              <span>Debt &amp; Borrowings</span>
+            <button data-fin-subtab="compare" class="fin-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
+              <span>Comparison</span>
             </button>
           </div>
           <span id="fin-period-summary" class="text-[11px] font-mono text-slate-400">—</span>
@@ -1095,6 +1064,28 @@
         <!-- Footnotes (Annualisation Note + Source Note) -->
         <div id="fin-stmt-footnotes" class="mt-4 space-y-1.5 text-[11px] font-mono text-slate-400">
           <!-- Populated by JS -->
+        </div>
+
+        <!-- Comparison Sub-Tab Panel (?compare=BKMB,BKSB) -->
+        <div id="fin-compare-panel" class="hidden space-y-4">
+          <div class="relative z-20">
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="cmp-search-wrap" class="relative w-full sm:w-72">
+                <input id="cmp-search" type="text" autocomplete="off" aria-label="Add a company" placeholder="Add a company by name or ticker" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700/80 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                <div id="cmp-search-dropdown" class="hidden absolute left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-lg shadow-2xl overflow-hidden z-30"></div>
+              </div>
+              <div id="cmp-suggestions" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+            </div>
+            <p id="cmp-notice" class="hidden mt-3 text-xs text-amber-400"></p>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-800/90 bg-slate-950/60">
+            <table id="cmp-table" class="w-full text-left border-collapse text-xs"></table>
+          </div>
+          <div class="text-[11px] text-slate-500 space-y-1">
+            <p>Median: the middle value of the companies shown. It leaves out N/A and "Not meaningful", and needs at least two figures.</p>
+            <p>"Revenue growth" uses operating income for banks and finance income for finance companies. Returns are price only.</p>
+            <p id="cmp-finance-note" class="hidden">Leverage: total liabilities ÷ (shareholders' equity + perpetual bonds). Loan stages: share of total loans before provisions. Stage 1 loans perform normally, Stage 2 loans have become riskier, and Stage 3 loans are impaired.</p>
+          </div>
         </div>
 
         <!-- Debt & Borrowings Sub-Tab Panel -->
@@ -1595,8 +1586,8 @@
     let currentRange = 999; // 21 (1M), 63 (3M), 126 (6M), 999 (1Y)
     let currentCategoryFilter = "all";
     let currentTab = "overview";
-    let currentAppView = "home"; // "home" | "screener" | "company" | "compare"
-    let currentFinSubTab = "income"; // "income" | "balance" | "cashflow" | "ratios"
+    let currentAppView = "home"; // "home" | "screener" | "company" | "ipos"
+    let currentFinSubTab = "income"; // "income" | "quarterly" | "balance" | "cashflow" | "debt" | "ratios" | "compare"
     let themeMode = "system";
     let currentCurrency = "OMR"; // "OMR" | "USD"
     let dirSectorFilter = "All";
@@ -1707,7 +1698,6 @@
       if (!document.getElementById("screener-view")?.classList.contains("hidden")) {
         renderScreenerTable();
       }
-      if (currentAppView === "compare") renderCompareTable();
       if (currentAppView === "ipos") renderIpos();
       if (currentAppView === "home") renderMarket();
       if (currentCompanyData) {
@@ -1846,6 +1836,7 @@
         loadQuarterly(currentCompanyData);
       }
       if (currentCompanyData && tabName === "dividends") renderDividendChart(currentCompanyData);
+      syncCompanyUrl();
       safeCreateIcons();
     };
 
@@ -1857,6 +1848,7 @@
       });
       if (currentCompanyData) {
         renderFinancialsTab(currentCompanyData);
+        syncCompanyUrl();
         safeCreateIcons();
       }
     };
@@ -2070,11 +2062,9 @@
         currentCompanyData = data;
         switchAppView("company", false);
 
-        // Update URL query for deep linking
-        try { history.replaceState(null, "", `?ticker=${data.ticker}`); } catch (_) {}
-
         renderWatchlistPills();
         renderDashboard(data);
+        syncCompanyUrl();
       } catch (e) {
         console.error("Failed to load company JSON:", e);
       } finally {
@@ -2662,9 +2652,13 @@
       quarterlyBtn.classList.toggle("flex", hasQuarterly);
       if (currentFinSubTab === "quarterly" && !hasQuarterly) return switchFinSubTab("income");
       const isDebtTab = currentFinSubTab === "debt";
+      const isCompareTab = currentFinSubTab === "compare";
 
-      if (tableWrapEl) tableWrapEl.classList.toggle("hidden", isDebtTab);
-      if (footEl) footEl.classList.toggle("hidden", isDebtTab);
+      if (tableWrapEl) tableWrapEl.classList.toggle("hidden", isDebtTab || isCompareTab);
+      if (footEl) footEl.classList.toggle("hidden", isDebtTab || isCompareTab);
+      document.getElementById("fin-compare-panel").classList.toggle("hidden", !isCompareTab);
+      document.getElementById("export-fin-csv-btn").classList.toggle("hidden", isCompareTab);
+      document.getElementById("export-fin-csv-btn").classList.toggle("flex", !isCompareTab);
       if (debtPanelEl) debtPanelEl.classList.toggle("hidden", !isDebtTab);
 
       document.getElementById("fin-tab-title").innerHTML = `<i data-lucide="table-2" class="w-4 h-4 text-indigo-400"></i> Financial Statements &amp; Key Stats (${cCode})`;
@@ -2676,6 +2670,16 @@
         : currentFinSubTab === "ratios"
           ? `Ratios & Margins (%, x) • Currency: ${cCode}`
           : `Unit: ${cCode} Millions • Per-Share in ${cCode}`;
+
+      if (isCompareTab) {
+        document.getElementById("fin-template-badge").textContent = company.sector || company.sectorGroup || "MSX";
+        document.getElementById("fin-tab-title").innerHTML = `<i data-lucide="columns-3" class="w-4 h-4 text-indigo-400"></i> Compare Companies (${cCode})`;
+        document.getElementById("fin-tab-subtitle").textContent = "Two to five companies side by side. Click a figure to see its source.";
+        document.getElementById("fin-tab-unit").textContent = `Currency: ${cCode}`;
+        // The dashboard also renders this tab while it is hidden; the other companies are only downloaded when it is open
+        if (currentTab === "financials") showCompare(company);
+        return;
+      }
 
       if (isDebtTab) {
         document.getElementById("fin-template-badge").textContent = (stmts && stmts.templateLabel) || "IFRS Debt";
@@ -2813,6 +2817,12 @@
         const x = ((row.sources || {})[periodKey] || {}).payout;
         const per = v => `${cCode} ${(v * rate).toFixed(6).replace(/(\.\d{3}\d*?)0+$/, "$1")}`;
         if (x) calc = `${per(x.dps)} ÷ ${per(x.eps)}${x.exact ? " (before rounding)" : ""} × 100 = ${formattedResult}`;
+      } else if (k === "leverage") {
+        const x = ((row.sources || {})[periodKey] || {}).leverage;
+        if (x) calc = `${fCur(x.liabilities)} ÷ (${fCur(x.equity)} + ${x.perpetual ? fCur(x.perpetual) : "0"}) = ${formattedResult}`;
+      } else if (/^stage[123]$/.test(k)) {
+        const x = ((row.sources || {})[periodKey] || {}).share;
+        if (x) calc = `${fCur(x.part)} ÷ ${fCur(x.total)} × 100 = ${formattedResult}`;
       } else if (k === "grossProfit") {
         const rev = getStmtVal("revenue", periodKey), cos = getStmtVal("costOfSales", periodKey);
         formula = "Revenue − Cost of Sales";
@@ -3021,6 +3031,10 @@
       { key: "cir", label: "Cost-to-income", group: "Banks", kinds: ["bank"], rows: ["cir"], order: ["FY2025"], unit: "%" },
       { key: "car", label: "Capital adequacy", group: "Banks", kinds: ["bank"], rows: ["car"], order: ["Q26_CUR", "FY2025"], unit: "%" },
       { key: "npl", label: "Bad-loan ratio (gross)", group: "Banks", kinds: ["bank"], rows: ["npl"], order: ["Q26_CUR", "FY2025"], unit: "%" },
+      { key: "leverage", label: "Leverage", group: "Finance companies", kinds: ["finance"], rows: ["leverage"], order: ["Q26_CUR", "FY2025"], unit: "x" },
+      { key: "stage1", label: "Stage 1 loans", group: "Finance companies", kinds: ["finance"], rows: ["stage1"], order: ["Q26_CUR", "FY2025"], unit: "%" },
+      { key: "stage2", label: "Stage 2 loans", group: "Finance companies", kinds: ["finance"], rows: ["stage2"], order: ["Q26_CUR", "FY2025"], unit: "%" },
+      { key: "stage3", label: "Stage 3 loans", group: "Finance companies", kinds: ["finance"], rows: ["stage3"], order: ["Q26_CUR", "FY2025"], unit: "%" },
       { key: "evEbitda", label: "EV/EBITDA", group: "Non-financial companies", kinds: ["power", "other"], card: "EV / EBITDA", priced: true },
       { key: "ebitdaMargin", label: "EBITDA margin", group: "Non-financial companies", kinds: ["other"], rows: ["ebitdaMargin"], order: ["FY2025", "Q26_CUR", "FY2024", "FY2023"], unit: "%" },
       { key: "netDebtToEbitda", label: "Net debt/EBITDA", group: "Non-financial companies", kinds: ["power", "other"], rows: ["netDebtToEbitda"], order: ["FY2025", "Q26_CUR", "FY2024", "FY2023"], unit: "x" },
@@ -3039,7 +3053,41 @@
     function sectorKind(c) {
       if (c.sectorGroup === "Banking") return "bank";
       if (peerGroup(c) === "Services • Energy") return "power";
+      if (peerGroup(c) === "Financials • Finance") return "finance";
       return (c.statements || {}).template === "corporate" && c.sectorGroup !== "Financials" ? "other" : "financial";
+    }
+
+    // Finance companies: leverage from the balance sheet, and loan stages from the filing's impairment note.
+    // The only place either is calculated; the company page and the comparison both read these rows.
+    function addFinanceFigures(company, figures) {
+      const st = company.statements;
+      const held = (key) => ((st.balanceSheet || []).find(r => r.key === key) || {}).values || {};
+      const [liabilities, equity, perpetual] = ["liabilities", "equity", "tier1Securities"].map(held);
+      const stages = (((figures || {}).finance || {})[company.ticker] || {}).stages || {};
+      const row = (key, label, fmt, figure) => {
+        const values = {}, sources = {};
+        (st.periods || []).forEach(p => {
+          const x = figure(p.key);
+          values[p.key] = x.value ?? null;
+          sources[p.key] = x.source;
+        });
+        return { key, label, fmt, style: "normal", values, sources };
+      };
+      const leverage = row("leverage", "Leverage (Liabilities / Equity + Perpetuals)", "multiple", (p) => {
+        const base = equity[p] == null ? 0 : equity[p] + (perpetual[p] || 0);
+        if (liabilities[p] == null || !(base > 0)) return { source: { f: "Liabilities or positive equity are not available" } };
+        return { value: liabilities[p] / base, source: { t: "calc", f: "Total Liabilities ÷ (Shareholders' Equity + Perpetual Bonds)",
+          leverage: { liabilities: liabilities[p], equity: equity[p], perpetual: perpetual[p] || 0 } } };
+      });
+      const stageRows = [1, 2, 3].map(n => row(`stage${n}`, `Stage ${n} Loans / Total Loans`, "pct", (p) => {
+        const x = stages[p];
+        if (!x) return { source: { f: "Loan stages have not been entered for this period" } };
+        return { value: x[`stage${n}`] / x.total * 100, source: { t: "calc", f: `Stage ${n} Loans ÷ Total Loans × 100, both before provisions`,
+          share: { part: x[`stage${n}`], total: x.total }, from: [x], note: x.note, url: x.url } };
+      }));
+      const at = st.keyStats.findIndex(r => r.key === "debtToCap");
+      st.keyStats.splice(at < 0 ? st.keyStats.length : at + 1, 0, leverage);
+      st.keyStats.push({ key: "ks_stages", label: "Loan Stages (IFRS 9)", rowType: "section" }, ...stageRows);
     }
 
     // Adds the figures in data/sector_figures.json to a company's Key Stats and overview cards
@@ -3060,6 +3108,7 @@
         const at = st.keyStats.findIndex(r => r.key === "ldr");
         st.keyStats.splice(at < 0 ? st.keyStats.length : at + 1, 0, ...rows);
       }
+      if (sectorKind(company) === "finance" && Array.isArray(st.keyStats) && !st.keyStats.some(r => r.key === "leverage")) addFinanceFigures(company, figures);
       const contract = ((figures || {}).contracts || {})[company.ticker];
       if (contract && Array.isArray(company.valuation) && !company.valuation.some(m => m.label === "Contract Expiry")) {
         company.valuation.push({
@@ -3179,6 +3228,12 @@
         .filter(c => c.ticker !== ticker && !exclude.includes(c.ticker) && peerGroup(c) === peerGroup(base)
           && c.securityType === "ordinary" && Number(c.price) > 0 && Number(c.marketCapOmr) > 0)
         .sort((a, b) => Math.abs(size(a) - size(base)) - Math.abs(size(b) - size(base)));
+    }
+
+    // Peers shown at first: three, or all of them for the five finance companies
+    function defaultPeers(ticker, index) {
+      const base = index.find(c => c.ticker === ticker);
+      return suggestPeers(ticker, index).slice(0, base && sectorKind(base) === "finance" ? COMPARE_MAX - 1 : 3).map(c => c.ticker);
     }
 
     function parseCompareTickers(text, index) {
@@ -3437,7 +3492,7 @@
         if (derived.calc) {
           detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Calculation (${cCode})</div><div class="font-mono text-emerald-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(derived.calc)}</div></div>`);
         }
-        const notes = ["roe", "payout"].includes(rowKey) ? roeNotes(src) : [];
+        const notes = ["roe", "payout", "stage1", "stage2", "stage3"].includes(rowKey) ? roeNotes(src) : [];
         if (notes.length) detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Read from the filing</div><div class="font-mono text-slate-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2 break-words">${notes.map(escapeHtml).join("<br>")}</div></div>`);
       } else {
         const exactVal = (row.fmt === "currency" && rawVal != null)
@@ -4625,7 +4680,6 @@
       if (homeEl) homeEl.classList.toggle("hidden", view !== "home");
       if (scrEl) scrEl.classList.toggle("hidden", view !== "screener");
       if (compEl) compEl.classList.toggle("hidden", view !== "company");
-      document.getElementById("compare-view")?.classList.toggle("hidden", view !== "compare");
       document.getElementById("ipos-view")?.classList.toggle("hidden", view !== "ipos");
       // Company pages add their own website in renderDashboard; other views must not keep the last one
       if (view !== "company") document.getElementById("footer-status").textContent = "Sources: msx.om • mcd.om";
@@ -5138,11 +5192,32 @@
     let compareNotice = "";
     const compareCache = {};
 
-    function openCompare(tickers, notice = "") {
+    const compareOpen = () => currentAppView === "company" && currentTab === "financials" && currentFinSubTab === "compare";
+
+    // The address opens the company page again, or its Comparison tab with the same companies
+    function syncCompanyUrl() {
+      if (currentAppView !== "company" || !currentCompanyData) return;
+      const query = compareOpen() && compareTickers[0] === currentCompanyData.ticker ? `?compare=${compareTickers.join(",")}` : `?ticker=${currentCompanyData.ticker}`;
+      try { history.replaceState(null, "", query); } catch (_) {}
+    }
+
+    // The first company is always the one whose page is open
+    async function showCompare(company) {
+      await watchlistReady;
+      if (currentCompanyData !== company || !compareOpen()) return;
+      if (compareTickers[0] !== company.ticker) {
+        compareTickers = [company.ticker, ...defaultPeers(company.ticker, watchlistData)];
+        compareNotice = "";
+      }
+      compareCache[company.ticker] = company;
+      syncCompanyUrl();
+      loadCompareData();
+    }
+
+    function setCompare(tickers, notice = "") {
       compareTickers = tickers.slice(0, COMPARE_MAX);
       compareNotice = notice;
-      switchAppView("compare", false);
-      try { history.replaceState(null, "", `?compare=${compareTickers.join(",")}`); } catch (_) {}
+      syncCompanyUrl();
       loadCompareData();
     }
 
@@ -5154,14 +5229,13 @@
         try {
           const resp = await fetch(`./data/${encodeURIComponent(t)}.json`);
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const d = await resp.json();
-          compareCache[t] = figures ? withSectorFigures(d, figures) : d;
+          compareCache[t] = withSectorFigures(await resp.json(), figures);
         } catch (e) {
           console.error(`Failed to load ${t}:`, e);
           compareNotice = `${t} could not be loaded. Reload the page to try again.`;
         }
       }));
-      if (currentAppView === "compare") renderCompareTable();
+      if (compareOpen()) renderCompareTable();
     }
 
     function compareMedianText(key, v) {
@@ -5178,6 +5252,8 @@
       if (!table) return;
       const entry = (t) => watchlistData.find(c => c.ticker === t) || { ticker: t };
       const loaded = compareTickers.map(t => compareCache[t]).filter(Boolean);
+      document.getElementById("fin-period-summary").textContent = `${compareTickers.length} of ${COMPARE_MAX} companies`;
+      document.getElementById("cmp-finance-note").classList.toggle("hidden", !loaded.some(c => sectorKind(c) === "finance"));
 
       const noticeEl = document.getElementById("cmp-notice");
       noticeEl.textContent = compareNotice;
@@ -5195,23 +5271,19 @@
         sug.innerHTML = `<span class="text-slate-400">No other active company in ${escapeHtml(compareTickers[0])}'s sub-sector. Search to add one.</span>`;
       } else sug.innerHTML = "";
 
-      if (!compareTickers.length) {
-        table.innerHTML = `<tbody><tr><td class="p-8 text-center text-slate-400">Add a company to start.</td></tr></tbody>`;
-        return;
-      }
       if (loaded.length < compareTickers.length && !compareNotice.includes("could not be loaded")) {
         table.innerHTML = `<tbody><tr><td class="p-8 text-center text-slate-400">Loading companies...</td></tr></tbody>`;
         return;
       }
 
       const sticky = "fin-sticky-col border-r border-slate-800/60";
-      const head = loaded.map(c => {
+      const head = loaded.map((c, i) => {
         const e = entry(c.ticker);
         const tags = [c.dormant && "No recent trade", e.securityType === "preference" && "Preference share", e.securityType === "liquidation" && "In liquidation", c.oldFinancials && "Old financials"].filter(Boolean);
         return `<th scope="col" class="py-3 px-3 font-medium text-right align-top min-w-[8.5rem]">
           <div class="flex items-center justify-end gap-1.5">
-            <button type="button" data-cmp-open="${escapeHtml(c.ticker)}" title="Open ${escapeHtml(c.name)}" class="font-mono font-bold text-sm text-indigo-400 hover:text-white">${escapeHtml(c.ticker)}</button>
-            <button type="button" data-cmp-remove="${escapeHtml(c.ticker)}" aria-label="Remove ${escapeHtml(c.ticker)}" title="Remove" class="px-1.5 text-base leading-none text-slate-500 hover:text-rose-400">×</button>
+            ${i === 0 ? `<span class="font-mono font-bold text-sm text-slate-100">${escapeHtml(c.ticker)}</span>` : `<button type="button" data-cmp-open="${escapeHtml(c.ticker)}" title="Open ${escapeHtml(c.name)}" class="font-mono font-bold text-sm text-indigo-400 hover:text-white">${escapeHtml(c.ticker)}</button>
+            <button type="button" data-cmp-remove="${escapeHtml(c.ticker)}" aria-label="Remove ${escapeHtml(c.ticker)}" title="Remove" class="px-1.5 text-base leading-none text-slate-500 hover:text-rose-400">×</button>`}
           </div>
           <div class="text-[11px] font-normal text-slate-400 leading-snug mt-0.5">${escapeHtml(c.name)}</div>
           ${tags.map(x => `<div class="text-[10px] font-normal text-amber-400 mt-0.5">${x}</div>`).join("")}
@@ -5278,20 +5350,21 @@
       }
     }
 
-    document.getElementById("compare-btn").addEventListener("click", () => {
-      if (!currentCompanyData) return;
-      const t = currentCompanyData.ticker;
-      openCompare([t, ...suggestPeers(t, watchlistData).slice(0, 3).map(c => c.ticker)]);
-    });
-    document.getElementById("compare-view").addEventListener("click", (e) => {
+    document.getElementById("fin-compare-panel").addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.cmpAdd) {
         document.getElementById("cmp-search").value = "";
         document.getElementById("cmp-search-dropdown").classList.add("hidden");
-        openCompare([...compareTickers, b.dataset.cmpAdd]);
-      } else if (b.dataset.cmpRemove) openCompare(compareTickers.filter(t => t !== b.dataset.cmpRemove));
-      else if (b.dataset.cmpOpen) selectCompany(b.dataset.cmpOpen);
+        setCompare([...compareTickers, b.dataset.cmpAdd]);
+      } else if (b.dataset.cmpRemove) setCompare(compareTickers.filter(t => t !== b.dataset.cmpRemove));
+      else if (b.dataset.cmpOpen) {
+        // Opens that company's page with the same companies, itself first
+        const t = b.dataset.cmpOpen;
+        compareTickers = [t, ...compareTickers.filter(x => x !== t)];
+        compareNotice = "";
+        selectCompany(t);
+      }
       else if (b.dataset.cmpKey) openCompareSource(compareTickers.map(t => compareCache[t]).filter(Boolean)[Number(b.dataset.cmpSrc)], b.dataset.cmpKey);
     });
     document.getElementById("cmp-search").addEventListener("input", (e) => {
@@ -5309,12 +5382,21 @@
       if (e.key === "Escape") dd.classList.add("hidden");
     });
 
-    function startCompareFromUrl(text) {
+    async function startCompareFromUrl(text) {
       const { tickers, unknown, dropped } = parseCompareTickers(text, watchlistData);
-      openCompare(tickers, [
+      if (!tickers.length) {
+        switchAppView("home");
+        if (unknown.length) alert(`Not found in the MSX SAOG dataset: ${unknown.join(", ")}.`);
+        return;
+      }
+      compareTickers = tickers;
+      compareNotice = [
         unknown.length && `Not found: ${unknown.join(", ")}.`,
         dropped.length && `Only five companies fit, so these were left out: ${dropped.join(", ")}.`,
-      ].filter(Boolean).join(" "));
+      ].filter(Boolean).join(" ");
+      switchTab("financials");
+      switchFinSubTab("compare");
+      await loadCompany(tickers[0]);
     }
 
     function renderSearchResults(query, targetDropdown = searchDropdown) {
@@ -6779,7 +6861,7 @@
     if (initialTicker) {
       loadCompany(initialTicker);
     } else if (initialCompare !== null) {
-      switchAppView("compare", false);
+      switchAppView("company", false);
       watchlistReady.then(() => startCompareFromUrl(initialCompare));
     } else if (initialView === "screener" || initialView === "ipos") {
       switchAppView(initialView, false);

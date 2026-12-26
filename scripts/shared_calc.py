@@ -147,6 +147,7 @@ def check_sector_figures(figures, details):
     out = []
     power = [t for t, d in details.items() if d.get("sector") in ("Services • Energy", "Energy & Utilities • Power Generation (IPP)")]
     banks = [t for t, d in details.items() if d.get("sectorGroup") == "Banking"]
+    finance = [t for t, d in details.items() if d.get("sector") == "Financials • Finance"]
 
     def sourced(name, x, period):
         src = ((details[name].get("statements") or {}).get("periodSources") or {}).get(period) or {}
@@ -167,6 +168,35 @@ def check_sector_figures(figures, details):
                 if x.get("unit") != "%" or x.get("basis") != "Reported" or not x.get("line"):
                     out.append((t, f"{key} {p} has no unit, basis or filing line"))
                 sourced(t, x, p)
+    for t in finance:
+        held = {r["key"]: r["values"] for r in details[t]["statements"]["balanceSheet"] if "values" in r}
+        periods = details[t]["statements"]["periods"]
+        stages = ((figures.get("finance") or {}).get(t) or {}).get("stages") or {}
+        # The newest audited year and the latest part-year are the ones the page and the comparison show first
+        needed = {next(p["key"] for p in reversed(periods) if not p.get("isYtd")), periods[-1]["key"]}
+        for p in sorted(needed - set(stages)):
+            out.append((t, f"loan stages {p} are missing"))
+        for p, x in stages.items():
+            parts = [x.get(k) for k in ("stage1", "stage2", "stage3", "total", "provision")]
+            if not all(isinstance(v, (int, float)) and v >= 0 for v in parts) or not x.get("total"):
+                out.append((t, f"loan stages {p} are incomplete"))
+                continue
+            if x.get("unit") != "OMR" or x.get("basis") != "Reported" or not x.get("line"):
+                out.append((t, f"loan stages {p} have no unit, basis or filing line"))
+            if sum(parts[:3]) != x["total"]:
+                out.append((t, f"loan stages {p} do not add up to the total in the filing"))
+            other = x.get("otherProvision") or 0
+            if other and not x.get("note"):
+                out.append((t, f"loan stages {p} have a provision for other items without a note"))
+            # Filed in thousands, so the net amount may differ from the balance sheet by rounding only
+            net = x["total"] - x["provision"] - (x.get("reserveInterest") or 0) + other
+            if abs(net - (held.get("loans", {}).get(p) or 0)) > 1000:
+                out.append((t, f"loan stages {p} less provisions do not match the loans on the balance sheet"))
+            sourced(t, x, p)
+        for p in periods:
+            eq, perp, total = (held.get(k, {}).get(p["key"]) for k in ("equity", "tier1Securities", "totalEquity"))
+            if None not in (eq, total) and abs(eq + (perp or 0) - total) > 2000:
+                out.append((t, f"{p['key']} shareholders' equity and perpetual bonds do not add up to total equity"))
     for t in power:
         x = (figures.get("contracts") or {}).get(t)
         if not x:

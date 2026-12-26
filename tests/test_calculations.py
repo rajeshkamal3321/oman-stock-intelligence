@@ -149,7 +149,13 @@ class SectorFigures(unittest.TestCase):
         def no_reason(f): f["contracts"]["BWPC"]["reason"] = ""
         def no_formula(f): f["contracts"]["MCDE"]["formula"] = ""
         def silly_value(f): f["banks"]["OAB"]["car"]["FY2025"]["value"] = 1802
-        for breaks in (drop_period, wrong_link, no_page, no_reason, no_formula, silly_value):
+        def no_stages(f): del f["finance"]["MFCI"]["stages"]["FY2025"]
+        def stage_typo(f): f["finance"]["NFCI"]["stages"]["FY2025"]["stage3"] += 1000
+        def wrong_provision(f): f["finance"]["UFCI"]["stages"]["FY2024"]["provision"] += 5000
+        def hidden_provision(f): f["finance"]["AOFS"]["stages"]["FY2025"]["note"] = ""
+        def old_filing(f): f["finance"]["TFCI"]["stages"]["FY2025"]["url"] = f["finance"]["TFCI"]["stages"]["Q26_CUR"]["url"]
+        for breaks in (drop_period, wrong_link, no_page, no_reason, no_formula, silly_value,
+                       no_stages, stage_typo, wrong_provision, hidden_provision, old_filing):
             f = copy.deepcopy(self.figures)
             breaks(f)
             self.assertEqual(len(calc.check_sector_figures(f, self.details)), 1, breaks.__name__)

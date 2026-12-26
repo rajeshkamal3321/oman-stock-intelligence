@@ -279,7 +279,15 @@ for (const c of indexJson.companies) {
   const annualFirst = ["FY2025", "Q26_CUR", "FY2024", "FY2023"];
   const filed = (key) => sectorFigures.banks[c.ticker]?.[key]?.Q26_CUR?.value ?? sectorFigures.banks[c.ticker]?.[key]?.FY2025?.value ?? null;
   const live = !raw.dormant && raw.price > 0;
+  // Finance companies: leverage and loan stages worked out again from the balance sheet and the filed stage amounts
+  const lastKey = raw.statements?.periods?.at(-1)?.key;
+  const held = (key) => (raw.statements?.balanceSheet || []).find((r) => r.key === key)?.values?.[lastKey] ?? null;
+  const isFinance = raw.sector === "Financials • Finance";
+  const stage = isFinance ? sectorFigures.finance?.[c.ticker]?.stages?.[lastKey] : null;
+  const stageShare = (n) => (stage ? (stage[`stage${n}`] / stage.total) * 100 : null);
+  if (isFinance && (!stage || !(held("totalEquity") > 0))) throw new Error(`Publish check failed: ${c.ticker} has no loan stages or equity for ${lastKey}.`);
   const pageValue = {
+    leverage: isFinance ? held("liabilities") / held("totalEquity") : null, stage1: stageShare(1), stage2: stageShare(2), stage3: stageShare(3),
     price: live ? raw.price : null, mcap: live ? raw.marketCapOmr : null, pe: cardVal("P/E Ratio"), roe: cardVal("Return on Equity"),
     divYield: cardVal("Cash Dividend Yield"), evEbitda: cardVal("EV / EBITDA"), pb: sc.pb ?? null,
     revGrowth: sc.revGrowthPct ?? stat("opincGrowth", "FY2025") ?? stat("finIncGrowth", "FY2025"), npGrowth: sc.npGrowthPct ?? null,
