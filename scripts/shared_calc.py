@@ -231,10 +231,14 @@ def check_compared_cards(d, screener):
     return out
 
 
+NETTED = "bankNetted"  # row with bank borrowing that a filing takes off cash; Total Debt includes it
+
+
 def net_debt_and_minority(d, market_cap):
     """Net debt and minority interests behind Enterprise Value: (net debt, minority interest).
 
     Net debt is the latest balance sheet's debt and leases less cash; a period without a cash figure is skipped.
+    Cash is before any overdraft that the filing takes off it, because debt includes that overdraft.
     Minority interest is total equity less shareholders' equity and any perpetual bonds filed outside it, at the
     year end. It is left out up to 5% of market cap.
     """
@@ -242,7 +246,7 @@ def net_debt_and_minority(d, market_cap):
     periods = st.get("periods") or []
     held = {r["key"]: r["values"] for r in st.get("balanceSheet") or [] if "values" in r}
     get = lambda key, p: held.get(key, {}).get(p)
-    net = next(((get("debt", p["key"]) or 0.0) - get("cash", p["key"]) for p in reversed(periods) if get("cash", p["key"]) is not None), 0.0)
+    net = next(((get("debt", p["key"]) or 0.0) - get("cash", p["key"]) - (get(NETTED, p["key"]) or 0) for p in reversed(periods) if get("cash", p["key"]) is not None), 0.0)
     year = next((p["key"] for p in reversed(periods) if not p.get("isYtd")), None)
     total, own, bonds = get("totalEquity", year), get("equity", year), get("tier1Securities", year) or 0.0
     if total is None or own is None or market_cap <= 0:

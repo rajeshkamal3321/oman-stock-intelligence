@@ -14,13 +14,17 @@ import re
 from pathlib import Path
 
 import annual_years
-from shared_calc import net_debt_and_minority
+from shared_calc import NETTED, net_debt_and_minority
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE_PATH = ROOT / "data" / "statement_corrections.json"
 SECTIONS = ("incomeStatement", "balanceSheet", "cashFlow")
 DEBT_PARTS = ("borrowingsC", "borrowingsNC", "leaseC", "leaseNC")
 DEBT_FORMULA = "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities"
+# Some balance sheets take a bank overdraft off cash and leave it out of borrowings. It is debt, so it is added back
+# to both: net debt does not change. The cash and borrowings rows stay as filed.
+NETTED_LABEL = "Bank Borrowing Taken Off Cash"
+NET_FORMULA = "Total Debt − Cash & Bank Balances"
 
 
 def load_store(path=STORE_PATH):
@@ -179,7 +183,44 @@ def drop_owned_bonds(d, store):
     return d
 
 
+def put_netted(d, store):
+    """The row with the bank borrowing that a filing takes off cash, only for companies in `nettedBorrowing`."""
+    st, entry = d["statements"], (store.get("nettedBorrowing") or {}).get(d["ticker"])
+    sheet = [r for r in st.get("balanceSheet") or [] if r.get("key") != NETTED]
+    if entry:
+        row = {"key": NETTED, "label": NETTED_LABEL, "fmt": "currency", "style": "normal", "values": {}, "sources": {}}
+        for p in [x["key"] for x in st["periods"]]:
+            e = entry.get(p) or {}
+            if e.get("url") != ((st.get("periodSources") or {}).get(p) or {}).get("url"):
+                e = {}  # check() stops the publish
+            row["values"][p] = e.get("value")
+            row["sources"][p] = {"t": "none", "f": e.get("why") or "Not checked yet"} if e.get("value") is None else {
+                "t": "pdf", "pdf": e["pdf"], "page": e["page"], "line": e["line"], "raw": e["value"], "mult": 1, **({"f": e["note"]} if e.get("note") else {})}
+        at = next(i for i, r in enumerate(sheet) if r.get("key") == "debt")
+        sheet.insert(at, row)
+    if len(sheet) != len(st.get("balanceSheet") or []) or entry:
+        st["balanceSheet"] = sheet
+
+
+def netted_problems(d, entry):
+    out, held, st = [], rows(d), d["statements"]
+    g = lambda k, p: ((held.get(k) or {}).get("values") or {}).get(p)
+    for p in [x["key"] for x in st["periods"]]:
+        e = entry.get(p)
+        if not e or e["url"] != ((st.get("periodSources") or {}).get(p) or {}).get("url"):
+            out.append(f"{p}: check whether the filing takes a bank overdraft off cash, then update nettedBorrowing in data/statement_corrections.json")
+        elif e["value"] is None:
+            if not e.get("why") or g(NETTED, p) is not None:
+                out.append(f"{p} has no bank borrowing taken off cash, but no reason or a figure on the page")
+        elif g(NETTED, p) != e["value"] or not (e.get("line") and e.get("pdf") and e.get("page")):
+            out.append(f"{p} bank borrowing taken off cash is {g(NETTED, p)}, not {e['value']}, or has no filing line and page")
+        elif abs(g("cash", p) + e["value"] - e["cash"]) > 2:
+            out.append(f"{p} cash {g('cash', p):,.0f} plus the bank borrowing taken off it is not the {e['cash']:,.0f} in the filing")
+    return out
+
+
 def recalculate(d, store, touched):
+    put_netted(d, store)
     st, held = d["statements"], rows(d)
     g = lambda k, p: ((held.get(k) or {}).get("values") or {}).get(p)
 
@@ -193,11 +234,14 @@ def recalculate(d, store, touched):
         if new & {"opProfit", "da"} and "ebitda" not in new and g("opProfit", p) is not None:
             put("ebitda", p, g("opProfit", p) + abs(g("da", p) or 0), "Operating Profit (EBIT) + Depreciation & Amortisation")
         if template(d) == "corporate":
-            parts = _sum(*(g(k, p) for k in DEBT_PARTS))
+            parts = _sum(*(g(k, p) for k in DEBT_PARTS), g(NETTED, p))
             if parts is not None or new & set(DEBT_PARTS):
-                put("debt", p, parts or 0.0, DEBT_FORMULA)
+                put("debt", p, parts or 0.0, DEBT_FORMULA + (f" + {NETTED_LABEL}" if g(NETTED, p) else ""))
         if g("debt", p) is not None and g("cash", p) is not None:
-            put("netDebt", p, g("debt", p) - g("cash", p), "Total Debt − Cash & Bank Balances")
+            off = g(NETTED, p) or 0.0
+            put("netDebt", p, g("debt", p) - (g("cash", p) + off), f"Total Debt − (Cash & Bank Balances + {NETTED_LABEL})" if off else NET_FORMULA)
+            if off:
+                held["netDebt"].setdefault("sources", {})[p] = {"t": "calc", "f": f"Total Debt − (Cash & Bank Balances + {NETTED_LABEL})"}
         put("fcf", p, None if g("ocf", p) is None or g("capex", p) is None else g("ocf", p) - abs(g("capex", p)), "Operating Cash Flow − Capital Expenditure")
         e = _entry(d, store, p) or {}
         for r in st.get("keyStats") or []:
@@ -241,14 +285,14 @@ def debt_profile(d, store):
             fig = ((_entry(d, store, p) or {}).get("figures") or {}).get("balanceSheet.debt") or {}
             x.update(fig.get("split") or {})
         else:
-            for col, v in (("shortTerm", g("borrowingsC", p)), ("longTerm", g("borrowingsNC", p)), ("leases", _sum(g("leaseC", p), g("leaseNC", p)))):
+            for col, v in (("shortTerm", _sum(g("borrowingsC", p), g(NETTED, p))), ("longTerm", g("borrowingsNC", p)), ("leases", _sum(g("leaseC", p), g("leaseNC", p)))):
                 if (x[col] or 0) != (v or 0):
                     x[col] = v
         x["bondsAndTier1"] = _sum(g("debtSecurities", p), g("tier1Securities", p))
         if g("debt", p) is None and x["bondsAndTier1"] is None and g("cash", p) is None:
             continue
         x["totalDebt"] = _sum(g("debt", p), x["bondsAndTier1"])
-        x["cash"] = g("cash", p)
+        x["cash"] = _sum(g("cash", p), g(NETTED, p)) if g("cash", p) is not None else None  # before any overdraft
         x["netDebt"] = None if x["totalDebt"] is None or x["cash"] is None else round(x["totalDebt"] - x["cash"], 2)
         out.append(x)
     if not out:
@@ -421,6 +465,8 @@ def check(store, details, screener):
                     out.append((tk, f"{name} {p} is {shown}, not the corrected {fig['value']}"))
                 if not fig.get("pdf") or (fig["value"] is None and not fig.get("why")) or (fig["value"] is not None and not (fig.get("page") and (fig.get("line") or fig.get("why")))):
                     out.append((tk, f"{name} {p} correction has no filing line, page or reason"))
+    for tk, entry in (store.get("nettedBorrowing") or {}).items():
+        out += [(tk, x) for x in netted_problems(details[tk], entry)] if tk in details else [(tk, "is in nettedBorrowing but not on the site")]
     for tk, d in details.items():
         if (d.get("statements") or {}).get("periods"):
             out += [(tk, x) for x in statement_problems(d, store) + shown_problems(d, screener.get(tk) or {})]
@@ -443,6 +489,8 @@ def statement_problems(d, store):
             found.append(("balance", f"{p} assets are not liabilities plus equity (difference {a - l - e:,.0f})"))
         for part, whole in PARTS:
             x, y = g(part, p), g(whole, p)
+            if part == "debt" and x is not None:
+                x -= g(NETTED, p) or 0  # the filed liabilities leave it out too
             if x is not None and y is not None and x > y + max(3000, 1e-5 * abs(y)):
                 found.append((part, f"{part} {p} is larger than {whole}"))
         if not near(g("profitBeforeTax", p), g("pbtCf", p), max(3000, 0.001 * abs(g("pbtCf", p) or 0))) and g("pbtCf", p) is not None:
@@ -452,11 +500,13 @@ def statement_problems(d, store):
             if r.get("fmt") == "currency" and r["key"] != "netDebt" and v and abs(v) < 100 and a and a > 1e6:
                 found.append((r["key"], f"{r['key']} {p} is {v}: probably a note number"))
         if template(d) == "corporate":
-            parts = _sum(*(g(k, p) for k in DEBT_PARTS))
+            parts = _sum(*(g(k, p) for k in DEBT_PARTS), g(NETTED, p))
             if parts is not None and not near(g("debt", p), parts, 2):
                 found.append(("debt", f"debt {p} is not borrowings plus leases"))
-        if "netDebt" in held and g("debt", p) is not None and g("cash", p) is not None and not near(g("netDebt", p), g("debt", p) - g("cash", p), 2):
+        if "netDebt" in held and g("debt", p) is not None and g("cash", p) is not None and not near(g("netDebt", p), g("debt", p) - g("cash", p) - (g(NETTED, p) or 0), 2):
             found.append(("netDebt", f"net debt {p} is not debt less cash"))
+        if g("cash", p) is not None and g("cash", p) + (g(NETTED, p) or 0) < 0:
+            found.append(("cash", f"cash {p} is below zero: the filing takes a bank overdraft off it, so add it to nettedBorrowing in data/statement_corrections.json"))
         result, revenue, cost = g("insuranceServiceResult", p), g("revenue", p), g("insuranceServiceExp", p)
         if result is not None and revenue is not None and cost and abs(result - revenue + abs(cost)) <= 2:
             found.append(("insuranceServiceResult", f"the insurance service result {p} is before reinsurance: use the line after reinsurance"))
@@ -481,7 +531,7 @@ def statement_problems(d, store):
                 out.append(f"the Debt & Borrowings tab shows {key} {k.get(key)} but the statements give {v}")
         for x in d["debtProfile"].get("periodHistory") or []:
             want = _sum(g("debt", x["period"]), x.get("bondsAndTier1"))
-            if not near(x.get("totalDebt"), want, 2) or not near(x.get("cash"), g("cash", x["period"]), 2):
+            if not near(x.get("totalDebt"), want, 2) or not near(x.get("cash"), None if g("cash", x["period"]) is None else g("cash", x["period"]) + (g(NETTED, x["period"]) or 0), 2):
                 out.append(f"the Debt & Borrowings tab differs from the balance sheet for {x['period']}")
             if (x.get("totalDebt") or 0) and not near(_sum(x.get("shortTerm"), x.get("longTerm"), x.get("leases"), x.get("bondsAndTier1")), x["totalDebt"], 2):
                 out.append(f"the parts of the debt for {x['period']} do not add up to its total")
