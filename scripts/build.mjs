@@ -267,6 +267,22 @@ if (missing.length) {
 const sectorFigures = JSON.parse(fs.readFileSync(path.join(dataDir, "sector_figures.json"), "utf-8"));
 const compareBlock = htmlSource.match(/\/\/ compare:start[^\n]*\n([\s\S]*?)\/\/ compare:end/)?.[1];
 if (!compareBlock) throw new Error("Publish check failed: the comparison code block is missing from index.html.");
+// The price box: the page's own code must give a dated change and volume, or a reason, for every share with a price
+const lastSession = vm.runInNewContext(`${htmlSource.match(/\/\/ last-session:start[^\n]*\n([\s\S]*?)\/\/ last-session:end/)[1]}; lastSession`);
+const marketDay = indexJson.companies.map((c) => c.lastTradeDate || "").sort().at(-1);
+for (const c of indexJson.companies) {
+  const d = details[c.ticker];
+  const { fullDates = [], prices = [], volumes = [] } = d.series || {};
+  const bad = (what) => { throw new Error(`Publish check failed: ${c.ticker} ${what}.`); };
+  if (fullDates.length !== prices.length || fullDates.length !== volumes.length) bad("has price history dates, prices and volumes of different lengths");
+  if (d.dormant || !(d.price > 0)) continue;
+  const s = lastSession(d, marketDay);
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || s.date > marketDay) bad("has a price but no last trading day");
+  if (s.change == null ? !s.reason : Math.abs(s.close - s.prevClose - s.change) > 0.0015) bad("last trading day's change does not follow from its closing prices");
+  if (!(d.volumeRaw > 0) && s.volume != null && s.volume !== volumes.at(-1)) bad("last trading day's volume is not the one in its price history");
+  if (s.noTradesSince !== (!(d.volumeRaw > 0) && d.priceDate < marketDay)) bad("does not say correctly whether it traded in the latest session");
+}
+
 const cmp = vm.runInNewContext(`${compareBlock}; ({ COMPARE_ROWS, compareFigure, withSectorFigures, yearOrder })`);
 let comparedCount = 0;
 for (const c of indexJson.companies) {
