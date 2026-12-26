@@ -337,6 +337,8 @@ def run_publish_checks(idx):
             exp_ev = d["marketCapOmr"] + d["netDebtNumeric"] + (d.get("minorityInterestNumeric") or 0) + claims
             if abs(exp_ev - d["evNumeric"]) > max(1000, 0.01 * abs(exp_ev)):
                 fails.append((c["ticker"], "EV mismatch", d["evNumeric"], exp_ev))
+        if len({len((d.get("series") or {}).get(k) or []) for k in ("fullDates", "prices", "volumes")}) > 1:
+            fails.append((c["ticker"], "price history dates, prices and volumes differ in length"))
         bars = (d.get("series") or {}).get("volumes") or [0]
         if not d.get("dormant") and (d.get("volumeRaw") or 0) > bars[-1] and abs(d["series"]["prices"][-1] - d["price"]) < 0.0005:
             fails.append((c["ticker"], "last volume bar is not the day's volume", bars[-1], d["volumeRaw"]))

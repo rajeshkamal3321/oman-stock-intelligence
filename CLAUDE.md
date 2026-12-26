@@ -76,6 +76,7 @@ Features:
 - Data is stored in OMR. USD is converted in the browser at the fixed peg, 1 OMR = 2.6008 USD.
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
 - `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
+- **Price box:** `lastSession` (between `// last-session:start` and `// last-session:end`) gives the change and volume of the day the share last traded. MSX's quote resets both to zero on a day without trades, so they then come from `series`, with "No trades since" and the latest session's date. The PDF uses the same function. `dayChange` in the data, the screener and the home page still describe the latest session.
 - Comparison: the code between `// compare:start` and `// compare:end` reads the company page's own cards and rows and never recalculates. `withSectorFigures` adds `data/sector_figures.json` to a company when it loads. Peers are active ordinary shares in the same sub-sector, closest in market cap; `PEER_GROUPS` puts `PHPC` with the power companies and `LIVA` with the insurers. The first company is always the one whose page is open. `addFinanceFigures` is the only place where the leverage and loan stage shares of finance companies are calculated.
 - Light mode is a list of overrides (`html.light .<class>`) in `index.html`. A new dark shade or pale text colour needs its own line there, or it stays dark in light mode.
 - `./assets/` (CSS, Chart.js, Lucide, jsPDF, fonts) exists only after `npm run build`, so previews need Node.
@@ -241,6 +242,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
     **Debt / EBITDA and interest coverage** use one calculation (`_debt_kpis`) for the card, the screener and the ratio table (the card also counts perpetual bonds as debt). Above 200x they are `Not meaningful` with a reason, never cut down to a limit (`MGMC` showed 200.00x until December 2026).
 21. **Audited years:** every year in `annual_years.json` is on its page with its own filing; cards use the newest audited year; no annual report is labelled as a part-year; no page is older than an audited filing in the quarterly files.
 22. **Bonds:** no matured or fully repaid bond, and no bond that the company owns as an investment, is listed as outstanding; every closed bond has a status, date and reason, and every entry in `bond_updates.json` is on its page; the screener's bond note matches the page.
+23. **Price box:** every share with a price has a last trading day whose change follows from its closing prices, or a reason; the volume is that day's; "No trades since" appears only when the share did not trade in the latest session; price history dates, prices and volumes have the same length.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 

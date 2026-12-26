@@ -681,13 +681,13 @@
               <span id="hero-price-label">MSX Share Price (OMR)</span>
               <span id="last-updated-tag" class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">Verified</span>
             </div>
-            <div class="flex items-baseline gap-3">
+            <div class="flex items-baseline gap-3 whitespace-nowrap">
               <span id="current-price" class="text-3xl sm:text-4xl font-bold font-mono text-white">OMR —</span>
               <span id="price-change-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                 — (1Y)
               </span>
             </div>
-            <div id="day-change-text" class="text-xs text-slate-400 mt-1 font-mono">Session: — • Vol: —</div>
+            <button type="button" id="day-change-text" onclick="openLastSessionModal()" title="Show the prices and dates used" class="block text-left text-xs text-slate-400 mt-1 font-mono">—</button>
           </div>
 
           <!-- 52-Week Range Visual Gauge -->
@@ -2173,12 +2173,7 @@
       }
       badge.title = ret1Y.reason || "";
 
-      const dayChgNum = Number(company.dayChange || 0);
-      const dayPctNum = Number(company.dayChangePct || 0);
-      const isDayPos = dayChgNum >= 0;
-      const convDayChg = (dayChgNum * fxRate()).toFixed(3);
-      const dayChgStr = currentCurrency === "USD" ? `${isDayPos ? '+' : '-'}$${Math.abs(Number(convDayChg)).toFixed(3)}` : `${isDayPos ? '+' : ''}${convDayChg} OMR`;
-      document.getElementById("day-change-text").innerHTML = `Session: <span class="${isDayPos ? 'text-emerald-400' : 'text-rose-400'}">${dayChgStr} (${isDayPos ? '+' : ''}${dayPctNum.toFixed(2)}%)</span> • Vol: ${company.volume || "0"}`;
+      renderLastSession(company);
 
       // 52W Range Bar
       document.getElementById("low-52w").textContent = fmtPrice(company.low52w);
@@ -3021,6 +3016,26 @@
     }
     // card-basis:end
 
+    // last-session:start (tests/last_session.test.mjs and build.mjs load this block)
+    // The change and volume of the last day on which the share traded, and that day. MSX's quote resets both to zero
+    // on a day without trades, so they then come from the price history, as in MSX's own trading table.
+    function lastSession(company, marketDay) {
+      const s = company.series || {};
+      const dates = s.fullDates || [], prices = s.prices || [], volumes = s.volumes || [];
+      const n = dates.length - 1;
+      if (company.dormant || !(Number(company.price) > 0)) return null;
+      if (Number(company.volumeRaw) > 0) {
+        return { date: marketDay, volume: company.volumeRaw, change: Number(company.dayChange || 0), pct: Number(company.dayChangePct || 0), close: company.price, prevClose: company.prevClose, prevDate: null, noTradesSince: false };
+      }
+      if (n < 0) return null;
+      const out = { date: dates[n], volume: volumes[n] > 0 ? volumes[n] : null, change: null, pct: null, close: company.price, prevClose: null, prevDate: null, noTradesSince: dates[n] < marketDay };
+      if (Math.abs(prices[n] - company.price) > 0.0005) return { ...out, volume: null, reason: "MSX's price history does not yet include the last trade" };
+      if (n === 0 || !(prices[n - 1] > 0)) return { ...out, reason: "No earlier trade in the 12 months of price history shown here" };
+      const change = Math.round((prices[n] - prices[n - 1]) * 1000) / 1000;
+      return { ...out, change, pct: Math.round((change / prices[n - 1]) * 10000) / 100, prevClose: prices[n - 1], prevDate: dates[n - 1] };
+    }
+    // last-session:end
+
     // compare:start (tests/compare.test.mjs and build.mjs load this block)
     // Price to book has no meaning once losses have used up the shareholders' money
     function negativeBookReason(d) {
@@ -3280,6 +3295,45 @@
       }).join("");
       document.getElementById("fin-source-modal").classList.remove("hidden");
       lucide.createIcons();
+    }
+
+    const latestMarketDay = () => watchlistData.reduce((day, c) => (c.lastTradeDate > day ? c.lastTradeDate : day), "");
+    const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const signedPct = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`;
+    function signedMove(omr) {
+      const v = Math.abs(omr * fxRate()).toFixed(3);
+      return currentCurrency === "USD" ? `${omr >= 0 ? "+" : "-"}$${v}` : `${omr >= 0 ? "+" : "-"}${v} OMR`;
+    }
+
+    function renderLastSession(company) {
+      const el = document.getElementById("day-change-text");
+      const s = lastSession(company, latestMarketDay());
+      el.disabled = !s;
+      if (!s) {
+        el.textContent = "No recent trade";
+        return;
+      }
+      const move = s.change == null ? "change N/A" : `<span class="${s.change >= 0 ? "text-emerald-400" : "text-rose-400"}">${signedMove(s.change)} (${signedPct(s.pct)})</span>`;
+      const vol = s.volume == null ? "N/A" : s.volume.toLocaleString("en-US");
+      el.innerHTML = `<span class="block">${s.noTradesSince ? "Last traded " : ""}${longDate(s.date)}: ${move} • Vol: ${vol}</span>`
+        + (s.noTradesSince ? `<span class="block mt-0.5">No trades since • Latest session: ${longDate(latestMarketDay())}</span>` : "");
+    }
+
+    function openLastSessionModal() {
+      const c = currentCompanyData;
+      const s = c && lastSession(c, latestMarketDay());
+      if (!s) return;
+      const px = (v) => `${currCode()} ${(v * fxRate()).toFixed(3)}`;
+      const blocks = [["Formula", "Change = closing price − previous closing price; % = change ÷ previous closing price × 100", "text-indigo-300"]];
+      if (s.change == null) blocks.push(["Why the change is N/A", s.reason]);
+      else blocks.push([`Calculation (${currCode()})`, `${px(s.close)} − ${px(s.prevClose)} = ${signedMove(s.change)} (${signedPct(s.pct)})`, "text-emerald-300"]);
+      if (s.prevDate) blocks.push(["Closing prices used", `${longDate(s.date)} and ${longDate(s.prevDate)}, the previous day on which the share traded`]);
+      blocks.push(["Volume", s.volume == null ? "N/A: MSX's price history gives no volume for this day" : `${s.volume.toLocaleString("en-US")} shares on ${longDate(s.date)}, as published by MSX`]);
+      if (s.noTradesSince) blocks.push(["No trades since", `The latest MSX session was ${longDate(latestMarketDay())}. This share has not traded after ${longDate(s.date)}`]);
+      showSourceModal({
+        badge: "Calculated", reported: false, title: "Last Trading Day", subtitle: `${c.ticker} • ${longDate(s.date)}`,
+        blocks, links: c.msxUrl ? [{ label: "MSX Price History", url: c.msxUrl }] : [],
+      });
     }
 
     function openReturnSourceModal(key) {
@@ -6287,10 +6341,10 @@
       doc.setTextColor(255, 255, 255);
       doc.text(ret1YPill, 200 - pillW / 2, 16.8, { align: "center" });
 
-      const dayPct = Number(company.dayChangePct || 0);
-      const isDayPos = dayPct >= 0;
+      const lastDay = lastSession(company, latestMarketDay());
+      const isDayPos = !lastDay || lastDay.change == null || lastDay.change >= 0;
       doc.setTextColor(isDayPos ? 110 : 253, isDayPos ? 231 : 164, isDayPos ? 183 : 175);
-      doc.text(`1D: ${isDayPos ? "+" : ""}${dayPct.toFixed(2)}%`, 200 - pillW - 2.5, 16.8, { align: "right" });
+      doc.text(lastDay ? `${longDate(lastDay.date)}: ${lastDay.pct == null ? "N/A" : signedPct(lastDay.pct)}` : "No recent trade", 200 - pillW - 2.5, 16.8, { align: "right" });
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.1);

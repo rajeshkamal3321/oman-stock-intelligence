@@ -29,6 +29,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | The transcript workflow no longer lists bonds a company owns (`MCTI`) as its debt | `fix/enrichment-keeps-corrections` | Done, 26 December 2026 |
 | Debt / EBITDA and interest coverage no longer cut to 200x (`MGMC`, `OETI`, `SAHS`) | `fix/debt-ebitda-cap` | Done, 26 December 2026 |
 | Bank overdrafts taken off cash count as debt (`AACT`, `DBIH`, `GFIC`, `MGMC`, `NMWI`, `SPFI`) | `fix/netted-overdrafts` | Done, 26 December 2026 |
+| Price box: change and volume of the day the share last traded, with "No trades since" | `fix/last-session-label` | Built, waiting for approval to merge |
 
 ## Step 0 findings (2026-12-24)
 
