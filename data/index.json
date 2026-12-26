@@ -5537,7 +5537,7 @@
         "debtToEbitda": null,
         "debtToEquity": 0.0,
         "interestCoverage": null,
-        "hasBonds": false,
+        "hasBonds": true,
         "omaniPct": 72.92,
         "foreignPct": 0.55,
         "majorTotalPct": 46.8,
