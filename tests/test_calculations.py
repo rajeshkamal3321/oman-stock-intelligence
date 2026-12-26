@@ -1041,6 +1041,40 @@ class SmallFixes(unittest.TestCase):
         self.assertEqual(d["ownership"]["majorInvestors"][0], {"shares": 1000000, "valueOmr": None, "value": "N/A"})
 
 
+class DebtRatios(unittest.TestCase):
+    def page(self, ebitda, cost):
+        row = lambda key, v: {"key": key, "fmt": "currency", "values": {"FY2025": v}}
+        return {"ticker": "X", "debtProfile": {"bonds": []}, "statements": {"template": "corporate", "periods": [{"key": "FY2025"}],
+                "incomeStatement": [row("ebitda", ebitda), row("opProfit", 1000000.0), row("financeCosts", cost)],
+                "balanceSheet": [row("borrowingsC", 335481.0), row("debt", 335481.0), row("cash", 1.0)],
+                "keyStats": [{"key": "debtToEbitda", "values": {}}, {"key": "intCov", "values": {}}]}}
+
+    def kpis(self, ebitda, cost):
+        d = self.page(ebitda, cost)
+        fixes.recalculate(d, {}, {})
+        once = json.dumps(d)
+        fixes.recalculate(d, {}, {})
+        self.assertEqual(json.dumps(d), once)
+        k, table = d["debtProfile"]["kpis"], {r["key"]: r for r in d["statements"]["keyStats"]}
+        self.assertEqual((k["debtToEbitda"], k["interestCoverage"]), (table["debtToEbitda"]["values"]["FY2025"], table["intCov"]["values"]["FY2025"]))
+        return k, table
+
+    def test_a_tiny_base_is_not_meaningful_and_never_cut_to_a_limit(self):
+        k, table = self.kpis(1187.0, 100.0)
+        self.assertEqual((k["debtToEbitda"], k["interestCoverage"]), (None, None))
+        self.assertEqual(k["debtToEbitdaNote"], table["debtToEbitda"]["sources"]["FY2025"]["f"])
+        self.assertTrue(k["interestCoverageNote"].startswith("Not meaningful"))
+
+    def test_normal_and_negative_figures(self):
+        k, _ = self.kpis(335481.0, 100000.0)
+        self.assertEqual((k["debtToEbitda"], k["interestCoverage"]), (1.0, 10.0))
+        self.assertNotIn("debtToEbitdaNote", k)
+        k, table = self.kpis(-5.0, 100000.0)
+        self.assertIsNone(k["debtToEbitda"])
+        self.assertNotIn("debtToEbitdaNote", k)
+        self.assertNotIn("sources", table["debtToEbitda"])
+
+
 class Bonds(unittest.TestCase):
     STORE = {"companies": {"X": {"closed": {"Old": {"status": "Repaid", "date": "March 2026", "note": "n", "url": "https://www.msx.om/a"}},
                                  "changed": {"Kept": {"outstandingOmr": 7}}, "issued": [{"name": "New", "maturityDate": "Perpetual"}]}}}

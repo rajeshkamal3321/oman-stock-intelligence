@@ -358,6 +358,12 @@ for (const c of indexJson.companies) {
   for (const b of past) if (!b.closed?.status || !b.closed.date || !b.closed.note) bad(`${b.name} has no reason for being closed`);
   for (const name of Object.keys(e.closed || {})) if (!past.some((b) => b.name === name)) bad(`${name} is missing from the closed bonds`);
   for (const b of e.issued || []) if (![...live, ...past].some((x) => x.name === b.name)) bad(`${b.name} is missing`);
+  // A ratio is left out with a reason when its base is very small, never cut down to a limit
+  const k = dp.kpis || {};
+  for (const [key, note] of [["debtToEbitda", "debtToEbitdaNote"], ["interestCoverage", "interestCoverageNote"]]) {
+    if (k[key] != null && (Math.abs(k[key]) >= 200 || k[note])) bad(`${key} is ${k[key]}, which is a limit and not a result`);
+    if ((c.screener?.[key] ?? null) !== (k[key] ?? null)) bad(`${key} differs between the page and the screener`);
+  }
   if (Boolean(c.screener?.hasBonds) !== live.length > 0) bad("the screener's bond note does not match the page");
 }
 

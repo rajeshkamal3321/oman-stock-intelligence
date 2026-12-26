@@ -27,6 +27,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Screener: "BOND" tag next to the company name replaced by "Has bonds" under Total Debt | `fix/screener-bond-tag` | Done, 26 December 2026 |
 | Matured, repaid and converted bonds separated from outstanding ones; new issues of `OAB` and `BKDB` added | `fix/matured-bonds` | Done, 26 December 2026 |
 | The transcript workflow no longer lists bonds a company owns (`MCTI`) as its debt | `fix/enrichment-keeps-corrections` | Done, 26 December 2026 |
+| Debt / EBITDA and interest coverage no longer cut to 200x (`MGMC`, `OETI`, `SAHS`) | `fix/debt-ebitda-cap` | Built, awaiting merge |
 
 ## Step 0 findings (2026-12-24)
 
