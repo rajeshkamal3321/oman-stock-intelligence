@@ -22,7 +22,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Net profit without discontinued operations (`OFMI`, `DFIN`, `GECS`) | `fix/discontinued-operations` | Done, 25 December 2026 |
 | Figures for ordinary shareholders: EPS after perpetual bond interest (`NFCI`, `TFCI`, `TAOI`), no P/B with negative equity (`OFCI`), and perpetual bonds and preference shares in Enterprise Value (nine companies). IPO subscription levels with one decimal | `fix/ordinary-shareholder-figures` | Done, 25 December 2026 |
 | Dividend payout ratio per ordinary share: 143 ratios of 50 companies | `fix/payout-ratio` | Done, 26 December 2026 |
-| Comparison as a tab in Financials, new tab order, and leverage and loan stages of the five finance companies | `feature/comparison-tab` | Built, awaiting merge |
+| Comparison as a tab in Financials, new tab order, and leverage and loan stages of the five finance companies | `feature/comparison-tab` | Done, 26 December 2026 |
 
 ## Step 0 findings (2026-12-24)
 
