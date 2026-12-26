@@ -9,9 +9,9 @@ Guidance for coding agents working in this repository.
 
 Features:
 - Landing page with company search and the **market home page** (MSX 30, movers, most traded, 52-week highs and lows, sectors, latest disclosures), and full-page **Screener**
-- **Compare** page (`?compare=BKMB,BKSB`, 2 to 5 companies) and a Compare button in the Financials tab
+- **Comparison** tab inside Financials (`?compare=BKMB,BKSB` opens it on the first company's page, 2 to 5 companies)
 - **IPO Tracker** (`?view=ipos`): offer terms and returns against the offer price for MSX offers listed since January 2022, next to the MSX 30
-- Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Quarterly for the companies in `data/quarterly_list.json`, Balance Sheet, Cash Flow, Key Stats & Ratios, Debt & Borrowings), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
+- Per-company tabs: **Overview** (price, 52W range, returns, KPI cards, chart, disclosures), **Financials** (P&L, Quarterly for the companies in `data/quarterly_list.json`, Balance Sheet, Cash Flow, Debt & Borrowings, Key Stats & Ratios, Comparison), **Dividends & Actions** (dividend chart by financial year, corporate actions list), **Governance & Ownership**, and **Filings & Audit Trail** (includes **Earnings Discussion & Call Recordings** capped at 4 most recent sessions with machine-generated transcripts & Gemma 4 summaries)
 - Source inspection modal for financial cells & Overview KPI cards (links to period-specific `msx.om` filings; raw XBRL vs. calculated formula breakdowns)
 - Light & Dark mode, 1-page PDF export, CSV/JSON exports (all carrying the short disclaimer), About & Full Disclaimer modal, and `Report an error` mailto link
 
@@ -48,7 +48,7 @@ Features:
 │   ├── senior_claims.json            # Perpetual bonds and preference shares in Enterprise Value that the balance sheet rows do not give
 │   ├── statement_corrections.json    # The filed figure for each corrected statement cell, by filing
 │   ├── annual_years.json             # Audited years added from the MSX filing (built by annual_years.py)
-│   ├── sector_figures.json           # Bank capital/bad-loan ratios and power contract expiries, entered from filings
+│   ├── sector_figures.json           # Bank capital/bad-loan ratios, finance companies' loan stages and power contract expiries, entered from filings
 │   ├── earnings_transcripts.json     # Cached transcripts & summaries keyed by `yt:<id>` or URL
 │   └── skipped_transcripts.json      # Log of skipped/unavailable/403/timeout recordings
 │   ├── quarterly/<TICKER>.json       # Quarterly results and the filed figures behind them (built, never edited by hand)
@@ -74,7 +74,7 @@ Features:
 - Data is stored in OMR. USD is converted in the browser at the fixed peg, 1 OMR = 2.6008 USD.
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
 - `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
-- Comparison: the code between `// compare:start` and `// compare:end` reads the company page's own cards and rows and never recalculates. `withSectorFigures` adds `data/sector_figures.json` to a company when it loads. Peers are active ordinary shares in the same sub-sector, closest in market cap; `PEER_GROUPS` puts `PHPC` with the power companies and `LIVA` with the insurers.
+- Comparison: the code between `// compare:start` and `// compare:end` reads the company page's own cards and rows and never recalculates. `withSectorFigures` adds `data/sector_figures.json` to a company when it loads. Peers are active ordinary shares in the same sub-sector, closest in market cap; `PEER_GROUPS` puts `PHPC` with the power companies and `LIVA` with the insurers. The first company is always the one whose page is open. `addFinanceFigures` is the only place where the leverage and loan stage shares of finance companies are calculated.
 - `./assets/` (CSS, Chart.js, Lucide, jsPDF, fonts) exists only after `npm run build`, so previews need Node.
 
 ---
@@ -92,6 +92,8 @@ Features:
 ### `data/sector_figures.json`
 A full sync does not touch it. **Update it when new filings are published.**
 - `banks.<TICKER>.car|npl.<period>`: `value`, `unit`, `basis`, `line`, `pdf`, `page`, `url` (group-level total capital ratio and gross non-performing loan ratio)
+- `finance.<TICKER>.stages.<period>`: gross loans in OMR by IFRS 9 stage (`stage1` to `stage3`, `total`) and `provision`, from the table "provision held as per IFRS 9 and required as per CBO norms" (`TFCI` interim filings: the table "Portfolio under stages"). Total − provision must equal the loans on the balance sheet. `reserveInterest`: `UFCI` also takes this off. `otherProvision` with a `note`: `AOFS` takes off a provision for other items that the balance sheet does not. Leave out `TFCI`'s "Other items not covered under CBO circular". **A new filing stops the publish until its stages are entered.**
+- **Leverage of finance companies = total liabilities ÷ (shareholders' equity + perpetual bonds)**. Total equity already includes the bonds: never add them twice.
 - `contracts.<TICKER>`: `until`, `value` (shown), `basis`, `formula` (if Calculated), `period`, `asOf`, `note`, `pdf`, `page`, `url`; or `until: null` with a `reason`
 
 ### `data/shareholder_profit.json`
@@ -216,7 +218,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 10. **Manual corrections present:** every correction listed in `scripts/manual_corrections.json` must be in the data (blocks a full sync that dropped them). Edit that file when retiring a correction.
 11. **Bank ratios:** cost-to-income = (total operating expenses − impairment) ÷ operating income for all seven banks and every period; operating income − total operating expenses = profit before tax.
 12. **Dormant shares:** Market Cap and Enterprise Value cards say when the share last traded.
-13. **Sector figures:** all seven banks have both ratios for FY2025 and the latest interim period, and every power and water company has a contract expiry or a reason. Each figure has a unit, basis, PDF page and that period's MSX link.
+13. **Sector figures:** all seven banks have both ratios for FY2025 and the latest interim period, and every power and water company has a contract expiry or a reason. Each figure has a unit, basis, PDF page and that period's MSX link. The five finance companies have loan stages for the newest audited year and the latest part-year; stages add up to the filed total, and the total less provisions equals the loans on the balance sheet.
 14. **Corporate actions:** yearly dividends equal the DPS shown or the gap has a reason; proposed and cancelled actions are never counted; every adjusted figure equals the filed figure ÷ factor once; prices do not jump at an adjusted date; `Paid` needs a filing; every action other than a registry dividend or bonus has a dated msx.om link. **EPS:** every entry in `epsCorrections` is in the data, P/E = price ÷ EPS shown, and EPS far from profit ÷ shares (below 0.2x or above 3x) is rejected until its note is checked.
 15. **Comparison:** every compared figure equals the company page and the screener and has a period; every gap has a reason.
 16. **IPO tracker:** every term has a dated msx.om document and page (the subscription level and a stated amount raised may use an FSA or company document), a formula or a reason; offer price × shares equals the amount raised (by investor group when prices differ); sellers and groups add up to the shares offered; returns follow from the stored closes; the latest close equals the company page; index closes are in order.

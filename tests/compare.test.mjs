@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, root), "utf-8"));
 const html = fs.readFileSync(new URL("index.html", root), "utf-8");
 const block = html.match(/\/\/ compare:start[^\n]*\n([\s\S]*?)\/\/ compare:end/)[1];
-const m = vm.runInNewContext(`${block}; ({ COMPARE_ROWS, compareFigure, compareRow, suggestPeers, parseCompareTickers, withSectorFigures, sectorKind })`);
+const m = vm.runInNewContext(`${block}; ({ COMPARE_ROWS, compareFigure, compareRow, suggestPeers, defaultPeers, parseCompareTickers, withSectorFigures, sectorKind })`);
 const index = read("data/index.json").companies;
 const figures = read("data/sector_figures.json");
 const load = (t) => m.withSectorFigures(read(`data/${t}.json`), figures);
@@ -35,6 +35,38 @@ test("bank ratios come from the filings and link to them", () => {
   assert.match(row.sources.Q26_CUR.url, /^https:\/\/www\.msx\.om\/.*2026_Q3/);
   assert.equal(fig("BKNZ", "npl").text, "5.6%");
   assert.equal(fig("BKMB", "revGrowth").note, "Operating income");
+});
+
+test("finance companies compare leverage and loan stages", () => {
+  const all = index.filter((c) => c.sector === "Financials • Finance").map((c) => c.ticker);
+  assert.deepEqual([...all].sort(), ["AOFS", "MFCI", "NFCI", "TFCI", "UFCI"]);
+  for (const t of all) {
+    const d = load(t), row = (k) => d.statements.keyStats.find((r) => r.key === k);
+    assert.equal(m.sectorKind(d), "finance");
+    const at = (key, p) => d.statements.balanceSheet.find((r) => r.key === key)?.values[p] ?? 0;
+    for (const p of ["FY2024", "FY2025"]) {
+      const sum = [1, 2, 3].reduce((x, n) => x + row(`stage${n}`).values[p], 0);
+      assert.ok(Math.abs(sum - 100) < 1e-9, `${t} ${p}`);
+      // Perpetual bonds count as equity, once
+      const expected = at("liabilities", p) / (at("equity", p) + at("tier1Securities", p));
+      assert.ok(Math.abs(row("leverage").values[p] - expected) < 1e-12, `${t} ${p}`);
+    }
+    assert.match(row("stage3").sources.FY2025.url, /^https:\/\/www\.msx\.om\/.*2025_Yearly/);
+    // The company itself and all four others
+    assert.deepEqual([t, ...m.defaultPeers(t, index)].sort(), [...all].sort());
+  }
+  const nfci = load("NFCI").statements.keyStats;
+  assert.equal(nfci.find((r) => r.key === "leverage").values.FY2025.toFixed(2), "3.54");
+  assert.equal(nfci.find((r) => r.key === "stage3").values.FY2025.toFixed(1), "12.1");
+  assert.equal(fig("BKMB", "leverage").text, "—");
+  assert.equal(m.defaultPeers("BKMB", index).length, 3);
+});
+
+test("a finance company without stages for a period says so", () => {
+  const d = m.withSectorFigures(read("data/NFCI.json"), null);
+  assert.ok(m.compareFigure(d, "leverage").value > 0);
+  assert.equal(m.compareFigure(d, "stage1").value, null);
+  assert.ok(m.compareFigure(d, "stage1").reason);
 });
 
 test("power contracts signed in 2026 are used, and a missing date says why", () => {

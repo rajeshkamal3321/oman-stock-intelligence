@@ -1,5 +1,5 @@
 {
- "_readme": "Figures typed in from company filings that the MSX statement data does not contain: bank capital adequacy and bad-loan ratios, and power and water contract expiry dates. A full sync does not touch this file. Shown on the company page and in the comparison; checked by build.mjs and daily_price_refresh.py. Update it when new filings are published.",
+ "_readme": "Figures typed in from company filings that the MSX statement data does not contain: bank capital adequacy and bad-loan ratios, loans by impairment stage of the finance companies, and power and water contract expiry dates. A full sync does not touch this file. Shown on the company page and in the comparison; checked by build.mjs and daily_price_refresh.py. Update it when new filings are published.",
  "banks": {
   "BKMB": {
    "car": {
@@ -418,6 +418,232 @@
      "pdf": "6_BKNZ_Notes_29102026_33.pdf",
      "page": 15,
      "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKNZ_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  }
+ },
+ "finance": {
+  "NFCI": {
+   "stages": {
+    "FY2024": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 465028000,
+     "stage2": 90996000,
+     "stage3": 84606000,
+     "total": 640630000,
+     "provision": 61761000,
+     "line": "Total by stage, column \"Gross carrying amount\"",
+     "pdf": "6_NFCI_Notes_12032026_40.pdf",
+     "page": 18,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 528137000,
+     "stage2": 105798000,
+     "stage3": 87367000,
+     "total": 721302000,
+     "provision": 68582000,
+     "line": "Total by stage, column \"Gross carrying amount\"",
+     "pdf": "6_NFCI_Notes_12032026_40.pdf",
+     "page": 17,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 593256000,
+     "stage2": 95929000,
+     "stage3": 106961000,
+     "total": 796146000,
+     "provision": 77954000,
+     "line": "Total by stage, column \"Gross carrying amount\"",
+     "pdf": "6_NFCI_Notes_28102026_6.pdf",
+     "page": 6,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NFCI_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "TFCI": {
+   "stages": {
+    "FY2024": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 179633000,
+     "stage2": 71932000,
+     "stage3": 54640000,
+     "total": 306205000,
+     "provision": 36177000,
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_TFCI_Notes_14032026_50.pdf",
+     "page": 23,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 188211000,
+     "stage2": 77884000,
+     "stage3": 73510000,
+     "total": 339605000,
+     "provision": 43470000,
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_TFCI_Notes_14032026_50.pdf",
+     "page": 22,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 195953000,
+     "stage2": 61002000,
+     "stage3": 116216000,
+     "total": 373171000,
+     "provision": 57933000,
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_TFCI_Notes_29102026_4.pdf",
+     "page": 16,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "AOFS": {
+   "stages": {
+    "FY2024": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 112338000,
+     "stage2": 22600000,
+     "stage3": 3713000,
+     "total": 138651000,
+     "provision": 15120000,
+     "otherProvision": 373000,
+     "note": "The table also takes off a provision of OMR 373,000 for other items, so its net total is that much below the loans on the balance sheet.",
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_AOFS_Notes_17032026_4.pdf",
+     "page": 23,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AOFS_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 124487000,
+     "stage2": 18954000,
+     "stage3": 3804000,
+     "total": 147245000,
+     "provision": 15541000,
+     "otherProvision": 373000,
+     "note": "The table also takes off a provision of OMR 373,000 for other items, so its net total is that much below the loans on the balance sheet.",
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_AOFS_Notes_17032026_4.pdf",
+     "page": 22,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AOFS_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 121583000,
+     "stage2": 15883000,
+     "stage3": 4397000,
+     "total": 141863000,
+     "provision": 13550000,
+     "otherProvision": 3000,
+     "note": "The table also takes off a provision of OMR 3,000 for other items, so its net total is that much below the loans on the balance sheet.",
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_AOFS_Notes_27102026_5.pdf",
+     "page": 21,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/AOFS_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "UFCI": {
+   "stages": {
+    "FY2024": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 96203000,
+     "stage2": 2592000,
+     "stage3": 17867000,
+     "total": 116662000,
+     "provision": 10132000,
+     "reserveInterest": 1719000,
+     "line": "Total by stage, column \"Gross carrying amount\"",
+     "pdf": "6_UFCI_Notes_16032026_38.pdf",
+     "page": 33,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/UFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 118792000,
+     "stage2": 3319000,
+     "stage3": 17764000,
+     "total": 139875000,
+     "provision": 11363000,
+     "reserveInterest": 1768000,
+     "line": "Total by stage, column \"Gross carrying amount\"",
+     "pdf": "6_UFCI_Notes_16032026_38.pdf",
+     "page": 32,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/UFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 110237000,
+     "stage2": 3587000,
+     "stage3": 19102000,
+     "total": 132926000,
+     "provision": 12416000,
+     "reserveInterest": 1942000,
+     "line": "Total by stage, column \"Gross carrying amount\"",
+     "pdf": "6_UFCI_Notes_29102026_39.pdf",
+     "page": 31,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/UFCI_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "MFCI": {
+   "stages": {
+    "FY2024": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 79308000,
+     "stage2": 12026000,
+     "stage3": 42414000,
+     "total": 133748000,
+     "provision": 32967000,
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_MFCI_Notes_09032026_44_U.pdf",
+     "page": 34,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/MFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "FY2025": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 83950000,
+     "stage2": 12099000,
+     "stage3": 43805000,
+     "total": 139854000,
+     "provision": 37408000,
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_MFCI_Notes_09032026_44_U.pdf",
+     "page": 33,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/MFCI_2025_Yearly%20%28Audited%29_e.zip"
+    },
+    "Q26_CUR": {
+     "unit": "OMR",
+     "basis": "Reported",
+     "stage1": 88587000,
+     "stage2": 9518000,
+     "stage3": 54248000,
+     "total": 152353000,
+     "provision": 41289000,
+     "line": "Total by stage, column \"Gross amount\"",
+     "pdf": "6_MFCI_Notes_29102026_23.pdf",
+     "page": 32,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/MFCI_2026_Q3%20%28Un-Audited%29_e.zip"
     }
    }
   }
