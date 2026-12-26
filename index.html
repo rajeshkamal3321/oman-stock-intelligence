@@ -102,7 +102,10 @@
     html.light .text-slate-500 { color: #64748b !important; }
     html.light .text-indigo-300,
     html.light .text-indigo-300\/90 { color: #4338ca !important; }
-    html.light .text-cyan-300 { color: #0e7490 !important; }
+    html.light .text-indigo-200 { color: #4338ca !important; }
+    html.light .text-cyan-300,
+    html.light .text-cyan-400 { color: #0e7490 !important; }
+    html.light .text-rose-300 { color: #e11d48 !important; }
     html.light .text-emerald-300,
     html.light .text-emerald-400 { color: #047857 !important; }
     html.light .text-amber-300 { color: #b45309 !important; }
@@ -110,6 +113,7 @@
     html.light .bg-slate-950,
     html.light .bg-slate-950\/95,
     html.light .bg-slate-950\/90,
+    html.light .bg-slate-950\/70,
     html.light .bg-slate-950\/60 {
       background-color: var(--bg-header) !important;
     }
@@ -4926,7 +4930,7 @@
       if (!marketData) return;
       const m = marketData, ix = m.index;
       const session = m.date !== omanToday() ? "Previous session" : ix.open ? `During trading, ${ix.time}` : "Today's close";
-      const card = (key, title, body, sub = "") => `<div class="glass-card rounded-2xl border border-slate-800 p-4 min-w-0">
+      const card = (key, title, body, sub = "", cls = "") => `<div class="glass-card rounded-2xl border border-slate-800 p-4 min-w-0 ${cls}">
           <div class="flex items-start justify-between gap-2 mb-2">
             <div><h3 class="text-sm font-semibold text-white">${title}</h3>${sub ? `<p class="text-[11px] text-slate-400">${sub}</p>` : ""}</div>
             <button type="button" data-mkt-src="${key}" class="text-[11px] text-slate-400 hover:text-white underline decoration-dotted underline-offset-4 shrink-0" aria-label="Source of ${title}">Source</button>
@@ -4941,7 +4945,7 @@
           <div class="flex justify-between gap-3 text-xs"><span class="text-slate-200">${escapeHtml(s.name)}</span><span class="font-mono font-semibold tabular-nums ${moveCls(s.changePct)}">${signed(s.changePct)}%</span></div>
           <div class="h-1.5 mt-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full ${s.changePct < 0 ? "bg-rose-400" : "bg-emerald-400"}" style="width:${(Math.abs(s.changePct) / widest * 100).toFixed(1)}%"></div></div>
           <div class="text-[11px] text-slate-400 mt-1">${s.traded} of ${s.companies} traded • ${fmtLarge(s.marketCapOmr)}</div></div>`).join("");
-      const news = m.disclosures.map(n => `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="block py-2 border-t border-slate-800/60 hover:bg-slate-800/40">
+      const news = m.disclosures.map(n => `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="block shrink-0 py-2 border-t border-slate-800/60 hover:bg-slate-800/40">
           <span class="flex justify-between gap-3 text-[11px] text-slate-400"><span class="font-mono font-bold text-indigo-400">${escapeHtml(n.ticker)}</span><span class="font-mono">${n.time}</span></span>
           <span class="block text-xs text-slate-200">${escapeHtml(n.title)}</span></a>`).join("");
       const stat = (label, value) => `<div><div class="text-[11px] text-slate-400">${label}</div><div class="font-mono font-semibold text-sm text-slate-100">${value}</div></div>`;
@@ -4963,15 +4967,31 @@
           ${card("movers", "Top losers", list(m.losers, "No share fell."), `Turnover of at least ${currCode()} ${Math.round(m.minTurnoverOmr * fxRate()).toLocaleString("en-US")}`)}
           ${card("active", "Most traded", list(m.mostTraded, "No trades."), "By value")}
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-          <div class="space-y-4 min-w-0">
-            ${card("range", "At 52-week high", list(m.highs, "None in this session."))}
-            ${card("range", "At 52-week low", list(m.lows, "None in this session."))}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-4 min-w-0">
+            ${card("range", "At 52-week high", list(m.highs, "None in this session."), "", "grow")}
+            ${card("range", "At 52-week low", list(m.lows, "None in this session."), "", "grow")}
           </div>
-          ${card("sectors", "Sectors", sectors, "Weighted by market cap")}
-          ${card("news", "Latest disclosures", news, `As of ${escapeHtml(m.disclosuresAsOf)}`)}
+          ${card("sectors", "Sectors", `<div class="grow flex flex-col justify-between">${sectors}</div>`, "Weighted by market cap", "flex flex-col")}
+          ${card("news", "Latest disclosures", `<div id="market-news" class="grow md:relative"><div class="md:absolute md:inset-0 md:overflow-hidden md:flex md:flex-col md:justify-between">${news}</div></div>`, `As of ${escapeHtml(m.disclosuresAsOf)}`, "flex flex-col")}
         </div>`;
+      const newsBox = document.getElementById("market-news");
+      marketNewsObserver?.disconnect();
+      marketNewsObserver = new ResizeObserver(() => fitMarketNews(newsBox));
+      marketNewsObserver.observe(newsBox);
       document.getElementById("market-home").classList.remove("hidden");
+    }
+
+    // Side by side, the other boxes set the height and only the newest disclosures that fit completely are shown.
+    // On a phone the boxes are stacked, so all of them are shown.
+    let marketNewsObserver = null;
+    function fitMarketNews(box) {
+      const items = [...box.firstElementChild.children];
+      items.forEach(a => a.classList.remove("hidden"));
+      if (!box.clientHeight || !window.matchMedia("(min-width: 768px)").matches) return;
+      let used = 0;
+      const heights = items.map(a => a.scrollHeight + 1); // plus the dividing line
+      items.forEach((a, i) => a.classList.toggle("hidden", (used += heights[i]) > box.clientHeight && i > 0));
     }
 
     function openMarketSource(key) {
@@ -4986,7 +5006,7 @@
       else if (key === "movers") show(false, "Top gainers and losers", [["Rule", `The five largest rises and falls with turnover of at least ${min}. ${m.eligible} shares qualified`, "text-indigo-300"], change, ["Shares considered", pool]]);
       else if (key === "active") show(false, "Most traded", [["Rule", "The five shares with the highest turnover, as published by MSX", "text-indigo-300"], ["Shares considered", pool]]);
       else if (key === "range") show(false, "52-week highs and lows", [["Rule", "Shares whose closing price equals their highest or lowest closing price of the last 52 weeks, however small the turnover", "text-indigo-300"], ["Shares considered", pool]]);
-      else if (key === "news") show(true, "Latest disclosures", [["Rule", "The ten newest notices published on msx.om by the companies on this site"], ["Times", "Oman time, as published by MSX"]]);
+      else if (key === "news") show(true, "Latest disclosures", [["Rule", "The newest notices published on msx.om by the companies on this site: up to ten, or as many as fit next to the other boxes"], ["Times", "Oman time, as published by MSX"]]);
       else show(false, "Sector performance", [
         ["Formula", "(Sector market cap ÷ the same shares at their previous close − 1) × 100", "text-indigo-300"],
         ...m.sectors.map(s => [s.name, `${fmtLarge(s.marketCapOmr)} ÷ ${fmtLarge(s.previousCapOmr)} = ${signed(s.changePct)}%, ${s.traded} of ${s.companies} shares traded`]),
