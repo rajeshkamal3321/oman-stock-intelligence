@@ -4569,5 +4569,232 @@
     }
    }
   }
+ },
+ "nettedBorrowing": {
+  "AACT": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AACT_2023_Yearly%20%28Audited%29_e.zip",
+    "value": 2749994,
+    "cash": 1003500,
+    "line": "Less: bank overdraft",
+    "pdf": "6_AACT_Notes_28022024_17.pdf",
+    "page": 19
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AACT_2023_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "No bank overdraft at the year end."
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AACT_2025_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "No bank overdraft at the year end."
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AACT_2025_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "No bank overdraft at the year end."
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/AACT_2026_Q3%20%28Un-Audited%29_e.zip",
+    "value": 2287202,
+    "cash": 1093295,
+    "line": "Other banking arrangements, classified as cash equivalents",
+    "pdf": "2_AACT_BalanceSheet_26102026_16.pdf",
+    "page": 2,
+    "note": "The filing does not say what this is. In 2022 the same line was a bank overdraft."
+   }
+  },
+  "DBIH": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2023_Yearly%20%28Audited%29_e.zip",
+    "value": 170612,
+    "cash": 87594,
+    "line": "Less: bank overdraft",
+    "pdf": "6_DBIH_Notes_27022024_39.pdf",
+    "page": 26
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2023_Yearly%20%28Audited%29_e.zip",
+    "value": 243851,
+    "cash": 10925,
+    "line": "Less: bank overdraft",
+    "pdf": "6_DBIH_Notes_27022024_39.pdf",
+    "page": 26
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 224009,
+    "cash": 24247,
+    "line": "Less: bank overdraft",
+    "pdf": "6_DBIH_Notes_02032026_33_U.pdf",
+    "page": 25
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 175916,
+    "cash": 14135,
+    "line": "Less: bank overdraft",
+    "pdf": "6_DBIH_Notes_02032026_33_U.pdf",
+    "page": 25
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/DBIH_2026_Q3%20%28Un-Audited%29_e.zip",
+    "value": null,
+    "why": "The bank overdraft is already in short-term borrowings."
+   }
+  },
+  "GFIC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2023_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "The bank overdraft is already in short-term borrowings."
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2023_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "The bank overdraft is already in short-term borrowings."
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 1235997,
+    "cash": 16240317,
+    "line": "Bank overdraft",
+    "pdf": "6_GFIC_Notes_05032026_38_U.pdf",
+    "page": 27
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 2615901,
+    "cash": 28961397,
+    "line": "Bank overdraft",
+    "pdf": "6_GFIC_Notes_05032026_38_U.pdf",
+    "page": 27
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/GFIC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "value": 3160511,
+    "cash": 37268450,
+    "line": "Less: bank overdraft (Note 19)",
+    "pdf": "6_GFIC_Notes_15112026_42.pdf",
+    "page": 22
+   }
+  },
+  "MGMC": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MGMC_2023_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "The bank overdraft is already in short-term borrowings."
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MGMC_2023_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "The bank overdraft is already in short-term borrowings."
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MGMC_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 235937,
+    "cash": 1219674,
+    "line": "Overdraft balance",
+    "pdf": "6_MGMC_Notes_09032026_30.pdf",
+    "page": 20
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MGMC_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 413115,
+    "cash": 1915049,
+    "line": "Overdraft balance",
+    "pdf": "6_MGMC_Notes_09032026_30.pdf",
+    "page": 20
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/MGMC_2026_Q3%20%28Un-Audited%29_e.zip",
+    "value": 229336,
+    "cash": 1095528,
+    "line": "Short-term investments, classified as cash equivalents",
+    "pdf": "2_MGMC_BalanceSheet_07112026_33.pdf",
+    "page": 2,
+    "note": "The filing prints this as a negative investment. Its December 2025 figure on the same line is the bank overdraft in the audited notes."
+   }
+  },
+  "NMWI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NMWI_2023_Yearly%20%28Audited%29_e.zip",
+    "value": 761023,
+    "cash": 64171,
+    "line": "Bills discounting",
+    "pdf": "6_NMWI_Notes_12032024_24.pdf",
+    "page": 19,
+    "note": "The balance sheet takes this bank facility off cash and leaves it out of borrowings."
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NMWI_2023_Yearly%20%28Audited%29_e.zip",
+    "value": 837056,
+    "cash": 44543,
+    "line": "Bank overdraft",
+    "pdf": "6_NMWI_Notes_12032024_24.pdf",
+    "page": 19
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NMWI_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 1043477,
+    "cash": 39957,
+    "line": "Less: bank overdrafts (Note 17)",
+    "pdf": "6_NMWI_Notes_17032026_38.pdf",
+    "page": 22
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NMWI_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 1272281,
+    "cash": 2723624,
+    "line": "Less: bank overdrafts (Note 17)",
+    "pdf": "6_NMWI_Notes_17032026_38.pdf",
+    "page": 22
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/NMWI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "value": 987516,
+    "cash": 45291,
+    "line": "Bank overdraft",
+    "pdf": "6_NMWI_Notes_11112026_53.pdf",
+    "page": 17
+   }
+  },
+  "SPFI": {
+   "FY2022": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SPFI_2023_Yearly%20%28Audited%29_e.zip",
+    "value": 1438487,
+    "cash": 546466,
+    "line": "Bank overdrafts",
+    "pdf": "6_SPFI_Notes_07032024_6.pdf",
+    "page": 33
+   },
+   "FY2023": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SPFI_2023_Yearly%20%28Audited%29_e.zip",
+    "value": 1100702,
+    "cash": 1056881,
+    "line": "Bank overdrafts",
+    "pdf": "6_SPFI_Notes_07032024_6.pdf",
+    "page": 33
+   },
+   "FY2024": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SPFI_2025_Yearly%20%28Audited%29_e.zip",
+    "value": 404911,
+    "cash": 1029295,
+    "line": "Bank overdrafts",
+    "pdf": "6_SPFI_Notes_19022026_53_U.pdf",
+    "page": 48
+   },
+   "FY2025": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SPFI_2025_Yearly%20%28Audited%29_e.zip",
+    "value": null,
+    "why": "No bank overdraft at the year end."
+   },
+   "Q26_CUR": {
+    "url": "https://www.msx.om/MSMDOCS/FinancialReports/SPFI_2026_Q3%20%28Un-Audited%29_e.zip",
+    "value": null,
+    "why": "No bank overdraft at the end of the period."
+   }
+  }
  }
 }

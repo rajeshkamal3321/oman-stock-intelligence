@@ -1075,6 +1075,55 @@ class DebtRatios(unittest.TestCase):
         self.assertNotIn("sources", table["debtToEbitda"])
 
 
+class BankBorrowingTakenOffCash(unittest.TestCase):
+    """A filing takes a 300 overdraft off 200 of cash, so it prints cash of -100 and borrowings of 500."""
+    URL = "https://www.msx.om/a.zip"
+
+    def store(self, **change):
+        e = {"url": self.URL, "value": 300.0, "cash": 200.0, "line": "Bank overdraft", "pdf": "6.pdf", "page": 9, **change}
+        return {"companies": {}, "nettedBorrowing": {"X": {"FY2025": e}}}
+
+    def page(self):
+        row = lambda key, v: {"key": key, "fmt": "currency", "values": {"FY2025": v}}
+        return {"ticker": "X", "debtProfile": {"bonds": []}, "statements": {"template": "corporate", "periods": [{"key": "FY2025"}], "periodSources": {"FY2025": {"url": self.URL}},
+                "incomeStatement": [row("ebitda", 400.0)], "keyStats": [{"key": "debtToEbitda", "values": {}}, {"key": "netDebtToEbitda", "values": {}}],
+                "balanceSheet": [row("cash", -100.0), row("borrowingsC", 500.0), row("debt", 500.0), row("netDebt", 600.0)]}}
+
+    def test_it_counts_as_debt_and_net_debt_does_not_change(self):
+        d, store = self.page(), self.store()
+        fixes.recalculate(d, store, {})
+        once = json.dumps(d)
+        fixes.recalculate(d, store, {})
+        self.assertEqual(json.dumps(d), once)
+        v = {k: r["values"]["FY2025"] for k, r in fixes.rows(d).items()}
+        self.assertEqual((v["cash"], v["borrowingsC"], v["bankNetted"], v["debt"], v["netDebt"]), (-100.0, 500.0, 300.0, 800.0, 600.0))
+        k = d["debtProfile"]["kpis"]
+        self.assertEqual((k["totalDebtOmr"], k["shortTermOmr"], k["cashOmr"], k["netDebtOmr"], k["debtToEbitda"]), (800.0, 800.0, 200.0, 600.0, 2.0))
+        self.assertEqual(fixes.net_debt_and_minority(d, 1000.0)[0], 600.0)
+        self.assertEqual(fixes.netted_problems(d, store["nettedBorrowing"]["X"]), [])
+
+    def test_removing_the_entry_restores_the_filed_figures(self):
+        d = self.page()
+        fixes.recalculate(d, self.store(), {})
+        fixes.recalculate(d, {"companies": {}}, {})
+        v = {k: r["values"]["FY2025"] for k, r in fixes.rows(d).items()}
+        self.assertNotIn("bankNetted", v)
+        self.assertEqual((v["debt"], v["netDebt"]), (500.0, 600.0))
+
+    def test_a_new_filing_or_a_wrong_amount_stops_the_publish(self):
+        for change in ({"url": "https://www.msx.om/b.zip"}, {"cash": 250.0}, {"page": None}):
+            d, store = self.page(), self.store(**change)
+            fixes.recalculate(d, store, {})
+            self.assertTrue(fixes.netted_problems(d, store["nettedBorrowing"]["X"]), change)
+
+    def test_cash_below_zero_is_rejected_until_it_is_explained(self):
+        d = self.page()
+        fixes.recalculate(d, {"companies": {}}, {})
+        self.assertTrue(any("cash FY2025 is below zero" in x for x in fixes.statement_problems(d, {"companies": {}})))
+        fixes.recalculate(d, self.store(), {})
+        self.assertFalse(any("below zero" in x for x in fixes.statement_problems(d, self.store())))
+
+
 class Bonds(unittest.TestCase):
     STORE = {"companies": {"X": {"closed": {"Old": {"status": "Repaid", "date": "March 2026", "note": "n", "url": "https://www.msx.om/a"}},
                                  "changed": {"Kept": {"outstandingOmr": 7}}, "issued": [{"name": "New", "maturityDate": "Perpetual"}]}}}

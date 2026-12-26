@@ -1325,7 +1325,7 @@
         "tenor": "On demand",
         "maturityDate": null,
         "renewalDate": null,
-        "terms": "Overdraft from commercial banks in Oman, repayable on demand (2024: 6.25% p.a.). Netted against cash & bank balances in Cash Flow Statement and data/GFIC.json. Secured under OMR 9,500,000 aggregate Group facilities."
+        "terms": "Overdraft from commercial banks in Oman, repayable on demand (2024: 6.25% p.a.). Taken off cash & bank balances in the balance sheet and the cash flow statement. Secured under OMR 9,500,000 aggregate Group facilities."
       }
     ],
     "bonds": [],
@@ -1622,7 +1622,7 @@
       {
         "currency": "OMR",
         "amountOmr": 413115.0,
-        "note": "Unsecured bank overdraft OMR 413,115 (Note 16 & Note 29c), excluding OMR 333,921 IFRS 16 lease liabilities (current OMR 9,926 + non-current OMR 323,995 at 7% IBR). Note: data/MGMC.json shows only lease liabilities (totalDebt OMR 333,921) and omits the OMR 413,115 bank overdraft from borrowingsC."
+        "note": "Unsecured bank overdraft OMR 413,115 (Note 16 & Note 29c), excluding OMR 333,921 IFRS 16 lease liabilities (current OMR 9,926 + non-current OMR 323,995 at 7% IBR)."
       }
     ],
     "loans": [
@@ -2003,7 +2003,7 @@
       {
         "currency": "OMR",
         "amountOmr": 7001505.0,
-        "note": "Bank borrowings OMR 2,506,090 + Related party loan OMR 528,165 + Non-convertible bonds carrying principal OMR 3,967,250 (excl. OMR 27,312 accrued interest in payables and OMR 84,431 lease liabilities). Note: data/NMWI.json borrowingsC (OMR 1,761,974) equals borrowings excl. overdraft (OMR 1,233,809) + related party loan (OMR 528,165), omitting overdraft OMR 1,272,281 and non-convertible bonds OMR 3,967,250 from borrowingsNC/debtSecurities."
+        "note": "Bank borrowings OMR 2,506,090 + Related party loan OMR 528,165 + Non-convertible bonds carrying principal OMR 3,967,250 (excl. OMR 27,312 accrued interest in payables and OMR 84,431 lease liabilities)."
       }
     ],
     "loans": [

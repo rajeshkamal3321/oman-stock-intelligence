@@ -393,7 +393,12 @@ for (const c of indexJson.companies) {
     const income = (k) => (st.incomeStatement || []).find((r) => r.key === k && r.values)?.values[p] ?? null;
     const [result, revenue, cost] = ["insuranceServiceResult", "revenue", "insuranceServiceExp"].map(income);
     if (result != null && revenue != null && cost && Math.abs(result - revenue + Math.abs(cost)) <= 2) bad(`${p} insurance service result is before reinsurance`);
-    if (sheet.netDebt && g("debt") != null && g("cash") != null && Math.abs(g("netDebt") - g("debt") + g("cash")) > 2) bad(`${p} net debt is not debt less cash`);
+    if (sheet.netDebt && g("debt") != null && g("cash") != null && Math.abs(g("netDebt") - g("debt") + g("cash") + (g("bankNetted") ?? 0)) > 2) bad(`${p} net debt is not debt less cash`);
+    // A filing may take a bank overdraft off cash: it is counted as debt, and cash before it is never below zero
+    if (g("cash") != null && g("cash") + (g("bankNetted") ?? 0) < 0) bad(`${p} cash is below zero`);
+    const off = fixStore.nettedBorrowing[c.ticker];
+    if (off && (off[p]?.url !== st.periodSources?.[p]?.url || (off[p].value ?? null) !== g("bankNetted"))) bad(`${p} has no checked figure for bank borrowing taken off cash`);
+    if (g("bankNetted") && Math.abs(g("cash") + g("bankNetted") - off[p].cash) > 2) bad(`${p} cash before bank borrowing is not the figure in the filing`);
   }
 }
 

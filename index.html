@@ -2781,11 +2781,22 @@
 
       const notes = [];
       if (stmts.periodNote) notes.push(`<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed">${escapeHtml(stmts.periodNote)}</div>`);
+      const nettedNote = currentFinSubTab === "balance" ? bankNettedNote(company) : "";
+      if (nettedNote) notes.push(`<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed">${nettedNote}</div>`);
       if (currentFinSubTab === "ratios" && stmts.annualizeNote) {
         notes.push(`<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed">${stmts.annualizeNote}</div>`);
       }
       notes.push(`<div class="text-slate-500">Source: MSX XBRL financial statement filings (msx.om)${currentCurrency === "USD" ? " • Converted at CBO fixed peg (1 OMR = $2.6008)" : ""}. Click any figure to inspect its exact source.</div>`);
       footEl.innerHTML = notes.join("");
+    }
+
+    // Bank borrowing that a filing takes off cash instead of listing it as debt (scripts/statement_corrections.py)
+    function bankNettedNote(company) {
+      const st = company.statements || {};
+      const row = (st.balanceSheet || []).find(r => r.key === "bankNetted");
+      const years = row ? (st.periods || []).filter(p => row.values[p.key]) : [];
+      if (!years.length) return "";
+      return `In ${escapeHtml(years.map(p => p.label).join(", "))}, the filing takes money owed to a bank off cash and leaves it out of borrowings. The cash and borrowings lines on the balance sheet stay as filed. Total Debt, its ratios and the Debt &amp; Borrowings tab count this money as debt, and the cash shown there is before it is taken off. Net debt is the same either way.`;
     }
 
     function buildDerivedBreakdown(stmts, row, periodKey, periodObj, rawVal, formattedResult) {
@@ -2844,12 +2855,14 @@
         const split = stmts.template === "insurance" ? ((currentCompanyData.debtProfile || {}).periodHistory || []).find(x => x.period === periodKey) || {} : null;
         const bc = (split ? split.shortTerm : getStmtVal("borrowingsC", periodKey)) || 0, bnc = (split ? split.longTerm : getStmtVal("borrowingsNC", periodKey)) || 0;
         const lc = (split ? split.leases : getStmtVal("leaseC", periodKey)) || 0, lnc = split ? 0 : getStmtVal("leaseNC", periodKey) || 0;
-        formula = "Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities";
-        calc = `${fCur(bc)} + ${fCur(bnc)} + ${fCur(lc + lnc)} = ${fCur(rawVal)}`;
+        const off = getStmtVal("bankNetted", periodKey);
+        formula = `Short-Term Borrowings + Long-Term Borrowings + Lease Liabilities${off ? " + Bank Borrowing Taken Off Cash" : ""}`;
+        calc = `${fCur(bc)} + ${fCur(bnc)} + ${fCur(lc + lnc)}${off ? ` + ${fCur(off)}` : ""} = ${fCur(rawVal)}`;
       } else if (k === "netDebt") {
         const debt = getStmtVal("debt", periodKey), cash = getStmtVal("cash", periodKey);
-        formula = "Total Debt − Cash & Bank Balances";
-        if (debt != null && cash != null) calc = `${fCur(debt)} − ${fCur(cash)} = ${fCur(rawVal)}`;
+        const off = getStmtVal("bankNetted", periodKey);
+        formula = off ? "Total Debt − (Cash & Bank Balances + Bank Borrowing Taken Off Cash)" : "Total Debt − Cash & Bank Balances";
+        if (debt != null && cash != null) calc = `${fCur(debt)} − ${off ? `(${fCur(cash)} + ${fCur(off)})` : fCur(cash)} = ${fCur(rawVal)}`;
       } else if (k === "fcf") {
         const ocf = getStmtVal("ocf", periodKey), capex = getStmtVal("capex", periodKey);
         formula = "Operating Cash Flow (OCF) − |CapEx|";
@@ -3517,8 +3530,13 @@
           detailRows.push(`<div class="flex justify-between gap-4 py-1.5 border-b border-slate-800/60"><span class="text-slate-400">Raw PDF Figure</span><span class="font-mono text-slate-200">${Number(src.raw).toLocaleString("en-US")} • ${multLabel}</span></div>`);
         }
         if (src.f) {
-          detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">${src.corrected ? "Why this figure is used" : "Derivation / Rule"}</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(src.f)}</div></div>`);
+          detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">${src.corrected ? "Why this figure is used" : rowKey === "bankNetted" ? "Note" : "Derivation / Rule"}</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(src.f)}</div></div>`);
         }
+      }
+      const off = rowKey === "cash" ? ((stmts.balanceSheet || []).find(r => r.key === "bankNetted")?.values || {})[periodKey] : null;
+      if (off) {
+        const money = (v) => `${cCode} ${(v * fxRate()).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+        detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Bank borrowing taken off</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(`The filing takes ${money(off)} owed to a bank off this figure. Cash before that is ${money(rawVal + off)}.`)}</div></div>`);
       }
       if (src.adj) {
         detailRows.push(`<div class="py-1.5 border-b border-slate-800/60"><div class="text-slate-400 mb-1">Adjusted for later changes in the share count (${cCode})</div><div class="font-mono text-indigo-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">${escapeHtml(`Filed ${cCode} ${(src.adj.filed * fxRate()).toFixed(4)} ÷ ${src.adj.factor} = ${text}`)}<div class="text-slate-400 mt-1">${escapeHtml(src.adj.for.join(", "))}</div></div></div>`);
@@ -3825,6 +3843,8 @@
         dNotes.push(`<div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800/80 text-slate-300 leading-relaxed"><span class="text-indigo-400 font-semibold">Covenants &amp; Security Note:</span> ${escapeHtml(dp.covenantsSummary)}</div>`);
       }
       dNotes.push(`<div class="text-slate-500">Sources: ${escapeHtml(dp.extractionSource || "msx.om XBRL + FY2025 Audited Notes + msx.om/bonds")}${currentCurrency === "USD" ? " • Converted at CBO fixed peg (1 OMR = $2.6008)" : ""}. Undisclosed counterparty/renewal terms marked "—".</div>`);
+      const nettedNote = bankNettedNote(company);
+      if (nettedNote) dNotes.unshift(`<div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 leading-relaxed">${nettedNote}</div>`);
       footEl.innerHTML = dNotes.join("");
       safeCreateIcons();
     }
