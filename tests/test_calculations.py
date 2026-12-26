@@ -11,6 +11,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import annual_years as years  # noqa: E402
+import bond_updates as bonds  # noqa: E402
 import corporate_actions as ca  # noqa: E402
 import daily_price_refresh as daily  # noqa: E402
 import ipo_tracker as ipo  # noqa: E402
@@ -1038,6 +1039,41 @@ class SmallFixes(unittest.TestCase):
         self.assertEqual(d["ownership"]["majorInvestors"][0]["valueOmr"], 500000)
         daily.value_holders(d, 0.0)
         self.assertEqual(d["ownership"]["majorInvestors"][0], {"shares": 1000000, "valueOmr": None, "value": "N/A"})
+
+
+class Bonds(unittest.TestCase):
+    STORE = {"companies": {"X": {"closed": {"Old": {"status": "Repaid", "date": "March 2026", "note": "n", "url": "https://www.msx.om/a"}},
+                                 "changed": {"Kept": {"outstandingOmr": 7}}, "issued": [{"name": "New", "maturityDate": "Perpetual"}]}}}
+
+    def page(self):
+        return {"ticker": "X", "debtProfile": {"bonds": [{"name": "Old", "maturityDate": "March 2026", "outstandingOmr": 5},
+                                                         {"name": "Kept", "maturityDate": "2026", "outstandingOmr": 6}]}}
+
+    def test_maturity_is_the_last_possible_day(self):
+        for text, day in (("Apr 01, 2027", (2027, 4, 1)), ("March 2026", (2026, 3, 31)), ("2026", (2026, 12, 31)), ("2026-10-09", (2026, 10, 9))):
+            self.assertEqual(bonds.last_day(text), datetime.date(*day))
+        self.assertIsNone(bonds.last_day("Perpetual"))
+        self.assertIsNone(bonds.last_day(None))
+
+    def test_closed_bonds_leave_the_list(self):
+        d = self.page()
+        bonds.apply(d, self.STORE, datetime.date(2026, 12, 31))
+        once = json.dumps(d)
+        self.assertEqual([(b["name"], b.get("outstandingOmr")) for b in d["debtProfile"]["bonds"]], [("Kept", 7), ("New", None)])
+        self.assertEqual([b["closed"]["status"] for b in d["debtProfile"]["pastBonds"]], ["Repaid"])
+        bonds.apply(d, self.STORE, datetime.date(2026, 12, 31))
+        self.assertEqual(json.dumps(d), once)
+
+    def test_a_bond_that_matures_moves_without_claiming_repayment(self):
+        d = self.page()
+        bonds.apply(d, self.STORE, datetime.date(2027, 1, 1))
+        kept = next(b for b in d["debtProfile"]["pastBonds"] if b["name"] == "Kept")
+        self.assertEqual((kept["closed"]["status"], kept["closed"]["note"]), ("Matured", bonds.UNCONFIRMED))
+
+    def test_check_finds_a_matured_bond_in_the_list(self):
+        d = {"X": {"debtProfile": {"bonds": [{"name": "B", "maturityDate": "2026-03-09", "outstandingOmr": 1}]}}}
+        self.assertTrue(bonds.check({"companies": {}}, d, {"X": {"hasBonds": True}}, datetime.date(2026, 3, 10)))
+        self.assertFalse(bonds.check({"companies": {}}, d, {"X": {"hasBonds": True}}, datetime.date(2026, 3, 9)))
 
 
 if __name__ == "__main__":

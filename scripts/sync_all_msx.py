@@ -64,6 +64,7 @@ import corporate_actions  # noqa: E402
 import payout_ratio
 import return_on_equity  # noqa: E402
 import annual_years  # noqa: E402
+import bond_updates  # noqa: E402
 import statement_corrections  # noqa: E402
 from shared_calc import bank_cost_to_income, bank_pre_provision_margin, calendar_returns  # noqa: E402
 try:
@@ -3644,6 +3645,8 @@ def main():
         corporate_actions.apply(comp_obj, corporate_actions.load_store())  # then run daily_price_refresh.py for the cards
         return_on_equity.apply(comp_obj, return_on_equity.load_store())
         payout_ratio.apply(comp_obj, return_on_equity.load_store(), corporate_actions.load_store().get("noteShares"))
+        bond_updates.apply(comp_obj, bond_updates.load_store(), datetime.date.fromisoformat(synced_stamp[:10]))
+        idx_entry["screener"]["hasBonds"] = bool((comp_obj.get("debtProfile") or {}).get("bonds"))
         company_objs[sym] = comp_obj
         index_companies.append(idx_entry)
 

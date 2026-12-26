@@ -1,0 +1,118 @@
+{
+ "note": "Entered by hand from the filings. A full sync does not touch it. Names must match debtProfile.bonds.",
+ "companies": {
+  "BKMB": {
+   "closed": {
+    "Bank Muscat EMTN Series (March 2021)": {
+     "status": "Repaid",
+     "date": "March 2026",
+     "note": "The cash flow statement for the nine months to 30 September 2026 shows a repayment of Euro medium term notes of OMR 192.5 million, the full amount of this issue.",
+     "pdf": "6_BKMB_Notes_27102026_46.pdf",
+     "page": 6,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/BKMB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "NBOB": {
+   "closed": {
+    "NBO Perpetual Tier 1 Capital Securities (April 2021)": {
+     "status": "Redeemed",
+     "date": "By 30 Sep 2026",
+     "note": "No longer in the list of Tier 1 securities at 30 September 2026. The filing shows an outflow of OMR 115.5 million, the full amount of this issue.",
+     "pdf": "6_NBOB_Notes_01112026_50_U.pdf",
+     "page": 8,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/NBOB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "OAB": {
+   "closed": {
+    "OAB Perpetual Tier 1 Capital Bonds (June 2021)": {
+     "status": "Redeemed",
+     "date": "2026-06-04",
+     "note": "Redeemed in full (USD 250 million, OMR 96.25 million) on its first call date.",
+     "pdf": "6_OAB_Notes_09112026_42.pdf",
+     "page": 9,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2026_Q3%20%28Un-Audited%29_e.zip"
+    },
+    "OAB Mandatory Convertible Additional Tier 1 Bonds (Oct 2024)": {
+     "status": "Converted",
+     "date": "2026-10-09",
+     "note": "Converted into 80,131,680 ordinary shares at OMR 0.125 each. The balance sheet of 30 September 2026 still includes these bonds.",
+     "pdf": "OAB-11102026-26.pdf",
+     "page": 1,
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/OAB-11102026-26.pdf"
+    }
+   },
+   "issued": [
+    {
+     "symbol": null,
+     "isin": null,
+     "parValue": null,
+     "impliedPrice": null,
+     "ytmPct": null,
+     "couponFrequency": "Semi-Annual",
+     "name": "OAB Perpetual Tier 1 Capital Bonds (June 2026)",
+     "instrumentType": "Perpetual Tier 1 Bond",
+     "currency": "USD",
+     "issueSizeOmr": 154000000.0,
+     "outstandingOmr": 154000000.0,
+     "couponRatePct": 6.75,
+     "currentYieldPct": 6.75,
+     "maturityDate": "Perpetual",
+     "termsCovenants": "USD 400M issued on 2 June 2026; listed on London Stock Exchange ISM; unsecured, subordinated, non-cumulative; First Call Date 2 June 2031; classified as equity (IAS 32).",
+     "source": "9M 2026 Note 13 (p.10)",
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OAB_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   ]
+  },
+  "OFMI": {
+   "closed": {
+    "Musharakah Islamic Commercial Papers (ICPs)": {
+     "status": "Matured",
+     "date": "2026-03-09",
+     "note": "Due for redemption at face value on 9 March 2026 (FY2025 note 29). The 2026 filings do not mention this paper, so the repayment itself is not confirmed.",
+     "pdf": "6_OFMI_Notes_04032026_42.pdf",
+     "page": 41,
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/OFMI_2025_Yearly%20%28Audited%29_e.zip"
+    }
+   }
+  },
+  "TFCI": {
+   "changed": {
+    "Unsecured non-convertible bonds": {
+     "outstandingOmr": 15286000.0,
+     "issueSizeOmr": 14956000.0,
+     "couponRatePct": 7.5,
+     "currentYieldPct": 7.5,
+     "termsCovenants": "Issued in 2023 for 3 years at 7.5% a year. OMR 15.286M outstanding at 30 September 2026, including accrued interest; due 31 to 180 days after that date.",
+     "source": "9M 2026 Note 12(b) (p.19), Note 23(a) (p.27)",
+     "url": "https://www.msx.om/MSMDOCS/FinancialReports/TFCI_2026_Q3%20%28Un-Audited%29_e.zip"
+    }
+   }
+  },
+  "BKDB": {
+   "issued": [
+    {
+     "symbol": null,
+     "isin": null,
+     "parValue": null,
+     "impliedPrice": null,
+     "ytmPct": null,
+     "couponFrequency": null,
+     "name": "Bank Dhofar AT1 Perpetual Bonds (December 2026)",
+     "instrumentType": "Perpetual Tier 1 Bond",
+     "currency": "OMR",
+     "issueSizeOmr": 154000000.0,
+     "outstandingOmr": 154000000.0,
+     "couponRatePct": null,
+     "currentYieldPct": null,
+     "maturityDate": "Perpetual",
+     "termsCovenants": "Private placement announced on 16 December 2026, to be listed on the MSX. The notice does not give the coupon. Not yet in the balance sheet of 30 September 2026.",
+     "source": "MSX notice of 16 December 2026",
+     "url": "https://www.msx.om/MSMDocs/Images/NewsDocs/BKDB-16122026-18.pdf"
+    }
+   ]
+  }
+ }
+}
