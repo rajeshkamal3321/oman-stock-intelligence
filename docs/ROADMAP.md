@@ -25,7 +25,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Comparison as a tab in Financials, new tab order, and leverage and loan stages of the five finance companies | `feature/comparison-tab` | Done, 26 December 2026 |
 | Readable transcript summaries in light mode, and home page boxes of equal height | `fix/light-mode-and-home-boxes` | Done, 26 December 2026 |
 | Screener: "BOND" tag next to the company name replaced by "Has bonds" under Total Debt | `fix/screener-bond-tag` | Done, 26 December 2026 |
-| Matured, repaid and converted bonds separated from outstanding ones; new issues of `OAB` and `BKDB` added | `fix/matured-bonds` | Built, awaiting merge |
+| Matured, repaid and converted bonds separated from outstanding ones; new issues of `OAB` and `BKDB` added | `fix/matured-bonds` | Done, 26 December 2026 |
 
 ## Step 0 findings (2026-12-24)
 
