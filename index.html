@@ -3615,12 +3615,13 @@
 
       const totDebt = k.totalDebtOmr || 0;
       const shareStr = (v) => (v !== null && v !== undefined && totDebt > 0) ? `${(v / totDebt * 100).toFixed(1)}% of debt` : "—";
+      const noteText = (t) => t.replace("Not meaningful: ", "").replace(/^./, (x) => x.toUpperCase());
       const kpiCards = [
         { label: `Total Debt (${latP})`, val: fmtLarge(k.totalDebtOmr), sub: `Cash: ${fmtLarge(k.cashOmr)}`, status: "neutral" },
         { label: "Net Debt", val: fmtLarge(k.netDebtOmr), sub: k.netDebtOmr !== null && k.netDebtOmr < 0 ? "Net cash position" : "Total Debt − Cash", status: (k.netDebtOmr || 0) <= 0 ? "positive" : "neutral" },
         { label: "Cash / ST Debt", val: k.cashToStDebtPct !== null && k.cashToStDebtPct !== undefined ? `${k.cashToStDebtPct.toFixed(0)}%` : "—", sub: `ST Debt: ${fmtLarge(k.shortTermOmr)}`, status: (k.cashToStDebtPct || 0) >= 100 ? "positive" : "neutral" },
-        { label: "Debt / EBITDA", val: k.debtToEbitda !== null && k.debtToEbitda !== undefined ? `${k.debtToEbitda.toFixed(2)}x` : "—", sub: k.debtToEbitda !== null && k.debtToEbitda !== undefined ? "Trailing / Annualised" : "N/A for financial/negative EBITDA", status: "neutral" },
-        { label: "Interest Coverage", val: k.interestCoverage !== null && k.interestCoverage !== undefined ? `${k.interestCoverage.toFixed(2)}x` : "—", sub: "EBIT / Finance Costs", status: (k.interestCoverage || 0) >= 3 ? "positive" : "neutral" },
+        { label: "Debt / EBITDA", val: k.debtToEbitda !== null && k.debtToEbitda !== undefined ? `${k.debtToEbitda.toFixed(2)}x` : k.debtToEbitdaNote ? "Not meaningful" : "—", sub: k.debtToEbitdaNote ? noteText(k.debtToEbitdaNote) : k.debtToEbitda !== null && k.debtToEbitda !== undefined ? "Trailing / Annualised" : "N/A for financial/negative EBITDA", status: "neutral" },
+        { label: "Interest Coverage", val: k.interestCoverage !== null && k.interestCoverage !== undefined ? `${k.interestCoverage.toFixed(2)}x` : k.interestCoverageNote ? "Not meaningful" : "—", sub: k.interestCoverageNote ? noteText(k.interestCoverageNote) : "EBIT / Finance Costs", status: (k.interestCoverage || 0) >= 3 ? "positive" : "neutral" },
         { label: "Effective Interest Rate", val: k.effectiveInterestRatePct !== null && k.effectiveInterestRatePct !== undefined ? `${k.effectiveInterestRatePct.toFixed(2)}%` : "—", sub: "Implied / Disclosed cost of debt", status: "neutral" }
       ];
 
@@ -3632,7 +3633,7 @@
               <span class="truncate">${c.label}</span>
               <span class="w-1.5 h-1.5 rounded-full shrink-0 ${dot}"></span>
             </div>
-            <div class="text-base sm:text-lg font-bold font-mono text-white mt-1 truncate">${c.val}</div>
+            <div class="${c.val === "Not meaningful" ? "text-xs sm:text-base leading-6 sm:leading-7" : "text-base sm:text-lg"} font-bold font-mono text-white mt-1 truncate">${c.val}</div>
             <div class="text-[10px] text-slate-400 font-mono mt-0.5 truncate" title="${escapeHtml(c.sub)}">${escapeHtml(c.sub)}</div>
           </div>
         `;

@@ -2258,15 +2258,15 @@ def build_debt_profile(sym, statements_payload, period_map, msx_bonds, is_bank, 
     cash_to_st = round((cash_v / st_debt) * 100.0, 1) if (cash_v is not None and st_debt is not None and st_debt > 0) else None
     debt_to_ebitda = None
     if not is_bank and tot_debt is not None and tot_debt > 0:
-        eb = _sanitize_opt_num(lat_d.get("ebitda")) or _sanitize_opt_num(lat_d.get("opProfit"))
+        eb = _sanitize_opt_num(lat_d.get("ebitda"))
         if eb is not None and eb > 0:
-            debt_to_ebitda = min(200.0, round(tot_debt / (eb * af), 2))
+            debt_to_ebitda = statement_corrections.mult(tot_debt, eb * af)
 
     int_cov = None
     ebit_v = _sanitize_opt_num(lat_d.get("opProfit"))
     fc_v = _sanitize_opt_num(lat_d.get("financeCosts"))
-    if ebit_v is not None and fc_v is not None and abs(fc_v) > 1000.0:
-        int_cov = max(-200.0, min(200.0, round(ebit_v / abs(fc_v), 2)))
+    if ebit_v is not None and fc_v:
+        int_cov = statement_corrections.mult(ebit_v, abs(fc_v))
 
     eff_rate = _sanitize_opt_num(note_dp.get("weightedAvgRate"), min_v=0.1, max_v=30.0)
     if eff_rate is None and not is_bank and fc_v is not None and abs(fc_v) > 0 and tot_debt and tot_debt > 0:

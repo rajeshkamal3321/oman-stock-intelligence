@@ -88,6 +88,16 @@ RATIOS = {
 }
 
 
+# Ratios that explode when the figure they are divided by is close to zero: {ratio: that figure}
+SMALL_BASE = {"debtToEbitda": "ebitda", "netDebtToEbitda": "ebitda", "ocfToEbitda": "ebitda", "fcfToEbitda": "ebitda", "intCov": "financeCosts"}
+TOO_SMALL = {"ebitda": "Not meaningful: EBITDA is very small", "financeCosts": "Not meaningful: finance costs are very small"}
+
+
+def base_note(key, value, base):
+    """Why a ratio is left out although its base is above zero, or None. A ratio is never cut down to a limit."""
+    return TOO_SMALL[SMALL_BASE[key]] if value is None and base else None
+
+
 def ratio(d, key, period, prior=None):
     """One ratio recalculated from the page's rows, or None. `prior` holds last year's figures for a part-year period."""
     held = rows(d)
@@ -202,6 +212,16 @@ def recalculate(d, store, touched):
                     r["values"][p] = ratio(d, key, period, e["prior"])
             elif key not in GROWTH or period is not st["periods"][0]:  # the year before the first one is not on the page
                 r["values"][p] = ratio(d, key, period)
+            if key in SMALL_BASE:
+                base, sources = g(SMALL_BASE[key], p), r.setdefault("sources", {})
+                top = g({"debtToEbitda": "debt", "netDebtToEbitda": "netDebt", "ocfToEbitda": "ocf", "fcfToEbitda": "fcf", "intCov": "opProfit"}[key], p)
+                why = base_note(key, r["values"][p], top is not None and base and (base > 0 or key == "intCov"))
+                if why:
+                    sources[p] = {"t": "none", "f": why}
+                elif (sources.get(p) or {}).get("f") in TOO_SMALL.values():
+                    del sources[p]
+                if not sources:
+                    del r["sources"]
     debt_profile(d, store)
 
 
@@ -235,17 +255,30 @@ def debt_profile(d, store):
         return
     latest = next(p.get("label") or p["key"] for p in d["statements"]["periods"] if p["key"] == _debt_latest(out)["period"])
     if out == dp.get("periodHistory") and latest == dp.get("latestPeriod"):
+        put_kpis(dp, {k: v for k, v in _debt_kpis(d, out).items() if k in DEBT_RATIOS})
         return
     was = _debt_kpis(d, dp.get("periodHistory") or [])
     dp["periodHistory"] = out
     now, k = _debt_kpis(d, out), dp.setdefault("kpis", {})
     rate = k.get("effectiveInterestRatePct")
     keep = rate is not None and was and rate != was["effectiveInterestRatePct"]  # read from a note, not implied
-    k.update(now)
+    put_kpis(dp, now)
     if keep and now["totalDebtOmr"]:
         k["effectiveInterestRatePct"] = rate
     dp["latestPeriod"] = latest
     dp["hasDebtData"] = any(x["totalDebt"] for x in out) or bool(dp.get("bonds"))
+
+
+DEBT_RATIOS = ("debtToEbitda", "interestCoverage", "debtToEbitdaNote", "interestCoverageNote")
+
+
+def put_kpis(dp, new):
+    """Store the key figures. A note is only stored when a figure is missing for that reason."""
+    k = dp.setdefault("kpis", {})
+    k.update(new)
+    for note in ("debtToEbitdaNote", "interestCoverageNote"):
+        if k.get(note) is None:
+            k.pop(note, None)
 
 
 def _debt_latest(history):
@@ -261,13 +294,17 @@ def _debt_kpis(d, history):
     period = next((p for p in d["statements"]["periods"] if p["key"] == x["period"]), {})
     af = float(period.get("annualizeFactor") or 1.0) if period.get("isYtd") else 1.0
     total, short, cash, ebit, cost = x["totalDebt"], x["shortTerm"], x["cash"], g("opProfit"), g("financeCosts")
-    earn = g("ebitda") or ebit
+    earn = g("ebitda")
+    leverage = mult(total, earn * af) if total and earn else None
+    cover = mult(ebit, abs(cost)) if cost else None
     rate = round(abs(cost) * af / total * 100, 2) if cost and total else None
     return {"totalDebtOmr": total, "shortTermOmr": short, "longTermOmr": x["longTerm"], "leasesOmr": x["leases"], "bondsAndTier1Omr": x["bondsAndTier1"],
             "cashOmr": cash, "netDebtOmr": x["netDebt"],
             "cashToStDebtPct": round(cash / short * 100, 1) if cash is not None and short else None,
-            "debtToEbitda": min(200.0, round(total / (earn * af), 2)) if total and earn and earn > 0 else None,
-            "interestCoverage": max(-200.0, min(200.0, round(ebit / abs(cost), 2))) if ebit is not None and cost and abs(cost) > 1000 else None,
+            "debtToEbitda": leverage,
+            "debtToEbitdaNote": base_note("debtToEbitda", leverage, total and earn and earn > 0),
+            "interestCoverage": cover,
+            "interestCoverageNote": base_note("intCov", cover, ebit is not None and cost),
             "effectiveInterestRatePct": rate if rate and 0.1 <= rate <= 25 else None}
 
 
@@ -438,6 +475,10 @@ def statement_problems(d, store):
             if not near(r["values"].get(p), ratio(d, key, period, e.get("prior")), 0.1001):
                 out.append(f"{key} {p} is {r['values'].get(p)} but the statements give {ratio(d, key, period, e.get('prior'))}")
     if not bank and d.get("debtProfile"):
+        history, k = d["debtProfile"].get("periodHistory") or [], d["debtProfile"].get("kpis") or {}
+        for key, v in (_debt_kpis(d, history) or {}).items():
+            if key in DEBT_RATIOS and k.get(key) != v:
+                out.append(f"the Debt & Borrowings tab shows {key} {k.get(key)} but the statements give {v}")
         for x in d["debtProfile"].get("periodHistory") or []:
             want = _sum(g("debt", x["period"]), x.get("bondsAndTier1"))
             if not near(x.get("totalDebt"), want, 2) or not near(x.get("cash"), g("cash", x["period"]), 2):
