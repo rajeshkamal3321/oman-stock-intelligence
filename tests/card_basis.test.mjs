@@ -79,3 +79,9 @@ test("the MSX 30 line uses the official closes only", () => {
   assert.match(indices.source, /^https:\/\/www\.msx\.om\/performance-chart-data\.aspx/);
   for (const d of companies) assert.ok(!("benchmarkIndexed" in d.series), d.ticker);
 });
+
+test("a chosen company opens on its Overview, and the comparison stays open", () => {
+  const select = html.match(/window\.selectCompany = function\(ticker\) \{([\s\S]*?)\n    \};/)[1];
+  assert.ok(select.indexOf('switchTab("overview")') >= 0 && select.indexOf('switchTab("overview")') < select.indexOf("loadCompany(ticker)"));
+  assert.match(html, /dataset\.cmpOpen\) \{[\s\S]{0,300}loadCompany\(t\)/);
+});

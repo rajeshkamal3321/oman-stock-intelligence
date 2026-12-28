@@ -4819,6 +4819,7 @@
     window.selectCompany = function(ticker) {
       document.getElementById("search-dropdown").classList.add("hidden");
       document.getElementById("ticker-search").value = "";
+      switchTab("overview"); // never the tab left open on the previous company
       loadCompany(ticker);
     };
 
@@ -5576,7 +5577,7 @@
         const t = b.dataset.cmpOpen;
         compareTickers = [t, ...compareTickers.filter(x => x !== t)];
         compareNotice = "";
-        selectCompany(t);
+        loadCompany(t); // stays on the comparison
       }
       else if (b.dataset.cmpKey) openCompareSource(compareTickers.map(t => compareCache[t]).filter(Boolean)[Number(b.dataset.cmpSrc)], b.dataset.cmpKey);
     });
