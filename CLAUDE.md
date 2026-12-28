@@ -78,6 +78,7 @@ Features:
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
 - `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
 - **Price box:** `lastSession` (between `// last-session:start` and `// last-session:end`) gives the change and volume of the day the share last traded. MSX's quote resets both to zero on a day without trades, so they then come from `series`, with "No trades since" and the latest session's date. The PDF uses the same function. `dayChange` in the data, the screener and the home page still describe the latest session.
+- **Price chart:** `chartWindow` gives the page, the PDF and the popup the same period. `windowStart` starts 1M to 1Y on the return's `baseDate` (calendar dates). `rebasedIndex` moves the official MSX 30 closes from `data/indices.json` to the share price on the first day shown. Both are between `// price-window:start` and `// price-window:end`. The line has a point only on days on which the share traded.
 - Comparison: the code between `// compare:start` and `// compare:end` reads the company page's own cards and rows and never recalculates. `withSectorFigures` adds `data/sector_figures.json` to a company when it loads. Peers are active ordinary shares in the same sub-sector, closest in market cap; `PEER_GROUPS` puts `PHPC` with the power companies and `LIVA` with the insurers. The first company is always the one whose page is open. `addFinanceFigures` is the only place where the leverage and loan stage shares of finance companies are calculated.
 - Light mode is a list of overrides (`html.light .<class>`) in `index.html`. A new dark shade or pale text colour needs its own line there, or it stays dark in light mode.
 - `./assets/` (CSS, Chart.js, Lucide, jsPDF, fonts) exists only after `npm run build`, so previews need Node.
@@ -245,6 +246,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 21. **Audited years:** every year in `annual_years.json` is on its page with its own filing; cards use the newest audited year; no annual report is labelled as a part-year; no page is older than an audited filing in the quarterly files.
 22. **Bonds:** no matured or fully repaid bond, and no bond that the company owns as an investment, is listed as outstanding; every closed bond has a status, date and reason, and every entry in `bond_updates.json` is on its page; the screener's bond note matches the page.
 23. **Price box:** every share with a price has a last trading day whose change follows from its closing prices, or a reason; the volume is that day's; "No trades since" appears only when the share did not trade in the latest session; price history dates, prices and volumes have the same length.
+24. **Price chart:** every period starts on its return's first day and gives the same change; the MSX 30 line starts at the share price, has no gaps, and its change equals the official closes, or there is a reason.
 
 `daily_price_refresh.py` restores all data files if the refresh or any check fails.
 
@@ -319,13 +321,13 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **Dividend payout when the share count changes within the year:** EPS uses the year's average shares, while the dividend goes to the shares at the record date. The ratio then differs from cash paid ÷ profit (`OQIC` 2022, `OQBI` 2024, `AJSS` 2024 and 2025, `BKSB` 2022).
 - **`DIDI`** does not disclose the interest on the bonds it issued in May 2026, so its 2026 EPS is as filed.
 - **Quarterly results cover 99 companies** (`data/quarterly_list.json`); the roadmap lists the rest. Many small companies' filings contradict themselves (three-month figures against half-year totals), so those quarters are `N/A`. `OMIF` listed in 2026 and has only its last two filings on the MSX. Q4 EPS is `N/A` for `OTEL` and for `OQEP` 2025 because only yearly average share counts are filed. A new bonus issue or split needs new share counts in `quarterly_notes.json`.
-- **No market index line on company charts:** the old "MSX 30" line was home-made and has been removed. Official closes are now in `data/indices.json`. MSX can add a day late, so an index return may end a day before the share price.
+- **MSX 30 closes can come a day late:** the line on the price chart and an index return may then end a day before the share price. The chart names the date.
 - **Other companies' CapEx** uses the property purchase line only. Spending filed as "other long-term assets" is counted only for `OQGN`; the others have not been reviewed.
 - **`OFCI`, `RCCI`, `NMWI`, `NAPI`:** P/B is `Not meaningful` while their latest equity is negative.
 - **Capital adequacy and bad-loan ratios** start at FY2024. Ahli Bank's notes are page images, so read them by eye.
 - **Home page disclosures are newer than the company pages:** a company's own disclosure list is only collected by the full sync.
 - **GitHub can start the scheduled refresh hours late** (24 December 2026: 21:55 instead of 15:45 Oman time; 27 December: 21:29). The Worker in `workers/start-refresh/` solves this while its GitHub token is valid.
-- **Chart range buttons** (1M/3M/6M) show a number of trading days, while the returns use calendar dates.
+- **1Y chart of rarely traded shares:** the return can start from a trade before the stored year (`GHOS`, `NDTI`), so the chart's change differs from it. The popup says so.
 - **Prior-year impairment notes:** `BKDB` and `BKSB` FY2024 impairment differs slightly between the income statement (used) and its note.
 - **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.
 - **`mcd.om` HTTPS:** the server omits its intermediate certificate, so it is the only host in `sync_all_msx.py` whose certificate is not verified (`UNVERIFIED_TLS_HOSTS`).
