@@ -66,12 +66,13 @@ test("OQGN CapEx shows the two filing lines it adds up", () => {
   assert.deepEqual([...b.parts], [215322, 109205911]);
 });
 
-test("the unofficial MSX 30 line is gone", () => {
-  // Only the IPO tracker and the market home page may name the index, and only from official MSX figures
-  const rest = html.replace(/\/\/ MARKET HOME:[\s\S]*?\/\/ IPO TRACKER VIEW/, "// IPO TRACKER VIEW").replace(/<!-- IPO TRACKER VIEW -->[\s\S]*?<!-- VIEW 3/, "").replace(/\/\/ IPO TRACKER VIEW[\s\S]*?\/\/ PEER COMPARISON VIEW/, "");
-  assert.ok(html.length - rest.length > 10000 && html.length - rest.length < 60000);
-  assert.ok(!/MSX 30|MSX30|toggle-benchmark/.test(rest));
-  assert.ok(!/benchmarkIndexed/.test(html));
+test("the MSX 30 line uses the official closes only", () => {
+  // The old line was home-made. The chart may only read indices.json, and only rebasedIndex may turn it into a line
+  assert.ok(!/benchmarkIndexed|toggle-benchmark/.test(html));
+  assert.equal(html.match(/indices\.json/g).length, 1);
+  assert.match(html, /fetch\("\.\/data\/indices\.json"\)[\s\S]{0,160}d\.MSX30/);
+  assert.match(html, /w\.index = indexHistory \? rebasedIndex\(w\.dates, w\.prices, indexHistory\)/);
+  assert.equal(html.match(/data: inCurrency\(index\.values\)/g).length, 2); // the page and the PDF
   const indices = JSON.parse(fs.readFileSync(new URL("../data/indices.json", import.meta.url), "utf-8"));
   const market = read("data/market.json").index;
   assert.deepEqual([market.basis, market.source], ["Reported", "https://www.msx.om/"]);

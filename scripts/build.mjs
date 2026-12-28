@@ -283,6 +283,32 @@ for (const c of indexJson.companies) {
   if (s.noTradesSince !== (!(d.volumeRaw > 0) && d.priceDate < marketDay)) bad("does not say correctly whether it traded in the latest session");
 }
 
+// The price chart: each period starts where its return does, and the MSX 30 line starts at the share price or says why it is missing
+const { windowStart, rebasedIndex } = vm.runInNewContext(`${htmlSource.match(/\/\/ price-window:start[^\n]*\n([\s\S]*?)\/\/ price-window:end/)[1]}; ({ windowStart, rebasedIndex })`);
+const msx30 = JSON.parse(fs.readFileSync(path.join(dataDir, "indices.json"), "utf-8")).MSX30;
+for (const c of indexJson.companies) {
+  const d = details[c.ticker];
+  const { fullDates = [], prices = [] } = d.series || {};
+  if (!fullDates.length) continue;
+  for (const range of ["1m", "3m", "6m", "1y"]) {
+    const bad = (what) => { throw new Error(`Publish check failed: ${c.ticker} ${range} chart ${what}.`); };
+    const from = windowStart(d, range);
+    if (!(from >= 0 && from < fullDates.length)) bad("shows no trading day");
+    const r = d.returns[range];
+    if (r.baseDate && r.baseDate >= fullDates[0] && (fullDates[from] !== r.baseDate || Math.abs((prices.at(-1) / prices[from] - 1) * 100 - r.pct) > 0.15)) bad("does not match the return shown below it");
+    const days = fullDates.slice(from);
+    const x = rebasedIndex(days, prices.slice(from), msx30);
+    if (x.reason) {
+      if (days.length > 1 && days[0] >= msx30.dates[0] && days[0] < msx30.dates.at(-1)) bad("has no MSX 30 line although closes exist");
+      continue;
+    }
+    if (Math.abs(x.values[0] - prices[from]) > 1e-9) bad("starts the MSX 30 away from the share price");
+    if (days.some((day, i) => x.levels[i] == null && day <= msx30.dates.at(-1))) bad("has a gap in the MSX 30 line");
+    const at = days.indexOf(x.endDate), change = msx30.values[msx30.dates.indexOf(x.endDate)] / msx30.values[msx30.dates.indexOf(days[0])];
+    if (Math.abs(x.values[at] / prices[from] - change) > 1e-9 || Math.abs(x.pct - (change - 1) * 100) > 1e-6) bad("shows an MSX 30 change that differs from the official closes");
+  }
+}
+
 const cmp = vm.runInNewContext(`${compareBlock}; ({ COMPARE_ROWS, compareFigure, withSectorFigures, yearOrder })`);
 let comparedCount = 0;
 for (const c of indexJson.companies) {
