@@ -765,6 +765,7 @@
                   <i data-lucide="trending-up" class="w-4 h-4 text-indigo-400"></i> Share Price Movement (Last 1 Year — OMR)
                 </h3>
                 <p id="chart-subtitle" class="text-xs text-slate-400 mt-0.5">Daily closing prices &amp; trading volume from msx.om with 50D / 200D SMA</p>
+                <button type="button" id="chart-index-note" onclick="openIndexLineModal()" title="Show how the MSX 30 line is calculated" class="block text-left text-xs text-slate-400 mt-0.5 font-mono"></button>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
@@ -777,13 +778,17 @@
                   <input type="checkbox" id="toggle-sma200" checked class="accent-amber-500 rounded" />
                   <span>200D SMA</span>
                 </label>
+                <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg cursor-pointer hover:border-slate-700">
+                  <input type="checkbox" id="toggle-index" checked class="accent-slate-500 rounded" />
+                  <span>MSX 30</span>
+                </label>
 
                 <!-- Timeframe Buttons -->
                 <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-xs font-mono">
-                  <button data-range="21" class="range-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">1M</button>
-                  <button data-range="63" class="range-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">3M</button>
-                  <button data-range="126" class="range-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">6M</button>
-                  <button data-range="999" class="range-btn active px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">1Y</button>
+                  <button data-range="1m" class="range-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">1M</button>
+                  <button data-range="3m" class="range-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">3M</button>
+                  <button data-range="6m" class="range-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">6M</button>
+                  <button data-range="1y" class="range-btn active px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">1Y</button>
                 </div>
               </div>
             </div>
@@ -1587,7 +1592,7 @@
     let currentTicker = "BKMB";
     let currentCompanyData = null;
     let watchlistData = [];
-    let currentRange = 999; // 21 (1M), 63 (3M), 126 (6M), 999 (1Y)
+    let currentRange = "1y"; // a key of RANGE_NAMES
     let currentCategoryFilter = "all";
     let currentTab = "overview";
     let currentAppView = "home"; // "home" | "screener" | "company" | "ipos"
@@ -1753,7 +1758,8 @@
         tooltipBorder: dark ? "#334155" : "#cbd5e1",
         doughnutBorder: dark ? "#0b111d" : "#ffffff",
         smaColor: dark ? "#818cf8" : "#4f46e5",
-        sma200Color: dark ? "#f59e0b" : "#d97706"
+        sma200Color: dark ? "#f59e0b" : "#d97706",
+        indexColor: dark ? "#e2e8f0" : "#0f172a"
       };
     }
 
@@ -2200,15 +2206,6 @@
       });
       const turnoverDisp = company.turnoverOmr !== undefined ? fmtLarge(company.turnoverOmr) : localizeOmrText(company.turnover);
       document.getElementById("volatility-beta").textContent = `${company.volatility || "—"} / ${turnoverDisp}`;
-
-      // Chart titles & subtitles
-      const fullDates = (company.series && company.series.fullDates) ? company.series.fullDates : [];
-      const startD = fullDates[0] || "—";
-      const endD = fullDates[fullDates.length - 1] || "—";
-      document.getElementById("price-chart-title").innerHTML = `<i data-lucide="trending-up" class="w-4 h-4 text-indigo-400"></i> Share Price Movement (Last 1 Year — ${currCode()})`;
-      document.getElementById("chart-subtitle").textContent = currentCurrency === "USD"
-        ? `MSX daily closing prices converted to USD at 1 OMR = $2.6008 (${startD} to ${endD} • ${prices.length} trading days)`
-        : `MSX daily closing prices in OMR (${startD} to ${endD} • ${prices.length} trading days) with 50D / 200D SMA`;
 
       // Overview, Provenance, Highlights & Segments
       document.getElementById("company-description").textContent = company.description || "";
@@ -3015,6 +3012,34 @@
       return { ...out, basis: "Calculated", formula: `Total differs from the single filing line "${src.line || row.label}"; the lines added together are not recorded` };
     }
     // card-basis:end
+
+    // price-window:start (tests/price_window.test.mjs and build.mjs load this block)
+    // The first day of the chart: the day from which the 1M, 3M, 6M or 1Y return is measured, or the first trade in that period
+    function windowStart(company, range) {
+      const dates = (company.series || {}).fullDates || [];
+      const base = ((company.returns || {})[range] || {}).baseDate;
+      if (base) return Math.max(0, dates.indexOf(base)); // an older base is before the stored history
+      if (range === "1y" || !dates.length) return 0;
+      const last = new Date(`${dates[dates.length - 1]}T00:00:00Z`);
+      const day = last.getUTCDate();
+      last.setUTCDate(1);
+      last.setUTCMonth(last.getUTCMonth() - parseInt(range, 10));
+      last.setUTCDate(Math.min(day, new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 0)).getUTCDate()));
+      const from = last.toISOString().slice(0, 10);
+      return dates.findIndex((d) => d >= from);
+    }
+
+    // The MSX 30 moved to the share price on the first day shown: first price x (index that day / index on the first day)
+    function rebasedIndex(dates, prices, index) {
+      const level = new Map(index.dates.map((d, i) => [d, index.values[i]]));
+      const levels = dates.map((d) => level.get(d) ?? null);
+      if (dates.length < 2) return { reason: "The share traded on fewer than two days in this period" };
+      if (levels[0] == null) return { reason: `No MSX 30 close is stored for ${dates[0]}: the stored closes run from ${index.dates[0]} to ${index.dates[index.dates.length - 1]}` };
+      const end = levels.findLastIndex((v) => v != null);
+      if (end === 0) return { reason: "No MSX 30 close is stored after the first day shown" };
+      return { levels, values: levels.map((v) => (v == null ? null : prices[0] * (v / levels[0]))), endDate: dates[end], pct: (levels[end] / levels[0] - 1) * 100 };
+    }
+    // price-window:end
 
     // last-session:start (tests/last_session.test.mjs and build.mjs load this block)
     // The change and volume of the last day on which the share traded, and that day. MSX's quote resets both to zero
@@ -4345,7 +4370,68 @@
     // ============================================================================
     // 6. CHARTS (Exact Chart.js Types & Styling — Currency in OMR)
     // ============================================================================
+    const RANGE_NAMES = { "1m": "Last 1 Month", "3m": "Last 3 Months", "6m": "Last 6 Months", "1y": "Last 1 Year" };
+    let indexHistory = null; // MSX 30 closes, loaded with the first chart
+    let indexHistoryPromise = null;
+    function loadIndexHistory() {
+      if (!indexHistoryPromise) {
+        indexHistoryPromise = fetch("./data/indices.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => {
+          indexHistory = d ? d.MSX30 : null;
+          if (!indexHistory) indexHistoryPromise = null; // try again with the next chart
+          return indexHistory;
+        });
+      }
+      return indexHistoryPromise;
+    }
+
+    // What the chart shows for the chosen period, in OMR; the page, the PDF and the popup share it
+    function chartWindow(company) {
+      const s = company.series || {};
+      const from = windowStart(company, currentRange);
+      const cut = (list) => (list || []).slice(from);
+      const w = { labels: cut(s.dates), dates: cut(s.fullDates), prices: cut(s.prices), volumes: cut(s.volumes).map((v) => Number(v || 0)), sma50: cut(s.sma50), sma200: cut(s.sma200) };
+      w.index = indexHistory ? rebasedIndex(w.dates, w.prices, indexHistory) : { reason: "The MSX 30 closes could not be loaded" };
+      w.pct = w.prices.length > 1 ? (w.prices[w.prices.length - 1] / w.prices[0] - 1) * 100 : null;
+      return w;
+    }
+
+    function renderChartTexts(company, w) {
+      const n = w.dates.length;
+      document.getElementById("price-chart-title").innerHTML = `<i data-lucide="trending-up" class="w-4 h-4 text-indigo-400"></i> Share Price Movement (${RANGE_NAMES[currentRange]} — ${currCode()})`;
+      if (window.lucide) lucide.createIcons();
+      document.getElementById("chart-subtitle").textContent = `MSX daily closing prices ${currentCurrency === "USD" ? "converted to USD at 1 OMR = $2.6008" : "in OMR"} (${n ? `${w.dates[0]} to ${w.dates[n - 1]}` : "—"} • ${n} trading day${n === 1 ? "" : "s"})`;
+      const note = document.getElementById("chart-index-note");
+      note.classList.toggle("hidden", !n || !document.getElementById("toggle-index").checked);
+      const share = w.pct == null ? "N/A" : signedPct(w.pct);
+      note.textContent = w.index.reason ? "MSX 30: N/A" : `${company.ticker} ${share} • MSX 30 ${signedPct(w.index.pct)}${w.index.endDate !== w.dates[n - 1] ? ` (to ${w.index.endDate})` : ""} • excluding dividends`;
+    }
+
+    function openIndexLineModal() {
+      const c = currentCompanyData;
+      if (!c) return;
+      const w = chartWindow(c), x = w.index;
+      const px = (v) => `${currCode()} ${(v * fxRate()).toFixed(3)}`;
+      const lv = (v) => v.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+      const blocks = [["Formula", "Share price on the first day shown × (MSX 30 close ÷ MSX 30 close on the first day shown)", "text-indigo-300"]];
+      if (x.reason) blocks.push(["Why there is no line", x.reason]);
+      else {
+        const i = w.dates.indexOf(x.endDate);
+        blocks.push([`Calculation for ${x.endDate} (${currCode()})`, `${px(w.prices[0])} × (${lv(x.levels[i])} ÷ ${lv(x.levels[0])}) = ${px(x.values[i])}`, "text-emerald-300"]);
+        blocks.push(["Change in the period", `${c.ticker} ${signedPct(w.pct)} (${w.dates[0]} to ${w.dates[w.dates.length - 1]}) • MSX 30 ${signedPct(x.pct)} (${w.dates[0]} to ${x.endDate})`]);
+      }
+      const ret = getReturn(c, currentRange);
+      if (ret.baseDate && ret.baseDate < w.dates[0]) blocks.push([`Why the ${currentRange.toUpperCase()} return differs`, `It is measured from ${ret.baseDate}, the last trade before the period. The chart starts with the first trade after it, on ${w.dates[0]}`]);
+      blocks.push(["Basis", "Official MSX 30 closing levels, on the days on which the share traded. Both lines leave out dividends"]);
+      showSourceModal({
+        badge: "Calculated", reported: false, title: "MSX 30 Line", subtitle: `${c.ticker} • ${RANGE_NAMES[currentRange]}`,
+        blocks, links: [{ label: "MSX 30 on msx.om", url: "https://www.msx.om/" }],
+      });
+    }
+
     function renderPriceChart(company) {
+      if (!indexHistory) loadIndexHistory().then((d) => { if (d && currentCompanyData === company) renderPriceChart(company); });
+      const shown = chartWindow(company);
+      renderChartTexts(company, shown);
       const series = company.series || { dates: [], prices: [], sma50: [], sma200: [] };
       const canvas = document.getElementById("priceChart");
       const emptyEl = document.getElementById("price-chart-empty");
@@ -4370,12 +4456,9 @@
 
       const rate = fxRate();
       const cCode = currCode();
-      const sliceIdx = currentRange >= series.dates.length ? 0 : Math.max(0, series.dates.length - currentRange);
-      const labels = series.dates.slice(sliceIdx);
-      const prices = series.prices.slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
-      const volumes = (series.volumes || []).slice(sliceIdx).map(v => Number(v || 0));
-      const sma = (series.sma50 || []).slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
-      const sma200 = (series.sma200 || []).slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
+      const { labels, volumes, index } = shown;
+      const inCurrency = (list) => list.map(v => (v == null ? null : Number((v * rate).toFixed(3))));
+      const prices = inCurrency(shown.prices), sma = inCurrency(shown.sma50), sma200 = inCurrency(shown.sma200);
 
       const isPositiveRange = prices[prices.length - 1] >= prices[0];
       const mainColor = isPositiveRange ? "#10b981" : "#f43f5e";
@@ -4403,7 +4486,7 @@
           borderColor: mainColor,
           backgroundColor: gradient,
           borderWidth: 2.2,
-          pointRadius: 0,
+          pointRadius: prices.length === 1 ? 4 : 0, // a single trade has no line
           pointHoverRadius: 5,
           fill: true,
           tension: 0.2,
@@ -4423,6 +4506,23 @@
           barPercentage: 0.85,
           categoryPercentage: 0.9,
           order: 10
+        });
+      }
+
+      if (document.getElementById("toggle-index").checked && index.values) {
+        datasets.push({
+          type: "line",
+          label: `MSX 30, rebased (${cCode})`,
+          data: inCurrency(index.values),
+          indexLevels: index.levels,
+          yAxisID: "y",
+          borderColor: palette.indexColor,
+          borderWidth: 1.6,
+          pointRadius: 0,
+          fill: false,
+          tension: 0.2,
+          spanGaps: true,
+          order: 2
         });
       }
 
@@ -4496,7 +4596,8 @@
                     const fmtV = v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}K` : v.toLocaleString("en-US");
                     return `Volume: ${fmtV} shares`;
                   }
-                  return `${ctx.dataset.label}: ${currPrefix()}${ctx.parsed.y.toFixed(3)}`;
+                  const level = ctx.dataset.indexLevels && ctx.dataset.indexLevels[ctx.dataIndex];
+                  return `${ctx.dataset.label}: ${currPrefix()}${ctx.parsed.y.toFixed(3)}${level ? ` • index ${level.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : ""}`;
                 }
               }
             }
@@ -4738,12 +4839,12 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll(".range-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        currentRange = parseInt(btn.getAttribute("data-range"), 10);
+        currentRange = btn.getAttribute("data-range");
         if (currentCompanyData) renderPriceChart(currentCompanyData);
       });
     });
 
-    ["toggle-sma", "toggle-sma200"].forEach(id => {
+    ["toggle-sma", "toggle-sma200", "toggle-index"].forEach(id => {
       document.getElementById(id).addEventListener("change", () => {
         if (currentCompanyData) renderPriceChart(currentCompanyData);
       });
@@ -6061,12 +6162,10 @@
 
       const rate = fxRate();
       const cCode = currCode();
-      const sliceIdx = currentRange >= series.dates.length ? 0 : Math.max(0, series.dates.length - currentRange);
-      const labels = series.dates.slice(sliceIdx);
-      const prices = series.prices.slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
-      const volumes = (series.volumes || []).slice(sliceIdx).map(v => Number(v || 0));
-      const sma50 = (series.sma50 || []).slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
-      const sma200 = (series.sma200 || []).slice(sliceIdx).map(v => Number((v * rate).toFixed(3)));
+      const shown = chartWindow(company);
+      const { labels, volumes, index } = shown;
+      const inCurrency = (list) => list.map(v => (v == null ? null : Number((v * rate).toFixed(3))));
+      const prices = inCurrency(shown.prices), sma50 = inCurrency(shown.sma50), sma200 = inCurrency(shown.sma200);
 
       const isPos = prices[prices.length - 1] >= prices[0];
       const mainColor = isPos ? "#059669" : "#e11d48";
@@ -6098,6 +6197,21 @@
           backgroundColor: prices.map((p, idx) => (p >= (idx > 0 ? prices[idx - 1] : p) ? "rgba(5, 150, 105, 0.26)" : "rgba(225, 29, 72, 0.26)")),
           borderWidth: 0,
           order: 10
+        });
+      }
+      if (document.getElementById("toggle-index").checked && index.values) {
+        datasets.push({
+          type: "line",
+          label: "MSX 30 (rebased)",
+          data: inCurrency(index.values),
+          yAxisID: "y",
+          borderColor: "#0f172a",
+          borderWidth: 2.5,
+          pointRadius: 0,
+          fill: false,
+          tension: 0.2,
+          spanGaps: true,
+          order: 2
         });
       }
       if (sma50.some(v => v !== null && v !== undefined)) {
@@ -6501,13 +6615,14 @@
       doc.setDrawColor(226, 232, 240);
       doc.roundedRect(100, 39, 100, 71, 1.5, 1.5, "FD");
 
-      const rangeTag = currentRange === 21 ? "1M" : currentRange === 63 ? "3M" : currentRange === 126 ? "6M" : "1Y";
+      const rangeTag = currentRange.toUpperCase();
       doc.setFont("helvetica", "bold");
       doc.setFontSize(7.4);
       doc.setTextColor(79, 70, 229);
       doc.text(`SHARE PRICE MOVEMENT (${rangeTag} - ${cCode})`, 103, 43.2);
 
-      const fullDates = (company.series && company.series.fullDates) ? company.series.fullDates : [];
+      await loadIndexHistory();
+      const fullDates = chartWindow(company).dates;
       const chartPeriodTxt = fullDates.length >= 2
         ? `${fullDates[0]} to ${fullDates[fullDates.length - 1]}`
         : `${pricesAll.length} trading days`;
