@@ -1,0 +1,13 @@
+# Starts the daily price refresh on GitHub on time. Setup: docs/ON_TIME_REFRESH.md
+name = "start-msx-refresh"
+main = "index.js"
+compatibility_date = "2024-11-01"
+workers_dev = false # no public address: only the schedule can start it
+preview_urls = false
+
+[triggers]
+# UTC. 15:45 and 16:00 Oman time, Sunday to Thursday. The second does nothing if a refresh has already started.
+crons = ["45 11 * * sun-thu", "0 12 * * sun-thu"]
+
+[observability]
+enabled = true

@@ -64,6 +64,7 @@ Features:
 │   ├── sync-msx.yml                  # Push/manual deploy (NO schedule; shares concurrency group)
 │   ├── transcribe-earnings.yml       # Weekly zero-credit transcription runner
 │   └── enrich-ai-profiles.yml        # Optional AI profile enrichment
+├── workers/start-refresh/            # Cloudflare Worker that starts the daily refresh on time (deployed by the owner, not by CI)
 ├── tests/                            # `npm test`: calculations, publish checks, overview card sources
 ├── docs/ROADMAP.md                   # Owner's brief, phase status and Step 0 findings
 ├── src/                              # Tailwind CSS source
@@ -193,6 +194,7 @@ Built by `market_home.refresh` at the end of the daily refresh. The page only di
 
 1. **Scheduled daily refresh (`.github/workflows/daily-price-refresh.yml`):**
    - Runs **Sunday–Thursday at 11:45 UTC (15:45 Oman GST)** after MSX market close (also supports manual `workflow_dispatch`).
+   - The Cloudflare Worker `start-msx-refresh` starts this job at 15:45 Oman time and checks again at 16:00, because GitHub's schedule can be hours late. GitHub's schedule stays as a backup. Setup and token renewal: `docs/ON_TIME_REFRESH.md`. The token is a Cloudflare secret that only the owner handles.
    - Runs `python3 scripts/daily_price_refresh.py` (`max_workers=4`, retries with backoff) against:
      - `https://www.msx.om/snapshot.aspx/company` (live quotes, volume, turnover)
      - `https://www.msx.om/company-chart-data.aspx?s=<SYM>` (rolling 1Y chart history; no invented days)
@@ -324,7 +326,7 @@ Both `scripts/build.mjs` and `scripts/daily_price_refresh.py` enforce:
 - **`OFCI`, `RCCI`, `NMWI`, `NAPI`:** P/B is `Not meaningful` while their latest equity is negative.
 - **Capital adequacy and bad-loan ratios** start at FY2024. Ahli Bank's notes are page images, so read them by eye.
 - **Home page disclosures are newer than the company pages:** a company's own disclosure list is only collected by the full sync.
-- **GitHub can start the scheduled refresh hours late** (24 December 2026: 21:55 instead of 15:45 Oman time).
+- **GitHub can start the scheduled refresh hours late** (24 December 2026: 21:55 instead of 15:45 Oman time; 27 December: 21:29). The Worker in `workers/start-refresh/` solves this while its GitHub token is valid.
 - **1Y chart of rarely traded shares:** the return can start from a trade before the stored year (`GHOS`, `NDTI`), so the chart's change differs from it. The popup says so.
 - **Prior-year impairment notes:** `BKDB` and `BKSB` FY2024 impairment differs slightly between the income statement (used) and its note.
 - **Missing chart histories:** `DVOD` has no chart data; `OOMP` and `SOMP` have a single stored price.

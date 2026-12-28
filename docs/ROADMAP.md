@@ -31,6 +31,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | Bank overdrafts taken off cash count as debt (`AACT`, `DBIH`, `GFIC`, `MGMC`, `NMWI`, `SPFI`) | `fix/netted-overdrafts` | Done, 26 December 2026 |
 | Price box: change and volume of the day the share last traded, with "No trades since" | `fix/last-session-label` | Done, 26 December 2026 |
 | MSX 30 line on the price chart, and 1M, 3M and 6M by calendar dates | `feature/msx30-chart-line` | Built, waiting for approval to merge |
+| Cloudflare Worker that starts the daily refresh on time | `feature/on-time-refresh` | Built, waiting for approval to merge and for the owner's token |
 
 ## Step 0 findings (2026-12-24)
 
