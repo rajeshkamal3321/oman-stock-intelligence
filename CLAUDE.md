@@ -74,6 +74,7 @@ Features:
 
 ### How the page works
 - `index.html` reads `?ticker=<SYM>` and `?view=screener`; otherwise it shows the home page. Theme and currency are saved in `localStorage` (`cv-theme`, `cv-currency`).
+- `selectCompany` (search, lists, home page, screener) always opens the Overview tab. Only the comparison and the reload button use `loadCompany` directly and keep the tab.
 - Data is stored in OMR. USD is converted in the browser at the fixed peg, 1 OMR = 2.6008 USD.
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
 - `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
