@@ -1,149 +1,135 @@
 {
- "updated": "2026-12-29 01:42 GST",
- "date": "2026-12-28",
+ "updated": "2026-12-29 15:46 GST",
+ "date": "2026-12-29",
  "listed": 95,
- "traded": 58,
- "eligible": 49,
- "turnoverOmr": 47018565,
+ "traded": 59,
+ "eligible": 51,
+ "turnoverOmr": 35891966,
  "gainers": [
-  {
-   "ticker": "OEIO",
-   "name": "OMAN Emirates Ho. SAOG",
-   "price": 0.097,
-   "changePct": 5.43,
-   "turnoverOmr": 3179.0
-  },
-  {
-   "ticker": "SFMI",
-   "name": "Salalah Mills SAOG",
-   "price": 0.63,
-   "changePct": 5.0,
-   "turnoverOmr": 1062.0
-  },
   {
    "ticker": "TAOI",
    "name": "Takaful OMAN SAOG",
-   "price": 0.068,
-   "changePct": 4.62,
-   "turnoverOmr": 13476.0
-  },
-  {
-   "ticker": "AMCI",
-   "name": "Almaha Ceramics SAOG",
-   "price": 0.29,
-   "changePct": 2.84,
-   "turnoverOmr": 3425.0
-  },
-  {
-   "ticker": "OCAI",
-   "name": "OMAN Cables Industry SAOG",
-   "price": 3.3,
-   "changePct": 2.48,
-   "turnoverOmr": 441171.0
-  }
- ],
- "losers": [
-  {
-   "ticker": "DGEN",
-   "name": "Dhofar Generating SAOG",
-   "price": 0.078,
-   "changePct": -2.5,
-   "turnoverOmr": 4173.0
-  },
-  {
-   "ticker": "BACS",
-   "name": "Majan College SAOG",
-   "price": 0.127,
-   "changePct": -2.31,
-   "turnoverOmr": 1489.0
-  },
-  {
-   "ticker": "GECS",
-   "name": "Galfar Engineering & Contracting SAOG",
-   "price": 0.154,
-   "changePct": -1.91,
-   "turnoverOmr": 61277.0
+   "price": 0.071,
+   "changePct": 4.41,
+   "turnoverOmr": 18919.0
   },
   {
    "ticker": "RCCI",
    "name": "Raysut Cement SAOG",
-   "price": 0.16,
-   "changePct": -1.84,
-   "turnoverOmr": 51532.0
+   "price": 0.166,
+   "changePct": 3.75,
+   "turnoverOmr": 3332.0
   },
   {
-   "ticker": "MHAS",
-   "name": "Al MAHA PETROLEUM PRODUCTS MARKETING SAOG",
-   "price": 1.38,
-   "changePct": -1.43,
-   "turnoverOmr": 26420.0
+   "ticker": "MCDE",
+   "name": "Muscat City Desalination SAOG",
+   "price": 0.091,
+   "changePct": 3.41,
+   "turnoverOmr": 2911.0
+  },
+  {
+   "ticker": "SFMI",
+   "name": "Salalah Mills SAOG",
+   "price": 0.65,
+   "changePct": 3.17,
+   "turnoverOmr": 2128.0
+  },
+  {
+   "ticker": "OCAI",
+   "name": "OMAN Cables Industry SAOG",
+   "price": 3.4,
+   "changePct": 3.03,
+   "turnoverOmr": 34000.0
+  }
+ ],
+ "losers": [
+  {
+   "ticker": "DFIN",
+   "name": "Dhofar Foods And Investment SAOG",
+   "price": 0.285,
+   "changePct": -3.39,
+   "turnoverOmr": 5130.0
+  },
+  {
+   "ticker": "OEIO",
+   "name": "OMAN Emirates Ho. SAOG",
+   "price": 0.094,
+   "changePct": -3.09,
+   "turnoverOmr": 1425.0
+  },
+  {
+   "ticker": "UFCI",
+   "name": "United Finance SAOG",
+   "price": 0.091,
+   "changePct": -2.15,
+   "turnoverOmr": 4039.0
+  },
+  {
+   "ticker": "ASCO",
+   "name": "Asyad Shipping SAOG",
+   "price": 0.228,
+   "changePct": -1.72,
+   "turnoverOmr": 1766408.0
+  },
+  {
+   "ticker": "OAB",
+   "name": "OMAN Arab Bank SAOG",
+   "price": 0.239,
+   "changePct": -1.65,
+   "turnoverOmr": 342689.0
   }
  ],
  "mostTraded": [
   {
    "ticker": "OTEL",
    "name": "OMAN Telecom SAOG",
-   "price": 1.378,
-   "changePct": 0.8,
-   "turnoverOmr": 17209812.0
+   "price": 1.36,
+   "changePct": -1.31,
+   "turnoverOmr": 7112438.0
   },
   {
    "ticker": "OQEP",
    "name": "OQ Exploration & Production SAOG",
-   "price": 0.458,
+   "price": 0.459,
    "changePct": 0.22,
-   "turnoverOmr": 9837480.0
-  },
-  {
-   "ticker": "BKSB",
-   "name": "Sohar International Bank SAOG",
-   "price": 0.186,
-   "changePct": -0.53,
-   "turnoverOmr": 7357473.0
+   "turnoverOmr": 6439880.0
   },
   {
    "ticker": "OQGN",
    "name": "OQ Gas Networks SAOG",
-   "price": 0.215,
-   "changePct": 0.0,
-   "turnoverOmr": 4073151.0
+   "price": 0.212,
+   "changePct": -1.4,
+   "turnoverOmr": 4956934.0
   },
   {
    "ticker": "OQBI",
    "name": "OQ Base Industries (sfz) SAOG",
-   "price": 0.225,
-   "changePct": -1.32,
-   "turnoverOmr": 2445709.0
+   "price": 0.222,
+   "changePct": -1.33,
+   "turnoverOmr": 4553032.0
+  },
+  {
+   "ticker": "BKSB",
+   "name": "Sohar International Bank SAOG",
+   "price": 0.183,
+   "changePct": -1.61,
+   "turnoverOmr": 4222365.0
   }
  ],
  "highs": [
   {
-   "ticker": "DFIN",
-   "name": "Dhofar Foods And Investment SAOG",
-   "price": 0.295,
-   "changePct": 1.72,
-   "turnoverOmr": 29500.0
-  },
-  {
-   "ticker": "NBII",
-   "name": "National Biscuit Industries Limited SAOG",
-   "price": 6.491,
-   "changePct": 0.0,
-   "turnoverOmr": 8127.0
-  },
-  {
    "ticker": "NBOB",
    "name": "National Bank of Oman SAOG",
-   "price": 0.53,
-   "changePct": 0.57,
-   "turnoverOmr": 1059.0
+   "price": 0.532,
+   "changePct": 0.38,
+   "turnoverOmr": 58589.0
   },
   {
    "ticker": "MTMI",
    "name": "Muscat Thread Mills SAOG",
    "price": 0.253,
-   "changePct": 0.4,
-   "turnoverOmr": 131.0
+   "changePct": 0.0,
+   "turnoverOmr": 506.0
   }
  ],
  "lows": [
@@ -152,66 +138,74 @@
    "name": "Aman Real Estate SAOG",
    "price": 0.05,
    "changePct": 0.0,
-   "turnoverOmr": 9167.0
+   "turnoverOmr": 5689.0
   }
  ],
  "sectors": [
   {
-   "name": "Industrials",
-   "changePct": 0.49,
-   "marketCapOmr": 1384805093,
-   "previousCapOmr": 1378061174,
-   "companies": 25,
-   "traded": 16
-  },
-  {
-   "name": "Energy & Utilities",
-   "changePct": 0.06,
-   "marketCapOmr": 6261380740,
-   "previousCapOmr": 6257488323,
-   "companies": 22,
+   "name": "Financials",
+   "changePct": 0.35,
+   "marketCapOmr": 1430701233,
+   "previousCapOmr": 1425724492,
+   "companies": 26,
    "traded": 14
   },
   {
-   "name": "Financials",
-   "changePct": -0.06,
-   "marketCapOmr": 1425724492,
-   "previousCapOmr": 1426650007,
-   "companies": 26,
+   "name": "Industrials",
+   "changePct": 0.31,
+   "marketCapOmr": 1389045107,
+   "previousCapOmr": 1384805093,
+   "companies": 25,
    "traded": 13
   },
   {
-   "name": "Services",
-   "changePct": -0.21,
-   "marketCapOmr": 5101777107,
-   "previousCapOmr": 5112606273,
-   "companies": 15,
-   "traded": 9
+   "name": "Banking",
+   "changePct": -0.06,
+   "marketCapOmr": 7419659660,
+   "previousCapOmr": 7424445248,
+   "companies": 7,
+   "traded": 7
   },
   {
-   "name": "Banking",
-   "changePct": -0.27,
-   "marketCapOmr": 7424445248,
-   "previousCapOmr": 7444339084,
-   "companies": 7,
-   "traded": 6
+   "name": "Energy & Utilities",
+   "changePct": -0.12,
+   "marketCapOmr": 6253772110,
+   "previousCapOmr": 6261380740,
+   "companies": 22,
+   "traded": 16
+  },
+  {
+   "name": "Services",
+   "changePct": -0.84,
+   "marketCapOmr": 5058906993,
+   "previousCapOmr": 5102013517,
+   "companies": 15,
+   "traded": 9
   }
  ],
  "minTurnoverOmr": 1000,
  "index": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "time": "03:00 PM",
   "open": false,
-  "level": 7504.608,
-  "change": -6.203,
-  "changePct": -0.08,
-  "turnoverOmr": 47081779.332,
-  "volume": 125616317,
-  "trades": 5194,
+  "level": 7470.968,
+  "change": -33.64,
+  "changePct": -0.45,
+  "turnoverOmr": 35898798.589,
+  "volume": 117009968,
+  "trades": 4884,
   "basis": "Reported",
   "source": "https://www.msx.om/"
  },
  "disclosures": [
+  {
+   "id": "118651",
+   "ticker": "OCAI",
+   "name": "OMAN Cables Industry SAOG",
+   "title": "Joining of the Director of Internal Audit, Risk and Compliance",
+   "time": "2026-12-29 09:09",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118651"
+  },
   {
    "id": "118620",
    "ticker": "BKSB",
@@ -283,15 +277,7 @@
    "title": "Announcing the Resolutions of Board Meeting",
    "time": "2026-12-20 09:10",
    "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118410"
-  },
-  {
-   "id": "118387",
-   "ticker": "ORIC",
-   "name": "OMAN Reinsurance SAOG",
-   "title": "Disclosure of credit rating of Oman Reinsurance Company SAOG",
-   "time": "2026-12-17 13:21",
-   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118387"
   }
  ],
- "disclosuresAsOf": "2026-12-29 01:42 GST"
+ "disclosuresAsOf": "2026-12-29 15:46 GST"
 }
