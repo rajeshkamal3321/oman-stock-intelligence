@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 15:47 GST",
+ "updated": "2026-12-31 23:00 GST",
  "date": "2026-12-31",
  "listed": 95,
  "traded": 61,
@@ -198,6 +198,30 @@
  },
  "disclosures": [
   {
+   "id": "118747",
+   "ticker": "ABRJ",
+   "name": "Abraj Energy Services SAOG",
+   "title": "Appointment of Chief People Officer",
+   "time": "2026-12-31 16:52",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118747"
+  },
+  {
+   "id": "118748",
+   "ticker": "ABRJ",
+   "name": "Abraj Energy Services SAOG",
+   "title": "Resignation of CFO and Appointment of Acting CFO & Investor Relations Officer",
+   "time": "2026-12-31 16:51",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118748"
+  },
+  {
+   "id": "118740",
+   "ticker": "OUIC",
+   "name": "OMAN United Insurance SAOG",
+   "title": "Resignation of the Deputy CEO",
+   "time": "2026-12-31 16:41",
+   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118740"
+  },
+  {
    "id": "118695",
    "ticker": "OETI",
    "name": "OMAN Education & Training Investments SAOG",
@@ -252,31 +276,7 @@
    "title": "Joining of the Director of Internal Audit, Risk and Compliance",
    "time": "2026-12-29 09:09",
    "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118651"
-  },
-  {
-   "id": "118620",
-   "ticker": "BKSB",
-   "name": "Sohar International Bank SAOG",
-   "title": "The Central Bank of Oman approves the appointment of the Chief Compliance Officer",
-   "time": "2026-12-28 07:35",
-   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118620"
-  },
-  {
-   "id": "118585",
-   "ticker": "OEIO",
-   "name": "OMAN Emirates Ho. SAOG",
-   "title": "Delisting of the Company’s Shares from the Abu Dhabi Securities Exchange (ADX)",
-   "time": "2026-12-27 09:12",
-   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118585"
-  },
-  {
-   "id": "118584",
-   "ticker": "AACT",
-   "name": "AL Anwar Ceramic SAOG",
-   "title": "Board Approval for Strategic Expansion .",
-   "time": "2026-12-27 09:08",
-   "url": "https://www.msx.om/details.aspx?b1=News&t=News&i=118584"
   }
  ],
- "disclosuresAsOf": "2026-12-31 15:47 GST"
+ "disclosuresAsOf": "2026-12-31 23:00 GST"
 }
