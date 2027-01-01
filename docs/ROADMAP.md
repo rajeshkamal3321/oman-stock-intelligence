@@ -33,7 +33,7 @@ The owner's brief is saved in full below. Update the status table after every ph
 | MSX 30 line on the price chart, and 1M, 3M and 6M by calendar dates | `feature/msx30-chart-line` | Done, 28 December 2026 |
 | Cloudflare Worker that starts the daily refresh on time | `feature/on-time-refresh` | Done, 28 December 2026. Worker and token set up by the owner; first real start due 29 December 2026 |
 | A company that is searched or clicked opens on its Overview tab | `fix/search-opens-overview` | Done, 28 December 2026 |
-| The owner's PDF "Oman Equities: 2026 in Review" on the landing page, marked "New" | `feature/review-2026-pdf` | Built, waiting for approval to merge |
+| The owner's PDF "Oman Equities: 2026 in Review" on the landing page, marked "New" | `feature/review-2026-pdf` | Done, 1 January 2027 |
 
 ## Step 0 findings (2026-12-24)
 
