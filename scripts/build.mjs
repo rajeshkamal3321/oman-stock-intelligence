@@ -780,9 +780,17 @@ for (const [pkg, file] of fontFiles) {
   fontBytes += copyRequiredFile(src, dest, `font ${file}`);
 }
 
-// Copy pure static assets (filings link directly to msx.om — no PDFs bundled in dist/)
+// Copy pure static assets (filings link directly to msx.om; only the site's own reports are bundled)
 fs.copyFileSync(indexHtml, path.join(distDir, "index.html"));
 copyRecursive(dataDir, path.join(distDir, "data"));
+for (const [, file] of fs.readFileSync(indexHtml, "utf-8").matchAll(/href="\.\/reports\/([^"]+)"/g)) {
+  const src = path.join(rootDir, "reports", file);
+  if (!fs.existsSync(src) || fs.readFileSync(src).subarray(0, 5).toString() !== "%PDF-") {
+    throw new Error(`Publish check failed: the page links to reports/${file}, which is missing or not a PDF`);
+  }
+  fs.mkdirSync(path.join(distDir, "reports"), { recursive: true });
+  copyRequiredFile(src, path.join(distDir, "reports", file), `report ${file}`);
+}
 
 // Cloudflare Pages static headers
 const headersContent = `/*
