@@ -65,6 +65,7 @@ Features:
 │   ├── transcribe-earnings.yml       # Weekly zero-credit transcription runner
 │   └── enrich-ai-profiles.yml        # Optional AI profile enrichment
 ├── workers/start-refresh/            # Cloudflare Worker that starts the daily refresh on time (deployed by the owner, not by CI)
+├── reports/                          # The owner's own PDF reports, linked from the landing page; the build copies only linked ones
 ├── tests/                            # `npm test`: calculations, publish checks, overview card sources
 ├── docs/ROADMAP.md                   # Owner's brief, phase status and Step 0 findings
 ├── src/                              # Tailwind CSS source
@@ -75,6 +76,7 @@ Features:
 ### How the page works
 - `index.html` reads `?ticker=<SYM>` and `?view=screener`; otherwise it shows the home page. Theme and currency are saved in `localStorage` (`cv-theme`, `cv-currency`).
 - `selectCompany` (search, lists, home page, screener) always opens the Overview tab. Only the comparison and the reload button use `loadCompany` directly and keep the tab.
+- The landing page links the owner's yearly review (`home-review-link`) with a fixed "New" label. Remove the label when the owner asks. Never change the PDF's content.
 - Data is stored in OMR. USD is converted in the browser at the fixed peg, 1 OMR = 2.6008 USD.
 - Overview ratios are stored as text cards in `valuation[]`. The daily refresh recalculates price-based cards and copies them to `screener`.
 - `openFinSourceModal` shows the source of a statement figure; `openKpiSourceModal` shows an overview card's source; `resolveCardBasis` decides whether it is Reported or Calculated and which period's filing to link; `openReturnSourceModal` shows a return's dates and prices.
